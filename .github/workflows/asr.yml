@@ -1,0 +1,13 @@
+name: asr
+on: { push: { branches: [asr-check] } }
+jobs:
+  hear:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q faster-whisper
+      - run: |
+          python - <<'PY'
+          from faster_whisper import WhisperModel
+          for s in WhisperModel('small.en',compute_type='int8').transcribe('hyper/moon/assets/mix.m4a')[0]:print(f'HEARD {s.start:6.2f} {s.text}')
+          PY
