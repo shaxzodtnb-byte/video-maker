@@ -24,7 +24,8 @@ button:disabled{opacity:.45;cursor:not-allowed}
 main{display:grid;grid-template-columns:minmax(380px,1fr) minmax(420px,1.25fr);gap:14px;padding:14px 18px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}
 .card h2{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
-#graph{width:100%;height:auto;display:block}
+#officeCard{margin:14px 18px 0}
+#office{width:100%;max-width:calc(55vh*2.4);margin:0 auto;aspect-ratio:960/400;display:block;border-radius:10px;background:#0b0e1a}
 .node circle.core{stroke-width:3}
 .node text{fill:var(--text)}
 .node text:not([text-anchor]){text-anchor:middle}
@@ -39,7 +40,7 @@ main{display:grid;grid-template-columns:minmax(380px,1fr) minmax(420px,1.25fr);g
 .edge.active{stroke:#5b6399}
 .bubble rect{fill:#0b0e1a;stroke:var(--line)}
 .bubble text{fill:var(--text);font-size:11px}
-#log{max-height:330px;overflow:auto;display:flex;flex-direction:column;gap:6px;margin-top:8px}
+#log{max-height:420px;overflow:auto;display:flex;flex-direction:column;gap:6px;margin-top:8px}
 .msg{border-left:3px solid var(--line);background:var(--panel2);border-radius:6px;padding:6px 9px}
 .msg .h{font-weight:600;font-size:12px}
 .msg .b{color:var(--muted);font-size:12.5px;white-space:pre-wrap}
@@ -102,11 +103,14 @@ main{display:grid;grid-template-columns:minmax(380px,1fr) minmax(420px,1.25fr);g
   </div>
 </header>
 
+<section class="card" id="officeCard">
+  <h2>Ofis — agentlar xonalari</h2>
+  <canvas id="office" role="img" aria-label="Uchta agent o'z xonalarida: bo'sh paytda yuradi, suv ichadi, sport qiladi; ish kelganda kompyuterda ishlaydi"></canvas>
+</section>
+
 <main>
   <section class="card">
-    <h2>Agentlar xaritasi</h2>
-    <svg id="graph" viewBox="0 0 600 420" role="img" aria-label="Agentlar va ular orasidagi xabarlar"></svg>
-    <div class="row" style="justify-content:space-between;margin-top:6px">
+    <div class="row" style="justify-content:space-between;margin-bottom:6px">
       <h2 style="margin:0">Xabarlar jurnali</h2>
       <span class="pill">Nazorat bahosi: <span id="score">—</span></span>
     </div>
@@ -136,59 +140,256 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
-/* ---------- Agents and map ---------- */
+/* ---------- Office: every agent is a little person in their own room ---------- */
 const AGENTS = {
-  user:       {name:"Foydalanuvchi",   role:"mavzu beradi",         icon:"🧑", color:"var(--user)", x:300, y:52},
-  boss:       {name:"Bosh agent",      role:"reja va qaror",        icon:"👑", color:"var(--boss)", x:300, y:190},
-  presenter:  {name:"Taqdimot agenti", role:"slayd + taqdimot",     icon:"🎤", color:"var(--pres)", x:120, y:340},
-  supervisor: {name:"Nazorat agenti",  role:"sifat nazorati",       icon:"🛡️", color:"var(--sup)",  x:480, y:340},
+  user:       {name:"Siz",             role:"mavzu beradi",     icon:"🧑", color:"#c084fc"},
+  presenter:  {name:"Taqdimot agenti", role:"slayd + taqdimot", icon:"🎤", color:"#4f8cff", room:0, skin:"#e8b98a", hair:"#5a3418", pants:"#2d3a66"},
+  boss:       {name:"Bosh agent",      role:"reja va qaror",    icon:"👑", color:"#f5a524", room:1, skin:"#f1c99b", hair:"#2b1d14", pants:"#3a2f24"},
+  supervisor: {name:"Nazorat agenti",  role:"sifat nazorati",   icon:"🛡️", color:"#22c55e", room:2, skin:"#c68e5c", hair:"#151515", pants:"#1f3b2c"},
 };
-const EDGES = [["user","boss"],["boss","presenter"],["boss","supervisor"],["presenter","supervisor"]];
-const svgNS = "http://www.w3.org/2000/svg";
-const svg = $("graph");
-const el = (tag, attrs={}, parent=svg) => { const e=document.createElementNS(svgNS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); parent.appendChild(e); return e; };
-const edgeEls = {};
-for (const [a,b] of EDGES) edgeEls[a+b] = edgeEls[b+a] = el("line",{class:"edge",x1:AGENTS[a].x,y1:AGENTS[a].y,x2:AGENTS[b].x,y2:AGENTS[b].y});
-const packetLayer = el("g");
-for (const [id,a] of Object.entries(AGENTS)) {
-  const g = el("g",{class:"node",id:"n-"+id});
-  el("circle",{class:"ring",cx:a.x,cy:a.y,r:44,stroke:a.color},g);
-  el("circle",{class:"core",cx:a.x,cy:a.y,r:34,fill:"#151a33",stroke:a.color},g);
-  el("text",{x:a.x,y:a.y+10,"font-size":28},g).textContent = a.icon;
-  const side = id==="user", lx = side ? a.x+48 : a.x, anchor = side ? "start" : "middle";
-  el("text",{x:lx,y:a.y+(side?-2:58),"font-size":13,"font-weight":700,"text-anchor":anchor},g).textContent = a.name;
-  const st = el("text",{x:lx,y:a.y+(side?14:74),"font-size":11,fill:"#9aa0c3",id:"s-"+id,"text-anchor":anchor},g);
-  st.textContent = a.role;
-  a.g = g; a.st = st;
-}
-function setState(id, state, text) {
-  const a = AGENTS[id];
-  a.g.setAttribute("class","node "+(state||""));
-  a.st.textContent = text || a.role;
-}
-function resetStates(){ for (const id in AGENTS) setState(id,""); }
+const PEOPLE = ["presenter","boss","supervisor"];
+const W = 960, H = 400, RW = 320, TOP = 46, WALLB = 150;
+const cv = $("office"), ctx = cv.getContext("2d");
+(() => { const r = Math.min(2, window.devicePixelRatio||1); cv.width = W*r; cv.height = H*r; ctx.setTransform(r,0,0,r,0,0); })();
 
-// Animates a message packet from one agent to another, with a short label.
-async function send(from, to, label) {
-  const A = AGENTS[from], B = AGENTS[to];
-  const edge = edgeEls[from+to]; edge && edge.classList.add("active");
-  const g = el("g",{class:"bubble"},packetLayer);
-  const dot = el("circle",{r:8,fill:A.color},g);
-  const t = el("text",{"text-anchor":"middle"},g); t.textContent = label.length>34 ? label.slice(0,33)+"…" : label;
-  const w = Math.min(230, 12 + t.textContent.length*6.2);
-  const r = el("rect",{width:w,height:20,rx:6},g); g.insertBefore(r,t);
-  const dur = 1100, t0 = performance.now();
-  await new Promise(res => {
-    (function frame(now){
-      const p = Math.min(1,(now-t0)/dur), e = p<.5 ? 2*p*p : 1-Math.pow(-2*p+2,2)/2;
-      const x = A.x+(B.x-A.x)*e, y = A.y+(B.y-A.y)*e;
-      dot.setAttribute("cx",x); dot.setAttribute("cy",y);
-      r.setAttribute("x",x-w/2); r.setAttribute("y",y-32); t.setAttribute("x",x); t.setAttribute("y",y-18);
-      p<1 ? requestAnimationFrame(frame) : res();
-    })(t0);
-  });
-  await sleep(150); g.remove(); edge && edge.classList.remove("active");
+for (const id of PEOPLE) {
+  const a = AGENTS[id], x0 = a.room*RW;
+  Object.assign(a, {x0, x:x0+130+Math.random()*40, y:300, dir:1, mode:"idle", act:"stand", actT:Math.random()*2, t:Math.random()*10,
+    state:"", status:a.role, idleEmoji:null, alertT:0, celebrateT:0,
+    spots:{seat:{x:x0+247,y:268}, cooler:{x:x0+72,y:205}, mat:{x:x0+80,y:350}, board:{x:x0+98,y:228}}});
 }
+AGENTS.user.state = "";
+
+function goTo(a, p, speed, then) { a.target = p; a.speed = speed; a.then = then; a.act = "walk"; }
+function startIdle(a) {
+  a.idleEmoji = null;
+  const k = ["wander","wander","drink","exercise","stretch","drink","exercise"][Math.random()*7|0];
+  if (k==="wander") goTo(a, {x:a.x0+30+Math.random()*(RW-60), y:262+Math.random()*110}, 65, () => { a.act="stand"; a.actT=1+Math.random()*1.5; });
+  if (k==="drink") goTo(a, a.spots.cooler, 65, () => { a.act="drink"; a.actT=3.5; a.idleEmoji="💧"; });
+  if (k==="exercise") goTo(a, a.spots.mat, 65, () => { a.act="exercise"; a.actT=4.5; a.idleEmoji="💪"; });
+  if (k==="stretch") { a.act="stretch"; a.actT=2.5; a.idleEmoji="🙆"; }
+}
+function goWork(a) { goTo(a, a.spots.seat, 170, () => { a.act="sit"; a.dir=1; }); }
+function goPresent(a) { goTo(a, a.spots.board, 170, () => { a.act="present"; }); }
+
+function setState(id, state, text) {
+  const a = AGENTS[id]; if (!a.x0 && a.x0!==0) return;
+  a.state = state || ""; a.status = text || a.role; a.err = state==="error";
+  if (state==="thinking" || state==="error") {
+    if (a.mode!=="work") { if (a.mode==="idle") a.alertT = 1.6; a.mode = "work"; a.idleEmoji = null; goWork(a); }
+  } else if (state==="speaking") {
+    if (a.mode!=="present") { a.mode = "present"; a.idleEmoji = null; a.alertT = 1.2; goPresent(a); }
+  } else if (state==="done") {
+    if (a.mode!=="idle") { a.mode = "done"; a.target = null; a.act = "celebrate"; a.actT = 1.8; }
+  } else {
+    if (a.mode!=="idle") { a.mode = "idle"; a.target = null; a.act = "stand"; a.actT = .6; }
+  }
+}
+function resetStates(){ for (const id of PEOPLE) setState(id,""); }
+function isBusy(id){ return /thinking|speaking/.test(AGENTS[id].state||""); }
+
+function update(a, dt) {
+  a.t += dt; a.alertT = Math.max(0, a.alertT-dt);
+  if (a.act==="walk") {
+    const dx = a.target.x-a.x, dy = a.target.y-a.y, d = Math.hypot(dx,dy), step = a.speed*dt;
+    if (Math.abs(dx)>1) a.dir = dx<0 ? -1 : 1;
+    if (d <= step) { a.x = a.target.x; a.y = a.target.y; const f = a.then; a.target = a.then = null; a.act = "stand"; a.actT = .3; f && f(); }
+    else { a.x += dx/d*step; a.y += dy/d*step; }
+    return;
+  }
+  if (a.act==="sit" || a.act==="present") return;   // stays until the work changes
+  a.actT -= dt;
+  if (a.actT > 0) return;
+  if (a.mode==="done") a.mode = "idle";
+  if (a.mode==="idle") startIdle(a);
+  else if (a.mode==="work") goWork(a);
+  else if (a.mode==="present") goPresent(a);
+}
+
+/* drawing helpers */
+function rr(x,y,w,h,r,fill,stroke){ ctx.beginPath(); ctx.roundRect(x,y,w,h,r); if(fill){ctx.fillStyle=fill;ctx.fill();} if(stroke){ctx.strokeStyle=stroke;ctx.stroke();} }
+function line(x1,y1,x2,y2,color,w){ ctx.strokeStyle=color; ctx.lineWidth=w; ctx.lineCap="round"; ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke(); }
+function circle(x,y,r,fill){ ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fillStyle=fill; ctx.fill(); }
+function text(s,x,y,size,color,align="left",weight=""){ ctx.font=`${weight} ${size}px system-ui,"Segoe UI",sans-serif`; ctx.fillStyle=color; ctx.textAlign=align; ctx.textBaseline="middle"; ctx.fillText(s,x,y); }
+const clip = (s,n) => (s=String(s||"")).length>n ? s.slice(0,n-1)+"…" : s;
+
+function bubble(x, y, s, kind) {
+  ctx.font = `12px system-ui,"Segoe UI",sans-serif`;
+  const w = Math.min(230, ctx.measureText(s).width + 16), h = 22, bx = Math.max(4, Math.min(W-w-4, x-w/2)), by = y-h;
+  rr(bx, by, w, h, 10, kind==="err" ? "#3b1218" : "#f8f9ff", kind==="err" ? "#ef4444" : null);
+  if (kind==="think") { circle(x-4, by+h+5, 3.5, "#f8f9ff"); circle(x-8, by+h+11, 2.2, "#f8f9ff"); }
+  else { ctx.beginPath(); ctx.moveTo(x-5,by+h-1); ctx.lineTo(x+5,by+h-1); ctx.lineTo(x,by+h+7); ctx.fillStyle = kind==="err"?"#3b1218":"#f8f9ff"; ctx.fill(); }
+  text(s, bx+w/2, by+h/2+1, 12, kind==="err" ? "#fecaca" : "#1b1f3a", "center");
+}
+
+function drawRoom(a) {
+  const x0 = a.x0, t = a.t, X = x0+3, RWi = RW-6;
+  // wall
+  rr(X, TOP, RWi, WALLB-TOP, 0, "#1f2547");
+  ctx.globalAlpha = .13; rr(X, TOP, RWi, WALLB-TOP, 0, a.color); ctx.globalAlpha = 1;
+  // floor with planks
+  const g = ctx.createLinearGradient(0, WALLB, 0, H); g.addColorStop(0,"#3a3350"); g.addColorStop(1,"#2a253d");
+  rr(X, WALLB, RWi, H-WALLB-3, 0, g);
+  ctx.globalAlpha = .18; for (let y=WALLB+22; y<H; y+=24) line(X, y, X+RWi, y, "#000", 1); ctx.globalAlpha = 1;
+  line(X, WALLB, X+RWi, WALLB, "#141831", 4);
+  // window with a moving cloud
+  rr(x0+28, 62, 66, 50, 4, "#7cc4ff"); ctx.save(); ctx.beginPath(); ctx.rect(x0+28,62,66,50); ctx.clip();
+  const cx = x0+28 + ((t*6 + a.room*40) % 100) - 20; circle(cx,80,7,"#fff"); circle(cx+8,78,9,"#fff"); circle(cx+16,81,6,"#fff");
+  ctx.restore(); line(x0+61,62,x0+61,112,"#e6ecff",3); line(x0+28,87,x0+94,87,"#e6ecff",3); rr(x0+28,62,66,50,4,null,"#e6ecff");
+  // name plate
+  rr(x0+178, 56, 128, 38, 8, "#11152b", a.color);
+  text(`${a.icon} ${a.name}`, x0+242, 68, 12, "#fff", "center", "600");
+  text(clip(a.status, 22), x0+242, 84, 10.5, a.err ? "#fca5a5" : "#b9bee0", "center");
+  // room-specific wall item
+  if (a===AGENTS.presenter) {
+    rr(x0+104, 98, 70, 48, 3, "#f4f6ff", "#9aa0c3");
+    const s = slides[cur];
+    if (a.act==="present" && s) { text(s.emoji||"📊", x0+139, 113, 13, "#000", "center"); text(clip(s.title,13), x0+139, 133, 8.5, "#1b1f3a", "center", "700"); }
+    else { line(x0+116,138,x0+130,126,"#4f8cff",2); line(x0+130,126,x0+144,131,"#4f8cff",2); line(x0+144,131,x0+162,112,"#4f8cff",2); }
+  } else if (a===AGENTS.boss) {
+    rr(x0+118, 104, 40, 38, 3, "#5b4022"); rr(x0+122, 108, 32, 30, 2, "#f6e7c8"); text("🏆", x0+138, 123, 18, "#000", "center");
+  } else {
+    rr(x0+116, 100, 44, 50, 3, "#c8a16e"); rr(x0+120, 106, 36, 42, 2, "#fff");
+    ["✓","✓","✗"].forEach((m,i)=>{ text(m, x0+126, 114+i*12, 10, m==="✓"?"#16a34a":"#dc2626", "center", "700"); line(x0+133,114+i*12,x0+152,114+i*12,"#bbb",2); });
+  }
+  // water cooler
+  rr(x0+30, 98, 22, 26, 8, "#7dd3fc"); ctx.globalAlpha=.5; rr(x0+33,104,6,16,3,"#e0f2fe"); ctx.globalAlpha=1;
+  rr(x0+27, 124, 28, 50, 4, "#e5e7eb"); rr(x0+36, 136, 10, 5, 2, "#60a5fa"); rr(x0+30, 174, 22, 4, 2, "#9ca3af");
+  // plant
+  const px = a===AGENTS.presenter ? x0+186 : x0+160;
+  rr(px-10, 160, 20, 20, 3, "#b45309");
+  for (let i=-2;i<=2;i++){ ctx.save(); ctx.translate(px,160); ctx.rotate(i*.35 + Math.sin(t*1.3+i)*.04); ctx.beginPath(); ctx.ellipse(0,-14,5,14,0,0,Math.PI*2); ctx.fillStyle=i%2?"#16a34a":"#22c55e"; ctx.fill(); ctx.restore(); }
+  // exercise mat + dumbbells
+  rr(x0+28, 336, 106, 24, 6, "#14532d"); rr(x0+32, 340, 98, 16, 4, "#15803d");
+  if (a.act!=="exercise") { line(x0+112,330,x0+128,330,"#9ca3af",3); circle(x0+112,330,4,"#374151"); circle(x0+128,330,4,"#374151"); }
+  // desk + monitor
+  rr(x0+232, 196, 30, 8, 2, "#4b5563"); rr(x0+243, 186, 8, 12, 0, "#4b5563");
+  rr(x0+206, 140, 82, 50, 5, "#0f172a"); rr(x0+210, 144, 74, 42, 3, screenColor(a));
+  drawScreen(a, x0+210, 144, 74, 42);
+  rr(x0+190, 204, 116, 10, 3, "#8b5a2b"); rr(x0+194, 214, 8, 30, 0, "#6b4423"); rr(x0+294, 214, 8, 30, 0, "#6b4423");
+  rr(x0+226, 205, 42, 5, 2, "#d1d5db"); // keyboard
+  circle(x0+206, 200, 5, "#f5f5f4"); // coffee
+  // empty chair
+  if (a.act!=="sit") { rr(x0+233, 238, 28, 26, 5, "#374151"); rr(x0+231, 258, 32, 7, 3, "#4b5563"); line(x0+247,265,x0+247,274,"#1f2937",3); }
+}
+function screenColor(a){ return a.err ? "#450a0a" : (a.act==="sit" ? "#0b1020" : "#1e3a8a"); }
+function drawScreen(a, x, y, w, h) {
+  ctx.save(); ctx.beginPath(); ctx.rect(x,y,w,h); ctx.clip();
+  if (a.err) text("⚠ XATO", x+w/2, y+h/2, 11, "#fca5a5", "center", "700");
+  else if (a.act==="sit") {
+    const off = (a.t*14) % 6, cols = ["#22c55e","#60a5fa","#f59e0b","#e879f9","#94a3b8"];
+    for (let i=0;i<9;i++){ const yy = y+4+i*6-off, len = 10+((i*37+Math.floor(a.t*2.3))%7)*7; line(x+4+(i%3)*5, yy, Math.min(x+w-4, x+4+(i%3)*5+len), yy, cols[(i+Math.floor(a.t*2.3))%5], 2); }
+  } else { ctx.globalAlpha = .5+.3*Math.sin(a.t*1.5); text(a.icon, x+w/2, y+h/2, 18, "#fff", "center"); ctx.globalAlpha = 1; }
+  ctx.restore();
+}
+
+function drawPerson(a) {
+  const t = a.t, P = {legL:0, legR:0, armL:.12, armR:.12, jump:0, back:false, seated:false, mouth:false, cup:false, swayX:0};
+  switch (a.act) {
+    case "walk": { const s = Math.sin(t*11); P.legL = s*.45; P.legR = -s*.45; P.armL = .15-s*.4; P.armR = .15+s*.4; P.jump = -Math.abs(Math.cos(t*11))*2; break; }
+    case "drink": { const up = (t%2.2) < 1.5; P.armR = up ? -2.55 : -.7; P.cup = true; break; }
+    case "exercise": { const s = (Math.sin(t*7)+1)/2; P.armL = P.armR = .25+s*2.55; P.legL = -(.08+s*.35); P.legR = .08+s*.35; P.jump = -s*7; break; }
+    case "stretch": { P.armL = P.armR = 2.9; P.swayX = Math.sin(t*2.5)*3; break; }
+    case "sit": { P.seated = true; P.back = true; break; }
+    case "present": { P.armR = 2.0+Math.sin(t*2)*.15; P.armL = .5+Math.sin(t*3.2)*.35; P.mouth = Math.sin(t*13)>0; break; }
+    case "celebrate": { P.armL = P.armR = 2.7+Math.sin(t*10)*.2; P.jump = -Math.abs(Math.sin(t*7))*12; P.mouth = true; break; }
+    default: { P.jump = Math.sin(t*2)*.6; }
+  }
+  const x = a.x + P.swayX, y = a.y + P.jump;
+  // shadow
+  ctx.globalAlpha = .28; ctx.beginPath(); ctx.ellipse(a.x, a.y+2, 14, 4, 0, 0, Math.PI*2); ctx.fillStyle="#000"; ctx.fill(); ctx.globalAlpha = 1;
+  const hip = P.seated ? y-16 : y-18, sh = P.seated ? y-36 : y-38, hy = sh-11;
+  if (P.seated) { rr(x-14, y-14, 28, 7, 3, "#4b5563"); line(x, y-7, x, y+4, "#1f2937", 3); }
+  else {
+    const leg = (o,ang) => { const fx = x+o+Math.sin(ang)*18, fy = hip+Math.cos(ang)*18; line(x+o, hip, fx, fy, a.pants, 6); rr(fx-4, fy-2, 8, 4, 2, "#111"); };
+    leg(-4,P.legL); leg(4,P.legR);
+  }
+  // body (shirt)
+  rr(x-10, sh-2, 20, hip-sh+5, 7, a.color);
+  if (!P.back && a===AGENTS.supervisor) rr(x+2, sh+5, 6, 7, 1, "#fde047");
+  if (!P.back && a===AGENTS.boss) { ctx.beginPath(); ctx.moveTo(x,sh); ctx.lineTo(x-3,sh+10); ctx.lineTo(x,sh+14); ctx.lineTo(x+3,sh+10); ctx.closePath(); ctx.fillStyle="#b91c1c"; ctx.fill(); }
+  if (P.seated) { rr(x-15, y-40, 30, 26, 6, "#374151"); }  // chair back hides the body from behind
+  // arms
+  const arm = (side, ang) => {
+    const sx = x+side*9, sy = sh+3;
+    if (P.seated) { const k = Math.sin(t*16 + side)*2; const ex = x+side*6, ey = sy-10+k; line(sx,sy,ex,ey,a.skin,4); return; }
+    const ex = sx + side*Math.sin(ang)*16, ey = sy + Math.cos(ang)*16;
+    line(sx, sy, ex, ey, a.color, 5); circle(ex, ey, 2.8, a.skin);
+    if (P.cup && side===1) rr(ex-3, ey-6, 6, 7, 1, "#f8fafc");
+    if (a.act==="exercise") { line(ex-5,ey,ex+5,ey,"#6b7280",2.5); }
+  };
+  arm(-1, P.armL); arm(1, P.armR);
+  // head
+  circle(x, hy, 9.5, a.skin);
+  if (P.back) circle(x, hy-1, 9.5, a.hair);
+  else {
+    ctx.beginPath(); ctx.arc(x, hy-2, 9.8, Math.PI*1.05, Math.PI*1.95); ctx.fillStyle=a.hair; ctx.fill();
+    const ex = a.act==="walk" ? a.dir*2 : 0;
+    const blink = (t%4) < .12;
+    if (a.act==="drink" && P.armR<-2) { line(x-4+ex,hy+1,x-1+ex,hy+1,"#111",1.5); line(x+2+ex,hy+1,x+5+ex,hy+1,"#111",1.5); }
+    else if (blink) { line(x-5+ex,hy,x-2+ex,hy,"#111",1.5); line(x+2+ex,hy,x+5+ex,hy,"#111",1.5); }
+    else { circle(x-3.5+ex, hy, 1.4, "#111"); circle(x+3.5+ex, hy, 1.4, "#111"); }
+    if (P.mouth) { ctx.beginPath(); ctx.ellipse(x+ex, hy+5, 2.2, 1.8, 0, 0, Math.PI*2); ctx.fillStyle="#7f1d1d"; ctx.fill(); }
+    else { ctx.beginPath(); ctx.arc(x+ex, hy+3, 3, .15*Math.PI, .85*Math.PI); ctx.strokeStyle="#5b2a1a"; ctx.lineWidth=1.2; ctx.stroke(); }
+    if (a===AGENTS.supervisor) { ctx.strokeStyle="#111"; ctx.lineWidth=1; ctx.beginPath(); ctx.arc(x-3.5+ex,hy,2.8,0,7); ctx.moveTo(x+6.3+ex,hy); ctx.arc(x+3.5+ex,hy,2.8,0,7); ctx.stroke(); }
+  }
+  // accessories
+  if (a===AGENTS.boss) { ctx.beginPath(); const cy = hy-9; ctx.moveTo(x-7,cy); ctx.lineTo(x-7,cy-7); ctx.lineTo(x-3.5,cy-3); ctx.lineTo(x,cy-8); ctx.lineTo(x+3.5,cy-3); ctx.lineTo(x+7,cy-7); ctx.lineTo(x+7,cy); ctx.closePath(); ctx.fillStyle="#facc15"; ctx.fill(); }
+  if (a===AGENTS.presenter) { ctx.beginPath(); ctx.arc(x, hy-1, 11, Math.PI*1.05, Math.PI*1.95); ctx.strokeStyle="#111"; ctx.lineWidth=2; ctx.stroke(); if (!P.back) { line(x+10,hy,x+5,hy+6,"#111",1.5); circle(x+5,hy+6,1.8,"#111"); } }
+  // bubbles
+  const top = hy-14;
+  if (a.err) bubble(x, top, "⚠️ xato yuz berdi", "err");
+  else if (a.alertT > 0) bubble(x, top, a.mode==="present" ? "🎤 Taqdimot vaqti!" : "❗ Ish keldi!", "say");
+  else if (a.act==="sit") bubble(x, top, "💭 "+clip(a.status, 26), "think");
+  else if (a.act==="present") bubble(x, top, "🔊 "+clip($("caption").textContent || a.status, 30), "say");
+  else if (a.act==="celebrate") bubble(x, top, "✅ Tayyor!", "say");
+  else if (a.mode==="work" || a.mode==="present") bubble(x, top, "🏃 ishga ketyapti…", "say");
+  else if (a.idleEmoji && a.act!=="walk") bubble(x, top, a.idleEmoji, "say");
+}
+
+/* messages: envelopes fly through the corridor above the rooms */
+const packets = [];
+function anchor(id) { return id==="user" ? {x:46, y:24} : {x:AGENTS[id].x, y:AGENTS[id].y-56}; }
+function send(from, to, label) {
+  const dur = 1700;
+  packets.push({from, to, label, t0:performance.now(), dur});
+  return sleep(dur + 150);
+}
+function drawPacket(p, now) {
+  const A = anchor(p.from), B = anchor(p.to), cy = 23;
+  const pts = [A, {x:A.x, y:cy}, {x:B.x, y:cy}, B];
+  const segs = [], total = pts.slice(1).reduce((s,q,i)=>{ const d = Math.hypot(q.x-pts[i].x, q.y-pts[i].y); segs.push(d); return s+d; }, 0);
+  let k = Math.min(1, (now-p.t0)/p.dur); k = k<.5 ? 2*k*k : 1-Math.pow(-2*k+2,2)/2;
+  let dist = k*total, i = 0; while (i < segs.length-1 && dist > segs[i]) { dist -= segs[i]; i++; }
+  const f = segs[i] ? dist/segs[i] : 1, x = pts[i].x+(pts[i+1].x-pts[i].x)*f, y = pts[i].y+(pts[i+1].y-pts[i].y)*f;
+  const c = AGENTS[p.from].color;
+  rr(x-11, y-7, 22, 14, 2, "#fff", c); ctx.beginPath(); ctx.moveTo(x-11,y-7); ctx.lineTo(x,y+1); ctx.lineTo(x+11,y-7); ctx.strokeStyle=c; ctx.lineWidth=1.5; ctx.stroke();
+  ctx.font = `11px system-ui,"Segoe UI",sans-serif`; const s = clip(p.label, 34), w = ctx.measureText(s).width+12;
+  const lx = Math.max(2, Math.min(W-w-2, x+14)), ly = y < 30 ? y+9 : y-8;
+  rr(lx, ly-9, w, 18, 6, "#0b0e1a", c); text(s, lx+6, ly, 11, "#e8eaf6");
+}
+
+function drawCorridor() {
+  rr(0, 0, W, TOP, 0, "#11142a");
+  ctx.globalAlpha=.35; for (let x=0; x<W; x+=40) line(x, TOP-4, x+20, TOP-4, "#5b6399", 2); ctx.globalAlpha=1;
+  rr(14, 9, 64, 28, 8, "#2a1f45", "#c084fc"); text("📬 Siz", 46, 23, 12, "#fff", "center", "600");
+  text("Ofis yo'lagi — xatlar shu yerdan uchadi", W-12, 23, 11, "#6b7199", "right");
+  for (let i=1;i<3;i++) rr(i*RW-3, TOP, 6, H-TOP, 0, "#0b0e1a");
+}
+
+let lastT = performance.now();
+function frame(now) {
+  const dt = Math.min(.05, (now-lastT)/1000); lastT = now;
+  for (const id of PEOPLE) update(AGENTS[id], dt);
+  ctx.clearRect(0,0,W,H);
+  drawCorridor();
+  for (const id of PEOPLE) drawRoom(AGENTS[id]);
+  for (const id of PEOPLE) drawPerson(AGENTS[id]);
+  for (let i=packets.length-1; i>=0; i--) { if (now-packets[i].t0 > packets[i].dur+150) packets.splice(i,1); }
+  for (const p of packets) drawPacket(p, now);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
 
 /* ---------- Log ---------- */
 function log(from, to, text, data, isErr) {
@@ -343,7 +544,7 @@ function setRunning(on) {
 }
 function stopAll() {
   abortCtl?.abort(); speechSynthesis?.cancel(); currentAudio?.pause();
-  for (const id in AGENTS) if (/thinking|speaking/.test(AGENTS[id].g.getAttribute("class"))) setState(id,"","to'xtatildi");
+  for (const id of PEOPLE) if (isBusy(id)) setState(id,"","to'xtatildi");
 }
 
 async function runTeam() {
@@ -425,7 +626,7 @@ outline aynan ${n} ta bo'lsin, birinchisi "title", oxirgisi "closing".`);
     if (abortCtl.signal.aborted) log("user",null,"To'xtatildi.");
     else {
       log("boss",null,e.message,undefined,true);
-      for (const id in AGENTS) if (AGENTS[id].g.getAttribute("class").includes("thinking")) setState(id,"error","xato");
+      for (const id of PEOPLE) if (AGENTS[id].state==="thinking") setState(id,"error","xato");
     }
   } finally {
     setRunning(false); if (slides.length) enableSlideControls(true);
