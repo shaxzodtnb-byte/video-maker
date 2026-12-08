@@ -1,0 +1,1018 @@
+{
+ "voice": "af_heart",
+ "speed": 0.92,
+ "music": [
+  [
+   0,
+   "night"
+  ],
+  [
+   "clock",
+   "tick"
+  ],
+  [
+   "daily",
+   "night"
+  ],
+  [
+   "paid",
+   "warm"
+  ],
+  [
+   "iceland",
+   "curious"
+  ],
+  [
+   "tire",
+   "low"
+  ],
+  [
+   "same",
+   "curious"
+  ],
+  [
+   "yes",
+   "hope"
+  ]
+ ],
+ "sounds": [
+  [
+   "had+1.0",
+   "pop"
+  ],
+  [
+   "left+2.5",
+   "thud"
+  ],
+  [
+   "tease:end-3.1",
+   "whoosh"
+  ],
+  [
+   "paid.0+1.7",
+   "ding"
+  ],
+  [
+   "tire.1+0.4",
+   "pop"
+  ],
+  [
+   "tire.2",
+   "pop"
+  ],
+  [
+   "yes+0.8",
+   "whoosh"
+  ],
+  [
+   "next.1+0.6",
+   "ding"
+  ],
+  [
+   "tell.1",
+   "pop"
+  ],
+  [
+   "tell.1+0.75",
+   "pop"
+  ],
+  [
+   "tell.1+1.6",
+   "pop"
+  ],
+  [
+   "percent+2.0",
+   "pop"
+  ],
+  [
+   "b1",
+   "tick"
+  ],
+  [
+   "b1.2",
+   "thud"
+  ],
+  [
+   "b2",
+   "tick"
+  ],
+  [
+   "b2.2",
+   "thud"
+  ],
+  [
+   "b3",
+   "tick"
+  ],
+  [
+   "b3.2",
+   "thud"
+  ],
+  [
+   "b4",
+   "tick"
+  ],
+  [
+   "b4.2",
+   "thud"
+  ],
+  [
+   "b5",
+   "tick"
+  ],
+  [
+   "b5.2",
+   "thud"
+  ],
+  [
+   "b6",
+   "tick"
+  ],
+  [
+   "b6.2",
+   "thud"
+  ],
+  [
+   "coffee.1",
+   "pop"
+  ],
+  [
+   "dinner.1",
+   "pop"
+  ],
+  [
+   "costume.1",
+   "pop"
+  ]
+ ],
+ "graphics": [
+  {
+   "k": "hook",
+   "a": "had+1.0",
+   "b": "left:end-0.1",
+   "mid": "left+0.2",
+   "end": "left+2.6",
+   "from": 1840,
+   "to": 162
+  },
+  {
+   "k": "title",
+   "a": "tease:end-3.0",
+   "b": "tease:end+0.1",
+   "top": "ONE BILL AWAY   ·   EPISODE 1",
+   "text": "Broke by 12:07 A.M.",
+   "size": 128
+  },
+  {
+   "k": "note",
+   "a": "nurse+0.6",
+   "b": "nurse+5.5",
+   "text": "Fictional story. Real research."
+  },
+  {
+   "k": "ledger",
+   "a": "clock+0.5",
+   "b": "fair:end",
+   "start": 1840,
+   "rows": [
+    {
+     "text": "Rent",
+     "amt": 780,
+     "min": 1,
+     "tick": "b1",
+     "name": "b1.1",
+     "pay": "b1.2"
+    },
+    {
+     "text": "Car",
+     "amt": 315,
+     "min": 3,
+     "tick": "b2",
+     "name": "b2.1",
+     "pay": "b2.2"
+    },
+    {
+     "text": "Credit card",
+     "amt": 95,
+     "min": 4,
+     "tick": "b3",
+     "name": "b3.1",
+     "pay": "b3.2"
+    },
+    {
+     "text": "Insurance",
+     "amt": 148,
+     "min": 5,
+     "tick": "b4",
+     "name": "b4.1",
+     "pay": "b4.2"
+    },
+    {
+     "text": "Phone + internet",
+     "amt": 130,
+     "min": 6,
+     "tick": "b5",
+     "name": "b5.1",
+     "pay": "b5.2"
+    },
+    {
+     "text": "Student loan",
+     "amt": 210,
+     "min": 7,
+     "tick": "b6",
+     "name": "b6.1",
+     "pay": "b6.2"
+    }
+   ]
+  },
+  {
+   "k": "month",
+   "a": "daily+0.2",
+   "b": "daily:end",
+   "show": "daily.1",
+   "head": "$162 for 14 days",
+   "each": "$11.57",
+   "sum": "$11.57 a day"
+  },
+  {
+   "k": "notify",
+   "a": "paid.0+1.7",
+   "b": "paid:end",
+   "head": "You've been paid",
+   "text": "Good morning, Maya"
+  },
+  {
+   "k": "tally",
+   "a": "coffee+0.3",
+   "b": "kind:end",
+   "start": 162,
+   "label": "Left for 14 days",
+   "rows": [
+    {
+     "amt": 24,
+     "pay": "coffee.1"
+    },
+    {
+     "amt": 31,
+     "pay": "dinner.1"
+    },
+    {
+     "amt": 42,
+     "pay": "costume.1"
+    }
+   ],
+   "last": "kind.2+3.0",
+   "tail": "11 days to go"
+  },
+  {
+   "k": "bars",
+   "a": "percent+0.1",
+   "b": "percent:end",
+   "show": "percent+0.9",
+   "head": "What people spent",
+   "src": "More than half of people in the data. Pagel and Vardardottir, Iceland"
+  },
+  {
+   "k": "big",
+   "a": "mood",
+   "b": "mood:end",
+   "lines": [
+    [
+     "Payday isn't just a transfer.",
+     "mood"
+    ],
+    [
+     "It's a mood.",
+     "mood.1"
+    ]
+   ],
+   "cols": [
+    null,
+    "gold"
+   ],
+   "size": 92
+  },
+  {
+   "k": "pair",
+   "a": "tire.1",
+   "b": "tire:end",
+   "rows": [
+    {
+     "head": "The repair",
+     "val": "$85",
+     "col": "coral",
+     "at": "tire.1+0.4"
+    },
+    {
+     "head": "She has",
+     "val": "$30",
+     "col": "gray",
+     "at": "tire.2"
+    }
+   ]
+  },
+  {
+   "k": "big",
+   "a": "when.2",
+   "b": "when:end",
+   "lines": [
+    [
+     "When.",
+     "when.2"
+    ]
+   ],
+   "cols": [
+    "gold"
+   ],
+   "size": 170
+  },
+  {
+   "k": "shift",
+   "a": "same+0.1",
+   "b": "same:end+0.05",
+   "show": "same+0.3",
+   "quiet": "same.2",
+   "heads": [
+    "Paycheck 1",
+    "Paycheck 2"
+   ],
+   "rows": [
+    {
+     "text": "Rent",
+     "amt": 780,
+     "move": 0
+    },
+    {
+     "text": "Car",
+     "amt": 315,
+     "move": 0
+    },
+    {
+     "text": "Credit card",
+     "amt": 95,
+     "move": 0
+    },
+    {
+     "text": "Phone + internet",
+     "amt": 130,
+     "move": 0
+    },
+    {
+     "text": "Insurance",
+     "amt": 148,
+     "move": 1
+    },
+    {
+     "text": "Student loan",
+     "amt": 210,
+     "move": 1
+    }
+   ]
+  },
+  {
+   "k": "shift",
+   "a": "yes-0.1",
+   "b": "yes:end+0.05",
+   "show": 0,
+   "go": "yes+0.8",
+   "quiet": 0,
+   "heads": [
+    "Paycheck 1",
+    "Paycheck 2"
+   ],
+   "rows": [
+    {
+     "text": "Rent",
+     "amt": 780,
+     "move": 0
+    },
+    {
+     "text": "Car",
+     "amt": 315,
+     "move": 0
+    },
+    {
+     "text": "Credit card",
+     "amt": 95,
+     "move": 0
+    },
+    {
+     "text": "Phone + internet",
+     "amt": 130,
+     "move": 0
+    },
+    {
+     "text": "Insurance",
+     "amt": 148,
+     "move": 1
+    },
+    {
+     "text": "Student loan",
+     "amt": 210,
+     "move": 1
+    }
+   ]
+  },
+  {
+   "k": "versus",
+   "a": "next+0.4",
+   "b": "next:end",
+   "old": 162,
+   "old_at": "next+3",
+   "show": "next.1+0.5",
+   "new": 520,
+   "tail": "Same pay. Same bills. Two new dates."
+  },
+  {
+   "k": "big",
+   "a": "question",
+   "b": "question:end",
+   "lines": [
+    [
+     "On your last payday,",
+     "question"
+    ],
+    [
+     "how long did it last?",
+     "question+1.4"
+    ]
+   ],
+   "cols": [
+    null,
+    "gold"
+   ],
+   "size": 104
+  },
+  {
+   "k": "pills",
+   "a": "tell",
+   "b": "tell:end",
+   "y": 470,
+   "rows": [
+    [
+     "Minutes?",
+     "tell.1"
+    ],
+    [
+     "Hours?",
+     "tell.1+0.75"
+    ],
+    [
+     "Days?",
+     "tell.1+1.6"
+    ]
+   ]
+  },
+  {
+   "k": "note",
+   "a": "tell.1+2.2",
+   "b": "tell:end",
+   "text": "Tell me in the comments",
+   "y": 630,
+   "size": 44
+  }
+ ],
+ "beats": [
+  {
+   "id": "had",
+   "say": "At midnight, Maya had one thousand, eight hundred and forty dollars.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://videos.pexels.com/video-files/32086385/13677544_1920_1080_30fps.mp4",
+     "start": 1,
+     "grade": "night"
+    }
+   ]
+  },
+  {
+   "id": "left",
+   "say": "By seven minutes past midnight, she had one hundred and sixty-two.",
+   "gap": 0.7,
+   "clips": [
+    {
+     "url": "https://videos.pexels.com/video-files/18029861/18029861-hd_1920_1080_24fps.mp4",
+     "start": 20,
+     "grade": "night",
+     "dim": 0.85
+    }
+   ]
+  },
+  {
+   "id": "asleep",
+   "say": "She didn't buy anything. She didn't even wake up.",
+   "gap": 0.7,
+   "clips": [
+    {
+     "url": "https://videos.pexels.com/video-files/6753381/6753381-hd_2048_1080_25fps.mp4",
+     "start": 1,
+     "grade": "night"
+    }
+   ]
+  },
+  {
+   "id": "tease",
+   "say": "And the strangest part of this story is not where that money went. It's what happened to the hundred and sixty-two dollars that were left.",
+   "gap": 3.2,
+   "clips": [
+    {
+     "url": "https://videos.pexels.com/video-files/6639958/6639958-hd_2048_1080_25fps.mp4",
+     "start": 1
+    },
+    {
+     "url": "https://videos.pexels.com/video-files/6753381/6753381-hd_2048_1080_25fps.mp4",
+     "start": 5,
+     "grade": "night",
+     "dim": 0.6,
+     "blur": 14
+    }
+   ]
+  },
+  {
+   "id": "nurse",
+   "say": "Maya is a nurse. She works nights. She is careful with other people's lives for twelve hours at a time, and she is careful with her money, too.",
+   "gap": 0.6,
+   "clips": [
+    {
+     "url": "https://videos.pexels.com/video-files/5722215/5722215-hd_2048_1080_25fps.mp4",
+     "start": 8
+    },
+    {
+     "url": "https://videos.pexels.com/video-files/6130113/6130113-hd_1920_1080_30fps.mp4",
+     "start": 1
+    },
+    {
+     "url": "https://videos.pexels.com/video-files/8381606/8381606-hd_1920_1080_25fps.mp4",
+     "start": 1,
+     "grade": "cool"
+    }
+   ]
+  },
+  {
+   "id": "clock",
+   "say": "But watch the clock.",
+   "gap": 0.9,
+   "clips": [
+    {
+     "url": "https://videos.pexels.com/video-files/9431584/9431584-hd_1920_1080_25fps.mp4",
+     "start": 0,
+     "fade": 0.4
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "say": "Twelve oh one. Rent. Seven hundred and eighty dollars.",
+   "gap": 0.55,
+   "clips": [
+    {
+     "url": "https://videos.pexels.com/video-files/18029861/18029861-hd_1920_1080_24fps.mp4",
+     "start": 32,
+     "grade": "night"
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "say": "Twelve oh three. The car. Three hundred and fifteen.",
+   "gap": 0.55,
+   "clips": [
+    {
+     "url": "https://videos.pexels.com/video-files/40395995/17259062_1920_1080_30fps.mp4",
+     "start": 1,
+     "grade": "mono",
+     "dim": 0.8
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "say": "Twelve oh four. The credit card. Ninety-five, and that's only the minimum.",
+   "gap": 0.55,
+   "clips": [
+    {
+     "url": "https://videos.pexels.com/video-files/4872891/4872891-hd_1920_1080_25fps.mp4",
+     "start": 0.5,
+     "grade": "night"
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "say": "Twelve oh five. Insurance. One forty-eight.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://videos.pexels.com/video-files/6753381/6753381-hd_2048_1080_25fps.mp4",
+     "start": 8,
+     "grade": "night"
+    }
+   ]
+  },
+  {
+   "id": "b5",
+   "say": "Twelve oh six. Phone and internet. One thirty.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://videos.pexels.com/video-files/7317305/7317305-hd_1920_1080_25fps.mp4",
+     "start": 3,
+     "grade": "night"
+    }
+   ]
+  },
+  {
+   "id": "b6",
+   "say": "Twelve oh seven. A student loan. Two hundred and ten.",
+   "gap": 1.2,
+   "clips": [
+    {
+     "url": "https://videos.pexels.com/video-files/9431584/9431584-hd_1920_1080_25fps.mp4",
+     "start": 4
+    }
+   ]
+  },
+  {
+   "id": "fair",
+   "say": "Seven minutes. Six bills. Every one of them expected. Every one of them fair.",
+   "gap": 0.8,
+   "clips": [
+    {
+     "url": "https://videos.pexels.com/video-files/6753381/6753381-hd_2048_1080_25fps.mp4",
+     "start": 3,
+     "grade": "night"
+    }
+   ]
+  },
+  {
+   "id": "daily",
+   "say": "What's left has to last fourteen days. That's eleven dollars and fifty-seven cents a day.",
+   "gap": 0.9,
+   "clips": [
+    {
+     "url": "https://videos.pexels.com/video-files/7490517/7490517-hd_1920_1080_30fps.mp4",
+     "start": 0.5,
+     "blur": 16,
+     "dim": 0.6,
+     "fade": 0.4
+    }
+   ]
+  },
+  {
+   "id": "hawk",
+   "say": "Now, you would think that Maya would guard that money like a hawk. Most of us think we would.",
+   "gap": 0.7,
+   "clips": [
+    {
+     "url": "https://videos.pexels.com/video-files/8724313/8724313-hd_2048_1080_25fps.mp4",
+     "start": 1
+    }
+   ]
+  },
+  {
+   "id": "paid",
+   "say": "But in the morning, her phone says: you've been paid. And something in her chest lets go.",
+   "gap": 0.8,
+   "clips": [
+    {
+     "url": "https://videos.pexels.com/video-files/7196195/7196195-hd_1920_1080_25fps.mp4",
+     "start": 5,
+     "grade": "warm"
+    },
+    {
+     "url": "https://videos.pexels.com/video-files/7196195/7196195-hd_1920_1080_25fps.mp4",
+     "start": 18.5,
+     "grade": "warm"
+    }
+   ]
+  },
+  {
+   "id": "coffee",
+   "say": "She buys coffee for the two nurses who covered for her. Twenty-four dollars.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://videos.pexels.com/video-files/9465059/9465059-hd_2048_1080_30fps.mp4",
+     "start": 13,
+     "grade": "warm"
+    }
+   ]
+  },
+  {
+   "id": "dinner",
+   "say": "She picks up dinner, because she hasn't slept. Thirty-one.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://videos.pexels.com/video-files/6898055/6898055-hd_1920_1080_25fps.mp4",
+     "start": 7,
+     "grade": "warm"
+    }
+   ]
+  },
+  {
+   "id": "costume",
+   "say": "Her daughter needs a costume for school on Friday. Forty-two.",
+   "gap": 0.8,
+   "clips": [
+    {
+     "url": "https://videos.pexels.com/video-files/6297046/6297046-hd_1920_1080_25fps.mp4",
+     "start": 1,
+     "grade": "warm"
+    }
+   ]
+  },
+  {
+   "id": "kind",
+   "say": "None of it is foolish. All of it is kind. And by day three, she has sixty-five dollars, and eleven days to go.",
+   "gap": 1.2,
+   "clips": [
+    {
+     "url": "https://videos.pexels.com/video-files/6296885/6296885-hd_1920_1080_25fps.mp4",
+     "start": 1
+    },
+    {
+     "url": "https://videos.pexels.com/video-files/6297282/6297282-hd_1920_1080_25fps.mp4",
+     "start": 1
+    }
+   ]
+  },
+  {
+   "id": "iceland",
+   "say": "Researchers in Iceland saw this feeling in the data. They followed real spending, through an app that links people's bank accounts and cards.",
+   "gap": 0.6,
+   "clips": [
+    {
+     "url": "https://videos.pexels.com/video-files/38551466/16374872_1920_1080_30fps.mp4",
+     "start": 6,
+     "fade": 0.5,
+     "grade": "cool"
+    },
+    {
+     "url": "https://videos.pexels.com/video-files/30447395/13048017_1920_1080_30fps.mp4",
+     "start": 1,
+     "grade": "cool"
+    }
+   ]
+  },
+  {
+   "id": "percent",
+   "say": "On payday, more than half the people raised their spending by over twenty-five percent.",
+   "gap": 0.8,
+   "clips": [
+    {
+     "url": "https://videos.pexels.com/video-files/5103993/5103993-hd_1920_1080_30fps.mp4",
+     "start": 6,
+     "blur": 12,
+     "dim": 0.6
+    }
+   ]
+  },
+  {
+   "id": "everyone",
+   "say": "And here is what surprised them. It wasn't only people who were short of money. People with savings did it too. High earners did it too.",
+   "gap": 0.7,
+   "clips": [
+    {
+     "url": "https://videos.pexels.com/video-files/5103997/5103997-hd_1920_1080_30fps.mp4",
+     "start": 1
+    },
+    {
+     "url": "https://videos.pexels.com/video-files/6685174/6685174-hd_1920_1080_30fps.mp4",
+     "start": 8.5
+    }
+   ]
+  },
+  {
+   "id": "richer",
+   "say": "The paycheck was no surprise. They knew the date. They knew the amount. But when the money landed, they felt richer. So for one day, they lived like it.",
+   "gap": 0.9,
+   "clips": [
+    {
+     "url": "https://videos.pexels.com/video-files/30343142/13006826_1920_1080_30fps.mp4",
+     "start": 5,
+     "grade": "cool"
+    },
+    {
+     "url": "https://videos.pexels.com/video-files/5103993/5103993-hd_1920_1080_30fps.mp4",
+     "start": 7
+    },
+    {
+     "url": "https://videos.pexels.com/video-files/6817058/6817058-hd_1920_1080_30fps.mp4",
+     "start": 3,
+     "grade": "warm"
+    }
+   ]
+  },
+  {
+   "id": "mood",
+   "say": "Payday isn't just a transfer. It's a mood.",
+   "gap": 0.8,
+   "clips": [
+    {
+     "url": "https://videos.pexels.com/video-files/30447395/13048017_1920_1080_30fps.mp4",
+     "start": 5.5,
+     "blur": 14,
+     "dim": 0.55
+    }
+   ]
+  },
+  {
+   "id": "cushion",
+   "say": "For someone with a cushion, that mood costs nothing. For Maya, it costs a week.",
+   "gap": 1.3,
+   "clips": [
+    {
+     "url": "https://videos.pexels.com/video-files/8724313/8724313-hd_2048_1080_25fps.mp4",
+     "start": 14
+    },
+    {
+     "url": "https://videos.pexels.com/video-files/6639958/6639958-hd_2048_1080_25fps.mp4",
+     "start": 6
+    }
+   ]
+  },
+  {
+   "id": "tire",
+   "say": "On day nine, there is a nail in her tire. The repair is eighty-five dollars. She has thirty.",
+   "gap": 0.8,
+   "clips": [
+    {
+     "url": "https://videos.pexels.com/video-files/8987207/8987207-hd_1920_1080_30fps.mp4",
+     "start": 1,
+     "grade": "mono",
+     "fade": 0.5
+    },
+    {
+     "url": "https://videos.pexels.com/video-files/6870347/6870347-hd_1920_1080_30fps.mp4",
+     "start": 3,
+     "grade": "cool"
+    }
+   ]
+  },
+  {
+   "id": "lot",
+   "say": "She sits in the hospital parking lot, after saving strangers all night, and she does the math on her steering wheel with one finger.",
+   "gap": 1.0,
+   "clips": [
+    {
+     "url": "https://videos.pexels.com/video-files/6079233/6079233-hd_1920_1080_24fps.mp4",
+     "start": 12,
+     "grade": "cool"
+    },
+    {
+     "url": "https://videos.pexels.com/video-files/8724313/8724313-hd_2048_1080_25fps.mp4",
+     "start": 20.5
+    }
+   ]
+  },
+  {
+   "id": "when",
+   "say": "And then she notices something. Not how much she spends. When.",
+   "gap": 1.0,
+   "clips": [
+    {
+     "url": "https://videos.pexels.com/video-files/6639958/6639958-hd_2048_1080_25fps.mp4",
+     "start": 2,
+     "w": 1.2
+    },
+    {
+     "url": "https://videos.pexels.com/video-files/6183991/6183991-hd_2048_1080_25fps.mp4",
+     "start": 2,
+     "grade": "cool"
+    }
+   ]
+  },
+  {
+   "id": "same",
+   "say": "Six bills, all on the same night. And the other paycheck that month? Almost quiet.",
+   "gap": 0.8,
+   "clips": [
+    {
+     "url": "https://videos.pexels.com/video-files/9431584/9431584-hd_1920_1080_25fps.mp4",
+     "start": 1,
+     "blur": 12,
+     "dim": 0.8
+    }
+   ]
+  },
+  {
+   "id": "calls",
+   "say": "So she makes two phone calls. She asks the insurance company, and the loan company, one question. Can you move my date?",
+   "gap": 0.8,
+   "clips": [
+    {
+     "url": "https://videos.pexels.com/video-files/6183991/6183991-hd_2048_1080_25fps.mp4",
+     "start": 18.5,
+     "w": 0.7
+    },
+    {
+     "url": "https://videos.pexels.com/video-files/6183991/6183991-hd_2048_1080_25fps.mp4",
+     "start": 29,
+     "w": 1.3
+    }
+   ]
+  },
+  {
+   "id": "yes",
+   "say": "Both say yes.",
+   "gap": 2.6,
+   "clips": [
+    {
+     "url": "https://videos.pexels.com/video-files/6183991/6183991-hd_2048_1080_25fps.mp4",
+     "start": 38,
+     "blur": 16,
+     "dim": 0.55
+    }
+   ]
+  },
+  {
+   "id": "next",
+   "say": "The next payday, at twelve oh seven, she doesn't have one hundred and sixty-two dollars. She has five hundred and twenty.",
+   "gap": 1.0,
+   "clips": [
+    {
+     "url": "https://videos.pexels.com/video-files/6753381/6753381-hd_2048_1080_25fps.mp4",
+     "start": 2,
+     "grade": "night",
+     "dim": 0.6,
+     "blur": 10,
+     "fade": 0.5
+    }
+   ]
+  },
+  {
+   "id": "owe",
+   "say": "She didn't earn one dollar more. The bills didn't shrink. She still owes every cent. But for the first time in years, a nail in a tire is just a nail in a tire.",
+   "gap": 1.0,
+   "clips": [
+    {
+     "url": "https://videos.pexels.com/video-files/6130113/6130113-hd_1920_1080_30fps.mp4",
+     "start": 6,
+     "w": 1
+    },
+    {
+     "url": "https://videos.pexels.com/video-files/6297039/6297039-hd_1920_1080_25fps.mp4",
+     "start": 1.5,
+     "grade": "warm",
+     "w": 0.9
+    },
+    {
+     "url": "https://videos.pexels.com/video-files/6870347/6870347-hd_1920_1080_30fps.mp4",
+     "start": 9,
+     "w": 1.1
+    }
+   ]
+  },
+  {
+   "id": "door",
+   "say": "Her problem was never that she was careless. Her whole month was trying to fit through a seven-minute door.",
+   "gap": 1.4,
+   "clips": [
+    {
+     "url": "https://videos.pexels.com/video-files/8381606/8381606-hd_1920_1080_25fps.mp4",
+     "start": 6,
+     "grade": "cool",
+     "slow": 1.2
+    }
+   ]
+  },
+  {
+   "id": "blame",
+   "say": "So tonight, before you blame yourself, look at the clock instead.",
+   "gap": 0.8,
+   "clips": [
+    {
+     "url": "https://videos.pexels.com/video-files/5229791/5229791-hd_1920_1080_24fps.mp4",
+     "start": 1,
+     "grade": "warm"
+    }
+   ]
+  },
+  {
+   "id": "question",
+   "say": "On your last payday, how long did it take before the money was already gone?",
+   "gap": 0.9,
+   "clips": [
+    {
+     "url": "https://videos.pexels.com/video-files/6296885/6296885-hd_1920_1080_25fps.mp4",
+     "start": 3.5,
+     "blur": 10,
+     "dim": 0.6
+    }
+   ]
+  },
+  {
+   "id": "tell",
+   "say": "Tell me the number. Minutes, hours, or days.",
+   "gap": 5.5,
+   "clips": [
+    {
+     "url": "https://videos.pexels.com/video-files/6079233/6079233-hd_1920_1080_24fps.mp4",
+     "start": 16,
+     "dim": 0.8
+    }
+   ]
+  }
+ ]
+}

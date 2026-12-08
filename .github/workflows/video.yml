@@ -30,6 +30,7 @@ jobs:
           [ -d misaki ] || git clone -q --depth 1 https://github.com/hexgrad/misaki
           [ -d ko ] || git clone -q --depth 1 https://github.com/thewh1teagle/kokoro-onnx ko
           [ -s Poppins-Bold.ttf ] || curl -fsSL https://raw.githubusercontent.com/google/fonts/main/ofl/poppins/Poppins-Bold.ttf -o Poppins-Bold.ttf
+          [ -s Poppins-Medium.ttf ] || curl -fsSL https://raw.githubusercontent.com/google/fonts/main/ofl/poppins/Poppins-Medium.ttf -o Poppins-Medium.ttf
       - name: Make
         env:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
