@@ -5,9 +5,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - run: pip install -q faster-whisper
       - run: |
           python - <<'PY'
+          import subprocess,numpy as np
+          a=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i','hyper/moon/assets/mix.m4a','-ac','1','-ar','16000','-f','f32le','-'],capture_output=True,check=True).stdout,np.float32)
           from faster_whisper import WhisperModel
-          for s in WhisperModel('small.en',compute_type='int8').transcribe('hyper/moon/assets/mix.m4a')[0]:print(f'HEARD {s.start:6.2f} {s.text}')
+          for s in WhisperModel('small.en',compute_type='int8').transcribe(a)[0]:print(f'HEARD {s.start:6.2f} {s.text}')
           PY
