@@ -7,8 +7,8 @@
  ],
  "scenes": [
   {
-   "url": "https://videos.pexels.com/video-files/6944078/6944078-hd_2048_1080_25fps.mp4",
-   "start": 2,
+   "url": "https://videos.pexels.com/video-files/8860232/8860232-hd_2048_1080_25fps.mp4",
+   "start": 4,
    "dur": 3.6,
    "note": "We wake up"
   },
@@ -92,13 +92,13 @@
   },
   {
    "url": "https://videos.pexels.com/video-files/10166641/10166641-hd_1920_1080_24fps.mp4",
-   "start": 14,
+   "start": 6.7,
    "dur": 2.7,
    "note": "standing up"
   },
   {
    "url": "https://videos.pexels.com/video-files/8103668/8103668-hd_2048_1080_25fps.mp4",
-   "start": 3,
+   "start": 0,
    "dur": 5.5,
    "note": "taking the stairs"
   },
@@ -233,25 +233,25 @@
    "text": "Sit less.",
    "at": 83.6,
    "dur": 9,
-   "size": 104,
+   "size": 92,
    "align": "center",
-   "y": 120
+   "y": 50
   },
   {
    "text": "Walk more.",
    "at": 84.6,
    "dur": 9,
-   "size": 104,
+   "size": 92,
    "align": "center",
-   "y": 260
+   "y": 170
   },
   {
    "text": "Start today.",
    "at": 85.6,
    "dur": 9,
-   "size": 104,
+   "size": 92,
    "align": "center",
-   "y": 400,
+   "y": 290,
    "color": "#ffe08a"
   }
  ]
