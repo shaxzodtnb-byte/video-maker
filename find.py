@@ -26,4 +26,7 @@ for r,q in enumerate(J['queries']):
                 b=subprocess.run(['ffmpeg','-v','error','-ss',str(v['dur']*p),'-i',v['small'],'-frames:v','1','-f','image2pipe','-c:v','png','-'],capture_output=True,timeout=60).stdout
                 im=Image.open(io.BytesIO(b)).convert('RGB');im.thumbnail((w,h));S.paste(im,(x,y+44+k*h))
             except Exception as e:print('no picture',v['id'],type(e).__name__)
-S.save(f'out/{name}.jpg',quality=85);print('READY',len(R),'clips')
+
+rh=2*h+50
+for p in range(0,len(J['queries']),8):S.crop((0,p*rh,S.width,min(S.height,(p+8)*rh))).save(f'out/{name}_{p//8}.jpg',quality=85)
+print('READY',len(R),'clips')
