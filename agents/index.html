@@ -556,18 +556,59 @@ function log(from, to, text, data, isErr) {
 const API = "https://generativelanguage.googleapis.com/v1beta/models/";
 let abortCtl = null, demoMode = false;
 
+// Plain-language reasons for the errors people actually hit.
+function explain(status, msg) {
+  const m = String(msg||"");
+  if (/API key not valid|API_KEY_INVALID/i.test(m)) return "Kalit noto'g'ri. AI Studio'dan kalitni qayta nusxalang (bo'sh joysiz, to'liq).";
+  if (/location is not supported|not available in your country|FAILED_PRECONDITION/i.test(m)) return "Gemini API sizning hududingizda ishlamayapti (hududiy cheklov).";
+  if (status===429) return "So'rovlar limiti tugadi (bepul reja). Bir necha daqiqa kuting yoki ertaga urinib ko'ring.";
+  if (status===403) return "Kalitga ruxsat yo'q: AI Studio'da yangi kalit yarating yoki Generative Language API yoqilganini tekshiring.";
+  if (status===404) return "Bunday model topilmadi. «Model» maydoniga AI Studio'da ko'rsatilgan nomni yozing.";
+  if (status>=500) return "Google serverida vaqtinchalik nosozlik. Birozdan keyin qayta urinib ko'ring.";
+  return "";
+}
+let ttsModelName = "";
+async function listModels() {
+  const res = await fetch(API.replace(/\/$/,"") + "?pageSize=1000", {headers:{"x-goog-api-key":$("key").value.trim()}, signal:abortCtl?.signal});
+  if (!res.ok) return [];
+  const data = await res.json();
+  return (data.models||[]).filter(m => (m.supportedGenerationMethods||[]).includes("generateContent")).map(m => m.name.replace(/^models\//,""));
+}
+function pickModel(names, tts) {
+  const ver = n => +(/gemini-(\d+(?:\.\d+)?)/.exec(n)?.[1] || 0);
+  const ok = names.filter(n => n.startsWith("gemini") && (tts ? /tts/.test(n) : !/tts|image|live|audio|embed|vision|thinking|exp/.test(n)));
+  const score = n => ver(n)*10 + (/flash/.test(n)?3:0) + (/lite/.test(n)?-1:0) + (/preview/.test(n)?-0.5:0);
+  return ok.sort((a,b) => score(b)-score(a))[0] || "";
+}
 async function gemini(model, body) {
+  let switched = false;
   for (let attempt = 0; ; attempt++) {
-    const res = await fetch(API + encodeURIComponent(model) + ":generateContent", {
-      method:"POST", signal: abortCtl?.signal,
-      headers:{"Content-Type":"application/json","x-goog-api-key":$("key").value.trim()},
-      body: JSON.stringify(body)
-    });
+    let res;
+    try {
+      res = await fetch(API + encodeURIComponent(model) + ":generateContent", {
+        method:"POST", signal: abortCtl?.signal,
+        headers:{"Content-Type":"application/json","x-goog-api-key":$("key").value.trim()},
+        body: JSON.stringify(body)
+      });
+    } catch (e) {
+      if (e.name==="AbortError") throw e;
+      throw new Error("Google serveriga ulanib bo'lmadi. Internetni tekshiring va faylni oddiy brauzerda (Chrome, Edge) oching — Claude ilovasi yoki Telegram ichidagi ko'rish oynasi tashqi so'rovlarni to'sadi. ("+e.message+")");
+    }
     if (res.ok) return res.json();
     const txt = await res.text();
-    if ((res.status===429 || res.status>=500) && attempt<2) { await sleep(3000*(attempt+1)); continue; }
     let msg = txt; try { msg = JSON.parse(txt).error.message; } catch {}
-    throw new Error(`Gemini xatosi ${res.status}: ${msg}`);
+    if (res.status===404 && !switched) {   // the model name is not offered to this key: ask which ones are
+      switched = true;
+      const isTTS = /tts/.test(model), alt = pickModel(await listModels(), isTTS);
+      if (alt && alt!==model) {
+        log("boss", null, `«${model}» modeli topilmadi, «${alt}» modeliga o'tildi.`);
+        if (isTTS) ttsModelName = alt; else $("model").value = alt;
+        model = alt; continue;
+      }
+    }
+    if ((res.status===429 || res.status>=500) && attempt<2) { await sleep(3000*(attempt+1)); continue; }
+    const hint = explain(res.status, msg);
+    throw new Error((hint ? hint+"\n" : "") + `Gemini xatosi ${res.status}: ${msg}`);
   }
 }
 function parseJSON(text) {
@@ -634,7 +675,7 @@ function pcmToWav(bytes, rate=24000) {
 function geminiAudio(text) {
   if (audioCache.has(text)) return audioCache.get(text);
   const p = (async () => {
-    const tts = $("model").value.trim().replace(/(-tts)?$/,"-tts");
+    const tts = ttsModelName || $("model").value.trim().replace(/(-tts)?$/,"-tts");
     const data = await gemini(tts, {
       contents:[{role:"user",parts:[{text, speech_metadata:{style:"ishonchli, iliq va aniq taqdimotchi"}}]}],
       generationConfig:{responseModalities:["AUDIO"],speechConfig:{voiceConfig:{voice:"Kore"}}}
