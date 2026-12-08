@@ -62,7 +62,7 @@ for i,s in enumerate(S):
     f=get(s['url']);e=NF if i==len(S)-1 else round(s['b']*FPS);N=e-n;L=float(run('ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f).strip());d=N/FPS;st=s.get('start',0);slow=s.get('slow',1.)
     if st+d/slow>L-.1:
         st=max(0,L-.15-d/slow);slow=max(slow,d/(L-.15));print(f"shot {i} {s['id']}: clip {L:.1f}s, start {st:.1f}, slow {slow:.2f}")
-    p=subprocess.Popen(['ffmpeg','-v','error','-ss',str(st),'-i',f,'-an','-vf',f'setpts=(PTS-STARTPTS)*{slow},fps={FPS},scale={BW}:{BH}:force_original_aspect_ratio=increase:flags=lanczos,crop={BW}:{BH},setsar=1','-f','rawvideo','-pix_fmt','bgr24','-'],stdout=subprocess.PIPE);last=None;z0,z1=(1.,1.05) if i%2==0 else (1.05,1.);z0,z1=s.get('zoom',[z0,z1]);ox=s.get('x',0)
+    p=subprocess.Popen(['ffmpeg','-v','quiet','-ss',str(st),'-i',f,'-an','-vf',f'setpts=(PTS-STARTPTS)*{slow},fps={FPS},scale={BW}:{BH}:force_original_aspect_ratio=increase:flags=lanczos,crop={BW}:{BH},setsar=1','-f','rawvideo','-pix_fmt','bgr24','-'],stdout=subprocess.PIPE);last=None;z0,z1=(1.,1.05) if i%2==0 else (1.05,1.);z0,z1=s.get('zoom',[z0,z1]);ox=s.get('x',0)
     for k in range(N):
         b=p.stdout.read(BW*BH*3)
         if len(b)==BW*BH*3:last=np.frombuffer(b,np.uint8).reshape(BH,BW,3)

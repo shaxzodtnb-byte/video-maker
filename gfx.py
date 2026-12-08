@@ -104,7 +104,7 @@ def tally(c,t,T,p):
     for r in p['rows']:
         if t>=r['pay']:
             u=(t-r['pay'])/1.9
-            if u<1:c.text('−'+usd(r['amt']),x+480,y+110-ease(u)*130,64,CORAL,k*(1-smooth((u-.6)/.4)),max(.3,back((t-r['pay'])/.35)),anchor='lm')
+            if u<1:yy=y-30-ease(u)*70;al=k*(1-smooth((u-.6)/.4));z=max(.3,back((t-r['pay'])/.35));c.put(card(250,104,52,CORAL+(255,),(0,0,0,0)),x+165,yy,al,z,'cm');c.text('−'+usd(r['amt']),x+165,yy,62,WHITE,al,z,glow=False)
     v=ease((t-p['last'])/.5)
     if v>0:c.text(p['tail'],x+545,y+120,50,GOLD,k*v,anchor='lm')
 def bars(c,t,T,p):
