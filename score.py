@@ -27,6 +27,7 @@ MOOD=dict(night=dict(ch=[(45,[57,60,64,71]),(41,[57,60,65,69]),(45,[57,60,64,71]
  tick=dict(ch=[(45,[57,60,64,69]),(45,[57,60,65,69]),(44,[56,59,64,68]),(40,[56,59,62,68])],arp=[0,None,1,None,2,None,1,None],pad=.06,f=620,tick=1,pulse=1),
  warm=dict(ch=[(48,[60,64,67,72]),(43,[59,62,67,74]),(45,[60,64,69,72]),(41,[57,60,65,72])],arp=[0,1,2,3,2,1,2,1],pad=.05,f=800),
  curious=dict(ch=[(50,[62,65,69,72]),(46,[58,62,65,74]),(41,[57,60,65,72]),(43,[59,62,67,71])],arp=[0,None,2,1,None,3,None,2],pad=.05,f=760,shk=.5),
+ none=dict(ch=[(45,[])],arp=[],pad=0,f=400,mute=1),
  low=dict(ch=[(45,[57,60,64,69]),(41,[57,60,65,69])],arp=[0,None,None,None,2,None,None,None],pad=.08,f=420),
  hope=dict(ch=[(41,[57,60,65,72]),(48,[60,64,67,76]),(43,[59,62,67,74]),(45,[60,64,69,72])],arp=[0,1,2,3,1,2,3,2],pad=.07,f=1000,shk=1,kick=1))
 def music(plan,total):
@@ -38,6 +39,7 @@ def music(plan,total):
     cache={};K=lambda m,br:cache.setdefault((m,br),keys(m,3.4,br));n=0;cnt={}
     while n*bar<total-.5:
         t=n*bar;mo=[m for s,m in plan if s<=t+bar/2][-1];M=MOOD[mo];c=cnt.get(mo,0);cnt[mo]=c+1;r,ch=M['ch'][c%len(M['ch'])];last=t+bar>=total-bar
+        if M.get('mute'):n+=1;continue
         if last and mo=='hope':r,ch=48,[60,64,67,76]
         put(pad([r+12]+ch[:3],bar+1.6,M['f']),max(0,t-.5),M['pad'],0,.5);put(bass(r-12 if r>43 else r,bar),t,.16,0,.1)
         for i,a in enumerate(M['arp']):
@@ -55,6 +57,8 @@ def music(plan,total):
     for k in(0,1):out[:,k]+=.55*fftconvolve(wet[:,k],ir[:,k])[:N]
     out=out[:int(total*sr)];f=int(3.2*sr);out[-f:]*=np.linspace(1,0,f)[:,None]**1.4;return out/np.abs(out).max()*.6
 def fx(kind):
+    X=dict(scrape=scrape,scream=scream,radio=radio,click=click,rain=rain)
+    if kind in X:return X[kind]()
     if kind=='tick':return tick(2100,.06)*.5
     if kind=='thud':return np.concatenate([thud(60,.45)*.75])+np.pad(tick(1200,.05)*.25,(0,int(.45*sr)-int(.05*sr)))
     if kind=='pop':
@@ -63,8 +67,24 @@ def fx(kind):
         t=np.arange(int(1.3*sr))/sr;return sum(g*np.sin(2*np.pi*f*np.maximum(0,t-s))*np.exp(-np.maximum(0,t-s)*5)*(t>=s) for f,g,s in((1318.5,.28,0),(1975.5,.22,.11)))
     if kind=='whoosh':
         n=int(.9*sr);t=np.arange(n)/sr;return flt(rs.randn(n),[300,2600],'band')*np.sin(np.pi*t/.9)**2.2*.55
+def scrape(d=.75,f=2300,rough=1.):
+    n=int(d*sr);t=np.arange(n)/sr;am=.55+.45*np.sin(2*np.pi*(23*t+3*t*t))*rough;x=flt(rs.randn(n),[f*.55,f*1.5],'band')*1.3+sum(g*np.sin(2*np.pi*f*r*t+3*np.sin(2*np.pi*31*t)) for r,g in((1,.16),(1.52,.11),(2.17,.06)))
+    return x*am*np.minimum(1,t/.03)*np.minimum(1,(d-t)/.18)*.42
+def scream():
+    d=1.9;n=int(d*sr);t=np.arange(n)/sr;f=2050+380*np.exp(-t*2)+60*np.sin(2*np.pi*7*t);p=2*np.pi*np.cumsum(f)/sr;x=np.sin(p)+.6*np.sin(2.01*p)+.35*np.sin(3.02*p)+.8*flt(rs.randn(n),[1500,5200],'band');return x*np.minimum(1,t/.08)*np.minimum(1,(d-t)/.35)*.2
+def radio(d=3.4):
+    n=int(d*sr);o=np.zeros(n+sr*3);q=[57,64,60,64,55,62,59,62]
+    for i in range(int(d/.22)):
+        x=keys(q[i%8]+12,.6,1.);j=int(i*.22*sr);o[j:j+len(x)]+=x*.5
+        if i%2==0:x=thud(70,.25);o[j:j+len(x)]+=x*.9
+        x=shk();o[j:j+len(x)]+=x*.5
+    x=flt(o[:n],[420,3000],'band');x=np.tanh(x*2.4);t=np.arange(n)/sr;return x*(.12+.88*np.clip((t-.1)/.9,0,1)**1.5)*np.clip((d-t)/1.5,0,1)*.42
+def click():
+    t=np.arange(int(.05*sr))/sr;return (flt(rs.randn(len(t)),[900,4000],'band')*np.exp(-t*160))*1.2
+def rain(d=12.):
+    n=int(d*sr);t=np.arange(n)/sr;return flt(rs.randn(n),[700,7000],'band')*(.8+.2*np.sin(2*np.pi*.4*t))*np.minimum(1,t/1.5)*np.minimum(1,(d-t)/1.2)*.085
 def effects(ev,total):
     o=np.zeros(int(total*sr))
-    for t,k in ev:
-        x=fx(k);i=int(t*sr);o[i:i+len(x)]+=x[:max(0,len(o)-i)]
+    for e in ev:
+        t,k=e[:2];x=fx(k)*(e[2] if len(e)>2 else 1);i=int(t*sr);o[i:i+len(x)]+=x[:max(0,len(o)-i)]
     return o

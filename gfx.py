@@ -152,7 +152,51 @@ def pills(c,t,T,p):
     for i,(s,at) in enumerate(p['rows']):
         if t<at:continue
         u=back((t-at)/.45);k=cl((p['b']-t)/.4);x=x0+i*(w+g)+w/2;c.put(card(w,124,62,GOLD+(255,),(0,0,0,0)),x,p.get('y',700),k,max(.2,u),'cm');c.text(s,x,p.get('y',700),50,INK,k,max(.2,u),glow=False)
-K=dict(title=title,note=note,big=big,hook=hook,ledger=ledger,month=month,notify=notify,tally=tally,bars=bars,pair=pair,shift=shift,versus=versus,pills=pills)
+def stamp(c,t,T,p):
+    k=inout(t,p['a'],p['b'],.35,.35)
+    if k>0:c.text(p['text'],110-26+(1-k)*-30,120,86,GOLD,k,anchor='lm')
+def wave(c,t,T,p):
+    k=inout(t,p['a'],p['b'],.4,.4)
+    if k<=0:return
+    amp=.05
+    for h,gn in p['hits']:
+        u=t-h
+        if 0<=u<1.4:amp=max(amp,gn*min(1,u/.06)*math.exp(-max(0,u-.45)*4.5))
+    n=61;w=10;g=12;x0=(W-n*(w+g)+g)/2;yb=p.get('y',H-210);col=CORAL if amp>.12 else SOFT
+    for i in range(n):
+        e=math.exp(-((i-n/2)/15)**2);r=.25+.75*((math.sin(i*12.9898+math.floor(t*20)*78.233)*43758.5453)%1);hh=int(8+230*amp*e*r)
+        c.put(card(w,max(10,hh//6*6),5,tuple(col)+(255,),(0,0,0,0),False),x0+i*(w+g)-40,yb-max(10,hh//6*6)/2-40,k)
+def price(c,t,T,p):
+    k=inout(t,p['a'],p['b'],.45,.4)
+    if k<=0:return
+    u=ease((t-p['go'])/1.1);v=p['old']+(p['new']-p['old'])*u;col=tuple(int(x+(y-x)*u) for x,y in zip(WHITE,CORAL));c.text(p['head'],W/2,H/2-170,48,SOFT,k,w='Medium');c.text(usd(v),W/2,H/2,230,col,k,1+.05*math.sin(math.pi*cl((t-p['go']-.9)/.35)))
+    if p.get('tail'):c.text(p['tail'],W/2,H/2+190,46,GOLD,k*ease((t-p['go']-1.3)/.5),w='Medium')
+def apps(c,t,T,p):
+    k=inout(t,p['a'],p['b'],.5,.4)
+    if k<=0:return
+    s=230;g=70;x0=(W-3*s-2*g)/2;y=H/2-s/2-20;u=smooth((t-p['move'])/.8);it=(('Bank',(58,120,255)),('Weather',(255,190,70)),('Music',(236,84,150)))
+    for i,(n,col) in enumerate(it):
+        x=x0+i*(s+g);dim=1-(.55*u if i==0 else 0);c.put(card(s,s,54,tuple(col)+(255,),(255,255,255,40)),x-40,y-40,k*dim);cx,cy=x+s/2,y+s/2
+        if i==0:c.text('$',cx,cy,140,WHITE,k*dim,glow=False)
+        if i==1:
+            for a in range(8):c.put(card(16,16,8,(255,255,255,255),(0,0,0,0),False),cx+78*math.cos(a*math.pi/4)-48,cy+78*math.sin(a*math.pi/4)-48,k)
+            c.put(card(96,96,48,(255,255,255,255),(0,0,0,0),False),cx-88,cy-88,k)
+        if i==2:
+            for j,hh in enumerate((60,110,80)):c.put(card(24,hh,12,(255,255,255,255),(0,0,0,0),False),cx-58+j*44-40,cy-hh/2-40,k)
+        c.text(n,cx,y+s+54,40,WHITE,k*dim,w='Medium')
+    rx=x0+s/2+(s+g)*u;pr=1-.12*math.sin(math.pi*cl((t-p['move']-.95)/.3));r=ease((t-p['a']-.3)/.4);c.put(card(120,120,60,(255,255,255,90),(255,255,255,255)),rx,y+s*.78,k*r,pr,'cm')
+def lines(c,t,T,p):
+    k=inout(t,p['a'],p['b'],.5,.4)
+    if k<=0:return
+    x,y,w,h=W/2-640,110,1280,850;c.card(x,y,w,h,k,fill=(13,18,32,228));c.text(p['head'],W/2,y+78,46,WHITE,k,glow=False);X0,X1,Y0,Y1=x+110,x+w-110,y+190,y+h-150;u=smooth((t-p['draw'])/max(.5,p['go']-p['draw']))
+    f1=lambda q:.12+.62*smooth(q);f2=lambda q:.26+.64*smooth(q*1.04);N=90
+    for fn,col,n in((f1,(120,170,255),'Money in the account'),(f2,GOLD,'How often we look')):
+        m=max(1,int(N*u));pts=[(X0+(X1-X0)*i/N,Y0+(Y1-Y0)*fn(i/N)) for i in range(m+1)];im=Image.new('RGBA',(w,h),(0,0,0,0));d=ImageDraw.Draw(im);q=[(a-x,b-y) for a,b in pts];d.line(q,fill=tuple(col)+(255,),width=12,joint='curve')
+        for a,b in(q[0],q[-1]):d.ellipse([a-13,b-13,a+13,b+13],fill=tuple(col)+(255,))
+        c.put(im,x,y,k)
+    c.put(card(26,26,13,(120,170,255,255),(0,0,0,0),False),x+650-53,y+178-53,k);c.text('Money in the account',x+680,y+178,34,WHITE,k,w='Medium',anchor='lm',glow=False);c.put(card(26,26,13,GOLD+(255,),(0,0,0,0),False),x+650-53,y+238-53,k);c.text('How often we look',x+680,y+238,34,WHITE,k,w='Medium',anchor='lm',glow=False)
+    c.text(p['src'],W/2,y+h-52,25,SOFT,k,w='Medium',glow=False)
+K=dict(stamp=stamp,wave=wave,price=price,apps=apps,lines=lines,title=title,note=note,big=big,hook=hook,ledger=ledger,month=month,notify=notify,tally=tally,bars=bars,pair=pair,shift=shift,versus=versus,pills=pills)
 def draw(fr,t,T,els):
     c=Canvas()
     for e in els:

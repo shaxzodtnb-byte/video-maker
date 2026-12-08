@@ -1,0 +1,905 @@
+{
+ "voice": "af_heart",
+ "speed": 0.92,
+ "music": [
+  [
+   0,
+   "night"
+  ],
+  [
+   "guess",
+   "curious"
+  ],
+  [
+   "nov",
+   "warm"
+  ],
+  [
+   "laugh",
+   "none"
+  ],
+  [
+   "why",
+   "night"
+  ],
+  [
+   "study",
+   "curious"
+  ],
+  [
+   "works",
+   "low"
+  ],
+  [
+   "dec",
+   "tick"
+  ],
+  [
+   "pedal",
+   "none"
+  ],
+  [
+   "pads",
+   "low"
+  ],
+  [
+   "look",
+   "night"
+  ],
+  [
+   "breathe",
+   "hope"
+  ]
+ ],
+ "sounds": [
+  [
+   "listen+1.2",
+   "scrape",
+   1.5
+  ],
+  [
+   "sound.1+0.9",
+   "scrape",
+   0.7
+  ],
+  [
+   "radio:end-2.7",
+   "radio",
+   1.1
+  ],
+  [
+   "cost:end-3.2",
+   "whoosh"
+  ],
+  [
+   "guess.2",
+   "pop"
+  ],
+  [
+   "bank+0.4",
+   "pop"
+  ],
+  [
+   "oct.1+0.6",
+   "scrape",
+   0.9
+  ],
+  [
+   "oct.2+1.2",
+   "scrape",
+   0.6
+  ],
+  [
+   "oct.3+0.4",
+   "scrape",
+   0.5
+  ],
+  [
+   "thumb.1+2.4",
+   "click"
+  ],
+  [
+   "nov:end-1.1",
+   "scrape",
+   1.0
+  ],
+  [
+   "laugh:end-2.5",
+   "radio",
+   1.2
+  ],
+  [
+   "name.1",
+   "pop"
+  ],
+  [
+   "dec-0.4",
+   "rain"
+  ],
+  [
+   "pedal:end-2.1",
+   "scream",
+   1.5
+  ],
+  [
+   "off+0.9",
+   "click",
+   1.4
+  ],
+  [
+   "new+1.1",
+   "thud"
+  ],
+  [
+   "new+1.9",
+   "thud"
+  ],
+  [
+   "sixty+0.2",
+   "thud"
+  ],
+  [
+   "noises.1",
+   "pop"
+  ],
+  [
+   "noises.2",
+   "pop"
+  ],
+  [
+   "noises.3",
+   "pop"
+  ]
+ ],
+ "graphics": [
+  {
+   "k": "wave",
+   "a": "listen+0.3",
+   "b": "sound:end",
+   "hits": [
+    [
+     "listen+1.2",
+     0.75
+    ],
+    [
+     "sound.1+0.9",
+     0.5
+    ]
+   ]
+  },
+  {
+   "k": "stamp",
+   "a": "sound+0.6",
+   "b": "knew:end",
+   "text": "September"
+  },
+  {
+   "k": "title",
+   "a": "cost:end-3.1",
+   "b": "cost:end+0.1",
+   "top": "ONE BILL AWAY   ·   EPISODE 2",
+   "text": "The Noise in the Car",
+   "size": 124
+  },
+  {
+   "k": "note",
+   "a": "guess+0.4",
+   "b": "guess+4.6",
+   "text": "Fictional story. Real research."
+  },
+  {
+   "k": "pair",
+   "a": "guess.1",
+   "b": "bank:end",
+   "rows": [
+    {
+     "head": "New brake pads",
+     "val": "$180",
+     "col": "mint",
+     "at": "guess.2"
+    },
+    {
+     "head": "In the bank",
+     "val": "$210",
+     "col": "gray",
+     "at": "bank+0.4"
+    }
+   ]
+  },
+  {
+   "k": "stamp",
+   "a": "oct",
+   "b": "oct:end",
+   "text": "October"
+  },
+  {
+   "k": "wave",
+   "a": "oct.1",
+   "b": "oct:end",
+   "hits": [
+    [
+     "oct.1+0.6",
+     0.8
+    ],
+    [
+     "oct.2+1.2",
+     0.7
+    ],
+    [
+     "oct.3+0.4",
+     0.6
+    ]
+   ]
+  },
+  {
+   "k": "apps",
+   "a": "thumb+0.2",
+   "b": "thumb:end",
+   "move": "thumb.1+1.5"
+  },
+  {
+   "k": "stamp",
+   "a": "nov",
+   "b": "laugh:end",
+   "text": "November"
+  },
+  {
+   "k": "lines",
+   "a": "opp+0.2",
+   "b": "opp:end",
+   "draw": "opp.1",
+   "go": "opp.3+2.5",
+   "head": "When the money went down, so did the looking",
+   "src": "Illustration. Study: Olafsson and Pagel, bank logins in Iceland"
+  },
+  {
+   "k": "big",
+   "a": "name.1",
+   "b": "name.2-0.1",
+   "lines": [
+    [
+     "The ostrich effect",
+     "name.1"
+    ]
+   ],
+   "cols": [
+    "gold"
+   ],
+   "size": 128,
+   "y": 900
+  },
+  {
+   "k": "stamp",
+   "a": "dec",
+   "b": "stop:end",
+   "text": "December"
+  },
+  {
+   "k": "wave",
+   "a": "pedal",
+   "b": "stop:end-0.5",
+   "hits": [
+    [
+     "pedal:end-2.1",
+     1.5
+    ],
+    [
+     "pedal:end-1.7",
+     1.6
+    ],
+    [
+     "pedal:end-1.2",
+     1.4
+    ],
+    [
+     "pedal:end-0.7",
+     1.0
+    ]
+   ]
+  },
+  {
+   "k": "price",
+   "a": "new+0.1",
+   "b": "new:end",
+   "old": 180,
+   "new": 940,
+   "go": "new+1.0",
+   "head": "The same brakes, three months later",
+   "tail": "$760 for turning up the radio"
+  },
+  {
+   "k": "big",
+   "a": "heard+0.9",
+   "b": "heard:end",
+   "lines": [
+    [
+     "\"I heard it.\"",
+     "heard+0.95"
+    ]
+   ],
+   "size": 110,
+   "y": 890
+  },
+  {
+   "k": "big",
+   "a": "sixty",
+   "b": "sixty:end",
+   "lines": [
+    [
+     "$61",
+     "sixty+0.2"
+    ]
+   ],
+   "size": 250
+  },
+  {
+   "k": "pills",
+   "a": "noises.1",
+   "b": "noises:end",
+   "y": 540,
+   "rows": [
+    [
+     "Envelope",
+     "noises.1"
+    ],
+    [
+     "App",
+     "noises.2"
+    ],
+    [
+     "Phone call",
+     "noises.3"
+    ]
+   ]
+  },
+  {
+   "k": "big",
+   "a": "question",
+   "b": "question:end",
+   "lines": [
+    [
+     "What's the noise you've been",
+     "question"
+    ],
+    [
+     "turning the radio up on?",
+     "question+1.6"
+    ]
+   ],
+   "cols": [
+    null,
+    "gold"
+   ],
+   "size": 96,
+   "y": 480
+  },
+  {
+   "k": "note",
+   "a": "question+3.6",
+   "b": "question:end",
+   "text": "Tell me in the comments",
+   "y": 680,
+   "size": 44
+  }
+ ],
+ "beats": [
+  {
+   "id": "listen",
+   "say": "Listen.",
+   "gap": 2.6,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2020/04/08/35277-407130773_medium.mp4",
+     "start": 1,
+     "dim": 1.4
+    }
+   ]
+  },
+  {
+   "id": "sound",
+   "say": "That's the sound Daniel heard on a Tuesday in September. A small, dry scrape. It lasted one second.",
+   "gap": 0.7,
+   "clips": [
+    {
+     "url": "https://videos.pexels.com/video-files/9531464/9531464-hd_2048_1080_25fps.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "knew",
+   "say": "He knew exactly what it was. He drives for a living.",
+   "gap": 0.7,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2022/10/05/133698-757782420_medium.mp4",
+     "start": 1,
+     "dim": 1.15
+    }
+   ]
+  },
+  {
+   "id": "radio",
+   "say": "So he did what millions of smart people do. He reached out his hand, and he turned the radio up.",
+   "gap": 2.6,
+   "clips": [
+    {
+     "url": "https://videos.pexels.com/video-files/9531464/9531464-hd_2048_1080_25fps.mp4",
+     "start": 7
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2016/07/28/4053-176749018_medium.mp4",
+     "start": 6,
+     "grade": "night",
+     "w": 1.1
+    }
+   ]
+  },
+  {
+   "id": "cost",
+   "say": "That one small movement would cost him seven hundred and sixty dollars.",
+   "gap": 3.4,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2020/04/08/35277-407130773_medium.mp4",
+     "start": 8,
+     "blur": 10,
+     "dim": 1.2
+    }
+   ]
+  },
+  {
+   "id": "guess",
+   "say": "That same evening, a mechanic friend gives him a guess. Brake pads. About a hundred and eighty dollars.",
+   "gap": 0.7,
+   "clips": [
+    {
+     "url": "https://videos.pexels.com/video-files/8987075/8987075-hd_1920_1080_30fps.mp4",
+     "start": 2
+    },
+    {
+     "url": "https://videos.pexels.com/video-files/6870347/6870347-hd_1920_1080_30fps.mp4",
+     "start": 2,
+     "grade": "cool"
+    }
+   ]
+  },
+  {
+   "id": "bank",
+   "say": "Daniel has two hundred and ten in the bank. He says, I'll bring it in next week.",
+   "gap": 1.0,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2024/03/04/202987-919379330_medium.mp4",
+     "start": 1
+    }
+   ]
+  },
+  {
+   "id": "oct",
+   "say": "October. The scrape comes at every red light. Daniel starts braking earlier, and softer, so he doesn't have to hear it. He calls it careful driving.",
+   "gap": 0.9,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2019/10/23/28176-368238593_medium.mp4",
+     "start": 1,
+     "grade": "cool"
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2022/10/05/133694-757677525_medium.mp4",
+     "start": 3,
+     "dim": 1.15
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2022/10/05/133698-757782420_medium.mp4",
+     "start": 7,
+     "dim": 1.15
+    }
+   ]
+  },
+  {
+   "id": "app",
+   "say": "He also stops doing something else. He stops opening his banking app.",
+   "gap": 0.7,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2022/12/12/142641-780599369_medium.mp4",
+     "start": 0.5,
+     "grade": "cool"
+    }
+   ]
+  },
+  {
+   "id": "thumb",
+   "say": "He used to check it every morning. Now his thumb moves over the icon, and lands on the weather.",
+   "gap": 1.0,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2024/03/04/202987-919379330_medium.mp4",
+     "start": 7,
+     "blur": 14,
+     "dim": 0.6
+    }
+   ]
+  },
+  {
+   "id": "nov",
+   "say": "November. His daughter climbs into the back seat, and says, Daddy, why is the car crying?",
+   "gap": 1.2,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2017/08/10/11283-229221012_medium.mp4",
+     "start": 2.2,
+     "w": 0.8
+    },
+    {
+     "url": "https://videos.pexels.com/video-files/4482135/4482135-hd_2048_1080_25fps.mp4",
+     "start": 2
+    }
+   ]
+  },
+  {
+   "id": "laugh",
+   "say": "He laughs. He turns the radio up.",
+   "gap": 2.4,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2016/07/28/4053-176749018_medium.mp4",
+     "start": 18,
+     "grade": "night"
+    }
+   ]
+  },
+  {
+   "id": "why",
+   "say": "Why would a man who loves his child do that? It isn't laziness. And it isn't stupidity.",
+   "gap": 0.9,
+   "clips": [
+    {
+     "url": "https://videos.pexels.com/video-files/9531464/9531464-hd_2048_1080_25fps.mp4",
+     "start": 13
+    }
+   ]
+  },
+  {
+   "id": "study",
+   "say": "Two researchers looked at how often people in Iceland logged in to see their own bank accounts.",
+   "gap": 0.7,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2021/10/08/91362-626985570_medium.mp4",
+     "start": 13,
+     "fade": 0.5,
+     "grade": "cool"
+    }
+   ]
+  },
+  {
+   "id": "expect",
+   "say": "You might expect people to look more when money is tight. That's when looking matters most.",
+   "gap": 0.8,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2017/06/02/9490-220088148_medium.mp4",
+     "start": 0.5,
+     "grade": "cool"
+    }
+   ]
+  },
+  {
+   "id": "opp",
+   "say": "They found the opposite. When people had more money, they looked more. When their balance fell, they looked less. And as many of them slid deeper into overdraft, they looked away.",
+   "gap": 1.0,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2021/10/08/91362-626985570_medium.mp4",
+     "start": 2,
+     "blur": 14,
+     "dim": 0.6
+    }
+   ]
+  },
+  {
+   "id": "name",
+   "say": "There's a name for it. The ostrich effect. When we expect bad news, we stop asking for news.",
+   "gap": 0.9,
+   "clips": [
+    {
+     "url": "https://videos.pexels.com/video-files/9531464/9531464-hd_2048_1080_25fps.mp4",
+     "start": 19,
+     "w": 0.35
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2026/07/26/366516_medium.mp4",
+     "start": 0.5,
+     "w": 0.5
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2021/07/05/80296-572395692_medium.mp4",
+     "start": 4,
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "real",
+   "say": "Because until you look, the number isn't real. Until the mechanic says it, the brakes are only making a noise.",
+   "gap": 0.8,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2022/02/09/107264-678173498_medium.mp4",
+     "start": 0.2,
+     "dim": 1.5
+    },
+    {
+     "url": "https://videos.pexels.com/video-files/8987207/8987207-hd_1920_1080_30fps.mp4",
+     "start": 2,
+     "grade": "mono"
+    }
+   ]
+  },
+  {
+   "id": "works",
+   "say": "Looking away does work. For about a minute. It takes away the fear. It just leaves the problem, alone, in the dark, with time to grow.",
+   "gap": 1.4,
+   "clips": [
+    {
+     "url": "https://videos.pexels.com/video-files/9531464/9531464-hd_2048_1080_25fps.mp4",
+     "start": 26
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2020/04/08/35277-407130773_medium.mp4",
+     "start": 3,
+     "dim": 1.3
+    }
+   ]
+  },
+  {
+   "id": "dec",
+   "say": "December. Rain.",
+   "gap": 0.6,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2021/08/17/85404-588675454_medium.mp4",
+     "start": 11,
+     "fade": 0.4
+    }
+   ]
+  },
+  {
+   "id": "red",
+   "say": "A light turns red.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2019/10/23/28177-368238598_medium.mp4",
+     "start": 1,
+     "grade": "cool"
+    }
+   ]
+  },
+  {
+   "id": "pedal",
+   "say": "Daniel presses the pedal, and the scrape becomes a scream.",
+   "gap": 2.1,
+   "clips": [
+    {
+     "url": "https://videos.pexels.com/video-files/9531464/9531464-hd_2048_1080_25fps.mp4",
+     "start": 21
+    }
+   ]
+  },
+  {
+   "id": "stop",
+   "say": "The car stops halfway across the line.",
+   "gap": 1.2,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2019/10/23/28176-368238593_medium.mp4",
+     "start": 5,
+     "grade": "cool"
+    }
+   ]
+  },
+  {
+   "id": "hurt",
+   "say": "Nobody is hurt. A woman with a stroller looks at him through the windshield. She's maybe six feet away.",
+   "gap": 1.3,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2021/03/02/66727-520427183_medium.mp4",
+     "start": 2.5,
+     "grade": "mono"
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2021/03/02/66724-520427172_medium.mp4",
+     "start": 5.6,
+     "grade": "cool"
+    }
+   ]
+  },
+  {
+   "id": "off",
+   "say": "He turns the radio off. It's the first silence in that car for three months.",
+   "gap": 2.2,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2016/07/28/4053-176749018_medium.mp4",
+     "start": 24,
+     "grade": "night",
+     "w": 0.7
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2021/02/05/64158-509542923_medium.mp4",
+     "start": 2
+    }
+   ]
+  },
+  {
+   "id": "pads",
+   "say": "The pads are gone. They've been gone for weeks. They've eaten the metal underneath.",
+   "gap": 0.7,
+   "clips": [
+    {
+     "url": "https://videos.pexels.com/video-files/6870347/6870347-hd_1920_1080_30fps.mp4",
+     "start": 8,
+     "fade": 0.4,
+     "grade": "cool"
+    }
+   ]
+  },
+  {
+   "id": "new",
+   "say": "The new price is nine hundred and forty dollars.",
+   "gap": 1.6,
+   "clips": [
+    {
+     "url": "https://videos.pexels.com/video-files/8987075/8987075-hd_1920_1080_30fps.mp4",
+     "start": 8,
+     "blur": 12,
+     "dim": 0.65
+    }
+   ]
+  },
+  {
+   "id": "mech",
+   "say": "The mechanic isn't angry. He says, one in three drivers skips or delays the work. You all tell me the same thing. I didn't hear it.",
+   "gap": 0.9,
+   "clips": [
+    {
+     "url": "https://videos.pexels.com/video-files/8987075/8987075-hd_1920_1080_30fps.mp4",
+     "start": 6
+    },
+    {
+     "url": "https://videos.pexels.com/video-files/8987207/8987207-hd_1920_1080_30fps.mp4",
+     "start": 5,
+     "grade": "mono"
+    }
+   ]
+  },
+  {
+   "id": "heard",
+   "say": "Daniel says, I heard it.",
+   "gap": 1.6,
+   "clips": [
+    {
+     "url": "https://videos.pexels.com/video-files/9531464/9531464-hd_2048_1080_25fps.mp4",
+     "start": 4
+    }
+   ]
+  },
+  {
+   "id": "pay",
+   "say": "He pays in four parts. It takes him until April.",
+   "gap": 0.9,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2022/02/09/107264-678173498_medium.mp4",
+     "start": 1.6,
+     "dim": 1.5
+    }
+   ]
+  },
+  {
+   "id": "look",
+   "say": "But that night, he does something harder than paying. He sits at the kitchen table, he opens the app, and he looks.",
+   "gap": 1.3,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2024/03/04/202987-919379330_medium.mp4",
+     "start": 2
+    }
+   ]
+  },
+  {
+   "id": "sixty",
+   "say": "Sixty-one dollars.",
+   "gap": 1.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2024/03/04/202987-919379330_medium.mp4",
+     "start": 9,
+     "blur": 14,
+     "dim": 0.5
+    }
+   ]
+  },
+  {
+   "id": "breathe",
+   "say": "It's a terrible number. And he notices, with real surprise, that he can breathe. For three months, he's been afraid of a number he had never seen. And the real one is smaller than the fear.",
+   "gap": 1.2,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2021/02/05/64158-509542923_medium.mp4",
+     "start": 5,
+     "w": 0.8
+    },
+    {
+     "url": "https://videos.pexels.com/video-files/6079233/6079233-hd_1920_1080_24fps.mp4",
+     "start": 3,
+     "grade": "cool",
+     "fade": 0.6,
+     "w": 1.2
+    },
+    {
+     "url": "https://videos.pexels.com/video-files/9531464/9531464-hd_2048_1080_25fps.mp4",
+     "start": 28,
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "sunday",
+   "say": "Now he looks every Sunday. Two minutes, with his coffee. Some Sundays, it's bad. But it's never again a noise behind the music.",
+   "gap": 1.3,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2020/01/28/31672-387972311_medium.mp4",
+     "start": 0.5,
+     "grade": "warm"
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2018/04/28/15876-267498481_medium.mp4",
+     "start": 0.5
+    }
+   ]
+  },
+  {
+   "id": "safe",
+   "say": "If your brakes are making a sound, please don't wait. That one is real.",
+   "gap": 0.9,
+   "clips": [
+    {
+     "url": "https://videos.pexels.com/video-files/6870347/6870347-hd_1920_1080_30fps.mp4",
+     "start": 3
+    }
+   ]
+  },
+  {
+   "id": "noises",
+   "say": "But most of our noises aren't in the car. An envelope. An app. A phone call.",
+   "gap": 1.0,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2022/10/05/133694-757677525_medium.mp4",
+     "start": 12,
+     "dim": 0.7,
+     "blur": 12
+    }
+   ]
+  },
+  {
+   "id": "question",
+   "say": "What's the noise you've been turning the radio up on?",
+   "gap": 6.0,
+   "clips": [
+    {
+     "url": "https://videos.pexels.com/video-files/9531464/9531464-hd_2048_1080_25fps.mp4",
+     "start": 8,
+     "blur": 8,
+     "dim": 0.65
+    }
+   ]
+  }
+ ]
+}

@@ -26,8 +26,9 @@ def at(x):
     m=re.fullmatch(r'([a-z]\w*?)(?:\.(\d))?(:end)?([+-][\d.]+)?',x)
     if not m or m[1] not in T:return x
     b=T[m[1]];return (b['end'] if m[3] else b['s'][int(m[2])][0] if m[2] else b['at'])+float(m[4] or 0)
-TK={'a','b','mid','end','tick','pay','name','show','last','at','go','quiet','old_at'}
+TK={'a','b','mid','end','tick','pay','name','show','last','at','go','quiet','old_at','draw','move','hits'}
 def res(o,k=None):
+    if k=='hits':return [[at(a),g] for a,g in o]
     if isinstance(o,dict):return {q:res(v,q) for q,v in o.items()}
     if isinstance(o,list):return [[v[0],at(v[1])] if k in('lines','pills') and isinstance(v,list) else res(v) for v in o]
     return at(o) if k in TK else o
@@ -40,7 +41,7 @@ if os.environ.get('STILLS'):
     ts=[at(x) if not re.fullmatch(r'[\d.]+',x) else float(x) for x in os.environ['STILLS'].split(',')];sh=Image.new('RGB',(3*644,((len(ts)+2)//3)*364));bg=np.zeros((H,W,3),np.uint8);bg[:]=(96,74,58);bg[:,:W//2]=(120,104,92)
     for i,t in enumerate(ts):sh.paste(Image.fromarray(gfx.draw(bg.copy(),t,T,G)[...,::-1]).resize((640,360)),(i%3*644,i//3*364))
     sh.save('stills.png');raise SystemExit(0)
-plan=[[at(a),m] for a,m in job['music']];ev=[(at(a),k) for a,k in job['sounds']]
+plan=[[at(a),m] for a,m in job['music']];ev=[(at(e[0]),*e[1:]) for e in job['sounds']]
 M=score.music(plan,total);E=score.effects(ev,total);wavfile.write('tmp/music.wav',score.sr,M.astype(np.float32));wavfile.write('tmp/fx.wav',score.sr,E.astype(np.float32))
 run('ffmpeg','-v','error','-y','-i','tmp/music.wav','-i','tmp/voice.wav','-i','tmp/fx.wav','-filter_complex','[1:a]aresample=48000,highpass=f=70,equalizer=f=3500:t=q:w=1:g=1.5,loudnorm=I=-16:TP=-2:LRA=7,aresample=48000,aformat=channel_layouts=stereo,asplit[v][k];[0:a]loudnorm=I=-24:TP=-3:LRA=9,aresample=48000[m];[m][k]sidechaincompress=threshold=0.03:ratio=3:attack=80:release=700[d];[2:a]volume=-7dB,aformat=channel_layouts=stereo[f];[v][d][f]amix=inputs=3:normalize=0:duration=longest,alimiter=limit=0.84,loudnorm=I=-14.5:TP=-1.5:LRA=11,aresample=48000[a]','-map','[a]','-t',total,'tmp/mix.wav');print('sound ready',flush=True)
 # 2. shots: each beat lists its clips; they share its time by weight
