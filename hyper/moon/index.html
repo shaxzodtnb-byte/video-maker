@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Who Ate the Moon?</title>
+<style>
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #10183f; }
+  #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  #c { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+  #cap { position: absolute; left: 90px; top: 1130px; width: 830px; height: 220px; display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 0 24px; font-family: "Poppins", sans-serif; font-weight: 700; font-size: 92px; line-height: 1.14; text-align: center; color: #fff; -webkit-text-stroke: 16px #1a1440; paint-order: stroke fill; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="90.5667" data-width="1080" data-height="1920" data-no-timeline>
+  <canvas id="c" width="1080" height="1920"></canvas>
+  <div id="cap"></div>
+  <audio id="mix" src="assets/mix.m4a" data-start="0" data-duration="90.5667" data-track-index="2" data-volume="1"></audio>
+</div>
+<script src="assets/data.js"></script>
+<script>
+  window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {};
+  window.__hf.buildReady["scene"] = import("./assets/scene.js");
+</script>
+</body>
+</html>
