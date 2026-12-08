@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentlar jamoasi — Taqdimot</title>
+<style>
+:root{
+  --bg:#0f1220;--panel:#171b2e;--panel2:#1e2340;--line:#2b3156;--text:#e8eaf6;--muted:#9aa0c3;
+  --boss:#f5a524;--pres:#4f8cff;--sup:#22c55e;--user:#c084fc;--err:#ef4444;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:end;padding:14px 18px;background:var(--panel);border-bottom:1px solid var(--line)}
+header h1{font-size:17px;margin:0 16px 4px 0;white-space:nowrap}
+label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted)}
+input,select,textarea{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px 9px;font:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--pres);outline-offset:-1px}
+button{background:var(--pres);color:#fff;border:0;border-radius:8px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer}
+button.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:8px;align-items:center}
+.check{flex-direction:row;align-items:center;gap:6px}
+main{display:grid;grid-template-columns:minmax(380px,1fr) minmax(420px,1.25fr);gap:14px;padding:14px 18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}
+.card h2{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+#graph{width:100%;height:auto;display:block}
+.node circle.core{stroke-width:3}
+.node text{fill:var(--text)}
+.node text:not([text-anchor]){text-anchor:middle}
+.node .ring{fill:none;stroke-width:3;stroke-dasharray:10 8;opacity:0;transform-box:fill-box;transform-origin:center}
+.node.thinking .ring{opacity:1;animation:spin 1.6s linear infinite}
+.node.speaking .ring{opacity:1;stroke-dasharray:none;animation:pulse 0.9s ease-in-out infinite}
+.node.error circle.core{stroke:var(--err)!important}
+.node.done .ring{opacity:.9;stroke-dasharray:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.12);opacity:.3}}
+.edge{stroke:var(--line);stroke-width:2}
+.edge.active{stroke:#5b6399}
+.bubble rect{fill:#0b0e1a;stroke:var(--line)}
+.bubble text{fill:var(--text);font-size:11px}
+#log{max-height:330px;overflow:auto;display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.msg{border-left:3px solid var(--line);background:var(--panel2);border-radius:6px;padding:6px 9px}
+.msg .h{font-weight:600;font-size:12px}
+.msg .b{color:var(--muted);font-size:12.5px;white-space:pre-wrap}
+.msg details{margin-top:4px}
+.msg summary{cursor:pointer;color:var(--muted);font-size:12px}
+.msg pre{white-space:pre-wrap;word-break:break-word;font-size:11.5px;max-height:240px;overflow:auto;background:#0b0e1a;padding:8px;border-radius:6px}
+.msg.error{border-color:var(--err)}
+/* Slides */
+#stageWrap{position:relative}
+#stage{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#0b0e1a;container-type:inline-size}
+.slide{position:absolute;inset:0;padding:6cqw 7cqw;display:flex;flex-direction:column;justify-content:center;
+  background:radial-gradient(120% 140% at 100% 0%,var(--a1) 0%,transparent 55%),linear-gradient(160deg,#121733,#0b0e1a);color:#f4f5ff}
+.slide .emoji{font-size:7cqw;line-height:1;margin-bottom:2cqw}
+.slide h3{font-size:4.4cqw;line-height:1.12;margin:0 0 2cqw}
+.slide .sub{font-size:2.3cqw;color:#c7cbe8}
+.slide ul{margin:0;padding-left:3cqw;font-size:2.35cqw;line-height:1.45}
+.slide li{margin:.7cqw 0}
+.slide.title h3{font-size:5.6cqw}
+.slide.stat .val{font-size:11cqw;font-weight:800;color:var(--a2);line-height:1}
+.slide.stat .lab{font-size:2.6cqw;margin-top:1.5cqw;color:#d7dbf5}
+.slide.quote blockquote{font-size:3.6cqw;margin:0;font-style:italic;border-left:.6cqw solid var(--a2);padding-left:2.5cqw}
+.slide .num{position:absolute;right:3cqw;bottom:2.2cqw;font-size:1.6cqw;color:#8e94bb}
+.slide .bar{position:absolute;left:0;top:0;height:.7cqw;width:100%;background:var(--a2)}
+#caption{min-height:44px;margin-top:8px;padding:8px 10px;background:var(--panel2);border-radius:8px;color:#dfe3ff}
+#caption:empty::before{content:"Taqdimot matni shu yerda chiqadi.";color:var(--muted)}
+#empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);text-align:center;padding:20px}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.pill{font-size:12px;color:var(--muted);margin-left:auto}
+#score{font-weight:700}
+@media (max-width:980px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>🤝 Agentlar jamoasi</h1>
+  <label>Gemini API kaliti
+    <input id="key" type="password" placeholder="AIza..." size="26" autocomplete="off">
+  </label>
+  <label class="check"><input id="remember" type="checkbox"> eslab qolish</label>
+  <label>Model
+    <input id="model" list="models" value="gemini-3.8-flash" size="18">
+    <datalist id="models"><option value="gemini-3.8-flash"><option value="gemini-4-argon"><option value="gemini-2.5-flash"></datalist>
+  </label>
+  <label style="flex:1;min-width:220px">Mavzu
+    <input id="topic" placeholder="Masalan: Sun'iy intellekt ta'limda" value="">
+  </label>
+  <label>Slaydlar
+    <input id="count" type="number" min="3" max="15" value="6" style="width:64px">
+  </label>
+  <label>Til
+    <select id="lang"><option value="o'zbek (lotin)">O'zbekcha</option><option value="rus">Русский</option><option value="ingliz">English</option></select>
+  </label>
+  <label>Ovoz
+    <select id="voiceSrc"><option value="gemini">Gemini TTS</option><option value="browser">Brauzer ovozi</option><option value="none">Ovozsiz</option></select>
+  </label>
+  <div class="row">
+    <button id="start">▶ Boshlash</button>
+    <button id="demo" class="ghost" title="Kalitsiz, tayyor javoblar bilan ko'rsatish">Demo</button>
+    <button id="stop" class="ghost" disabled>■ To'xtatish</button>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Agentlar xaritasi</h2>
+    <svg id="graph" viewBox="0 0 600 420" role="img" aria-label="Agentlar va ular orasidagi xabarlar"></svg>
+    <div class="row" style="justify-content:space-between;margin-top:6px">
+      <h2 style="margin:0">Xabarlar jurnali</h2>
+      <span class="pill">Nazorat bahosi: <span id="score">—</span></span>
+    </div>
+    <div id="log"></div>
+  </section>
+
+  <section class="card">
+    <h2>Sahna</h2>
+    <div id="stageWrap">
+      <div id="stage"><div id="empty">Mavzu yozing va «Boshlash»ni bosing.<br>Bosh agent reja tuzadi, Taqdimot agenti slayd yasaydi,<br>Nazorat agenti tekshiradi, so'ng taqdimot boshlanadi.</div></div>
+    </div>
+    <div id="caption"></div>
+    <div class="controls">
+      <button id="prev" class="ghost" disabled>◀</button>
+      <button id="next" class="ghost" disabled>▶</button>
+      <button id="present" disabled>🎤 Taqdimot qilish</button>
+      <button id="full" class="ghost" disabled>⛶ To'liq ekran</button>
+      <button id="download" class="ghost" disabled>⬇ HTML</button>
+      <span class="pill" id="pos"></span>
+    </div>
+  </section>
+</main>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+/* ---------- Agents and map ---------- */
+const AGENTS = {
+  user:       {name:"Foydalanuvchi",   role:"mavzu beradi",         icon:"🧑", color:"var(--user)", x:300, y:52},
+  boss:       {name:"Bosh agent",      role:"reja va qaror",        icon:"👑", color:"var(--boss)", x:300, y:190},
+  presenter:  {name:"Taqdimot agenti", role:"slayd + taqdimot",     icon:"🎤", color:"var(--pres)", x:120, y:340},
+  supervisor: {name:"Nazorat agenti",  role:"sifat nazorati",       icon:"🛡️", color:"var(--sup)",  x:480, y:340},
+};
+const EDGES = [["user","boss"],["boss","presenter"],["boss","supervisor"],["presenter","supervisor"]];
+const svgNS = "http://www.w3.org/2000/svg";
+const svg = $("graph");
+const el = (tag, attrs={}, parent=svg) => { const e=document.createElementNS(svgNS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); parent.appendChild(e); return e; };
+const edgeEls = {};
+for (const [a,b] of EDGES) edgeEls[a+b] = edgeEls[b+a] = el("line",{class:"edge",x1:AGENTS[a].x,y1:AGENTS[a].y,x2:AGENTS[b].x,y2:AGENTS[b].y});
+const packetLayer = el("g");
+for (const [id,a] of Object.entries(AGENTS)) {
+  const g = el("g",{class:"node",id:"n-"+id});
+  el("circle",{class:"ring",cx:a.x,cy:a.y,r:44,stroke:a.color},g);
+  el("circle",{class:"core",cx:a.x,cy:a.y,r:34,fill:"#151a33",stroke:a.color},g);
+  el("text",{x:a.x,y:a.y+10,"font-size":28},g).textContent = a.icon;
+  const side = id==="user", lx = side ? a.x+48 : a.x, anchor = side ? "start" : "middle";
+  el("text",{x:lx,y:a.y+(side?-2:58),"font-size":13,"font-weight":700,"text-anchor":anchor},g).textContent = a.name;
+  const st = el("text",{x:lx,y:a.y+(side?14:74),"font-size":11,fill:"#9aa0c3",id:"s-"+id,"text-anchor":anchor},g);
+  st.textContent = a.role;
+  a.g = g; a.st = st;
+}
+function setState(id, state, text) {
+  const a = AGENTS[id];
+  a.g.setAttribute("class","node "+(state||""));
+  a.st.textContent = text || a.role;
+}
+function resetStates(){ for (const id in AGENTS) setState(id,""); }
+
+// Animates a message packet from one agent to another, with a short label.
+async function send(from, to, label) {
+  const A = AGENTS[from], B = AGENTS[to];
+  const edge = edgeEls[from+to]; edge && edge.classList.add("active");
+  const g = el("g",{class:"bubble"},packetLayer);
+  const dot = el("circle",{r:8,fill:A.color},g);
+  const t = el("text",{"text-anchor":"middle"},g); t.textContent = label.length>34 ? label.slice(0,33)+"…" : label;
+  const w = Math.min(230, 12 + t.textContent.length*6.2);
+  const r = el("rect",{width:w,height:20,rx:6},g); g.insertBefore(r,t);
+  const dur = 1100, t0 = performance.now();
+  await new Promise(res => {
+    (function frame(now){
+      const p = Math.min(1,(now-t0)/dur), e = p<.5 ? 2*p*p : 1-Math.pow(-2*p+2,2)/2;
+      const x = A.x+(B.x-A.x)*e, y = A.y+(B.y-A.y)*e;
+      dot.setAttribute("cx",x); dot.setAttribute("cy",y);
+      r.setAttribute("x",x-w/2); r.setAttribute("y",y-32); t.setAttribute("x",x); t.setAttribute("y",y-18);
+      p<1 ? requestAnimationFrame(frame) : res();
+    })(t0);
+  });
+  await sleep(150); g.remove(); edge && edge.classList.remove("active");
+}
+
+/* ---------- Log ---------- */
+function log(from, to, text, data, isErr) {
+  const d = document.createElement("div");
+  d.className = "msg"+(isErr?" error":"");
+  d.style.borderLeftColor = AGENTS[from]?.color || "var(--line)";
+  d.innerHTML = `<div class="h">${esc(AGENTS[from]?.icon||"")} ${esc(AGENTS[from]?.name||from)}${to?` → ${esc(AGENTS[to]?.name||to)}`:""}</div><div class="b">${esc(text)}</div>`;
+  if (data !== undefined) {
+    const det = document.createElement("details");
+    det.innerHTML = `<summary>to'liq ma'lumot</summary><pre>${esc(typeof data==="string"?data:JSON.stringify(data,null,2))}</pre>`;
+    d.appendChild(det);
+  }
+  $("log").appendChild(d); $("log").scrollTop = 1e9;
+}
+
+/* ---------- Gemini ---------- */
+const API = "https://generativelanguage.googleapis.com/v1beta/models/";
+let abortCtl = null, demoMode = false;
+
+async function gemini(model, body) {
+  for (let attempt = 0; ; attempt++) {
+    const res = await fetch(API + encodeURIComponent(model) + ":generateContent", {
+      method:"POST", signal: abortCtl?.signal,
+      headers:{"Content-Type":"application/json","x-goog-api-key":$("key").value.trim()},
+      body: JSON.stringify(body)
+    });
+    if (res.ok) return res.json();
+    const txt = await res.text();
+    if ((res.status===429 || res.status>=500) && attempt<2) { await sleep(3000*(attempt+1)); continue; }
+    let msg = txt; try { msg = JSON.parse(txt).error.message; } catch {}
+    throw new Error(`Gemini xatosi ${res.status}: ${msg}`);
+  }
+}
+function parseJSON(text) {
+  const s = text.replace(/^\s*```(?:json)?/i,"").replace(/```\s*$/,"").trim();
+  try { return JSON.parse(s); } catch {}
+  const a = s.indexOf("{"), b = s.lastIndexOf("}");
+  if (a>=0 && b>a) return JSON.parse(s.slice(a,b+1));
+  throw new Error("Agent JSON qaytarmadi: "+s.slice(0,200));
+}
+async function ask(agent, system, prompt) {
+  if (demoMode) { await sleep(900); return DEMO[agent](prompt); }
+  const data = await gemini($("model").value.trim(), {
+    systemInstruction:{parts:[{text:system}]},
+    contents:[{role:"user",parts:[{text:prompt}]}],
+    generationConfig:{responseMimeType:"application/json",temperature:0.7}
+  });
+  const text = (data.candidates?.[0]?.content?.parts||[]).map(p=>p.text||"").join("");
+  if (!text) throw new Error("Bo'sh javob ("+(data.candidates?.[0]?.finishReason||data.promptFeedback?.blockReason||"sabab noma'lum")+")");
+  return parseJSON(text);
+}
+
+/* ---------- Agent prompts ---------- */
+const TEAM = "Jamoa: Bosh agent (reja tuzadi, qaror qiladi), Taqdimot agenti (slaydlar tayyorlaydi va ularni ovoz bilan taqdim etadi), Nazorat agenti (sifatni tekshiradi, kamchiliklarni qaytaradi). Faqat JSON qaytar.";
+const SYS = {
+  boss: lang => `Sen Bosh agentsan — jamoa rahbari. ${TEAM} Barcha matnlar ${lang} tilida bo'lsin.`,
+  presenter: lang => `Sen Taqdimot agentisan — tajribali notiq va slayd dizayneri. ${TEAM} Slaydlar qisqa, aniq, ko'rgazmali bo'lsin; har slaydda 3-5 ta qisqa band. "notes" — shu slaydni taqdim etganda aytiladigan jonli nutq (2-4 gap). Barcha matnlar ${lang} tilida.`,
+  supervisor: lang => `Sen Nazorat agentisan — qattiqqo'l, lekin adolatli sifat nazoratchisi. ${TEAM} Faktlar to'g'riligi, reja bajarilgani, mantiqiy ketma-ketlik, slayd matnining qisqaligi va nutq sifatini tekshir. Izohlar ${lang} tilida.`,
+};
+const SLIDE_SCHEMA = `{"slides":[{"layout":"title|bullets|stat|quote|closing","emoji":"bitta emoji","title":"...","subtitle":"(ixtiyoriy)","bullets":["..."],"stat":{"value":"(stat uchun)","label":"..."},"quote":"(quote uchun)","notes":"aytiladigan nutq"}]}`;
+
+/* ---------- Slides ---------- */
+const PALETTES = [["#3b4bd833","#7aa2ff"],["#f5a52433","#ffc35c"],["#22c55e33","#4ade80"],["#c084fc33","#d8b4fe"],["#06b6d433","#67e8f9"],["#ef444433","#fca5a5"]];
+let slides = [], cur = 0, plan = null;
+
+function slideHTML(s, i, n) {
+  const [a1,a2] = PALETTES[i % PALETTES.length];
+  const lay = ["title","bullets","stat","quote","closing"].includes(s.layout) ? s.layout : "bullets";
+  let body = "";
+  if (lay==="stat" && s.stat?.value) body = `<div class="val">${esc(s.stat.value)}</div><div class="lab">${esc(s.stat.label)}</div>`;
+  else if (lay==="quote" && s.quote) body = `<blockquote>${esc(s.quote)}</blockquote>`;
+  else if (s.bullets?.length && lay!=="title") body = `<ul>${s.bullets.map(b=>`<li>${esc(b)}</li>`).join("")}</ul>`;
+  return `<div class="slide ${lay}" style="--a1:${a1};--a2:${a2}"><div class="bar"></div>
+    ${s.emoji?`<div class="emoji">${esc(s.emoji)}</div>`:""}<h3>${esc(s.title)}</h3>
+    ${s.subtitle?`<div class="sub">${esc(s.subtitle)}</div>`:""}${body}<div class="num">${i+1} / ${n}</div></div>`;
+}
+function show(i) {
+  if (!slides.length) return;
+  cur = Math.max(0, Math.min(slides.length-1, i));
+  $("stage").innerHTML = slideHTML(slides[cur], cur, slides.length);
+  $("pos").textContent = `${cur+1} / ${slides.length}`;
+  $("prev").disabled = cur===0; $("next").disabled = cur===slides.length-1;
+}
+function enableSlideControls(on) { for (const id of ["present","full","download"]) $(id).disabled = !on; if (on) show(cur); }
+
+/* ---------- Speech ---------- */
+const audioCache = new Map();
+function pcmToWav(bytes, rate=24000) {
+  const h = new DataView(new ArrayBuffer(44)), w=(o,s)=>[...s].forEach((c,i)=>h.setUint8(o+i,c.charCodeAt(0)));
+  w(0,"RIFF"); h.setUint32(4,36+bytes.length,true); w(8,"WAVEfmt "); h.setUint32(16,16,true); h.setUint16(20,1,true);
+  h.setUint16(22,1,true); h.setUint32(24,rate,true); h.setUint32(28,rate*2,true); h.setUint16(32,2,true); h.setUint16(34,16,true);
+  w(36,"data"); h.setUint32(40,bytes.length,true);
+  return new Blob([h.buffer, bytes], {type:"audio/wav"});
+}
+function geminiAudio(text) {
+  if (audioCache.has(text)) return audioCache.get(text);
+  const p = (async () => {
+    const tts = $("model").value.trim().replace(/(-tts)?$/,"-tts");
+    const data = await gemini(tts, {
+      contents:[{role:"user",parts:[{text, speech_metadata:{style:"ishonchli, iliq va aniq taqdimotchi"}}]}],
+      generationConfig:{responseModalities:["AUDIO"],speechConfig:{voiceConfig:{voice:"Kore"}}}
+    });
+    const part = (data.candidates?.[0]?.content?.parts||[]).find(p=>p.inlineData);
+    if (!part) throw new Error("TTS audio qaytarmadi");
+    const bin = Uint8Array.from(atob(part.inlineData.data), c=>c.charCodeAt(0));
+    const isWav = bin[0]===82 && bin[1]===73 && bin[2]===70 && bin[3]===70; // "RIFF"
+    const rate = +(/rate=(\d+)/.exec(part.inlineData.mimeType||"")?.[1]) || 24000;
+    return URL.createObjectURL(isWav ? new Blob([bin],{type:"audio/wav"}) : pcmToWav(bin, rate));
+  })();
+  p.catch(()=>audioCache.delete(text));
+  audioCache.set(text, p);
+  return p;
+}
+let currentAudio = null;
+function playUrl(url) {
+  return new Promise((res, rej) => {
+    const a = new Audio(url); currentAudio = a;
+    a.onended = res; a.onerror = () => rej(new Error("audio ijro etilmadi"));
+    abortCtl?.signal.addEventListener("abort", () => { a.pause(); res(); });
+    a.play().catch(rej);
+  });
+}
+const LANGCODE = {"o'zbek (lotin)":"uz","rus":"ru","ingliz":"en"};
+function browserSpeak(text) {
+  return new Promise(res => {
+    if (!("speechSynthesis" in window)) return res();
+    const u = new SpeechSynthesisUtterance(text), code = LANGCODE[$("lang").value];
+    const v = speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith(code)) || speechSynthesis.getVoices().find(v=>v.lang.startsWith("tr"));
+    if (v) u.voice = v; u.lang = v?.lang || code;
+    u.onend = u.onerror = () => res();
+    speechSynthesis.speak(u);
+  });
+}
+async function speak(text) {
+  const src = demoMode && $("voiceSrc").value==="gemini" ? "browser" : $("voiceSrc").value;
+  if (src==="none") return sleep(Math.max(2500, text.length*55));
+  if (src==="browser") return browserSpeak(text);
+  try { return await playUrl(await geminiAudio(text)); }
+  catch (e) {
+    if (abortCtl?.signal.aborted) return;
+    log("presenter", null, "Gemini TTS ishlamadi, brauzer ovoziga o'tildi: "+e.message, undefined, true);
+    $("voiceSrc").value = "browser"; return browserSpeak(text);
+  }
+}
+
+/* ---------- Workflow ---------- */
+let running = false;
+function setRunning(on) {
+  running = on;
+  $("start").disabled = $("demo").disabled = on; $("stop").disabled = !on;
+  if (on) { $("present").disabled = true; }
+}
+function stopAll() {
+  abortCtl?.abort(); speechSynthesis?.cancel(); currentAudio?.pause();
+  for (const id in AGENTS) if (/thinking|speaking/.test(AGENTS[id].g.getAttribute("class"))) setState(id,"","to'xtatildi");
+}
+
+async function runTeam() {
+  const topic = $("topic").value.trim(), n = +$("count").value || 6, lang = $("lang").value;
+  if (!topic) { $("topic").focus(); return; }
+  if (!demoMode && !$("key").value.trim()) { alert("Gemini API kalitini kiriting (yoki «Demo»ni bosing)."); $("key").focus(); return; }
+  if ($("remember").checked) localStorage.setItem("gemini_key", $("key").value.trim()); else localStorage.removeItem("gemini_key");
+  abortCtl = new AbortController(); setRunning(true); resetStates();
+  $("log").innerHTML = ""; $("score").textContent = "—"; $("caption").textContent = "";
+  slides = []; cur = 0; audioCache.clear();
+  $("stage").innerHTML = `<div id="empty">Agentlar ishlamoqda…</div>`; enableSlideControls(false);
+  const maxRounds = 2;
+  try {
+    // 1. User → Boss
+    log("user","boss",`Mavzu: «${topic}», ${n} ta slayd, til: ${lang}`);
+    await send("user","boss","Mavzu: "+topic);
+
+    // 2. Boss makes the plan
+    setState("boss","thinking","reja tuzmoqda…");
+    plan = await ask("boss", SYS.boss(lang),
+      `Foydalanuvchi mavzusi: "${topic}". ${n} ta slaydli taqdimot kerak.
+Reja tuz va JSON qaytar: {"title":"taqdimot nomi","audience":"kim uchun","goal":"maqsad","tone":"uslub","outline":[{"slide":1,"layout":"title|bullets|stat|quote|closing","heading":"...","key_points":["..."]}],"instructions_for_presenter":"Taqdimot agentiga ko'rsatma","criteria_for_supervisor":["Nazorat agenti tekshiradigan mezonlar"]}
+outline aynan ${n} ta bo'lsin, birinchisi "title", oxirgisi "closing".`);
+    setState("boss","done","reja tayyor");
+    log("boss",null,`Reja: «${plan.title}». Maqsad: ${plan.goal}`, plan);
+    await Promise.all([send("boss","presenter","Reja + ko'rsatma"), send("boss","supervisor","Baholash mezonlari")]);
+    log("boss","presenter", plan.instructions_for_presenter || "Rejaga muvofiq slaydlar tayyorla.");
+    log("boss","supervisor", "Mezonlar: "+(plan.criteria_for_supervisor||[]).join("; "));
+
+    // 3. Presenter ⇄ Supervisor loop
+    let review = null, round = 0;
+    while (true) {
+      round++;
+      setState("presenter","thinking", round===1 ? "slayd yasamoqda…" : `tuzatmoqda (${round-1})…`);
+      const prompt = round===1
+        ? `Bosh agent rejasi:\n${JSON.stringify(plan)}\n\nRejaga to'liq mos ${n} ta slayd tayyorla. JSON shakli: ${SLIDE_SCHEMA}`
+        : `Bosh agent rejasi:\n${JSON.stringify(plan)}\n\nSening oldingi slaydlaring:\n${JSON.stringify({slides})}\n\nNazorat agenti izohlari:\n${JSON.stringify(review)}\n\nBarcha kamchiliklarni tuzatib, to'liq yangi variantni qaytar. JSON shakli: ${SLIDE_SCHEMA}`;
+      const out = await ask("presenter", SYS.presenter(lang), prompt);
+      slides = (out.slides||[]).filter(s=>s && s.title);
+      if (!slides.length) throw new Error("Taqdimot agenti slayd qaytarmadi");
+      setState("presenter","done",`${slides.length} ta slayd`);
+      log("presenter","supervisor", `${slides.length} ta slayd tayyor (${round}-variant).`, {slides});
+      show(0); enableSlideControls(true); $("present").disabled = true;
+      await send("presenter","supervisor", `${round}-variant: ${slides.length} slayd`);
+
+      setState("supervisor","thinking","tekshirmoqda…");
+      review = await ask("supervisor", SYS.supervisor(lang),
+        `Bosh agent rejasi va mezonlari:\n${JSON.stringify(plan)}\n\nTaqdimot agenti slaydlari:\n${JSON.stringify({slides})}\n\nTekshir va JSON qaytar: {"score":1-10 butun son,"approved":true|false,"summary":"qisqa xulosa","issues":[{"slide":raqam,"problem":"muammo","fix":"qanday tuzatish"}]}. 8 va undan yuqori ball — tasdiqlanadi.`);
+      const score = Math.max(1, Math.min(10, Math.round(+review.score || 0)));
+      const approved = review.approved === true || score >= 8;
+      $("score").textContent = score+"/10";
+      setState("supervisor", approved?"done":"", approved?`tasdiqladi: ${score}/10`:`qaytardi: ${score}/10`);
+      if (approved || round > maxRounds) {
+        log("supervisor","boss", `${approved?"✅ Tasdiqlandi":"⚠️ Chegara tugadi"} — ${score}/10. ${review.summary||""}`, review);
+        await send("supervisor","boss", `Hisobot: ${score}/10`);
+        break;
+      }
+      log("supervisor","presenter", `❌ Qaytarildi — ${score}/10. ${review.summary||""}\n`+(review.issues||[]).map(x=>`• ${x.slide?x.slide+"-slayd: ":""}${x.problem} → ${x.fix}`).join("\n"), review);
+      await send("supervisor","presenter", `Tuzatish: ${(review.issues||[]).length} ta izoh`);
+    }
+
+    // 4. Boss decides
+    setState("boss","thinking","qaror qabul qilmoqda…");
+    const decision = await ask("boss", SYS.boss(lang),
+      `Nazorat agenti hisoboti:\n${JSON.stringify(review)}\nSlaydlar soni: ${slides.length}. Taqdimotni boshlash bo'yicha qaror qil. JSON: {"decision":"present","message_to_presenter":"Taqdimot agentiga qisqa ko'rsatma","opening_remark":"Taqdimot oldidan tinglovchilarga 1 gap"}`);
+    setState("boss","done","taqdimotga ruxsat");
+    log("boss","presenter", decision.message_to_presenter || "Taqdimotni boshla.", decision);
+    await send("boss","presenter","Taqdimotni boshla!");
+    plan.opening_remark = decision.opening_remark || "";
+
+    // 5. Presenter presents
+    await present();
+    if (!abortCtl.signal.aborted) {
+      log("supervisor","boss", `Taqdimot ${slides.length} ta slayd bilan to'liq o'tkazildi.`);
+      await send("supervisor","boss","Taqdimot yakunlandi ✓");
+      setState("boss","done","vazifa bajarildi");
+    }
+  } catch (e) {
+    if (abortCtl.signal.aborted) log("user",null,"To'xtatildi.");
+    else {
+      log("boss",null,e.message,undefined,true);
+      for (const id in AGENTS) if (AGENTS[id].g.getAttribute("class").includes("thinking")) setState(id,"error","xato");
+    }
+  } finally {
+    setRunning(false); if (slides.length) enableSlideControls(true);
+  }
+}
+
+async function present() {
+  if (!slides.length) return;
+  const ownRun = !running;
+  if (ownRun) { abortCtl = new AbortController(); setRunning(true); }
+  const sig = abortCtl.signal;
+  setState("presenter","speaking","taqdimot qilmoqda");
+  setState("supervisor","thinking","kuzatmoqda");
+  try {
+    if (plan?.opening_remark) { show(0); $("caption").textContent = plan.opening_remark; await speak(plan.opening_remark); }
+    for (let i=0; i<slides.length && !sig.aborted; i++) {
+      show(i);
+      const text = slides[i].notes || [slides[i].title, ...(slides[i].bullets||[])].join(". ");
+      $("caption").textContent = text;
+      setState("presenter","speaking",`${i+1}/${slides.length}-slayd`);
+      if ($("voiceSrc").value==="gemini" && !demoMode && slides[i+1]) geminiAudio(slides[i+1].notes||slides[i+1].title).catch(()=>{});
+      await speak(text);
+      if (sig.aborted) break;
+      setState("supervisor","thinking",`✓ ${i+1}-slayd`);
+      await sleep(400);
+    }
+  } finally {
+    setState("presenter", sig.aborted?"":"done", sig.aborted?"to'xtatildi":"taqdimot tugadi");
+    setState("supervisor", sig.aborted?"":"done", sig.aborted?"to'xtatildi":"kuzatuv tugadi");
+    if (!sig.aborted) $("caption").textContent = "";
+    if (ownRun) setRunning(false), enableSlideControls(true);
+  }
+}
+
+/* ---------- Export ---------- */
+function downloadHTML() {
+  const css = document.querySelector("style").textContent;
+  const title = plan?.title || $("topic").value || "Taqdimot";
+  const sections = slides.map((s,i)=>`<section${i?' hidden':''}>${slideHTML(s,i,slides.length)}<p class="notes">${esc(s.notes||"")}</p></section>`).join("\n");
+  const html = `<!DOCTYPE html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}</title>
+<style>${css}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:20px}
+.wrap{width:min(100%,calc((100vh - 140px)*16/9))}#stage{aspect-ratio:16/9}.notes{color:#9aa0c3;margin-top:12px}.hint{color:#9aa0c3;font-size:12px}</style></head>
+<body><div class="wrap"><div id="stage"></div><p class="notes" id="n"></p><p class="hint">← → tugmalari yoki bosish bilan almashtiring</p></div>
+<template id="t">${sections}</template>
+<script>const S=[...document.getElementById('t').content.querySelectorAll('section')];let i=0;
+function go(k){i=Math.max(0,Math.min(S.length-1,k));const s=S[i];document.getElementById('stage').innerHTML=s.querySelector('.slide').outerHTML;document.getElementById('n').textContent=s.querySelector('.notes').textContent}
+document.onkeydown=e=>{if(e.key==='ArrowRight'||e.key===' ')go(i+1);if(e.key==='ArrowLeft')go(i-1)};document.getElementById('stage').onclick=()=>go(i+1);go(0);<\/script></body></html>`;
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([html],{type:"text/html"}));
+  a.download = title.replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"").slice(0,60) + ".html";
+  a.click();
+}
+
+/* ---------- Demo answers (no key) ---------- */
+let demoRound = 0;
+const DEMO = {
+  boss: p => p.includes("hisoboti") ? {decision:"present",message_to_presenter:"Nazorat tasdiqladi. Ishonch bilan, aniq va qisqa gapir.",opening_remark:"Assalomu alaykum! Bugun sizga qisqa taqdimot tayyorladik."}
+    : {title:$("topic").value, audience:"talabalar va o'qituvchilar", goal:"mavzuni sodda tushuntirish", tone:"do'stona", outline:[],
+       instructions_for_presenter:"Har slaydda 3-4 band, jonli misollar bilan.", criteria_for_supervisor:["reja bajarilgan","qisqa matn","aniq faktlar"]},
+  presenter: () => { demoRound++; const t=$("topic").value; return {slides:[
+    {layout:"title",emoji:"🚀",title:t,subtitle:"Agentlar jamoasi taqdimoti",notes:`Bugungi mavzumiz: ${t}. Qisqa va tushunarli qilib gaplashamiz.`},
+    {layout:"bullets",emoji:"🎯",title:"Nima uchun muhim?",bullets:["Vaqtni tejaydi","Sifatni oshiradi","Har kim uchun ochiq"],notes:"Bu mavzu uch sababga ko'ra muhim: vaqtni tejaydi, sifatni oshiradi va hammaga ochiq."},
+    {layout:"stat",emoji:"📊",title:"Bir raqam",stat:{value:demoRound>1?"3×":"?",label:"tezroq natija"},notes:"Kichik bir raqam katta o'zgarishni ko'rsatadi: natija uch barobar tezroq."},
+    {layout:"quote",emoji:"💬",title:"Fikr",quote:"Yaxshi jamoa — yaxshi natija.",notes:"Eng yaxshi natija yaxshi jamoadan chiqadi."},
+    {layout:"closing",emoji:"🙏",title:"Rahmat!",subtitle:"Savollaringiz bormi?",notes:"E'tiboringiz uchun rahmat. Savollaringizni kutaman."}]}; },
+  supervisor: () => demoRound<2 ? {score:6,approved:false,summary:"3-slaydda aniq raqam yo'q.",issues:[{slide:3,problem:"Raqam o'rnida «?» turibdi",fix:"Aniq raqam yozing"}]}
+    : {score:9,approved:true,summary:"Reja bajarilgan, matn qisqa va aniq.",issues:[]},
+};
+
+/* ---------- Wiring ---------- */
+const saved = localStorage.getItem("gemini_key"); if (saved) { $("key").value = saved; $("remember").checked = true; }
+$("start").onclick = () => { demoMode = false; runTeam(); };
+$("demo").onclick = () => { demoMode = true; demoRound = 0; if (!$("topic").value.trim()) $("topic").value = "Sun'iy intellekt ta'limda"; runTeam(); };
+$("stop").onclick = stopAll;
+$("prev").onclick = () => show(cur-1);
+$("next").onclick = () => show(cur+1);
+$("present").onclick = () => present();
+$("full").onclick = () => $("stageWrap").requestFullscreen?.();
+$("download").onclick = downloadHTML;
+document.addEventListener("keydown", e => { if (e.target.matches("input,textarea,select")) return; if (e.key==="ArrowRight") show(cur+1); if (e.key==="ArrowLeft") show(cur-1); });
+if ("speechSynthesis" in window) speechSynthesis.getVoices();
+</script>
+</body>
+</html>
