@@ -18,5 +18,5 @@ Uchta agent Gemini API orqali ishlaydi (Claude ishlatilmaydi):
 - **Nazorat agenti** — slaydlarni baholaydi (1–10); 8 dan past bo'lsa tuzatishga qaytaradi (2 martagacha), taqdimotni kuzatadi.
 
 Faylni brauzerda oching, Gemini API kalitini kiriting (aistudio.google.com/apikey), mavzu yozing, «Boshlash»ni bosing.
-Ofisda har bir agent o'z xonasidagi odamcha: bo'sh paytda yuradi, suv ichadi, sport qiladi; ish kelganda kompyuterga o'tirib ishlaydi, Taqdimot agenti doska oldida gapiradi. Agentlar orasidagi xatlar yo'lak orqali uchadi. Kalit faqat brauzerda qoladi («eslab qolish» belgilansa localStorage'da).
+Ofisda har bir agent o'z xonasidagi odamcha: bo'sh paytda yuradi, suv ichadi, sport qiladi yoki dam olish zonasiga chiqadi (divan va televizor, qahva, puflama kreslo, o'yin avtomati, stol tennisi). Ish kelganda kompyuterga o'tirib ishlaydi. Agentlar eshiklar orqali bir-birining xonasiga o'tib majlis qiladi (reja, tuzatishlar, hisobot). Nazorat agenti boshqalarning kompyuterini lupa bilan tekshirib yuradi. Taqdimotni Bosh va Nazorat agentlari Taqdimot agentining xonasida tomosha qiladi. Kalit faqat brauzerda qoladi («eslab qolish» belgilansa localStorage'da).
 «Demo» tugmasi kalitsiz, tayyor javoblar bilan ishlaydi. «⬇ HTML» tayyor taqdimotni alohida fayl qilib yuklaydi.

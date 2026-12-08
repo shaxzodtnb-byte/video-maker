@@ -25,7 +25,7 @@ main{display:grid;grid-template-columns:minmax(380px,1fr) minmax(420px,1.25fr);g
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}
 .card h2{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
 #officeCard{margin:14px 18px 0}
-#office{width:100%;max-width:calc(55vh*2.4);margin:0 auto;aspect-ratio:960/400;display:block;border-radius:10px;background:#0b0e1a}
+#office{width:100%;max-width:calc(62vh*960/560);margin:0 auto;aspect-ratio:960/560;display:block;border-radius:10px;background:#0b0e1a}
 .node circle.core{stroke-width:3}
 .node text{fill:var(--text)}
 .node text:not([text-anchor]){text-anchor:middle}
@@ -140,7 +140,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
-/* ---------- Office: every agent is a little person in their own room ---------- */
+/* ---------- Office: every agent is a little person with their own room, plus a shared lounge ---------- */
 const AGENTS = {
   user:       {name:"Siz",             role:"mavzu beradi",     icon:"🧑", color:"#c084fc"},
   presenter:  {name:"Taqdimot agenti", role:"slayd + taqdimot", icon:"🎤", color:"#4f8cff", room:0, skin:"#e8b98a", hair:"#5a3418", pants:"#2d3a66"},
@@ -148,56 +148,140 @@ const AGENTS = {
   supervisor: {name:"Nazorat agenti",  role:"sifat nazorati",   icon:"🛡️", color:"#22c55e", room:2, skin:"#c68e5c", hair:"#151515", pants:"#1f3b2c"},
 };
 const PEOPLE = ["presenter","boss","supervisor"];
-const W = 960, H = 400, RW = 320, TOP = 46, WALLB = 150;
+const W = 960, H = 560, RW = 320, TOP = 46, WALLB = 150, ROOMB = 330, HALL = 362;
+const DOORX = r => r*RW + 165;
 const cv = $("office"), ctx = cv.getContext("2d");
 (() => { const r = Math.min(2, window.devicePixelRatio||1); cv.width = W*r; cv.height = H*r; ctx.setTransform(r,0,0,r,0,0); })();
 
+// Places in the lounge; each holds one person at a time.
+const LOUNGE = [
+  {key:"coffee", x:100, y:462, act:"drink",  emoji:"☕"},
+  {key:"sofa0",  x:318, y:516, act:"sit", seat:"sofa", emoji:"📺"},
+  {key:"sofa1",  x:350, y:516, act:"sit", seat:"sofa", emoji:"📺"},
+  {key:"sofa2",  x:382, y:516, act:"sit", seat:"sofa", emoji:"🍿"},
+  {key:"bean0",  x:540, y:508, act:"lounge", emoji:"📱"},
+  {key:"bean1",  x:606, y:512, act:"lounge", emoji:"😴"},
+  {key:"arcade", x:728, y:470, act:"play",   emoji:"🎮"},
+  {key:"ping",   x:840, y:520, act:"stretch",emoji:"🏓"},
+];
+const occupied = {};
+let meetingAt = null;
+
 for (const id of PEOPLE) {
   const a = AGENTS[id], x0 = a.room*RW;
-  Object.assign(a, {x0, x:x0+130+Math.random()*40, y:300, dir:1, mode:"idle", act:"stand", actT:Math.random()*2, t:Math.random()*10,
-    state:"", status:a.role, idleEmoji:null, alertT:0, celebrateT:0,
-    spots:{seat:{x:x0+247,y:268}, cooler:{x:x0+72,y:205}, mat:{x:x0+80,y:350}, board:{x:x0+98,y:228}}});
+  Object.assign(a, {x0, x:x0+120+Math.random()*40, y:280, dir:1, mode:"idle", act:"stand", actT:Math.random()*2, t:Math.random()*10,
+    path:[], state:"", status:a.role, idleEmoji:null, alertT:0, seat:null, task:null, say:null, inspecting:null, spotKey:null,
+    spots:{seat:{x:x0+247,y:268}, cooler:{x:x0+72,y:205}, mat:{x:x0+80,y:312}, board:{x:x0+98,y:228}, inspect:{x:x0+292,y:262}}});
 }
-AGENTS.user.state = "";
 
-function goTo(a, p, speed, then) { a.target = p; a.speed = speed; a.then = then; a.act = "walk"; }
+/* walking: inside a room, through its door, along the hall, through the other door */
+const regionOf = p => p.y < ROOMB+6 ? Math.max(0, Math.min(2, Math.floor(p.x/RW))) : -1;
+function route(from, to) {
+  const ra = regionOf(from), rb = regionOf(to), pts = [];
+  if (ra === rb) return [to];
+  if (ra >= 0) pts.push({x:DOORX(ra), y:Math.max(from.y, 314)}, {x:DOORX(ra), y:HALL});
+  if (rb >= 0) pts.push({x:DOORX(rb), y:HALL}, {x:DOORX(rb), y:314});
+  pts.push(to);
+  return pts;
+}
+function freeSpot(a) { if (a.spotKey) { delete occupied[a.spotKey]; a.spotKey = null; } }
+function goTo(a, p, speed, then) { freeSpot(a); a.path = route(a, p); a.speed = speed; a.then = then; a.act = "walk"; a.seat = null; }
+function goWork(a) { goTo(a, a.spots.seat, 190, () => { a.act = "sit"; a.seat = "desk"; a.dir = 1; }); }
+function goPresent(a) { goTo(a, a.spots.board, 190, () => { a.act = "present"; }); }
+
 function startIdle(a) {
-  a.idleEmoji = null;
-  const k = ["wander","wander","drink","exercise","stretch","drink","exercise"][Math.random()*7|0];
-  if (k==="wander") goTo(a, {x:a.x0+30+Math.random()*(RW-60), y:262+Math.random()*110}, 65, () => { a.act="stand"; a.actT=1+Math.random()*1.5; });
-  if (k==="drink") goTo(a, a.spots.cooler, 65, () => { a.act="drink"; a.actT=3.5; a.idleEmoji="💧"; });
-  if (k==="exercise") goTo(a, a.spots.mat, 65, () => { a.act="exercise"; a.actT=4.5; a.idleEmoji="💪"; });
-  if (k==="stretch") { a.act="stretch"; a.actT=2.5; a.idleEmoji="🙆"; }
+  freeSpot(a); a.idleEmoji = null; a.inspecting = null;
+  const r = Math.random();
+  // the supervisor walks around and checks the others' computers
+  if (a === AGENTS.supervisor && r < .25) {
+    const tid = Math.random() < .5 ? "boss" : "presenter", T = AGENTS[tid];
+    return goTo(a, T.spots.inspect, 85, () => { a.act = "inspect"; a.inspecting = tid; a.dir = -1; a.actT = 4.5; });
+  }
+  if (r < .55) {
+    const free = LOUNGE.filter(s => !occupied[s.key]);
+    if (free.length) {
+      const s = free[Math.random()*free.length|0];
+      goTo(a, s, 85, () => { a.act = s.act; a.seat = s.seat || null; a.actT = 5+Math.random()*4; a.idleEmoji = s.emoji; });
+      occupied[s.key] = a; a.spotKey = s.key;
+      return;
+    }
+  }
+  const k = ["wander","drink","exercise","stretch"][Math.random()*4|0];
+  if (k==="wander") goTo(a, {x:a.x0+30+Math.random()*(RW-60), y:256+Math.random()*54}, 85, () => { a.act="stand"; a.actT=1+Math.random()*1.5; });
+  if (k==="drink") goTo(a, a.spots.cooler, 85, () => { a.act="drink"; a.actT=3.5; a.idleEmoji="💧"; });
+  if (k==="exercise") goTo(a, a.spots.mat, 85, () => { a.act="exercise"; a.actT=4.5; a.idleEmoji="💪"; });
+  if (k==="stretch") goTo(a, {x:a.x0+60+Math.random()*120, y:270}, 85, () => { a.act="stretch"; a.actT=2.5; a.idleEmoji="🙆"; });
 }
-function goWork(a) { goTo(a, a.spots.seat, 170, () => { a.act="sit"; a.dir=1; }); }
-function goPresent(a) { goTo(a, a.spots.board, 170, () => { a.act="present"; }); }
 
+function reapply(a) {
+  const s = a.state;
+  if (s==="thinking" || s==="error") { a.mode = "work"; goWork(a); }
+  else if (s==="speaking") { a.mode = "present"; goPresent(a); }
+  else { a.mode = "idle"; a.act = "stand"; a.actT = .4; }
+}
 function setState(id, state, text) {
-  const a = AGENTS[id]; if (!a.x0 && a.x0!==0) return;
+  const a = AGENTS[id]; if (a.x0 === undefined) return;
   a.state = state || ""; a.status = text || a.role; a.err = state==="error";
+  if (a.task) return;                     // a meeting or a check holds them; they go back to this afterwards
   if (state==="thinking" || state==="error") {
     if (a.mode!=="work") { if (a.mode==="idle") a.alertT = 1.6; a.mode = "work"; a.idleEmoji = null; goWork(a); }
   } else if (state==="speaking") {
     if (a.mode!=="present") { a.mode = "present"; a.idleEmoji = null; a.alertT = 1.2; goPresent(a); }
   } else if (state==="done") {
-    if (a.mode!=="idle") { a.mode = "done"; a.target = null; a.act = "celebrate"; a.actT = 1.8; }
-  } else {
-    if (a.mode!=="idle") { a.mode = "idle"; a.target = null; a.act = "stand"; a.actT = .6; }
+    if (a.mode!=="idle") { a.mode = "done"; a.path = []; a.seat = null; a.act = "celebrate"; a.actT = 1.8; }
+  } else if (a.mode!=="idle") { a.mode = "idle"; a.path = []; a.act = "stand"; a.actT = .6; }
+}
+function resetStates(){ for (const id of PEOPLE) { release(id); setState(id,""); } meetingAt = null; }
+function isBusy(id){ return /thinking|speaking/.test(AGENTS[id].state||""); }
+
+/* tasks the workflow gives: go somewhere and stay there until released */
+function assign(id, task) {
+  const a = AGENTS[id];
+  a.task?.resolve?.();
+  a.idleEmoji = null; a.alertT = task.alert ? 1.4 : 0; a.say = null;
+  return new Promise(res => {
+    a.task = {...task, resolve:res}; a.mode = "task";
+    goTo(a, task.spot, 190, () => { a.act = task.act; a.dir = task.dir || 1; a.inspecting = task.inspect || null; res(); });
+  });
+}
+function release(id) {
+  const a = AGENTS[id]; if (!a.task) return;
+  a.task.resolve?.(); a.task = null; a.say = null; a.inspecting = null;
+  reapply(a);
+}
+const aborted = () => abortCtl?.signal.aborted;
+async function talk(lines) {
+  for (const [who, txt] of lines) {
+    if (aborted()) return;
+    AGENTS[who].say = txt; await sleep(Math.max(1700, txt.length*55)); AGENTS[who].say = null;
   }
 }
-function resetStates(){ for (const id of PEOPLE) setState(id,""); }
-function isBusy(id){ return /thinking|speaking/.test(AGENTS[id].state||""); }
+// Guests walk to the host's room; everyone stands around a table and talks.
+async function meeting(host, guests, topic, lines) {
+  if (aborted()) return;
+  const h = AGENTS[host], c = {x:h.x0+150, y:266};
+  const spots = [{x:c.x-46, y:c.y-10, dir:1}, {x:c.x+46, y:c.y-10, dir:-1}, {x:c.x, y:c.y+32}];
+  meetingAt = {c, topic};
+  const ids = [host, ...guests];
+  await Promise.all(ids.map((id,i) => assign(id, {kind:"meet", spot:spots[i], act:"talk", dir:spots[i].dir, alert:i>0, go:"🏃 majlisga"})));
+  await talk(lines);
+  meetingAt = null; ids.forEach(release);
+}
 
 function update(a, dt) {
   a.t += dt; a.alertT = Math.max(0, a.alertT-dt);
   if (a.act==="walk") {
-    const dx = a.target.x-a.x, dy = a.target.y-a.y, d = Math.hypot(dx,dy), step = a.speed*dt;
-    if (Math.abs(dx)>1) a.dir = dx<0 ? -1 : 1;
-    if (d <= step) { a.x = a.target.x; a.y = a.target.y; const f = a.then; a.target = a.then = null; a.act = "stand"; a.actT = .3; f && f(); }
-    else { a.x += dx/d*step; a.y += dy/d*step; }
+    const tg = a.path[0];
+    if (!tg) { a.act = "stand"; return; }
+    const dx = tg.x-a.x, dy = tg.y-a.y, d = Math.hypot(dx,dy), step = a.speed*dt;
+    if (Math.abs(dx) > 1) a.dir = dx<0 ? -1 : 1;
+    if (d <= step) {
+      a.x = tg.x; a.y = tg.y; a.path.shift();
+      if (!a.path.length) { const f = a.then; a.then = null; a.act = "stand"; a.actT = .3; f && f(); }
+    } else { a.x += dx/d*step; a.y += dy/d*step; }
     return;
   }
-  if (a.act==="sit" || a.act==="present") return;   // stays until the work changes
+  if (a.task || a.act==="present" || (a.mode==="work" && a.act==="sit")) return;
   a.actT -= dt;
   if (a.actT > 0) return;
   if (a.mode==="done") a.mode = "idle";
@@ -207,30 +291,30 @@ function update(a, dt) {
 }
 
 /* drawing helpers */
-function rr(x,y,w,h,r,fill,stroke){ ctx.beginPath(); ctx.roundRect(x,y,w,h,r); if(fill){ctx.fillStyle=fill;ctx.fill();} if(stroke){ctx.strokeStyle=stroke;ctx.stroke();} }
+function rr(x,y,w,h,r,fill,stroke){ ctx.beginPath(); ctx.roundRect(x,y,w,h,r); if(fill){ctx.fillStyle=fill;ctx.fill();} if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1.5;ctx.stroke();} }
 function line(x1,y1,x2,y2,color,w){ ctx.strokeStyle=color; ctx.lineWidth=w; ctx.lineCap="round"; ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke(); }
 function circle(x,y,r,fill){ ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fillStyle=fill; ctx.fill(); }
+function ellipse(x,y,rx,ry,fill){ ctx.beginPath(); ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2); ctx.fillStyle=fill; ctx.fill(); }
 function text(s,x,y,size,color,align="left",weight=""){ ctx.font=`${weight} ${size}px system-ui,"Segoe UI",sans-serif`; ctx.fillStyle=color; ctx.textAlign=align; ctx.textBaseline="middle"; ctx.fillText(s,x,y); }
 const clip = (s,n) => (s=String(s||"")).length>n ? s.slice(0,n-1)+"…" : s;
 
 function bubble(x, y, s, kind) {
   ctx.font = `12px system-ui,"Segoe UI",sans-serif`;
-  const w = Math.min(230, ctx.measureText(s).width + 16), h = 22, bx = Math.max(4, Math.min(W-w-4, x-w/2)), by = y-h;
-  rr(bx, by, w, h, 10, kind==="err" ? "#3b1218" : "#f8f9ff", kind==="err" ? "#ef4444" : null);
-  if (kind==="think") { circle(x-4, by+h+5, 3.5, "#f8f9ff"); circle(x-8, by+h+11, 2.2, "#f8f9ff"); }
-  else { ctx.beginPath(); ctx.moveTo(x-5,by+h-1); ctx.lineTo(x+5,by+h-1); ctx.lineTo(x,by+h+7); ctx.fillStyle = kind==="err"?"#3b1218":"#f8f9ff"; ctx.fill(); }
+  const w = Math.min(240, ctx.measureText(s).width + 16), h = 22, bx = Math.max(4, Math.min(W-w-4, x-w/2)), by = y-h;
+  const bg = kind==="err" ? "#3b1218" : kind==="meet" ? "#fff7e0" : "#f8f9ff";
+  rr(bx, by, w, h, 10, bg, kind==="err" ? "#ef4444" : null);
+  if (kind==="think") { circle(x-4, by+h+5, 3.5, bg); circle(x-8, by+h+11, 2.2, bg); }
+  else { ctx.beginPath(); ctx.moveTo(x-5,by+h-1); ctx.lineTo(x+5,by+h-1); ctx.lineTo(x,by+h+7); ctx.fillStyle = bg; ctx.fill(); }
   text(s, bx+w/2, by+h/2+1, 12, kind==="err" ? "#fecaca" : "#1b1f3a", "center");
 }
 
 function drawRoom(a) {
   const x0 = a.x0, t = a.t, X = x0+3, RWi = RW-6;
-  // wall
   rr(X, TOP, RWi, WALLB-TOP, 0, "#1f2547");
   ctx.globalAlpha = .13; rr(X, TOP, RWi, WALLB-TOP, 0, a.color); ctx.globalAlpha = 1;
-  // floor with planks
-  const g = ctx.createLinearGradient(0, WALLB, 0, H); g.addColorStop(0,"#3a3350"); g.addColorStop(1,"#2a253d");
-  rr(X, WALLB, RWi, H-WALLB-3, 0, g);
-  ctx.globalAlpha = .18; for (let y=WALLB+22; y<H; y+=24) line(X, y, X+RWi, y, "#000", 1); ctx.globalAlpha = 1;
+  const g = ctx.createLinearGradient(0, WALLB, 0, ROOMB); g.addColorStop(0,"#3a3350"); g.addColorStop(1,"#2c2740");
+  rr(X, WALLB, RWi, ROOMB-WALLB, 0, g);
+  ctx.globalAlpha = .18; for (let y=WALLB+22; y<ROOMB; y+=24) line(X, y, X+RWi, y, "#000", 1); ctx.globalAlpha = 1;
   line(X, WALLB, X+RWi, WALLB, "#141831", 4);
   // window with a moving cloud
   rr(x0+28, 62, 66, 50, 4, "#7cc4ff"); ctx.save(); ctx.beginPath(); ctx.rect(x0+28,62,66,50); ctx.clip();
@@ -240,12 +324,12 @@ function drawRoom(a) {
   rr(x0+178, 56, 128, 38, 8, "#11152b", a.color);
   text(`${a.icon} ${a.name}`, x0+242, 68, 12, "#fff", "center", "600");
   text(clip(a.status, 22), x0+242, 84, 10.5, a.err ? "#fca5a5" : "#b9bee0", "center");
-  // room-specific wall item
+  // wall item of each room
   if (a===AGENTS.presenter) {
     rr(x0+104, 98, 70, 48, 3, "#f4f6ff", "#9aa0c3");
     const s = slides[cur];
     if (a.act==="present" && s) { text(s.emoji||"📊", x0+139, 113, 13, "#000", "center"); text(clip(s.title,13), x0+139, 133, 8.5, "#1b1f3a", "center", "700"); }
-    else { line(x0+116,138,x0+130,126,"#4f8cff",2); line(x0+130,126,x0+144,131,"#4f8cff",2); line(x0+144,131,x0+162,112,"#4f8cff",2); }
+    else { line(x0+112,138,x0+126,126,"#4f8cff",2); line(x0+126,126,x0+140,131,"#4f8cff",2); line(x0+140,131,x0+164,110,"#4f8cff",2); }
   } else if (a===AGENTS.boss) {
     rr(x0+118, 104, 40, 38, 3, "#5b4022"); rr(x0+122, 108, 32, 30, 2, "#f6e7c8"); text("🏆", x0+138, 123, 18, "#000", "center");
   } else {
@@ -258,96 +342,154 @@ function drawRoom(a) {
   // plant
   const px = a===AGENTS.presenter ? x0+186 : x0+160;
   rr(px-10, 160, 20, 20, 3, "#b45309");
-  for (let i=-2;i<=2;i++){ ctx.save(); ctx.translate(px,160); ctx.rotate(i*.35 + Math.sin(t*1.3+i)*.04); ctx.beginPath(); ctx.ellipse(0,-14,5,14,0,0,Math.PI*2); ctx.fillStyle=i%2?"#16a34a":"#22c55e"; ctx.fill(); ctx.restore(); }
+  for (let i=-2;i<=2;i++){ ctx.save(); ctx.translate(px,160); ctx.rotate(i*.35 + Math.sin(t*1.3+i)*.04); ellipse(0,-14,5,14,i%2?"#16a34a":"#22c55e"); ctx.restore(); }
   // exercise mat + dumbbells
-  rr(x0+28, 336, 106, 24, 6, "#14532d"); rr(x0+32, 340, 98, 16, 4, "#15803d");
-  if (a.act!=="exercise") { line(x0+112,330,x0+128,330,"#9ca3af",3); circle(x0+112,330,4,"#374151"); circle(x0+128,330,4,"#374151"); }
+  rr(x0+28, 298, 106, 22, 6, "#14532d"); rr(x0+32, 302, 98, 14, 4, "#15803d");
+  if (a.act!=="exercise") { line(x0+112,290,x0+128,290,"#9ca3af",3); circle(x0+112,290,4,"#374151"); circle(x0+128,290,4,"#374151"); }
   // desk + monitor
   rr(x0+232, 196, 30, 8, 2, "#4b5563"); rr(x0+243, 186, 8, 12, 0, "#4b5563");
-  rr(x0+206, 140, 82, 50, 5, "#0f172a"); rr(x0+210, 144, 74, 42, 3, screenColor(a));
-  drawScreen(a, x0+210, 144, 74, 42);
+  rr(x0+206, 140, 82, 50, 5, "#0f172a"); drawScreen(a, x0+210, 144, 74, 42);
   rr(x0+190, 204, 116, 10, 3, "#8b5a2b"); rr(x0+194, 214, 8, 30, 0, "#6b4423"); rr(x0+294, 214, 8, 30, 0, "#6b4423");
-  rr(x0+226, 205, 42, 5, 2, "#d1d5db"); // keyboard
-  circle(x0+206, 200, 5, "#f5f5f4"); // coffee
-  // empty chair
-  if (a.act!=="sit") { rr(x0+233, 238, 28, 26, 5, "#374151"); rr(x0+231, 258, 32, 7, 3, "#4b5563"); line(x0+247,265,x0+247,274,"#1f2937",3); }
+  rr(x0+226, 205, 42, 5, 2, "#d1d5db");
+  circle(x0+206, 200, 5, "#f5f5f4");
+  if (!(a.act==="sit" && a.seat==="desk" && regionOf(a)===a.room)) { rr(x0+233, 238, 28, 26, 5, "#374151"); rr(x0+231, 258, 32, 7, 3, "#4b5563"); line(x0+247,265,x0+247,274,"#1f2937",3); }
 }
-function screenColor(a){ return a.err ? "#450a0a" : (a.act==="sit" ? "#0b1020" : "#1e3a8a"); }
+function inspectorOf(id) { return PEOPLE.map(k=>AGENTS[k]).find(p => p.act==="inspect" && p.inspecting===id); }
 function drawScreen(a, x, y, w, h) {
+  const working = a.act==="sit" && a.seat==="desk" && regionOf(a)===a.room;
+  rr(x, y, w, h, 3, a.err ? "#450a0a" : working ? "#0b1020" : "#1e3a8a");
   ctx.save(); ctx.beginPath(); ctx.rect(x,y,w,h); ctx.clip();
   if (a.err) text("⚠ XATO", x+w/2, y+h/2, 11, "#fca5a5", "center", "700");
-  else if (a.act==="sit") {
+  else if (working) {
     const off = (a.t*14) % 6, cols = ["#22c55e","#60a5fa","#f59e0b","#e879f9","#94a3b8"];
     for (let i=0;i<9;i++){ const yy = y+4+i*6-off, len = 10+((i*37+Math.floor(a.t*2.3))%7)*7; line(x+4+(i%3)*5, yy, Math.min(x+w-4, x+4+(i%3)*5+len), yy, cols[(i+Math.floor(a.t*2.3))%5], 2); }
   } else { ctx.globalAlpha = .5+.3*Math.sin(a.t*1.5); text(a.icon, x+w/2, y+h/2, 18, "#fff", "center"); ctx.globalAlpha = 1; }
+  const insp = inspectorOf(PEOPLE.find(k=>AGENTS[k]===a));
+  if (insp) {   // the supervisor's scan line runs over the screen being checked
+    const sy = y + ((insp.t*40) % h);
+    ctx.globalAlpha = .35; rr(x, y, w, h, 0, "#22c55e"); ctx.globalAlpha = 1;
+    line(x, sy, x+w, sy, "#86efac", 2); text("🔍", x+w-10, y+10, 11, "#fff", "center");
+  }
   ctx.restore();
 }
 
+function drawLounge(t) {
+  const y0 = ROOMB;
+  const g = ctx.createLinearGradient(0, y0, 0, H); g.addColorStop(0,"#2f2a3f"); g.addColorStop(1,"#3a2f2a");
+  rr(0, y0, W, H-y0, 0, g);
+  ctx.globalAlpha = .12; for (let x=0; x<W; x+=48) line(x, y0+40, x, H, "#000", 1); ctx.globalAlpha = 1;
+  rr(20, 392, W-40, 160, 18, "#4a3550"); ctx.globalAlpha = .25; rr(30, 400, W-60, 144, 14, null, "#f5d0fe"); ctx.globalAlpha = 1; // rug
+  rr(W/2-90, 336, 180, 20, 10, "#1b1830", "#f5a524"); text("☕ Dam olish zonasi", W/2, 346, 12, "#ffe6b3", "center", "700");
+  // coffee bar
+  rr(30, 400, 130, 12, 3, "#a16207"); rr(34, 412, 122, 34, 3, "#78350f");
+  rr(56, 368, 34, 32, 4, "#1f2937"); rr(62, 374, 22, 10, 2, "#ef4444"); circle(73, 394, 4, "#f5f5f4");
+  if (Math.sin(t*2) > 0) { ctx.globalAlpha=.5; line(73, 366, 70+Math.sin(t*5)*3, 352, "#e5e7eb", 2); ctx.globalAlpha=1; }
+  circle(110, 396, 5, "#f5f5f4"); circle(128, 396, 5, "#fde68a"); text("☕", 140, 380, 14, "#fff", "center");
+  // TV on a cabinet, sofa in front
+  rr(286, 448, 128, 16, 3, "#57534e");
+  rr(296, 382, 108, 64, 5, "#111827"); rr(300, 386, 100, 56, 3, "#0f3d2e");
+  line(350, 386, 350, 442, "#e5e7eb", 1); ctx.beginPath(); ctx.arc(350,414,9,0,7); ctx.strokeStyle="#e5e7eb"; ctx.lineWidth=1; ctx.stroke();
+  const bx = 350 + Math.sin(t*1.7)*38, by = 414 + Math.sin(t*2.9)*18; text("⚽", bx, by, 11, "#fff", "center");
+  rr(276, 500, 148, 22, 8, "#7c3aed"); // sofa seat (the back is drawn in front of the sitters)
+  // bean bags
+  ellipse(540, 504, 22, 13, "#be185d"); ellipse(606, 508, 22, 13, "#0e7490");
+  // arcade machine
+  rr(704, 366, 48, 84, 6, "#312e81"); rr(710, 374, 36, 28, 3, "#000");
+  text(["👾","🕹️","⭐"][Math.floor(t*1.5)%3], 728, 388, 14, "#fff", "center");
+  rr(710, 408, 36, 10, 2, "#1e1b4b"); circle(720, 413, 3, "#ef4444"); circle(736, 413, 3, "#facc15");
+  // ping-pong table
+  rr(790, 430, 140, 50, 4, "#166534"); line(860, 430, 860, 480, "#f8fafc", 2); line(790, 455, 930, 455, "#f8fafc", 1);
+  rr(800, 480, 6, 22, 0, "#374151"); rr(914, 480, 6, 22, 0, "#374151");
+  const ping = AGENTS[occupied.ping ? PEOPLE.find(k=>AGENTS[k]===occupied.ping) : ""];
+  if (ping && ping.act==="stretch") circle(860 + Math.sin(t*6)*60, 444 - Math.abs(Math.cos(t*6))*14, 3, "#fff");
+  // plants
+  for (const px of [180, 940]) { rr(px-10, 520, 20, 22, 3, "#b45309"); for (let i=-2;i<=2;i++){ ctx.save(); ctx.translate(px,520); ctx.rotate(i*.35+Math.sin(t*1.1+i)*.04); ellipse(0,-15,5,15,i%2?"#16a34a":"#22c55e"); ctx.restore(); } }
+}
+function drawRoomFronts() {
+  for (let r=0; r<3; r++) {
+    const x0 = r*RW, d = DOORX(r);
+    rr(x0, ROOMB, d-24-x0, 10, 0, "#141831"); rr(d+24, ROOMB, x0+RW-d-24, 10, 0, "#141831");
+    rr(d-26, ROOMB-4, 4, 14, 1, "#8b5a2b"); rr(d+22, ROOMB-4, 4, 14, 1, "#8b5a2b");
+    rr(d-22, ROOMB+2, 44, 6, 2, "#5b4a36");
+  }
+  for (let i=1;i<3;i++) rr(i*RW-3, TOP, 6, ROOMB-TOP, 0, "#0b0e1a");
+}
+
 function drawPerson(a) {
-  const t = a.t, P = {legL:0, legR:0, armL:.12, armR:.12, jump:0, back:false, seated:false, mouth:false, cup:false, swayX:0};
+  const t = a.t, P = {legL:0, legR:0, armL:.12, armR:.12, jump:0, back:false, seat:null, mouth:false, cup:false, swayX:0, typing:false, mag:false, phone:false, sleep:false};
   switch (a.act) {
     case "walk": { const s = Math.sin(t*11); P.legL = s*.45; P.legR = -s*.45; P.armL = .15-s*.4; P.armR = .15+s*.4; P.jump = -Math.abs(Math.cos(t*11))*2; break; }
     case "drink": { const up = (t%2.2) < 1.5; P.armR = up ? -2.55 : -.7; P.cup = true; break; }
     case "exercise": { const s = (Math.sin(t*7)+1)/2; P.armL = P.armR = .25+s*2.55; P.legL = -(.08+s*.35); P.legR = .08+s*.35; P.jump = -s*7; break; }
-    case "stretch": { P.armL = P.armR = 2.9; P.swayX = Math.sin(t*2.5)*3; break; }
-    case "sit": { P.seated = true; P.back = true; break; }
+    case "stretch": { if (a.idleEmoji==="🏓") { P.armR = 1.4+Math.sin(t*6)*.6; P.swayX = Math.sin(t*6)*4; } else { P.armL = P.armR = 2.9; P.swayX = Math.sin(t*2.5)*3; } break; }
+    case "sit": { P.seat = a.seat || "desk"; P.back = true; P.typing = P.seat==="desk" && a.mode==="work"; break; }
     case "present": { P.armR = 2.0+Math.sin(t*2)*.15; P.armL = .5+Math.sin(t*3.2)*.35; P.mouth = Math.sin(t*13)>0; break; }
     case "celebrate": { P.armL = P.armR = 2.7+Math.sin(t*10)*.2; P.jump = -Math.abs(Math.sin(t*7))*12; P.mouth = true; break; }
+    case "talk": { if (a.say) { P.mouth = Math.sin(t*13)>0; P.armR = .6+Math.sin(t*4)*.45; P.armL = .3+Math.sin(t*3+1)*.3; } break; }
+    case "watch": { P.back = true; if (a.say) { P.armL = P.armR = -1.2+Math.sin(t*16)*.35; } break; }
+    case "inspect": { P.back = true; P.mag = true; P.armR = 2.2+Math.sin(t*3)*.2; break; }
+    case "play": { P.back = true; P.typing = true; break; }
+    case "lounge": { P.seat = "bean"; P.sleep = a.idleEmoji==="😴"; P.phone = !P.sleep; break; }
     default: { P.jump = Math.sin(t*2)*.6; }
   }
   const x = a.x + P.swayX, y = a.y + P.jump;
-  // shadow
-  ctx.globalAlpha = .28; ctx.beginPath(); ctx.ellipse(a.x, a.y+2, 14, 4, 0, 0, Math.PI*2); ctx.fillStyle="#000"; ctx.fill(); ctx.globalAlpha = 1;
-  const hip = P.seated ? y-16 : y-18, sh = P.seated ? y-36 : y-38, hy = sh-11;
-  if (P.seated) { rr(x-14, y-14, 28, 7, 3, "#4b5563"); line(x, y-7, x, y+4, "#1f2937", 3); }
-  else {
+  ctx.globalAlpha = .28; ellipse(a.x, a.y+2, 14, 4, "#000"); ctx.globalAlpha = 1;
+  const low = P.seat==="bean" ? 10 : P.seat ? 16 : 18;
+  const hip = y-low, sh = hip-20, hy = sh-11;
+  if (P.seat==="desk") { rr(x-14, y-14, 28, 7, 3, "#4b5563"); line(x, y-7, x, y+4, "#1f2937", 3); }
+  else if (P.seat==="bean") { line(x-4,hip,x-8,y+3,a.pants,6); line(x+4,hip,x+8,y+3,a.pants,6); }
+  else if (!P.seat) {
     const leg = (o,ang) => { const fx = x+o+Math.sin(ang)*18, fy = hip+Math.cos(ang)*18; line(x+o, hip, fx, fy, a.pants, 6); rr(fx-4, fy-2, 8, 4, 2, "#111"); };
     leg(-4,P.legL); leg(4,P.legR);
   }
-  // body (shirt)
   rr(x-10, sh-2, 20, hip-sh+5, 7, a.color);
   if (!P.back && a===AGENTS.supervisor) rr(x+2, sh+5, 6, 7, 1, "#fde047");
   if (!P.back && a===AGENTS.boss) { ctx.beginPath(); ctx.moveTo(x,sh); ctx.lineTo(x-3,sh+10); ctx.lineTo(x,sh+14); ctx.lineTo(x+3,sh+10); ctx.closePath(); ctx.fillStyle="#b91c1c"; ctx.fill(); }
-  if (P.seated) { rr(x-15, y-40, 30, 26, 6, "#374151"); }  // chair back hides the body from behind
-  // arms
+  if (P.seat==="desk") rr(x-15, y-40, 30, 26, 6, "#374151");
   const arm = (side, ang) => {
     const sx = x+side*9, sy = sh+3;
-    if (P.seated) { const k = Math.sin(t*16 + side)*2; const ex = x+side*6, ey = sy-10+k; line(sx,sy,ex,ey,a.skin,4); return; }
+    if (P.typing) { const k = Math.sin(t*16 + side)*2; line(sx,sy,x+side*6,sy-10+k,a.skin,4); return; }
+    if (P.phone) { line(sx,sy,x+side*4,sy+11,a.skin,4); return; }
     const ex = sx + side*Math.sin(ang)*16, ey = sy + Math.cos(ang)*16;
     line(sx, sy, ex, ey, a.color, 5); circle(ex, ey, 2.8, a.skin);
-    if (P.cup && side===1) rr(ex-3, ey-6, 6, 7, 1, "#f8fafc");
-    if (a.act==="exercise") { line(ex-5,ey,ex+5,ey,"#6b7280",2.5); }
+    if (P.cup && side===1) rr(ex-3, ey-6, 6, 7, 1, a.idleEmoji==="☕" ? "#fde68a" : "#f8fafc");
+    if (a.act==="exercise") line(ex-5,ey,ex+5,ey,"#6b7280",2.5);
+    if (P.mag && side===1) { ctx.beginPath(); ctx.arc(ex+3, ey-6, 5, 0, 7); ctx.strokeStyle="#e5e7eb"; ctx.lineWidth=2; ctx.stroke(); }
   };
   arm(-1, P.armL); arm(1, P.armR);
-  // head
+  if (P.phone) { rr(x-4, sh+7, 8, 11, 2, "#111827"); rr(x-3, sh+8, 6, 8, 1, "#60a5fa"); }
   circle(x, hy, 9.5, a.skin);
   if (P.back) circle(x, hy-1, 9.5, a.hair);
   else {
     ctx.beginPath(); ctx.arc(x, hy-2, 9.8, Math.PI*1.05, Math.PI*1.95); ctx.fillStyle=a.hair; ctx.fill();
-    const ex = a.act==="walk" ? a.dir*2 : 0;
-    const blink = (t%4) < .12;
-    if (a.act==="drink" && P.armR<-2) { line(x-4+ex,hy+1,x-1+ex,hy+1,"#111",1.5); line(x+2+ex,hy+1,x+5+ex,hy+1,"#111",1.5); }
-    else if (blink) { line(x-5+ex,hy,x-2+ex,hy,"#111",1.5); line(x+2+ex,hy,x+5+ex,hy,"#111",1.5); }
-    else { circle(x-3.5+ex, hy, 1.4, "#111"); circle(x+3.5+ex, hy, 1.4, "#111"); }
-    if (P.mouth) { ctx.beginPath(); ctx.ellipse(x+ex, hy+5, 2.2, 1.8, 0, 0, Math.PI*2); ctx.fillStyle="#7f1d1d"; ctx.fill(); }
+    const ex = a.act==="walk" ? a.dir*2 : (a.act==="talk" ? a.dir*1.5 : 0);
+    const shut = P.sleep || (t%4) < .12 || (a.act==="drink" && P.armR<-2);
+    if (shut) { line(x-5+ex,hy,x-2+ex,hy,"#111",1.5); line(x+2+ex,hy,x+5+ex,hy,"#111",1.5); }
+    else { const look = P.phone ? 1.5 : 0; circle(x-3.5+ex, hy+look, 1.4, "#111"); circle(x+3.5+ex, hy+look, 1.4, "#111"); }
+    if (P.mouth) ellipse(x+ex, hy+5, 2.2, 1.8, "#7f1d1d");
     else { ctx.beginPath(); ctx.arc(x+ex, hy+3, 3, .15*Math.PI, .85*Math.PI); ctx.strokeStyle="#5b2a1a"; ctx.lineWidth=1.2; ctx.stroke(); }
     if (a===AGENTS.supervisor) { ctx.strokeStyle="#111"; ctx.lineWidth=1; ctx.beginPath(); ctx.arc(x-3.5+ex,hy,2.8,0,7); ctx.moveTo(x+6.3+ex,hy); ctx.arc(x+3.5+ex,hy,2.8,0,7); ctx.stroke(); }
   }
-  // accessories
   if (a===AGENTS.boss) { ctx.beginPath(); const cy = hy-9; ctx.moveTo(x-7,cy); ctx.lineTo(x-7,cy-7); ctx.lineTo(x-3.5,cy-3); ctx.lineTo(x,cy-8); ctx.lineTo(x+3.5,cy-3); ctx.lineTo(x+7,cy-7); ctx.lineTo(x+7,cy); ctx.closePath(); ctx.fillStyle="#facc15"; ctx.fill(); }
   if (a===AGENTS.presenter) { ctx.beginPath(); ctx.arc(x, hy-1, 11, Math.PI*1.05, Math.PI*1.95); ctx.strokeStyle="#111"; ctx.lineWidth=2; ctx.stroke(); if (!P.back) { line(x+10,hy,x+5,hy+6,"#111",1.5); circle(x+5,hy+6,1.8,"#111"); } }
-  // bubbles
-  const top = hy-14;
-  if (a.err) bubble(x, top, "⚠️ xato yuz berdi", "err");
-  else if (a.alertT > 0) bubble(x, top, a.mode==="present" ? "🎤 Taqdimot vaqti!" : "❗ Ish keldi!", "say");
-  else if (a.act==="sit") bubble(x, top, "💭 "+clip(a.status, 26), "think");
-  else if (a.act==="present") bubble(x, top, "🔊 "+clip($("caption").textContent || a.status, 30), "say");
-  else if (a.act==="celebrate") bubble(x, top, "✅ Tayyor!", "say");
-  else if (a.mode==="work" || a.mode==="present") bubble(x, top, "🏃 ishga ketyapti…", "say");
-  else if (a.idleEmoji && a.act!=="walk") bubble(x, top, a.idleEmoji, "say");
+  a.bubbleAt = {x, y:hy-14};
+}
+function drawBubble(a) {
+  const {x, y} = a.bubbleAt, S = AGENTS.supervisor;
+  if (a.err) bubble(x, y, "⚠️ xato yuz berdi", "err");
+  else if (a.alertT > 0) bubble(x, y, a.task?.kind==="meet" ? "📣 Majlisga chaqirishdi!" : a.mode==="present" ? "🎤 Taqdimot vaqti!" : a.task ? "❗ Chaqirishdi!" : "❗ Ish keldi!", "say");
+  else if (a.say) bubble(x, y, a.say, a.act==="talk" ? "meet" : "say");
+  else if (a.act==="sit" && a.seat==="desk" && a.mode==="work") bubble(x, y, "💭 "+clip(a.status, 26), "think");
+  else if (a.act==="present") bubble(x, y, "🔊 "+clip($("caption").textContent || a.status, 30), "say");
+  else if (a.act==="inspect") bubble(x, y, "🔍 "+(a.task ? clip(a.status, 24) : AGENTS[a.inspecting]?.name+" kompyuteri"), "think");
+  else if (a.act==="watch") { if (a===S) bubble(x, y, "📝 "+clip(a.status, 22), "think"); }
+  else if (a.act==="celebrate") bubble(x, y, "✅ Tayyor!", "say");
+  else if (a.act==="walk" && a.task) bubble(x, y, a.task.go || "🏃", "say");
+  else if (a.act==="walk" && (a.mode==="work" || a.mode==="present")) bubble(x, y, "🏃 ishga ketyapti…", "say");
+  else if (a.idleEmoji && a.act!=="walk") bubble(x, y, a.idleEmoji, "say");
 }
 
-/* messages: envelopes fly through the corridor above the rooms */
+/* messages: envelopes fly through the strip above the rooms */
 const packets = [];
 function anchor(id) { return id==="user" ? {x:46, y:24} : {x:AGENTS[id].x, y:AGENTS[id].y-56}; }
 function send(from, to, label) {
@@ -368,13 +510,11 @@ function drawPacket(p, now) {
   const lx = Math.max(2, Math.min(W-w-2, x+14)), ly = y < 30 ? y+9 : y-8;
   rr(lx, ly-9, w, 18, 6, "#0b0e1a", c); text(s, lx+6, ly, 11, "#e8eaf6");
 }
-
-function drawCorridor() {
+function drawTop() {
   rr(0, 0, W, TOP, 0, "#11142a");
   ctx.globalAlpha=.35; for (let x=0; x<W; x+=40) line(x, TOP-4, x+20, TOP-4, "#5b6399", 2); ctx.globalAlpha=1;
   rr(14, 9, 64, 28, 8, "#2a1f45", "#c084fc"); text("📬 Siz", 46, 23, 12, "#fff", "center", "600");
-  text("Ofis yo'lagi — xatlar shu yerdan uchadi", W-12, 23, 11, "#6b7199", "right");
-  for (let i=1;i<3;i++) rr(i*RW-3, TOP, 6, H-TOP, 0, "#0b0e1a");
+  text("Xatlar shu yerdan uchadi", W-12, 23, 11, "#6b7199", "right");
 }
 
 let lastT = performance.now();
@@ -382,10 +522,17 @@ function frame(now) {
   const dt = Math.min(.05, (now-lastT)/1000); lastT = now;
   for (const id of PEOPLE) update(AGENTS[id], dt);
   ctx.clearRect(0,0,W,H);
-  drawCorridor();
+  drawTop(); drawLounge(now/1000);
   for (const id of PEOPLE) drawRoom(AGENTS[id]);
-  for (const id of PEOPLE) drawPerson(AGENTS[id]);
-  for (let i=packets.length-1; i>=0; i--) { if (now-packets[i].t0 > packets[i].dur+150) packets.splice(i,1); }
+  drawRoomFronts();
+  // people and things in front of them, back to front
+  const items = PEOPLE.map(id => ({y:AGENTS[id].y, draw:() => drawPerson(AGENTS[id])}));
+  items.push({y:524, draw:() => { rr(272, 484, 156, 30, 10, "#6d28d9"); rr(266, 494, 14, 30, 6, "#5b21b6"); rr(420, 494, 14, 30, 6, "#5b21b6"); }});
+  if (meetingAt) { const c = meetingAt.c; items.push({y:c.y+4, draw:() => { ellipse(c.x, c.y+2, 26, 10, "#8b5a2b"); ellipse(c.x, c.y, 26, 10, "#a87443"); line(c.x, c.y+10, c.x, c.y+22, "#5b4022", 4); text("📋", c.x, c.y-1, 11, "#fff", "center"); }}); }
+  items.sort((p,q) => p.y-q.y).forEach(it => it.draw());
+  for (const id of PEOPLE) drawBubble(AGENTS[id]);
+  if (meetingAt) { const c = meetingAt.c; ctx.font = "600 11px system-ui"; const s = "Majlis: "+clip(meetingAt.topic, 24), w = ctx.measureText(s).width+14; rr(c.x-w/2, c.y+30, w, 18, 9, "#f5a524"); text(s, c.x, c.y+39, 11, "#1b1f3a", "center", "600"); }
+  for (let i=packets.length-1; i>=0; i--) if (now-packets[i].t0 > packets[i].dur+150) packets.splice(i,1);
   for (const p of packets) drawPacket(p, now);
   requestAnimationFrame(frame);
 }
@@ -544,7 +691,8 @@ function setRunning(on) {
 }
 function stopAll() {
   abortCtl?.abort(); speechSynthesis?.cancel(); currentAudio?.pause();
-  for (const id of PEOPLE) if (isBusy(id)) setState(id,"","to'xtatildi");
+  meetingAt = null;
+  for (const id of PEOPLE) { release(id); if (isBusy(id)) setState(id,"","to'xtatildi"); }
 }
 
 async function runTeam() {
@@ -570,7 +718,12 @@ Reja tuz va JSON qaytar: {"title":"taqdimot nomi","audience":"kim uchun","goal":
 outline aynan ${n} ta bo'lsin, birinchisi "title", oxirgisi "closing".`);
     setState("boss","done","reja tayyor");
     log("boss",null,`Reja: «${plan.title}». Maqsad: ${plan.goal}`, plan);
-    await Promise.all([send("boss","presenter","Reja + ko'rsatma"), send("boss","supervisor","Baholash mezonlari")]);
+    log("boss",null,"Majlis: Taqdimot va Nazorat agentlarini xonamga chaqiraman.");
+    await meeting("boss", ["presenter","supervisor"], "yangi loyiha", [
+      ["boss", `Yangi loyiha: «${clip(plan.title, 30)}»`],
+      ["boss", `${n} ta slayd kerak, uslub: ${clip(plan.tone||"aniq", 20)}`],
+      ["presenter", "Tushundim, slaydlarni tayyorlayman!"],
+      ["supervisor", "Mezonlarni yozib oldim, tekshiraman."]]);
     log("boss","presenter", plan.instructions_for_presenter || "Rejaga muvofiq slaydlar tayyorla.");
     log("boss","supervisor", "Mezonlar: "+(plan.criteria_for_supervisor||[]).join("; "));
 
@@ -590,20 +743,29 @@ outline aynan ${n} ta bo'lsin, birinchisi "title", oxirgisi "closing".`);
       show(0); enableSlideControls(true); $("present").disabled = true;
       await send("presenter","supervisor", `${round}-variant: ${slides.length} slayd`);
 
-      setState("supervisor","thinking","tekshirmoqda…");
+      setState("supervisor","thinking","slaydlarni tekshirmoqda…");
+      const checking = assign("supervisor", {kind:"inspect", spot:AGENTS.presenter.spots.inspect, act:"inspect", dir:-1, inspect:"presenter", alert:true, go:"🔍 tekshirishga"});
       review = await ask("supervisor", SYS.supervisor(lang),
         `Bosh agent rejasi va mezonlari:\n${JSON.stringify(plan)}\n\nTaqdimot agenti slaydlari:\n${JSON.stringify({slides})}\n\nTekshir va JSON qaytar: {"score":1-10 butun son,"approved":true|false,"summary":"qisqa xulosa","issues":[{"slide":raqam,"problem":"muammo","fix":"qanday tuzatish"}]}. 8 va undan yuqori ball — tasdiqlanadi.`);
+      await checking; await sleep(1200); release("supervisor");
       const score = Math.max(1, Math.min(10, Math.round(+review.score || 0)));
       const approved = review.approved === true || score >= 8;
       $("score").textContent = score+"/10";
       setState("supervisor", approved?"done":"", approved?`tasdiqladi: ${score}/10`:`qaytardi: ${score}/10`);
       if (approved || round > maxRounds) {
         log("supervisor","boss", `${approved?"✅ Tasdiqlandi":"⚠️ Chegara tugadi"} — ${score}/10. ${review.summary||""}`, review);
-        await send("supervisor","boss", `Hisobot: ${score}/10`);
+        await meeting("boss", ["supervisor"], "hisobot", [
+          ["supervisor", `Baho: ${score}/10. ${approved ? "Tasdiqladim ✅" : "Vaqt tugadi ⚠️"}`],
+          ["supervisor", clip(review.summary || "Slaydlar tayyor.", 36)],
+          ["boss", "Rahmat! Qarorimni hozir aytaman."]]);
         break;
       }
       log("supervisor","presenter", `❌ Qaytarildi — ${score}/10. ${review.summary||""}\n`+(review.issues||[]).map(x=>`• ${x.slide?x.slide+"-slayd: ":""}${x.problem} → ${x.fix}`).join("\n"), review);
-      await send("supervisor","presenter", `Tuzatish: ${(review.issues||[]).length} ta izoh`);
+      const iss = review.issues || [];
+      await meeting("presenter", ["supervisor"], "tuzatishlar", [
+        ["supervisor", `Baho ${score}/10 — ${iss.length} ta kamchilik bor.`],
+        ...iss.slice(0,2).map(x => ["supervisor", clip(`${x.slide?x.slide+"-slayd: ":""}${x.problem}`, 38)]),
+        ["presenter", "Tushundim, hozir tuzataman!"]]);
     }
 
     // 4. Boss decides
@@ -640,6 +802,9 @@ async function present() {
   const sig = abortCtl.signal;
   setState("presenter","speaking","taqdimot qilmoqda");
   setState("supervisor","thinking","kuzatmoqda");
+  const P = AGENTS.presenter;   // the boss and the supervisor come to watch
+  assign("boss", {kind:"watch", spot:{x:P.x0+178, y:300}, act:"watch", dir:-1, go:"🎤 taqdimotga"});
+  assign("supervisor", {kind:"watch", spot:{x:P.x0+226, y:292}, act:"watch", dir:-1, go:"🎤 taqdimotga"});
   try {
     if (plan?.opening_remark) { show(0); $("caption").textContent = plan.opening_remark; await speak(plan.opening_remark); }
     for (let i=0; i<slides.length && !sig.aborted; i++) {
@@ -653,7 +818,9 @@ async function present() {
       setState("supervisor","thinking",`✓ ${i+1}-slayd`);
       await sleep(400);
     }
+    if (!sig.aborted) { AGENTS.boss.say = "👏 Barakalla!"; AGENTS.supervisor.say = "👏 Yaxshi!"; await sleep(2200); }
   } finally {
+    release("boss"); release("supervisor");
     setState("presenter", sig.aborted?"":"done", sig.aborted?"to'xtatildi":"taqdimot tugadi");
     setState("supervisor", sig.aborted?"":"done", sig.aborted?"to'xtatildi":"kuzatuv tugadi");
     if (!sig.aborted) $("caption").textContent = "";
