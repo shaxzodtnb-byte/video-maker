@@ -2,7 +2,7 @@ name: video
 on:
   push:
     branches: [main]
-    paths: ["jobs/*.json", "search/*.json"]
+    paths: ["jobs/*.json", "search/*.json", "look/*.json", "story/*.json"]
 permissions:
   contents: write
 concurrency: video
@@ -22,7 +22,7 @@ jobs:
       - name: Install
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          pip install -q numpy scipy pillow onnxruntime kokoro-onnx
+          pip install -q numpy scipy pillow onnxruntime kokoro-onnx opencv-python-headless
           mkdir -p voice && cd voice
           B=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
           [ -s kokoro-v1.0.onnx ] || curl -fsSL $B/kokoro-v1.0.onnx -o kokoro-v1.0.onnx
@@ -34,9 +34,9 @@ jobs:
         env:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
         run: |
-          for f in $(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- jobs search | grep '\.json$'); do
+          for f in $(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- jobs search look story | grep '\.json$'); do
             n=$(basename "$f" .json); rm -rf out tmp; mkdir -p out
-            if [ "${f%%/*}" = jobs ]; then s=make.py; else s=find.py; fi
+            case "${f%%/*}" in jobs) s=make.py;; search) s=find.py;; look) s=look.py;; story) s=story.py;; esac
             python -u $s "$f" > out/$n.log 2>&1 && ok=ready || ok=failed
             tail -40 out/$n.log
             gh release delete "$n" --yes --cleanup-tag 2>/dev/null || true
