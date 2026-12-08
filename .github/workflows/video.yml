@@ -32,7 +32,7 @@ jobs:
           [ -s Poppins-Bold.ttf ] || curl -fsSL https://raw.githubusercontent.com/google/fonts/main/ofl/poppins/Poppins-Bold.ttf -o Poppins-Bold.ttf
       - name: Make
         env:
-          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
         run: |
           for f in $(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- jobs search | grep '\.json$'); do
             n=$(basename "$f" .json); rm -rf out tmp; mkdir -p out
