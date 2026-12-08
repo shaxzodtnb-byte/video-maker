@@ -568,8 +568,20 @@ function explain(status, msg) {
   return "";
 }
 let ttsModelName = "";
+// Some viewers (the Claude app) pass fetch through postMessage, which cannot carry an AbortSignal,
+// so requests go out without one and «To'xtatish» just stops waiting for them.
+function untilAbort(promise) {
+  const sig = abortCtl?.signal;
+  if (!sig) return promise;
+  return new Promise((res, rej) => {
+    const stop = () => rej(new DOMException("To'xtatildi", "AbortError"));
+    if (sig.aborted) return stop();
+    sig.addEventListener("abort", stop, {once:true});
+    promise.then(res, rej);
+  });
+}
 async function listModels() {
-  const res = await fetch(API.replace(/\/$/,"") + "?pageSize=1000", {headers:{"x-goog-api-key":$("key").value.trim()}, signal:abortCtl?.signal});
+  const res = await untilAbort(fetch(API.replace(/\/$/,"") + "?pageSize=1000", {headers:{"x-goog-api-key":$("key").value.trim()}}));
   if (!res.ok) return [];
   const data = await res.json();
   return (data.models||[]).filter(m => (m.supportedGenerationMethods||[]).includes("generateContent")).map(m => m.name.replace(/^models\//,""));
@@ -585,16 +597,16 @@ async function gemini(model, body) {
   for (let attempt = 0; ; attempt++) {
     let res;
     try {
-      res = await fetch(API + encodeURIComponent(model) + ":generateContent", {
-        method:"POST", signal: abortCtl?.signal,
+      res = await untilAbort(fetch(API + encodeURIComponent(model) + ":generateContent", {
+        method:"POST",
         headers:{"Content-Type":"application/json","x-goog-api-key":$("key").value.trim()},
         body: JSON.stringify(body)
-      });
+      }));
     } catch (e) {
       if (e.name==="AbortError") throw e;
       throw new Error("Google serveriga ulanib bo'lmadi. Internetni tekshiring va faylni oddiy brauzerda (Chrome, Edge) oching — Claude ilovasi yoki Telegram ichidagi ko'rish oynasi tashqi so'rovlarni to'sadi. ("+e.message+")");
     }
-    if (res.ok) return res.json();
+    if (res.ok) return untilAbort(res.json());
     const txt = await res.text();
     let msg = txt; try { msg = JSON.parse(txt).error.message; } catch {}
     if (res.status===404 && !switched) {   // the model name is not offered to this key: ask which ones are
