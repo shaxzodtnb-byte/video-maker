@@ -153,13 +153,26 @@
  ],
  "graphics": [
   {
+   "k": "big",
+   "a": "listen+0.1",
+   "b": "listen:end-0.1",
+   "lines": [
+    [
+     "Listen.",
+     "listen+0.1"
+    ]
+   ],
+   "size": 190,
+   "y": 430
+  },
+  {
    "k": "wave",
    "a": "listen+0.3",
    "b": "sound:end",
    "hits": [
     [
      "listen+1.2",
-     0.75
+     1.2
     ],
     [
      "sound.1+0.9",
@@ -391,7 +404,7 @@
     {
      "url": "https://cdn.pixabay.com/video/2020/04/08/35277-407130773_medium.mp4",
      "start": 1,
-     "dim": 1.4
+     "dim": 2.1
     }
    ]
   },
@@ -708,13 +721,8 @@
    "clips": [
     {
      "url": "https://cdn.pixabay.com/video/2021/03/02/66727-520427183_medium.mp4",
-     "start": 2.5,
+     "start": 0.8,
      "grade": "mono"
-    },
-    {
-     "url": "https://cdn.pixabay.com/video/2021/03/02/66724-520427172_medium.mp4",
-     "start": 5.6,
-     "grade": "cool"
     }
    ]
   },

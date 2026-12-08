@@ -43,7 +43,7 @@ if os.environ.get('STILLS'):
     sh.save('stills.png');raise SystemExit(0)
 plan=[[at(a),m] for a,m in job['music']];ev=[(at(e[0]),*e[1:]) for e in job['sounds']]
 M=score.music(plan,total);E=score.effects(ev,total);wavfile.write('tmp/music.wav',score.sr,M.astype(np.float32));wavfile.write('tmp/fx.wav',score.sr,E.astype(np.float32))
-run('ffmpeg','-v','error','-y','-i','tmp/music.wav','-i','tmp/voice.wav','-i','tmp/fx.wav','-filter_complex','[1:a]aresample=48000,highpass=f=70,equalizer=f=3500:t=q:w=1:g=1.5,loudnorm=I=-16:TP=-2:LRA=7,aresample=48000,aformat=channel_layouts=stereo,asplit[v][k];[0:a]loudnorm=I=-24:TP=-3:LRA=9,aresample=48000[m];[m][k]sidechaincompress=threshold=0.03:ratio=3:attack=80:release=700[d];[2:a]volume=-7dB,aformat=channel_layouts=stereo[f];[v][d][f]amix=inputs=3:normalize=0:duration=longest,alimiter=limit=0.84,loudnorm=I=-14.5:TP=-1.5:LRA=11,aresample=48000[a]','-map','[a]','-t',total,'tmp/mix.wav');print('sound ready',flush=True)
+run('ffmpeg','-v','error','-y','-i','tmp/music.wav','-i','tmp/voice.wav','-i','tmp/fx.wav','-filter_complex','[1:a]aresample=48000,highpass=f=70,equalizer=f=3500:t=q:w=1:g=1.5,loudnorm=I=-16:TP=-2:LRA=7,aresample=48000,aformat=channel_layouts=stereo,asplit[v][k];[0:a]volume=-3.5dB,aresample=48000[m];[m][k]sidechaincompress=threshold=0.03:ratio=3:attack=80:release=700[d];[2:a]volume=-7dB,aformat=channel_layouts=stereo[f];[v][d][f]amix=inputs=3:normalize=0:duration=longest,volume=1.6dB,alimiter=limit=0.84:level=false,aresample=48000[a]','-map','[a]','-t',total,'tmp/mix.wav');print('sound ready',flush=True)
 # 2. shots: each beat lists its clips; they share its time by weight
 S=[]
 for b in job['beats']:

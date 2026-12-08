@@ -55,6 +55,10 @@ def music(plan,total):
         n+=1
     L=int(2.6*sr);ir=rs.randn(L,2)*np.exp(-np.arange(L)/sr*2.6)[:,None];ir[:,0]=flt(ir[:,0],4200);ir[:,1]=flt(ir[:,1],4200);ir/=np.sqrt((ir**2).sum(0))
     for k in(0,1):out[:,k]+=.55*fftconvolve(wet[:,k],ir[:,k])[:N]
+    q=[x for x,_ in plan]+[total]
+    for i,(x,m) in enumerate(plan):
+        if MOOD[m].get('mute'):
+            tt=np.arange(N)/sr;out*=(1-np.clip((tt-x)/.5,0,1)*np.clip((q[i+1]-.05-tt)/.05,0,1))[:,None]
     out=out[:int(total*sr)];f=int(3.2*sr);out[-f:]*=np.linspace(1,0,f)[:,None]**1.4;return out/np.abs(out).max()*.6
 def fx(kind):
     X=dict(scrape=scrape,scream=scream,radio=radio,click=click,rain=rain)
