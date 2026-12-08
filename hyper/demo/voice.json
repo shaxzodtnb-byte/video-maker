@@ -1,0 +1,6 @@
+{"voice":"af_heart","speed":0.92,
+ "beats":[
+  {"id":"hook","say":"One small bill can break a whole month.","gap":0.7},
+  {"id":"point","say":"But ten dollars a week becomes five hundred and twenty in a year.","gap":0.9},
+  {"id":"ask","say":"What would you start with today?","gap":2.2}],
+ "music":[[0,"night"],["point","hope"]]}

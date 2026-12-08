@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>HyperFrames demo</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #0d1b24; }
+  #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; font-family: "Poppins", sans-serif; color: #f6efe2; }
+  #bg { position: absolute; inset: 0; background: linear-gradient(160deg, #15303c 0%, #0d1b24 70%); }
+  .scene { position: absolute; inset: 0; }
+  .in { position: absolute; inset: 0; }
+  h1 { position: absolute; left: 160px; top: 330px; width: 900px; margin: 0; font-size: 112px; line-height: 1.12; font-weight: 700; }
+  .w { display: inline-block; }
+  .bill { position: absolute; left: 1200px; top: 220px; width: 480px; height: 620px; background: #f6efe2; border-radius: 12px; color: #14262f; }
+  .bill b { position: absolute; left: 48px; top: 44px; font-size: 44px; }
+  .ln { position: absolute; left: 48px; height: 16px; border-radius: 8px; background: #cdc3ae; }
+  .due { position: absolute; left: 48px; bottom: 44px; font-size: 92px; font-weight: 700; color: #d2452f; }
+  #cap { position: absolute; left: 160px; top: 130px; font-size: 54px; font-weight: 500; }
+  #num { position: absolute; left: 152px; top: 200px; font-size: 230px; line-height: 1.1; font-weight: 700; color: #ffc94d; font-variant-numeric: tabular-nums; }
+  #bars { position: absolute; left: 160px; right: 160px; bottom: 130px; height: 440px; display: flex; align-items: flex-end; gap: 10px; }
+  .bar { flex: 1; background: #ffc94d; border-radius: 6px 6px 0 0; transform-origin: 50% 100%; }
+  #q { left: 210px; top: 360px; width: 1500px; text-align: center; font-size: 124px; }
+  #rule { position: absolute; left: 760px; top: 740px; width: 400px; height: 12px; border-radius: 6px; background: #ffc94d; transform-origin: 0 50%; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="{{total}}" data-width="1920" data-height="1080">
+  <div id="bg"></div>
+  <section id="s1" class="clip scene" data-start="0" data-duration="{{point.at}}" data-track-index="1"><div class="in" id="i1">
+    <h1 id="t1"><span class="w">One</span> <span class="w">small</span> <span class="w">bill</span> <span class="w">can</span> <span class="w">break</span> <span class="w">a</span> <span class="w">whole</span> <span class="w">month.</span></h1>
+    <div class="bill" id="bill"><b>Car repair</b>
+      <div class="ln" style="top:150px;width:360px"></div><div class="ln" style="top:196px;width:290px"></div><div class="ln" style="top:242px;width:330px"></div><div class="ln" style="top:288px;width:220px"></div>
+      <div class="due" id="due">$400</div></div>
+  </div></section>
+  <section id="s2" class="clip scene" data-start="{{point.at}}" data-duration="{{point.dur}}" data-track-index="1"><div class="in" id="i2">
+    <div id="cap">$10 a week, for one year</div><div id="num">$0</div><div id="bars"></div>
+  </div></section>
+  <section id="s3" class="clip scene" data-start="{{ask.at}}" data-duration="{{ask.dur}}" data-track-index="1"><div class="in" id="i3">
+    <h1 id="q">What would you start with today?</h1><div id="rule"></div>
+  </div></section>
+  <audio id="mix" src="assets/mix.wav" data-start="0" data-duration="{{total}}" data-track-index="2" data-volume="1"></audio>
+</div>
+<script>
+  const P = {{point.at}}, PD = {{point.dur}}, A = {{ask.at}};
+  const bars = document.getElementById("bars");
+  for (let i = 1; i <= 52; i++) { const b = document.createElement("div"); b.className = "bar"; b.style.height = (i / 52) * 100 + "%"; bars.appendChild(b); }
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#t1 .w", { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, stagger: 0.2, ease: "power3.out" }, 0.6);
+  tl.fromTo("#bill", { y: -900, rotation: -14 }, { y: 0, rotation: 5, duration: 0.8, ease: "back.out(1.2)" }, 0.2);
+  tl.fromTo("#due", { scale: 1 }, { scale: 1.12, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.inOut" }, 1.9);
+  tl.to("#i1", { x: -160, opacity: 0, duration: 0.35, ease: "power2.in" }, P - 0.4);
+  tl.fromTo("#i2", { x: 160, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, P);
+  tl.fromTo(".bar", { scaleY: 0 }, { scaleY: 1, duration: 0.5, stagger: (PD - 2.2) / 52, ease: "power2.out" }, P + 0.4);
+  const n = { v: 0 }, el = document.getElementById("num");
+  tl.fromTo(n, { v: 0 }, { v: 52, duration: PD - 1.7, ease: "none", onUpdate: () => { el.textContent = "$" + Math.round(n.v) * 10; } }, P + 0.4);
+  tl.to("#i2", { opacity: 0, duration: 0.3, ease: "power2.in" }, A - 0.35);
+  tl.fromTo("#q", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, A);
+  tl.fromTo("#rule", { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: "power2.inOut" }, A + 0.7);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["main"] = tl;
+</script>
+</body>
+</html>
