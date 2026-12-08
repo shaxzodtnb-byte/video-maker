@@ -16,6 +16,7 @@ def g2p(w):
     if p:return p
     if l.endswith('ies') and look(l[:-3]+'y'):return look(l[:-3]+'y')+'z'
     vd=lambda s:s[-1] in 'ptkfθ'
+    if l.endswith("'s") and (b:=look(l[:-2])):return b+('ᵻz' if b[-1] in 'szʃʒʧʤ' else 's' if vd(b) else 'z')
     for suf in('es','s'):
         if l.endswith(suf) and look(l[:-len(suf)]):
             b=look(l[:-len(suf)]);return b+('ᵻz' if b[-1] in 'szʃʒʧʤ' else 's' if vd(b) else 'z')
