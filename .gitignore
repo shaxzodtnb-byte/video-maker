@@ -1,0 +1,6 @@
+out/
+tmp/
+clips/
+voice/
+music.wav
+__pycache__/

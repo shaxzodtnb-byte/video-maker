@@ -1,0 +1,258 @@
+{
+ "voice": "af_heart",
+ "speed": 0.9,
+ "music": [
+  15,
+  45
+ ],
+ "scenes": [
+  {
+   "url": "https://videos.pexels.com/video-files/6944078/6944078-hd_2048_1080_25fps.mp4",
+   "start": 2,
+   "dur": 3.6,
+   "note": "We wake up"
+  },
+  {
+   "url": "https://videos.pexels.com/video-files/6637220/6637220-hd_1920_1080_30fps.mp4",
+   "start": 2,
+   "dur": 3.4,
+   "note": "sit in traffic"
+  },
+  {
+   "url": "https://videos.pexels.com/video-files/7504607/7504607-hd_2048_1080_25fps.mp4",
+   "start": 3,
+   "dur": 3.8,
+   "note": "sit at a desk"
+  },
+  {
+   "url": "https://videos.pexels.com/video-files/9902350/9902350-hd_2048_1080_25fps.mp4",
+   "start": 3,
+   "dur": 3.2,
+   "note": "relax"
+  },
+  {
+   "url": "https://videos.pexels.com/video-files/7989732/7989732-hd_1920_1080_25fps.mp4",
+   "start": 1,
+   "dur": 5.1,
+   "note": "folded in a chair"
+  },
+  {
+   "url": "https://videos.pexels.com/video-files/5739693/5739693-hd_1920_1080_24fps.mp4",
+   "start": 2,
+   "dur": 3.5,
+   "note": "built to move"
+  },
+  {
+   "url": "https://videos.pexels.com/video-files/4974774/4974774-hd_1920_1080_25fps.mp4",
+   "start": 1,
+   "dur": 2.5,
+   "note": "sit too much"
+  },
+  {
+   "url": "https://videos.pexels.com/video-files/6614770/6614770-hd_1920_1080_25fps.mp4",
+   "start": 4,
+   "dur": 2.7,
+   "note": "energy drops"
+  },
+  {
+   "url": "https://videos.pexels.com/video-files/5125886/5125886-hd_2048_1080_30fps.mp4",
+   "start": 3,
+   "dur": 2.8,
+   "note": "muscles tighten"
+  },
+  {
+   "url": "https://videos.pexels.com/video-files/7297966/7297966-hd_1920_1080_30fps.mp4",
+   "start": 3,
+   "dur": 2.6,
+   "note": "neck"
+  },
+  {
+   "url": "https://videos.pexels.com/video-files/4464106/4464106-hd_1920_1080_30fps.mp4",
+   "start": 1,
+   "dur": 3.9,
+   "note": "stairs exhausting"
+  },
+  {
+   "url": "https://videos.pexels.com/video-files/8048330/8048330-hd_1920_1080_25fps.mp4",
+   "start": 2,
+   "dur": 2.6,
+   "note": "tired from working"
+  },
+  {
+   "url": "https://videos.pexels.com/video-files/6615062/6615062-hd_1920_1080_25fps.mp4",
+   "start": 4,
+   "dur": 5.3,
+   "note": "has not moved"
+  },
+  {
+   "url": "https://videos.pexels.com/video-files/10166641/10166641-hd_1920_1080_24fps.mp4",
+   "start": 1,
+   "dur": 5.7,
+   "note": "breaking the stillness"
+  },
+  {
+   "url": "https://videos.pexels.com/video-files/10166641/10166641-hd_1920_1080_24fps.mp4",
+   "start": 14,
+   "dur": 2.7,
+   "note": "standing up"
+  },
+  {
+   "url": "https://videos.pexels.com/video-files/8103668/8103668-hd_2048_1080_25fps.mp4",
+   "start": 3,
+   "dur": 5.5,
+   "note": "taking the stairs"
+  },
+  {
+   "url": "https://videos.pexels.com/video-files/9277084/9277084-hd_1920_1080_30fps.mp4",
+   "start": 2,
+   "dur": 6.6,
+   "note": "walking 20 minutes"
+  },
+  {
+   "url": "https://videos.pexels.com/video-files/25857486/11914800_1920_1080_30fps.mp4",
+   "start": 2,
+   "dur": 5.5,
+   "note": "movement wakes up"
+  },
+  {
+   "url": "https://videos.pexels.com/video-files/7251025/7251025-hd_1920_1080_25fps.mp4",
+   "start": 3,
+   "dur": 3.3,
+   "note": "health rarely"
+  },
+  {
+   "url": "https://videos.pexels.com/video-files/39609957/16883130_1920_1080_30fps.mp4",
+   "start": 2,
+   "dur": 4.7,
+   "note": "fades"
+  },
+  {
+   "url": "https://videos.pexels.com/video-files/36219113/15359219_1920_1080_24fps.mp4",
+   "start": 2,
+   "dur": 2.4,
+   "note": "step outside"
+  },
+  {
+   "url": "https://videos.pexels.com/video-files/4512203/4512203-hd_1920_1080_25fps.mp4",
+   "start": 2,
+   "dur": 8.6,
+   "note": "end"
+  }
+ ],
+ "lines": [
+  {
+   "text": "We wake up, sit down to eat, sit in traffic, sit at a desk for eight hours, and then sit on the couch to relax.",
+   "at": [
+    1.0,
+    4.1,
+    7.5,
+    11.2
+   ]
+  },
+  {
+   "text": "Without noticing, our bodies spend almost the entire day folded in a chair.",
+   "at": 14.0
+  },
+  {
+   "text": "Our bodies were built to move, not to stay parked.",
+   "at": 19.3
+  },
+  {
+   "text": "When we sit too much and walk too little, energy drops, muscles tighten, and even simple stairs start feeling exhausting.",
+   "at": [
+    22.8,
+    25.2,
+    28.0,
+    33.4
+   ]
+  },
+  {
+   "text": "You think you're tired from working hard, but often, you're tired because your body hasn't moved at all.",
+   "at": [
+    37.3,
+    39.9,
+    41.0
+   ]
+  },
+  {
+   "text": "Fixing this doesn't require living in a gym.",
+   "at": 45.6
+  },
+  {
+   "text": "It starts with breaking the stillness: standing up every hour, taking the stairs, or walking just twenty minutes a day.",
+   "at": [
+    48.8,
+    51.0,
+    53.7,
+    59.3
+   ]
+  },
+  {
+   "text": "Movement wakes up both the body and the mind.",
+   "at": 64.3
+  },
+  {
+   "text": "Health rarely disappears all at once.",
+   "at": 71.3
+  },
+  {
+   "text": "It fades quietly when we stop moving.",
+   "at": 74.5
+  },
+  {
+   "text": "Stand up, step outside, and give your body the motion it was made for.",
+   "at": [
+    79.3,
+    81.5
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "text": "Your Body Was Never Meant\nto Stay Parked",
+   "at": 0.5,
+   "dur": 3,
+   "size": 84
+  },
+  {
+   "text": "Stand up every hour",
+   "at": 50.9,
+   "dur": 2.4
+  },
+  {
+   "text": "Take the stairs",
+   "at": 53.7,
+   "dur": 4.6
+  },
+  {
+   "text": "Walk 20 minutes a day",
+   "at": 59.3,
+   "dur": 5
+  },
+  {
+   "text": "Sit less.",
+   "at": 83.6,
+   "dur": 9,
+   "size": 104,
+   "align": "center",
+   "y": 120
+  },
+  {
+   "text": "Walk more.",
+   "at": 84.6,
+   "dur": 9,
+   "size": 104,
+   "align": "center",
+   "y": 260
+  },
+  {
+   "text": "Start today.",
+   "at": 85.6,
+   "dur": 9,
+   "size": 104,
+   "align": "center",
+   "y": 400,
+   "color": "#ffe08a"
+  }
+ ]
+}
