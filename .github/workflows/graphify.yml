@@ -1,0 +1,34 @@
+name: graphify
+on:
+  push:
+    branches: [main, "graphify-*"]
+    paths: ["**.py", "**.sh", ".github/workflows/*.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: graphify
+jobs:
+  map:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GRAPHIFY_BACKEND: none # code only: no AI service, no key, no cost
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install from GitHub
+        run: pip install -q "git+https://github.com/Graphify-Labs/graphify@v0.9.128"
+      - name: Map the code
+        run: |
+          graphify --version
+          graphify extract . --code-only
+          graphify cluster-only . || true
+          ls -la graphify-out
+          test -s graphify-out/graph.json
+          graphify query "how is the narration voice made" | head -30
+          mkdir -p out
+          for f in graph.html graph.json GRAPH_REPORT.md; do [ -s graphify-out/$f ] && cp graphify-out/$f out/; done
+          gh release delete graphify --yes --cleanup-tag 2>/dev/null || true
+          gh release create graphify out/* --title "graphify: code map" --notes "Made by Graphify from $GITHUB_SHA" --target "$GITHUB_SHA"
