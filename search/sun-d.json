@@ -1,0 +1,37 @@
+{
+ "per_query": 6,
+ "queries": [
+  "transformer station",
+  "substation",
+  "electric power plant",
+  "electricity meter",
+  "light switch",
+  "light bulb turning off",
+  "lamp flickering",
+  "street lamp night",
+  "dark street",
+  "dark house night",
+  "fan ceiling",
+  "air conditioning",
+  "water glass",
+  "emergency kit",
+  "battery",
+  "map navigation phone",
+  "tractor field",
+  "pharmacy pills bottle"
+ ],
+ "commons": [
+  "electrical substation power transformer high voltage",
+  "filetype:video electrical substation",
+  "filetype:video power transformer",
+  "large power transformer substation United States",
+  "filetype:video aurora May 2024",
+  "filetype:video blackout city",
+  "Morse telegraph key Smithsonian photograph",
+  "telegraph operator photograph 1860s Library of Congress",
+  "filetype:video traffic lights United States",
+  "filetype:video Starlink satellites reentry",
+  "filetype:video GPS satellite",
+  "Salem Nuclear Power Plant"
+ ]
+}
