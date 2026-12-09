@@ -200,8 +200,9 @@ def cap(c,t,T,p):
     # where a picture comes from, small, bottom left
     k=inout(t,p['a'],p['b'],.5,.3)
     if k<=0:return
-    c.put(card(6,74 if p.get('sub') else 38,2,GOLD+(255,),GOLD+(255,),False),84-40,H-(152 if p.get('sub') else 146)-40,k);c.text(p['text'],108-26,H-128,35,WHITE,k,w='Medium',anchor='lm')
-    if p.get('sub'):c.text(p['sub'],108-26,H-86,27,(214,222,236),k,w='Medium',anchor='lm')
+    y0=270-H if p.get('top') else 0;cw=max(F(35,'Medium').getlength(p['text']),F(27,'Medium').getlength(p.get('sub','')))+80;c.card(60,H-(170 if p.get('sub') else 160)+y0,cw,104 if p.get('sub') else 68,k*.85,r=14,fill=(8,10,16,150),edge=(255,255,255,0),shadow=False)
+    c.put(card(6,74 if p.get('sub') else 38,2,GOLD+(255,),GOLD+(255,),False),84-40,H-(152 if p.get('sub') else 146)-40+y0,k);c.text(p['text'],108-26,H-128+y0,35,WHITE,k,w='Medium',anchor='lm')
+    if p.get('sub'):c.text(p['sub'],108-26,H-86+y0,27,(214,222,236),k,w='Medium',anchor='lm')
 def signal(c,t,T,p):
     # a phone's status line, very large: four bars that drop out
     k=inout(t,p['a'],p['b'],.35,.3)

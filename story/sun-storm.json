@@ -236,8 +236,8 @@
    0.8
   ],
   [
-   "cash.1+2.4",
-   "glitch",
+   "cash.1+1.9",
+   "off",
    0.8
   ],
   [
@@ -412,7 +412,7 @@
   {
    "k": "figure",
    "a": "six+0.2",
-   "b": "six+2.9",
+   "b": "six+2.3",
    "text": "6 million",
    "sub": "people without power",
    "size": 190
@@ -436,7 +436,8 @@
    "a": "drift+0.4",
    "b": "drift:end-0.1",
    "text": "The upper atmosphere heating up, May 10 – 11, 2024",
-   "sub": "NASA model"
+   "sub": "NASA model",
+   "top": 1
   },
   {
    "k": "cap",
@@ -509,7 +510,8 @@
      "tell"
     ]
    ],
-   "size": 110
+   "size": 110,
+   "y": 900
   },
   {
    "k": "cap",
@@ -745,17 +747,13 @@
    "gap": 0.6,
    "clips": [
     {
-     "url": "https://cdn.pixabay.com/video/2019/08/18/26115-357512298_medium.mp4",
-     "start": 5
-    },
-    {
      "url": "https://cdn.pixabay.com/video/2020/08/19/47601-451623945_medium.mp4",
-     "start": 16,
-     "at": "today+2.2"
+     "start": 16
     },
     {
      "url": "https://cdn.pixabay.com/video/2015/08/09/175-135788388_medium.mp4",
-     "start": 2
+     "start": 2,
+     "at": "today+2.7"
     },
     {
      "url": "https://cdn.pixabay.com/video/2025/10/05/308077_medium.mp4",
@@ -763,7 +761,8 @@
     },
     {
      "url": "https://cdn.pixabay.com/video/2020/03/18/33888-399148488_medium.mp4",
-     "start": 3
+     "start": 3,
+     "at": "today+6.7"
     }
    ],
    "speed": 0.95
@@ -807,8 +806,8 @@
    "gap": 0.8,
    "clips": [
     {
-     "url": "https://svs.gsfc.nasa.gov/vis/a000000/a005400/a005435/multiField_12-30-2024b_magnetosphere_pc_anim_satellites_1080p30.mp4",
-     "start": 22
+     "url": "https://svs.gsfc.nasa.gov/vis/a000000/a004600/a004663/Earth_Equinox_Dayside.HD1080i_p30.mp4",
+     "start": 10
     },
     {
      "url": "https://svs.gsfc.nasa.gov/vis/a030000/a031300/a031375/ISS_20251112_071350-20251112_073549_1080p30.mp4",
@@ -995,12 +994,13 @@
    "clips": [
     {
      "url": "https://cdn.pixabay.com/video/2020/02/08/32116-390497878_medium.mp4",
-     "start": 3
+     "start": 3,
+     "dim": 0.7
     },
     {
      "url": "https://cdn.pixabay.com/video/2023/08/08/175213-852845601_medium.mp4",
      "start": 0.6,
-     "at": "six+3.0",
+     "at": "six+2.4",
      "slow": 0.9
     },
     {
@@ -1024,8 +1024,8 @@
      ]
     },
     {
-     "url": "https://cdn.pixabay.com/video/2021/11/06/94821-643092457_medium.mp4",
-     "start": 14,
+     "url": "https://cdn.pixabay.com/video/2021/04/12/70872-536317019_medium.mp4",
+     "start": 6,
      "at": "picture+4.0",
      "grade": "warm"
     },
@@ -1046,10 +1046,10 @@
      "start": 12.4
     },
     {
-     "url": "https://cdn.pixabay.com/video/2021/06/30/79665-569637134_medium.mp4",
-     "start": 0.6,
+     "url": "https://cdn.pixabay.com/video/2021/06/30/79666-569637140_medium.mp4",
+     "start": 4.6,
      "at": "fridge.1",
-     "off": 3.1
+     "off": 2.9
     }
    ]
   },
@@ -1106,8 +1106,8 @@
    "gap": 0.7,
    "clips": [
     {
-     "url": "https://cdn.pixabay.com/video/2024/04/26/209542_medium.mp4",
-     "start": 24
+     "url": "https://cdn.pixabay.com/video/2024/03/30/206221_medium.mp4",
+     "start": 10
     },
     {
      "url": "https://cdn.pixabay.com/video/2020/12/06/58484-488804269_medium.mp4",
@@ -1189,7 +1189,11 @@
     {
      "url": "https://svs.gsfc.nasa.gov/vis/a030000/a031200/a031281/ISS067_20220817_aurora_1080p25.mp4",
      "start": 18,
-     "at": "star.1"
+     "at": "star.1",
+     "zoom": [
+      1.12,
+      1.16
+     ]
     }
    ],
    "speed": 0.94
@@ -1218,17 +1222,19 @@
      "start": 3
     },
     {
-     "url": "https://cdn.pixabay.com/video/2021/04/21/71810-540475346_medium.mp4",
-     "start": 1.6,
-     "at": "cash.1"
+     "url": "https://cdn.pixabay.com/video/2025/04/03/269529_medium.mp4",
+     "start": 1,
+     "at": "cash.1",
+     "off": 1.9
     },
     {
      "url": "https://cdn.pixabay.com/video/2018/04/08/15482-264671690_medium.mp4",
      "start": 1
     },
     {
-     "url": "https://cdn.pixabay.com/video/2019/08/18/26115-357512298_medium.mp4",
-     "start": 6
+     "url": "https://cdn.pixabay.com/video/2015/08/09/175-135788388_medium.mp4",
+     "start": 0.5,
+     "dim": 0.8
     }
    ]
   },
@@ -1254,8 +1260,12 @@
    "gap": 0.5,
    "clips": [
     {
-     "url": "https://svs.gsfc.nasa.gov/vis/a010000/a013000/a013028/12706_SDO_X8_Flare_171-304_ProRes_1920x1080_2997_VX-286126.webm",
-     "start": 10
+     "url": "https://svs.gsfc.nasa.gov/vis/a000000/a005400/a005435/multiField_12-30-2024b_magnetosphere_pc_anim_satellites_1080p30.mp4",
+     "start": 44,
+     "zoom": [
+      1.04,
+      1.12
+     ]
     }
    ]
   },
@@ -1318,8 +1328,8 @@
      "start": 10
     },
     {
-     "url": "https://cdn.pixabay.com/video/2020/07/07/44082-438195529_medium.mp4",
-     "start": 6
+     "url": "https://cdn.pixabay.com/video/2020/07/07/44083-438195542_medium.mp4",
+     "start": 2
     }
    ]
   },
@@ -1330,28 +1340,32 @@
    "clips": [
     {
      "url": "https://cdn.pixabay.com/video/2022/03/06/109879-685705834_medium.mp4",
-     "start": 5,
-     "at": "two"
-    },
-    {
-     "url": "https://cdn.pixabay.com/video/2022/12/29/144635-784896604_medium.mp4",
-     "start": 4.5
-    },
-    {
-     "url": "https://cdn.pixabay.com/video/2020/07/07/44082-438195529_medium.mp4",
-     "start": 2.2
-    },
-    {
-     "url": "https://cdn.pixabay.com/video/2026/09/19/377600_medium.mp4",
      "start": 5
     },
     {
+     "url": "https://cdn.pixabay.com/video/2022/12/29/144635-784896604_medium.mp4",
+     "start": 4.5,
+     "at": "two+1.0"
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2020/07/07/44082-438195529_medium.mp4",
+     "start": 2.2,
+     "at": "two+2.0"
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2026/09/19/377600_medium.mp4",
+     "start": 5,
+     "at": "two+3.1"
+    },
+    {
      "url": "https://cdn.pixabay.com/video/2017/09/17/12040-236265335_medium.mp4",
-     "start": 2
+     "start": 2,
+     "at": "two+4.1"
     },
     {
      "url": "https://cdn.pixabay.com/video/2023/07/23/172891-848187884_medium.mp4",
-     "start": 2
+     "start": 2,
+     "at": "two+5.0"
     }
    ],
    "speed": 0.9
@@ -1362,8 +1376,8 @@
    "gap": 0.6,
    "clips": [
     {
-     "url": "https://cdn.pixabay.com/video/2021/11/06/94821-643092457_medium.mp4",
-     "start": 24
+     "url": "https://svs.gsfc.nasa.gov/vis/a010000/a014100/a014126/4033_Eclipse_mkII-1.mp4",
+     "start": 5
     }
    ],
    "speed": 0.9
@@ -1394,7 +1408,7 @@
      "start": 0.8,
      "at": "ask.1",
      "blur": 14,
-     "dim": 0.7
+     "dim": 0.45
     }
    ]
   },
