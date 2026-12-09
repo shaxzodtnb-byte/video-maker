@@ -18,7 +18,7 @@ C=J['clips'];R=list(ThreadPoolExecutor(6).map(one,C));per=30
 for p in range(0,len(C),per):
     S=Image.new('RGB',(2*(n*w+12),((min(per,len(C)-p)+1)//2)*(h+22)),'#111');d=ImageDraw.Draw(S)
     for i,(u,(L,r)) in enumerate(zip(C[p:p+per],R[p:p+per])):
-        x,y=i%2*(n*w+12),i//2*(h+22);d.text((x+3,y),f"{p+i}  {u.split('/')[-1].split('-')[0].split('_')[0]}  {L:.0f}s",font=F,fill='#ffe08a')
+        x,y=i%2*(n*w+12),i//2*(h+22);d.text((x+3,y),f"{p+i}  {u.split('/')[-1].split('-')[0][:24]}  {L:.0f}s",font=F,fill='#ffe08a')
         for k,(t,im) in enumerate(r):S.paste(im,(x+k*w,y+20));d.text((x+k*w+4,y+22),f'{t:.0f}',font=F,fill='#fff',stroke_width=2,stroke_fill='#000')
     S.save(f'out/{name}_{p//per}.jpg',quality=82)
 print('READY',len(C))
