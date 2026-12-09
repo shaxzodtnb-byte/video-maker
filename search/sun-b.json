@@ -1,0 +1,35 @@
+{
+ "per_query": 6,
+ "svs": [
+  "X-class solar flare SDO",
+  "coronal mass ejection SOHO",
+  "CME Earth magnetosphere",
+  "solar storm Earth",
+  "prominence eruption",
+  "May 2024 solar storm",
+  "ionosphere",
+  "aurora space station",
+  "Starlink geomagnetic",
+  "power grid geomagnetic",
+  "Sun rotating SDO 4K",
+  "Carrington"
+ ],
+ "commons": [
+  "Carrington 1859 sunspot drawing",
+  "Richard Carrington astronomer",
+  "telegraph operator 19th century",
+  "telegraph office 1860s",
+  "telegraph key Morse",
+  "Frederic Church Aurora Borealis",
+  "aurora engraving 19th century",
+  "Hydro-Quebec pylon 735 kV",
+  "1989 Quebec blackout",
+  "transformer geomagnetic damage Salem",
+  "aurora May 2024 United States",
+  "aurora from ISS video",
+  "northeast blackout night",
+  "SpaceX Starlink stack satellites",
+  "Starlink launch Falcon 9",
+  "telegraph line 1860"
+ ]
+}
