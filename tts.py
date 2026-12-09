@@ -3,7 +3,7 @@ import json,re,os,numpy as np,onnxruntime as ort
 D=os.environ.get('VOICE_DIR','voice')+'/'
 G=json.load(open(D+'misaki/misaki/data/us_gold.json'));Sv=json.load(open(D+'misaki/misaki/data/us_silver.json'));VC=json.load(open(D+'ko/src/kokoro_onnx/config.json'))['vocab']
 # context-dependent small words, as misaki says them
-FW={'a':'ɐ','the':'ðə','to':'tə','and':'ænd','in':'ɪn','at':'æt','for':'fɔɹ','of':'ʌv','on':'ˌɔn','or':'ɔɹ','it':'ɪt','was':'wʌz','were':'wɜɹ','we':'wi','our':'ˌWəɹ','you':'ju','your':'jʊɹ','from':'fɹʌm','but':'bˌʌt','by':'bI','then':'ðˈɛn','when':'wˌɛn','not':'nˌɑt','just':'ʤˈʌst','this':'ðɪs',"you're":'jʊɹ'}
+FW={'a':'ɐ','the':'ðə','to':'tə','and':'ænd','in':'ɪn','at':'æt','for':'fɔɹ','of':'ʌv','on':'ˌɔn','or':'ɔɹ','it':'ɪt','was':'wʌz','were':'wɜɹ','we':'wi','our':'ˌWəɹ','you':'ju','your':'jʊɹ','from':'fɹʌm','but':'bˌʌt','by':'bI','then':'ðˈɛn','when':'wˌɛn','not':'nˌɑt','just':'ʤˈʌst','this':'ðɪs',"you're":'jʊɹ','gps':'ʤˌipˌiˈɛs','dna':'dˌiˌɛnˈA','ac':'ˌAsˈi','us':'ˌʌs','spacex':'spˌAsˈɛks','starlink':'stˈɑɹlˌɪŋk','carrington':'kˈɛɹɪŋtən'}
 def look(w):
     for d in(G,Sv):
         for k in(w,w.capitalize()):
