@@ -1,5 +1,5 @@
 """Build a narrated story: the voice sets the time, footage and moving graphics follow it."""
-import json,sys,os,subprocess,shutil,urllib.request,re
+import json,sys,os,subprocess,shutil,urllib.request,re,time
 import numpy as np,cv2
 from scipy.io import wavfile
 W,H,FPS=1920,1080,30;BW,BH=2016,1134
@@ -8,13 +8,18 @@ def run(*a):
     r=subprocess.run([str(x) for x in a],capture_output=True,text=True)
     if r.returncode:print(r.stderr[-3000:]);raise SystemExit('failed: '+' '.join(map(str,a))[:200])
     return r.stdout
-def get(u):
+def get(u,alt=None):
     if not u.startswith('http'):return u
-    f='clips/'+u.split('?')[0].split('/')[-1]
-    if not os.path.exists(f):
-        with urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'}),timeout=180) as r,open(f+'.part','wb') as o:shutil.copyfileobj(r,o)
-        os.rename(f+'.part',f);print('clip',f,os.path.getsize(f)//1024,'KB',flush=True)
-    return f
+    f='clips/'+re.sub(r'[^A-Za-z0-9._-]','_',u.split('?')[0].split('/')[-1])[-90:]
+    for k in range(5):
+        if os.path.exists(f):return f
+        try:
+            with urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'video-maker/1.0 (https://github.com/shaxzodtnb-byte/video-maker)' if 'wikimedia' in u else 'Mozilla/5.0'}),timeout=180) as r,open(f+'.part','wb') as o:shutil.copyfileobj(r,o)
+            os.rename(f+'.part',f);print('clip',f,os.path.getsize(f)//1024,'KB',flush=True)
+        except Exception as e:print('again',k,u[:120],type(e).__name__,e,flush=True);time.sleep(6*(k+1))
+    if os.path.exists(f):return f
+    if alt:print('using the spare for',u[:120]);return get(alt)
+    raise SystemExit('could not fetch '+u)
 # 1. voice
 import voice_track,score,gfx
 V,T,total=voice_track.track(job['beats'],job.get('voice','af_heart'),job.get('speed',.92));total=round(total*FPS)/FPS;wavfile.write('tmp/voice.wav',voice_track.SR,V.astype(np.float32));print('voice',round(total,2),'s',flush=True)
@@ -49,33 +54,49 @@ S=[]
 for b in job['beats']:
     c=b.get('clips')
     if not c:S[-1]['b']=T[b['id']]['end'];continue
-    t0,t1=T[b['id']]['at'],T[b['id']]['end'];t0=0 if not S else t0-.12;t1-=.12;ws=sum(x.get('w',1) for x in c);t=t0
-    for x in c:d=(t1-t0)*x.get('w',1)/ws;S.append(dict(x,a=t,b=t+d,id=b['id']));t+=d
+    t0,t1=T[b['id']]['at'],T[b['id']]['end'];t0=0 if not S else t0-.12;t1-=.12;st=[t0]+[at(x['at'])-.1 if 'at' in x else None for x in c[1:]]+[t1];i=0
+    while i<len(c):  # shots without a time of their own share the space up to the next one that has it
+        j=next(k for k in range(i+1,len(st)) if st[k] is not None);ws=sum(x.get('w',1) for x in c[i:j]);t=st[i]
+        for x in c[i:j]:d=(st[j]-st[i])*x.get('w',1)/ws;S.append(dict(x,a=t,b=t+d,id=b['id']));t+=d
+        i=j
 S[-1]['b']=total
 yy,xx=np.mgrid[0:H,0:W];vig=(1-.34*np.clip((((xx-W/2)/(W/2))**2+((yy-H/2)/(H/2))**2)/2,0,1)**1.3).astype(np.float32);V8=cv2.merge([(vig*255).astype(np.uint8)]*3)
 GR=dict(night=(.55,(1.16,.94,.78),.8),cool=(.8,(1.06,1.,.94),.95),warm=(1.04,(.93,1.,1.06),1.),none=(1.,(1,1,1),1.),mono=(.25,(1.12,1.,.9),.85))
 def grade(f,s):
     sat,(b,g,r),gain=GR[s.get('grade','none')];gain*=s.get('dim',1);l=np.array([.114,.587,.299]);A=np.array([[sat*(i==j)+(1-sat)*l[j] for j in range(3)] for i in range(3)])*np.array([[b],[g],[r]])*gain
     return cv2.multiply(cv2.transform(f,A.astype(np.float32)),V8,scale=1/255)
+def still(f,s):
+    # a photograph: fills the frame, or sits whole on a blurred copy of itself
+    im=cv2.imread(f);h,w=im.shape[:2];big=lambda z:cv2.resize(im,(round(w*z),round(h*z)),interpolation=cv2.INTER_AREA if z<1 else cv2.INTER_CUBIC);z=max(BW/w,BH/h)+1e-4;c=big(z);y=int((c.shape[0]-BH)*s.get('top',.5));x=(c.shape[1]-BW)//2;c=c[y:y+BH,x:x+BW].copy()
+    if s.get('whole'):
+        c=cv2.convertScaleAbs(cv2.GaussianBlur(c,(0,0),30),alpha=.32);q=min(BW*.8/w,BH*.82/h);p=big(q);y,x=(BH-p.shape[0])//2,(BW-p.shape[1])//2;c[y:y+p.shape[0],x:x+p.shape[1]]=p
+    return c
+def lights(k,off):
+    # the mains fail: a dip, a short return, then dark
+    u=k/FPS-off;return 1. if u<0 else .35 if u<.07 else .9 if u<.2 else .25 if u<.27 else .6 if u<.36 else max(.1,.3-u*.2)
 enc=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-i','tmp/mix.wav','-map','0:v','-map','1:a','-c:v','libx264','-crf','19','-preset','medium','-maxrate','11M','-bufsize','22M','-pix_fmt','yuv420p','-colorspace','bt709','-c:a','aac','-b:a','192k','-movflags','+faststart',f'out/{name}.mp4'],stdin=subprocess.PIPE)
 NF=round(total*FPS);n=0;prev=None
 for i,s in enumerate(S):
-    f=get(s['url']);e=NF if i==len(S)-1 else round(s['b']*FPS);N=e-n;L=float(run('ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f).strip());d=N/FPS;st=s.get('start',0);slow=s.get('slow',1.)
+    f=get(s['url'],s.get('alt'));e=NF if i==len(S)-1 else round(s['b']*FPS);N=e-n;pic=f.lower().endswith(('.jpg','.jpeg','.png'));L=1e6 if pic else float(run('ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f).strip());d=N/FPS;st=s.get('start',0);slow=s.get('slow',1.)
     if st+d/slow>L-.1:
         st=max(0,L-.15-d/slow);slow=max(slow,d/(L-.15));print(f"shot {i} {s['id']}: clip {L:.1f}s, start {st:.1f}, slow {slow:.2f}")
-    p=subprocess.Popen(['ffmpeg','-v','quiet','-ss',str(st),'-i',f,'-an','-vf',f'setpts=(PTS-STARTPTS)*{slow},fps={FPS},scale={BW}:{BH}:force_original_aspect_ratio=increase:flags=lanczos,crop={BW}:{BH},setsar=1','-f','rawvideo','-pix_fmt','bgr24','-'],stdout=subprocess.PIPE);last=None;z0,z1=(1.,1.05) if i%2==0 else (1.05,1.);z0,z1=s.get('zoom',[z0,z1]);ox=s.get('x',0)
+    p=None if pic else subprocess.Popen(['ffmpeg','-v','quiet','-ss',str(st),'-i',f,'-an','-vf',f'setpts=(PTS-STARTPTS)*{slow},fps={FPS},scale={BW}:{BH}:force_original_aspect_ratio=increase:flags=lanczos,crop={BW}:{BH},setsar=1','-f','rawvideo','-pix_fmt','bgr24','-'],stdout=subprocess.PIPE);last=still(f,s) if pic else None;z0,z1=(1.,1.05) if i%2==0 else (1.05,1.);z0,z1=s.get('zoom',[z0,z1]);ox=s.get('x',0)
     for k in range(N):
-        b=p.stdout.read(BW*BH*3)
+        b=b'' if pic else p.stdout.read(BW*BH*3)
         if len(b)==BW*BH*3:last=np.frombuffer(b,np.uint8).reshape(BH,BW,3)
         if last is None:raise SystemExit('no picture from '+f)
         z=(z0+(z1-z0)*k/max(1,N))*W/BW;mx=(BW*z-W)/2;tx=W/2-z*BW/2+np.clip(ox,-1,1)*mx;fr=cv2.warpAffine(last,np.float32([[z,0,tx],[0,z,H/2-z*BH/2]]),(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
         if s.get('blur'):fr=cv2.resize(cv2.GaussianBlur(cv2.resize(fr,(480,270),interpolation=cv2.INTER_AREA),(0,0),s['blur']/4),(W,H),interpolation=cv2.INTER_CUBIC)
-        fr=grade(fr,s);raw=fr
+        fr=grade(fr,s)
+        if 'off' in s:fr=cv2.convertScaleAbs(fr,alpha=lights(k,s['off']))
+        raw=fr
         if s.get('fade') and prev is not None and k<s['fade']*FPS:fr=cv2.addWeighted(prev,1-(k+1)/(s['fade']*FPS+1),fr,(k+1)/(s['fade']*FPS+1),0)
         t=n/FPS;fr=gfx.draw(fr.copy(),t,T,G);q=min(1,t/.5,(total-t)/1.1)
         if q<1:fr=cv2.convertScaleAbs(fr,alpha=max(0,q))
         enc.stdin.write(fr.tobytes());n+=1
-    prev=raw;p.stdout.close();p.kill();p.wait();print(f"{i:2d} {s['a']:6.1f}-{s['b']:6.1f} {s['id']}",flush=True)
+    prev=raw
+    if p:p.stdout.close();p.kill();p.wait()
+    print(f"{i:2d} {s['a']:6.1f}-{s['b']:6.1f} {s['id']}",flush=True)
 enc.stdin.close()
 if enc.wait():raise SystemExit('encoder failed')
 final=f'out/{name}.mp4';run('ffmpeg','-v','error','-y','-i',final,'-vf','scale=1280:-2','-c:v','libx264','-crf',26,'-preset','medium','-maxrate','900k','-bufsize','1800k','-c:a','aac','-b:a','128k','-movflags','+faststart',f'out/{name}_preview.mp4')

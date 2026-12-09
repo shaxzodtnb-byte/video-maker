@@ -1,0 +1,1445 @@
+{
+ "voice": "af_heart",
+ "speed": 0.93,
+ "music": [
+  [
+   0,
+   "deep"
+  ],
+  [
+   "think",
+   "night"
+  ],
+  [
+   "same",
+   "low"
+  ],
+  [
+   "old",
+   "night"
+  ],
+  [
+   "carr",
+   "deep"
+  ],
+  [
+   "today",
+   "tick"
+  ],
+  [
+   "what",
+   "none"
+  ],
+  [
+   "myth",
+   "curious"
+  ],
+  [
+   "waves",
+   "deep"
+  ],
+  [
+   "slam",
+   "low"
+  ],
+  [
+   "gears",
+   "night"
+  ],
+  [
+   "grid",
+   "tick"
+  ],
+  [
+   "quebec",
+   "deep"
+  ],
+  [
+   "picture",
+   "night"
+  ],
+  [
+   "timing",
+   "curious"
+  ],
+  [
+   "orbit",
+   "low"
+  ],
+  [
+   "star",
+   "tick"
+  ],
+  [
+   "lost",
+   "none"
+  ],
+  [
+   "cash",
+   "night"
+  ],
+  [
+   "persp",
+   "warm"
+  ],
+  [
+   "tail",
+   "deep"
+  ],
+  [
+   "gap",
+   "night"
+  ],
+  [
+   "two",
+   "curious"
+  ],
+  [
+   "so",
+   "hope"
+  ]
+ ],
+ "sounds": [
+  [
+   "bars+1.5",
+   "glitch",
+   0.5
+  ],
+  [
+   "bars+1.82",
+   "glitch",
+   0.5
+  ],
+  [
+   "bars+2.14",
+   "glitch",
+   0.5
+  ],
+  [
+   "bars+2.46",
+   "glitch",
+   0.9
+  ],
+  [
+   "gps+1.42",
+   "glitch",
+   0.6
+  ],
+  [
+   "gps+2.26",
+   "glitch",
+   0.5
+  ],
+  [
+   "gps.2+1.95",
+   "off",
+   1.3
+  ],
+  [
+   "same:end-1.95",
+   "boom",
+   1.0
+  ],
+  [
+   "same:end-1.9",
+   "rumble",
+   0.8
+  ],
+  [
+   "nobody-0.3",
+   "morse",
+   0.16
+  ],
+  [
+   "wires-0.1",
+   "sparks",
+   0.5
+  ],
+  [
+   "wires.1-0.1",
+   "fire",
+   0.8
+  ],
+  [
+   "wires.2+0.2",
+   "sparks",
+   0.6
+  ],
+  [
+   "carr-0.1",
+   "boom",
+   0.9
+  ],
+  [
+   "waves",
+   "rumble",
+   0.8
+  ],
+  [
+   "flare",
+   "whoosh",
+   0.6
+  ],
+  [
+   "cme",
+   "rumble",
+   0.8
+  ],
+  [
+   "cme.3+1.3",
+   "whoosh",
+   0.5
+  ],
+  [
+   "slam+0.4",
+   "boom",
+   1.0
+  ],
+  [
+   "trans+6.4",
+   "off",
+   0.8
+  ],
+  [
+   "quebec:end-0.5",
+   "off",
+   1.2
+  ],
+  [
+   "six",
+   "wind",
+   1.0
+  ],
+  [
+   "picture.1-0.4",
+   "wind",
+   0.8
+  ],
+  [
+   "fridge.1+3.0",
+   "off",
+   1.0
+  ],
+  [
+   "pumps.1+1.9",
+   "off",
+   1.0
+  ],
+  [
+   "star-0.2",
+   "rumble",
+   1.0
+  ],
+  [
+   "lost+0.8",
+   "boom",
+   0.8
+  ],
+  [
+   "cash.1+2.4",
+   "glitch",
+   0.8
+  ],
+  [
+   "tail",
+   "rumble",
+   0.7
+  ],
+  [
+   "gap+5",
+   "click",
+   0.8
+  ],
+  [
+   "next+4.5",
+   "whoosh",
+   0.4
+  ]
+ ],
+ "graphics": [
+  {
+   "k": "signal",
+   "a": "bars",
+   "b": "bars:end-0.1",
+   "go": "bars+1.5"
+  },
+  {
+   "k": "nav",
+   "a": "gps",
+   "b": "gps.1-0.1",
+   "go": "gps+1.0"
+  },
+  {
+   "k": "cap",
+   "a": "same:end-1.7",
+   "b": "same:end",
+   "text": "The Sun",
+   "sub": "NASA Solar Dynamics Observatory"
+  },
+  {
+   "k": "stamp",
+   "a": "old+0.6",
+   "b": "old+2.7",
+   "text": "September 1859"
+  },
+  {
+   "k": "cap",
+   "a": "old+0.6",
+   "b": "old+2.7",
+   "text": "Richard Carrington's observatory, England"
+  },
+  {
+   "k": "cap",
+   "a": "old+3.2",
+   "b": "old:end-0.1",
+   "text": "The sunspots he drew on September 1, 1859"
+  },
+  {
+   "k": "cap",
+   "a": "nobody+0.3",
+   "b": "nobody+2.5",
+   "text": "Telegraph office, Salt Lake City, 1861"
+  },
+  {
+   "k": "cap",
+   "a": "wires.3+0.3",
+   "b": "carr-0.3",
+   "text": "“Aurora Borealis”, Frederic Church, 1865"
+  },
+  {
+   "k": "title",
+   "a": "carr+0.1",
+   "b": "carr:end-0.1",
+   "top": "SEPTEMBER 1 – 2, 1859",
+   "text": "The Carrington Event",
+   "size": 128
+  },
+  {
+   "k": "cap",
+   "a": "shield+0.3",
+   "b": "shield+3.7",
+   "text": "Earth's magnetic shield",
+   "sub": "NASA model"
+  },
+  {
+   "k": "cap",
+   "a": "shield+4.2",
+   "b": "shield:end-0.1",
+   "text": "Aurora from the Space Station, November 2025",
+   "sub": "NASA"
+  },
+  {
+   "k": "cap",
+   "a": "waves+0.4",
+   "b": "waves:end-0.1",
+   "text": "Real images of the Sun",
+   "sub": "NASA Solar Dynamics Observatory"
+  },
+  {
+   "k": "stamp",
+   "a": "flare+0.2",
+   "b": "flare.1-0.2",
+   "text": "1. The flare"
+  },
+  {
+   "k": "figure",
+   "a": "flare.1+1.3",
+   "b": "flare.1+4.8",
+   "text": "# min",
+   "to": 8,
+   "sub": "from the Sun to Earth",
+   "size": 200
+  },
+  {
+   "k": "stamp",
+   "a": "cme+0.3",
+   "b": "cme.1-0.2",
+   "text": "2. The cloud"
+  },
+  {
+   "k": "cap",
+   "a": "cme.1+0.3",
+   "b": "cme.2-0.2",
+   "text": "A coronal mass ejection, sunlight blocked out",
+   "sub": "NASA / ESA SOHO"
+  },
+  {
+   "k": "figure",
+   "a": "cme.2+0.5",
+   "b": "cme.3-0.2",
+   "text": "1 – 3 days",
+   "sub": "the usual trip",
+   "size": 170
+  },
+  {
+   "k": "figure",
+   "a": "cme.3+1.4",
+   "b": "cme:end-0.2",
+   "text": "# hours",
+   "from": 72,
+   "to": 17.5,
+   "dec": 1,
+   "d": 1.8,
+   "sub": "how fast the 1859 storm got here",
+   "size": 180
+  },
+  {
+   "k": "cap",
+   "a": "slam+0.4",
+   "b": "slam:end-0.1",
+   "text": "The May 2024 storm hits Earth's magnetic field",
+   "sub": "NASA model"
+  },
+  {
+   "k": "stamp",
+   "a": "quebec.1+0.2",
+   "b": "quebec:end-0.1",
+   "text": "March 13, 1989"
+  },
+  {
+   "k": "cap",
+   "a": "quebec+0.4",
+   "b": "quebec.1+3.4",
+   "text": "Hydro-Québec transmission line",
+   "sub": "Photo: abdallahh, CC BY 2.0"
+  },
+  {
+   "k": "cap",
+   "a": "quebec.1+3.9",
+   "b": "quebec:end-0.1",
+   "text": "Montreal"
+  },
+  {
+   "k": "figure",
+   "a": "six+0.2",
+   "b": "six+2.9",
+   "text": "6 million",
+   "sub": "people without power",
+   "size": 190
+  },
+  {
+   "k": "cap",
+   "a": "picture+0.3",
+   "b": "picture+3.8",
+   "text": "A nationwide blackout seen from orbit: Cuba, December 2024",
+   "sub": "Not a solar storm. Imagery: CSU/CIRA & NOAA"
+  },
+  {
+   "k": "cap",
+   "a": "timing+0.4",
+   "b": "timing:end-0.1",
+   "text": "Navigation satellites",
+   "sub": "NASA visualization"
+  },
+  {
+   "k": "cap",
+   "a": "drift+0.4",
+   "b": "drift:end-0.1",
+   "text": "The upper atmosphere heating up, May 10 – 11, 2024",
+   "sub": "NASA model"
+  },
+  {
+   "k": "cap",
+   "a": "star+0.4",
+   "b": "star.1-0.2",
+   "text": "Starlink launches, file photos",
+   "sub": "U.S. Space Force"
+  },
+  {
+   "k": "cap",
+   "a": "star.1+0.3",
+   "b": "star:end-0.1",
+   "text": "Aurora from the Space Station",
+   "sub": "NASA"
+  },
+  {
+   "k": "dots",
+   "a": "lost-0.1",
+   "b": "lost:end-0.1",
+   "go": "lost+0.9"
+  },
+  {
+   "k": "cap",
+   "a": "persp+0.4",
+   "b": "persp:end-0.1",
+   "text": "Space weather team at work",
+   "sub": "NASA Goddard"
+  },
+  {
+   "k": "stamp",
+   "a": "may+0.2",
+   "b": "may:end",
+   "text": "May 10, 2024"
+  },
+  {
+   "k": "cap",
+   "a": "sky+0.3",
+   "b": "sky+2.9",
+   "text": "May 2024",
+   "sub": "Video: Bill Dunford / NASA"
+  },
+  {
+   "k": "cap",
+   "a": "sky+3.5",
+   "b": "sky+6.4",
+   "text": "Chicago, May 2024",
+   "sub": "Video: Ace_chicago, CC BY 3.0"
+  },
+  {
+   "k": "cap",
+   "a": "sky+6.9",
+   "b": "sky:end-0.1",
+   "text": "Montana, May 10, 2024",
+   "sub": "U.S. Forest Service"
+  },
+  {
+   "k": "five",
+   "a": "ask.1+4.6",
+   "b": "ask:end-0.1",
+   "head": "The first 72 hours",
+   "go": "ask.1+6.2"
+  },
+  {
+   "k": "big",
+   "a": "tell",
+   "b": "tell:end",
+   "lines": [
+    [
+     "Tell me your five",
+     "tell"
+    ]
+   ],
+   "size": 110
+  },
+  {
+   "k": "cap",
+   "a": "next+5.4",
+   "b": "next:end-1.2",
+   "text": "Night lights and aurora, November 2025",
+   "sub": "NASA"
+  }
+ ],
+ "beats": [
+  {
+   "id": "tues",
+   "say": "It's two in the afternoon, on a regular Tuesday.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2020/02/25/32862-394513943_medium.mp4",
+     "start": 10
+    }
+   ],
+   "speed": 0.95
+  },
+  {
+   "id": "drive",
+   "say": "You're driving home down the interstate, or scrolling your feed on the couch.",
+   "gap": 0.55,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2024/04/26/209542_medium.mp4",
+     "start": 4
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2024/03/04/202987-919379330_medium.mp4",
+     "start": 1,
+     "w": 0.9
+    }
+   ],
+   "speed": 0.96
+  },
+  {
+   "id": "bars",
+   "say": "Within ten seconds, the bars on your phone drop to zero.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2024/03/04/202987-919379330_medium.mp4",
+     "start": 6,
+     "blur": 26,
+     "dim": 0.5
+    }
+   ],
+   "speed": 0.9
+  },
+  {
+   "id": "gps",
+   "say": "Your GPS starts jumping across blocks that aren't there. Traffic lights go dead. And the AC in your house clicks off, without warning.",
+   "gap": 1.3,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2024/04/26/209542_medium.mp4",
+     "start": 14,
+     "blur": 22,
+     "dim": 0.6
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2019/08/18/26115-357512298_medium.mp4",
+     "start": 1.5,
+     "at": "gps.1"
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2022/10/07/133872-758336535_medium.mp4",
+     "start": 2,
+     "at": "gps.2",
+     "grade": "cool",
+     "off": 2.05
+    }
+   ]
+  },
+  {
+   "id": "think",
+   "say": "Your first instinct isn't going to be astronomy. You're going to think cyberattack, infrastructure failure, or something way worse.",
+   "gap": 0.7,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2021/01/11/61706-500316063_medium.mp4",
+     "start": 2,
+     "grade": "cool"
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2018/03/09/14900-259623335_medium.mp4",
+     "start": 3,
+     "at": "think.1+0.9",
+     "grade": "cool"
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2016/02/13/2151-155327577_medium.mp4",
+     "start": 2,
+     "w": 1.2
+    }
+   ]
+  },
+  {
+   "id": "trigger",
+   "say": "Except the trigger isn't down the street, or across an ocean. It's ninety-three million miles away.",
+   "gap": 0.6,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2026/01/15/327922_medium.mp4",
+     "grade": "cool"
+    },
+    {
+     "url": "https://svs.gsfc.nasa.gov/vis/a020000/a020400/a020405/Atmospheric_Layers_Full_Text_4k.mp4",
+     "start": 1.2,
+     "at": "trigger.1",
+     "slow": 1.5
+    }
+   ],
+   "speed": 0.9
+  },
+  {
+   "id": "same",
+   "say": "The same Sun that's been warming your windshield every morning.",
+   "gap": 1.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2021/11/06/94821-643092457_medium.mp4",
+     "start": 4
+    },
+    {
+     "url": "https://svs.gsfc.nasa.gov/vis/a010000/a014100/a014126/Magnificent_Eruption_Mk_II-overlay.mp4",
+     "start": 3.2,
+     "at": "same:end-1.9"
+    }
+   ],
+   "speed": 0.88
+  },
+  {
+   "id": "old",
+   "say": "Back in September, eighteen fifty-nine, a massive solar storm slammed into Earth.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/2/26/Richard-Carringtons-house-and-observatory-Redhill-Surrey-UK.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "whole": 1,
+     "grade": "none",
+     "zoom": [
+      1,
+      1.06
+     ]
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Carrington_Richard_drawing_of_1859_sunspots.jpeg/1920px-Carrington_Richard_drawing_of_1859_sunspots.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "at": "old+2.9",
+     "whole": 1,
+     "zoom": [
+      1.0,
+      1.07
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nobody",
+   "say": "Nobody back then had smartphones, cloud storage, or a national power grid.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/First_telegraph_office_in_Salt_Lake_City_1861_-_Bell_telephone_magazine_%281941%29_%2814753791974%29.jpg/1920px-First_telegraph_office_in_Salt_Lake_City_1861_-_Bell_telephone_magazine_%281941%29_%2814753791974%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "zoom": [
+      1.06,
+      1.0
+     ],
+     "grade": "mono"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/0/09/Building_a_telegraph_line_in_Weber_Canyon%2C_Utah_-_DPLA_-_52cdcaf551dadd49611612eedf75cd8e.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "zoom": [
+      1,
+      1.07
+     ],
+     "grade": "mono"
+    }
+   ]
+  },
+  {
+   "id": "wires",
+   "say": "Even so, telegraph wires sparked. Paper caught fire. Operators got shocked right through their keys. And northern lights glowed as far south as the Caribbean.",
+   "gap": 0.8,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2022/12/30/144735-785264999_medium.mp4",
+     "start": 8.5
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2021/01/21/62559-504654659_medium.mp4",
+     "start": 40,
+     "at": "wires.1",
+     "dim": 2.0
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2017/08/16/11414-230268465_medium.mp4",
+     "start": 4,
+     "at": "wires.2",
+     "grade": "warm"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Frederic_Edwin_Church_-_Aurora_Borealis_-_Google_Art_Project.jpg/1920px-Frederic_Edwin_Church_-_Aurora_Borealis_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "at": "wires.3",
+     "zoom": [
+      1,
+      1.07
+     ],
+     "top": 0.45
+    }
+   ]
+  },
+  {
+   "id": "carr",
+   "say": "That was the Carrington Event.",
+   "gap": 2.6,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2024/10/16/236537_medium.mp4",
+     "start": 4,
+     "fade": 0.8
+    }
+   ],
+   "speed": 0.86
+  },
+  {
+   "id": "today",
+   "say": "Today, almost everything we rely on, from groceries and gas pumps to bank transfers and cell towers, runs on power and timing signals.",
+   "gap": 0.6,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2019/08/18/26115-357512298_medium.mp4",
+     "start": 5
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2020/08/19/47601-451623945_medium.mp4",
+     "start": 16,
+     "at": "today+2.2"
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2015/08/09/175-135788388_medium.mp4",
+     "start": 2
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2025/10/05/308077_medium.mp4",
+     "start": 2
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2020/03/18/33888-399148488_medium.mp4",
+     "start": 3
+    }
+   ],
+   "speed": 0.95
+  },
+  {
+   "id": "what",
+   "say": "So if a storm like that hits today, what actually happens to you?",
+   "gap": 1.8,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2016/02/29/2337-157269912_medium.mp4",
+     "start": 6
+    }
+   ],
+   "speed": 0.88
+  },
+  {
+   "id": "myth",
+   "say": "First, let's clear up the movie myth. A huge solar storm isn't going to bake you walking down the sidewalk, or fry your DNA on contact.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2024/09/13/231177_medium.mp4",
+     "start": 2
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2019/08/18/26115-357512298_medium.mp4",
+     "start": 0.5,
+     "at": "myth.1+0.4",
+     "w": 0.9
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2021/09/02/87253-601148384_medium.mp4",
+     "start": 4
+    }
+   ]
+  },
+  {
+   "id": "shield",
+   "say": "Earth's magnetic field and atmosphere block most of that harmful radiation before it ever reaches the ground.",
+   "gap": 0.8,
+   "clips": [
+    {
+     "url": "https://svs.gsfc.nasa.gov/vis/a000000/a005400/a005435/multiField_12-30-2024b_magnetosphere_pc_anim_satellites_1080p30.mp4",
+     "start": 22
+    },
+    {
+     "url": "https://svs.gsfc.nasa.gov/vis/a030000/a031300/a031375/ISS_20251112_071350-20251112_073549_1080p30.mp4",
+     "start": 21,
+     "at": "shield+3.9"
+    }
+   ]
+  },
+  {
+   "id": "waves",
+   "say": "The real problem is what it does to our systems. And it comes in two waves.",
+   "gap": 0.7,
+   "clips": [
+    {
+     "url": "https://svs.gsfc.nasa.gov/vis/a010000/a014100/a014126/New_Trebuchet_mkII.mp4",
+     "start": 1.5
+    }
+   ]
+  },
+  {
+   "id": "flare",
+   "say": "First, the solar flare. It travels at the speed of light, and reaches Earth in about eight minutes, blasting the upper atmosphere and messing with high-frequency radio.",
+   "gap": 0.8,
+   "clips": [
+    {
+     "url": "https://svs.gsfc.nasa.gov/vis/a010000/a014100/a014126/Holiday_Lights_Blend_Move_MkIII.mp4",
+     "start": 0.6
+    },
+    {
+     "url": "https://svs.gsfc.nasa.gov/vis/a010000/a013000/a013028/12706_SDO_X8_Flare_171-304_ProRes_1920x1080_2997_VX-286126.webm",
+     "start": 9,
+     "at": "flare.1"
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2020/12/06/58484-488804269_medium.mp4",
+     "start": 28,
+     "at": "flare.1+5.0",
+     "grade": "cool"
+    }
+   ],
+   "speed": 0.95
+  },
+  {
+   "id": "cme",
+   "say": "Then, the coronal mass ejection. A giant cloud of magnetized plasma, hurled out of the Sun. Most take a couple of days to get here. But extreme ones have made the trip in roughly seventeen and a half hours.",
+   "gap": 0.8,
+   "clips": [
+    {
+     "url": "https://svs.gsfc.nasa.gov/vis/a010000/a014100/a014126/Oct2_Eruption_2.mp4",
+     "start": 3
+    },
+    {
+     "url": "https://svs.gsfc.nasa.gov/vis/a010000/a013000/a013028/G2013-088_Five_Days_of_Flares_and_CMEs.fcp-media_October_CME_blend_hlf_spd.mp4",
+     "start": 26,
+     "at": "cme.1"
+    },
+    {
+     "url": "https://svs.gsfc.nasa.gov/vis/a010000/a013000/a013028/G2013-088_Five_Days_of_Flares_and_CMEs.fcp-media_October_CME_blend_hlf_spd.mp4",
+     "start": 34,
+     "at": "cme.2",
+     "blur": 8,
+     "dim": 0.6
+    },
+    {
+     "url": "https://svs.gsfc.nasa.gov/vis/a010000/a011800/a011864/G2015-042_4.21.Phoenix_Eruption_youtube_hq.mov",
+     "start": 79,
+     "at": "cme.3"
+    }
+   ],
+   "speed": 0.93
+  },
+  {
+   "id": "slam",
+   "say": "When that plasma slams into Earth's magnetic field, it triggers a geomagnetic storm.",
+   "gap": 0.6,
+   "clips": [
+    {
+     "url": "https://svs.gsfc.nasa.gov/vis/a000000/a005400/a005435/multiField_12-30-2024b_magnetosphere_pc_anim_satellites_1080p30.mp4",
+     "start": 56
+    }
+   ]
+  },
+  {
+   "id": "gears",
+   "say": "And that's when the invisible gears of everyday American life start slipping.",
+   "gap": 1.8,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2016/06/27/3584-172488232_medium.mp4",
+     "start": 5,
+     "grade": "warm"
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2024/03/30/206221_medium.mp4",
+     "start": 3,
+     "at": "gears+2.6"
+    }
+   ],
+   "speed": 0.9
+  },
+  {
+   "id": "grid",
+   "say": "If you live in the U S, the biggest domino is the electrical grid.",
+   "gap": 0.6,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2025/01/06/251083_medium.mp4",
+     "start": 1
+    }
+   ]
+  },
+  {
+   "id": "lines",
+   "say": "Long, high-voltage power lines act like giant antennas, for electric currents induced in the ground during a geomagnetic storm.",
+   "gap": 0.6,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2020/10/26/53364-474597348_medium.mp4",
+     "start": 4
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2024/03/25/205625-927347898_medium.mp4",
+     "start": 0.5
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2026/04/01/343932_medium.mp4",
+     "start": 4
+    }
+   ],
+   "speed": 0.94
+  },
+  {
+   "id": "trans",
+   "say": "Those extra currents push into massive grid transformers, driving up heat and voltage stress, until protective relays trip to save expensive equipment.",
+   "gap": 1.0,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2023/04/19/159678-819389843_medium.mp4",
+     "start": 3
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/SNCF_poste_%C3%A9lectrique_Cesson.jpg/1920px-SNCF_poste_%C3%A9lectrique_Cesson.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "at": "trans+3.4",
+     "zoom": [
+      1,
+      1.08
+     ],
+     "grade": "cool"
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2016/02/13/2151-155327577_medium.mp4",
+     "start": 9,
+     "at": "trans+6.6"
+    }
+   ],
+   "speed": 0.95
+  },
+  {
+   "id": "quebec",
+   "say": "It's happened before. In March, nineteen eighty-nine, a storm knocked out the entire power grid of Quebec, in under two minutes.",
+   "gap": 0.6,
+   "clips": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Lignes_haute_tension_Hydro_Qu%C3%A9bec.jpg/1920px-Lignes_haute_tension_Hydro_Qu%C3%A9bec.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "zoom": [
+      1.07,
+      1
+     ],
+     "grade": "cool"
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2016/02/29/2337-157269912_medium.mp4",
+     "start": 24,
+     "at": "quebec.1+3.6",
+     "grade": "night",
+     "dim": 1.1
+    }
+   ]
+  },
+  {
+   "id": "six",
+   "say": "Around six million people lost power, for hours, in the cold. And there was transformer trouble across parts of the U S, too.",
+   "gap": 1.0,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2020/02/08/32116-390497878_medium.mp4",
+     "start": 3
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2023/08/08/175213-852845601_medium.mp4",
+     "start": 0.6,
+     "at": "six+3.0",
+     "slow": 0.9
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2017/07/20/10749-226632889_medium.mp4",
+     "start": 0.4,
+     "at": "six.1"
+    }
+   ]
+  },
+  {
+   "id": "picture",
+   "say": "Now picture a severe blackout hitting in the middle of a hundred-degree July heat wave in Texas. Or a sub-zero Midwest winter.",
+   "gap": 0.7,
+   "clips": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Nation-wide_Power_Blackout_in_Cuba_%28CIRA_2024-12-04_-_nolabels%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "slow": 1.1,
+     "zoom": [
+      1,
+      1.03
+     ]
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2021/11/06/94821-643092457_medium.mp4",
+     "start": 14,
+     "at": "picture+4.0",
+     "grade": "warm"
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2020/03/19/33975-399148667_medium.mp4",
+     "start": 3,
+     "at": "picture.1"
+    }
+   ]
+  },
+  {
+   "id": "fridge",
+   "say": "Your AC or furnace dies. And a long outage turns a full fridge into spoiled groceries, fast.",
+   "gap": 0.6,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2021/06/30/79666-569637140_medium.mp4",
+     "start": 12.4
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2021/06/30/79665-569637134_medium.mp4",
+     "start": 0.6,
+     "at": "fridge.1",
+     "off": 3.1
+    }
+   ]
+  },
+  {
+   "id": "pumps",
+   "say": "Apartment water pumps can lose pressure. And gas station pumps won't move fuel without power.",
+   "gap": 0.6,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2016/04/15/2805-162943479_medium.mp4",
+     "start": 7,
+     "grade": "cool"
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2015/08/09/175-135788388_medium.mp4",
+     "start": 3,
+     "at": "pumps.1",
+     "off": 2.0
+    }
+   ]
+  },
+  {
+   "id": "family",
+   "say": "Once cell backups drain, and home internet drops, just checking in with family gets tough.",
+   "gap": 1.8,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2022/08/28/129403-744385395_medium.mp4",
+     "start": 14
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2024/03/16/204421-924209373_medium.mp4",
+     "start": 4,
+     "at": "family+3.0",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "timing",
+   "say": "Even where the lights stay on, modern life runs on precision timing from GPS satellites.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Global_Navigation_Satellite_System_%28GNSS%29_Satellite_Fleet_%28SVS5627_-_gnss_02_usa_2160p60%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "start": 3,
+     "alt": "https://svs.gsfc.nasa.gov/vis/a010000/a014900/a014956/14956_SatelliteImpact01_4K_YouTube.mp4"
+    }
+   ]
+  },
+  {
+   "id": "clock",
+   "say": "Not just turn-by-turn directions. Cell networks. Financial timestamps. Even the grid itself.",
+   "gap": 0.7,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2024/04/26/209542_medium.mp4",
+     "start": 24
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2020/12/06/58484-488804269_medium.mp4",
+     "start": 17,
+     "at": "clock.1"
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2025/10/05/308077_medium.mp4",
+     "start": 8,
+     "at": "clock.2"
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2020/10/26/53364-474597348_medium.mp4",
+     "start": 16,
+     "at": "clock.3"
+    }
+   ]
+  },
+  {
+   "id": "drift",
+   "say": "When a geomagnetic storm heats and stirs the upper atmosphere, GPS accuracy can drift, or drop out.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://svs.gsfc.nasa.gov/vis/a010000/a014800/a014835/Thermosphere_1080_H264.mp4",
+     "start": 14
+    }
+   ]
+  },
+  {
+   "id": "flights",
+   "say": "High-latitude flights may reroute, around radio blackouts and elevated radiation at altitude.",
+   "gap": 0.8,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2020/02/27/32975-394513987_medium.mp4",
+     "start": 5
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2015/08/10/242-135867058_medium.mp4",
+     "start": 2,
+     "at": "flights+3.0",
+     "dim": 1.5
+    }
+   ]
+  },
+  {
+   "id": "orbit",
+   "say": "And down in low Earth orbit, heated air swells upward, and drags on satellites.",
+   "gap": 0.6,
+   "clips": [
+    {
+     "url": "https://svs.gsfc.nasa.gov/vis/a010000/a014900/a014956/14956_SatelliteImpact02_4K_YouTube.mp4",
+     "start": 10
+    }
+   ]
+  },
+  {
+   "id": "star",
+   "say": "In February, twenty twenty-two, SpaceX launched forty-nine Starlink satellites. Then a storm hit. Not a monster. A modest one.",
+   "gap": 0.7,
+   "clips": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Falcon_9_Starlink_6-45_Launch_%288316287%29.jpg/1920px-Falcon_9_Starlink_6-45_Launch_%288316287%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "zoom": [
+      1,
+      1.08
+     ],
+     "top": 0.4
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Falcon_9_Starlink_4-43_Launch_%288281485%29.jpg/1920px-Falcon_9_Starlink_4-43_Launch_%288281485%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "zoom": [
+      1.08,
+      1
+     ],
+     "top": 0.35
+    },
+    {
+     "url": "https://svs.gsfc.nasa.gov/vis/a030000/a031200/a031281/ISS067_20220817_aurora_1080p25.mp4",
+     "start": 18,
+     "at": "star.1"
+    }
+   ],
+   "speed": 0.94
+  },
+  {
+   "id": "lost",
+   "say": "Thirty-eight of them fell back, and burned up.",
+   "gap": 1.4,
+   "clips": [
+    {
+     "url": "https://svs.gsfc.nasa.gov/vis/a010000/a014900/a014956/14956_SatelliteImpact01_4K_YouTube.mp4",
+     "start": 8,
+     "blur": 20,
+     "dim": 0.45
+    }
+   ],
+   "speed": 0.86
+  },
+  {
+   "id": "cash",
+   "say": "And if you barely carry cash anymore? A widespread payment outage turns a quick coffee run, or a tank of gas, into a standstill.",
+   "gap": 1.8,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2024/04/25/209456_medium.mp4",
+     "start": 3
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2021/04/21/71810-540475346_medium.mp4",
+     "start": 1.6,
+     "at": "cash.1"
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2018/04/08/15482-264671690_medium.mp4",
+     "start": 1
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2019/08/18/26115-357512298_medium.mp4",
+     "start": 6
+    }
+   ]
+  },
+  {
+   "id": "persp",
+   "say": "Now, let's keep some perspective here. Plenty of strong solar storms don't collapse the grid.",
+   "gap": 0.6,
+   "clips": [
+    {
+     "url": "https://svs.gsfc.nasa.gov/vis/a010000/a014900/a014949/14949_M2MBroll_1080_YouTube.mp4",
+     "start": 30
+    },
+    {
+     "url": "https://svs.gsfc.nasa.gov/vis/a010000/a014900/a014949/14949_M2MBroll_1080_YouTube.mp4",
+     "start": 118,
+     "at": "persp.1"
+    }
+   ]
+  },
+  {
+   "id": "may",
+   "say": "In May, twenty twenty-four, the strongest storm in over twenty years hit Earth.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://svs.gsfc.nasa.gov/vis/a010000/a013000/a013028/12706_SDO_X8_Flare_171-304_ProRes_1920x1080_2997_VX-286126.webm",
+     "start": 10
+    }
+   ]
+  },
+  {
+   "id": "sky",
+   "say": "And people across huge swaths of the U S, far south of the usual zone, got vivid northern lights. Without nationwide blackouts.",
+   "gap": 2.2,
+   "clips": [
+    {
+     "url": "https://svs.gsfc.nasa.gov/vis/a010000/a014800/a014835/BillDunford_May2024Aurora2_H264.mp4",
+     "slow": 1.0
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Aurora_in_chicago.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "start": 1,
+     "at": "sky+3.1",
+     "alt": "https://cdn.pixabay.com/video/2025/11/12/315602_medium.mp4"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Aurora_borealis_at_Earthquake_Lake_May_10_2024_Hebgen_Lake_RD_CGNF_USDA_FS_photo_by_Ellen_Butler_DSC_7719_%2854147742447%29.jpg/1920px-Aurora_borealis_at_Earthquake_Lake_May_10_2024_Hebgen_Lake_RD_CGNF_USDA_FS_photo_by_Ellen_Butler_DSC_7719_%2854147742447%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "at": "sky+6.6",
+     "zoom": [
+      1,
+      1.08
+     ],
+     "top": 0.4
+    }
+   ]
+  },
+  {
+   "id": "tail",
+   "say": "Still, a Carrington-class superstorm is a real risk. Rare. But real.",
+   "gap": 0.6,
+   "clips": [
+    {
+     "url": "https://svs.gsfc.nasa.gov/vis/a010000/a011800/a011864/G2015-042_4.21.Phoenix_Eruption_youtube_hq.mov",
+     "start": 52
+    }
+   ],
+   "speed": 0.9
+  },
+  {
+   "id": "gap",
+   "say": "And the gap between two households in a major outage comes down to what they did before the lights blinked.",
+   "gap": 0.7,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2020/03/14/33707-398277527_medium.mp4",
+     "start": 5.6
+    }
+   ]
+  },
+  {
+   "id": "one",
+   "say": "Someone running strictly on cards, cloud notes, and wall outlets feels every hour of downtime.",
+   "gap": 0.6,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2024/03/04/202987-919379330_medium.mp4",
+     "start": 10
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2020/07/07/44082-438195529_medium.mp4",
+     "start": 6
+    }
+   ]
+  },
+  {
+   "id": "two",
+   "say": "Someone with water, a flashlight, a power bank, basic meds, offline info, and a little cash, handles it a lot calmer.",
+   "gap": 1.6,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2022/03/06/109879-685705834_medium.mp4",
+     "start": 5,
+     "at": "two"
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2022/12/29/144635-784896604_medium.mp4",
+     "start": 4.5
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2020/07/07/44082-438195529_medium.mp4",
+     "start": 2.2
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2026/09/19/377600_medium.mp4",
+     "start": 5
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2017/09/17/12040-236265335_medium.mp4",
+     "start": 2
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2023/07/23/172891-848187884_medium.mp4",
+     "start": 2
+    }
+   ],
+   "speed": 0.9
+  },
+  {
+   "id": "so",
+   "say": "So if a massive solar storm hits today, the Sun isn't coming after you personally.",
+   "gap": 0.6,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2021/11/06/94821-643092457_medium.mp4",
+     "start": 24
+    }
+   ],
+   "speed": 0.9
+  },
+  {
+   "id": "test",
+   "say": "It's testing how much of your daily life you've handed over to uninterrupted power and signal.",
+   "gap": 1.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2020/07/14/44710-442849052_medium.mp4",
+     "start": 8
+    }
+   ],
+   "speed": 0.9
+  },
+  {
+   "id": "ask",
+   "say": "Here's the real question. If you wake up tomorrow with no cell service, no power, and every card reader down, which five things actually pull their weight in the first seventy-two hours?",
+   "gap": 0.6,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2017/08/06/11186-228573647_medium.mp4",
+     "start": 1
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2022/12/18/143419-782363231_medium.mp4",
+     "start": 0.8,
+     "at": "ask.1",
+     "blur": 14,
+     "dim": 0.7
+    }
+   ]
+  },
+  {
+   "id": "gear",
+   "say": "And which flashy survival gear that people buy online is mostly dead weight?",
+   "gap": 1.0,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2022/12/29/144635-784896604_medium.mp4",
+     "start": 6.5
+    }
+   ]
+  },
+  {
+   "id": "tell",
+   "say": "Tell me your five in the comments.",
+   "gap": 0.8,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2022/12/18/143419-782363231_medium.mp4",
+     "start": 14,
+     "blur": 14,
+     "dim": 0.7
+    }
+   ],
+   "speed": 0.92
+  },
+  {
+   "id": "next",
+   "say": "Next video, we strip away the hype, and look at what actually works when the grid goes quiet. Catch you in the next one.",
+   "gap": 3.2,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2017/01/12/7260-199191197_medium.mp4",
+     "start": 2,
+     "dim": 1.5
+    },
+    {
+     "url": "https://svs.gsfc.nasa.gov/vis/a030000/a031300/a031375/ISS_20251112_071350-20251112_073549_1080p30.mp4",
+     "start": 66,
+     "at": "next.0+4.6",
+     "fade": 0.8
+    }
+   ]
+  }
+ ]
+}

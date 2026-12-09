@@ -196,7 +196,73 @@ def lines(c,t,T,p):
         c.put(im,x,y,k)
     c.put(card(26,26,13,(120,170,255,255),(0,0,0,0),False),x+650-53,y+178-53,k);c.text('Money in the account',x+680,y+178,34,WHITE,k,w='Medium',anchor='lm',glow=False);c.put(card(26,26,13,GOLD+(255,),(0,0,0,0),False),x+650-53,y+238-53,k);c.text('How often we look',x+680,y+238,34,WHITE,k,w='Medium',anchor='lm',glow=False)
     c.text(p['src'],W/2,y+h-52,25,SOFT,k,w='Medium',glow=False)
-K=dict(stamp=stamp,wave=wave,price=price,apps=apps,lines=lines,title=title,note=note,big=big,hook=hook,ledger=ledger,month=month,notify=notify,tally=tally,bars=bars,pair=pair,shift=shift,versus=versus,pills=pills)
+def cap(c,t,T,p):
+    # where a picture comes from, small, bottom left
+    k=inout(t,p['a'],p['b'],.5,.3)
+    if k<=0:return
+    c.put(card(6,74 if p.get('sub') else 38,2,GOLD+(255,),GOLD+(255,),False),84-40,H-(152 if p.get('sub') else 146)-40,k);c.text(p['text'],108-26,H-128,35,WHITE,k,w='Medium',anchor='lm')
+    if p.get('sub'):c.text(p['sub'],108-26,H-86,27,(214,222,236),k,w='Medium',anchor='lm')
+def signal(c,t,T,p):
+    # a phone's status line, very large: four bars that drop out
+    k=inout(t,p['a'],p['b'],.35,.3)
+    if k<=0:return
+    n=4-sum(t>=p['go']+i*.32 for i in range(4));x=W/2-190;y=H/2+70
+    for i in range(4):
+        h=70+i*56;on=i<n;c.put(card(70,h,14,(255,255,255,255) if on else (255,255,255,46),(0,0,0,0),on),x+i*100-40,y-h-40,k)
+    c.text('No Service',W/2,y+90,74,CORAL,k*ease((t-p['go']-1.15)/.25))
+@lru_cache(None)
+def streets():
+    r=np.random.RandomState(4);S=2200;im=Image.new('RGB',(S,S),(232,234,230));d=ImageDraw.Draw(im)
+    d.polygon([(0,1500),(700,1380),(1300,1620),(2200,1500),(2200,1760),(1300,1880),(700,1640),(0,1760)],fill=(170,206,226))
+    for _ in range(9):x,y=r.randint(0,S,2);d.rectangle([x,y,x+r.randint(160,330),y+r.randint(140,260)],fill=(200,224,190))
+    for i in range(0,S,170):
+        for q,w in(((200,203,206),34),((255,255,255),26)):d.line([(i,0),(i+120,S)],fill=q,width=w);d.line([(0,i),(S,i-90)],fill=q,width=w)
+    for q,w in(((222,170,70),74),((255,212,120),60)):d.line([(-50,1250),(700,1120),(1500,900),(2250,820)],fill=q,width=w,joint='curve')
+    return im
+def nav(c,t,T,p):
+    # a map whose blue dot loses its place
+    k=inout(t,p['a'],p['b'],.35,.3)
+    if k<=0:return
+    w,h=1180,700;J=[(1100,1000),(1100,1000),(1420,760),(860,1290),(1500,1180),(700,820),(1230,620),(980,1400)];u=max(0,(t-p['go'])/.42);i=int(u);f=smooth(min(1,(u-i)*3.2));a=J[min(i,7)] if u>0 else J[0];b=J[min(i+1,7)] if u>0 else J[0];dx,dy=a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f
+    cx,cy=1100+(dx-1100)*.35,1000+(dy-1000)*.35;m=streets().crop((int(cx-w/2),int(cy-h/2),int(cx-w/2)+w,int(cy-h/2)+h));d=ImageDraw.Draw(m,'RGBA');x,y=dx-cx+w/2,dy-cy+h/2
+    R=46+(90*min(1,u/3) if u>0 else 0)+8*math.sin(t*5);d.ellipse([x-R,y-R,x+R,y+R],fill=(40,120,255,58));d.ellipse([x-25,y-25,x+25,y+25],fill=(255,255,255,255));d.ellipse([x-18,y-18,x+18,y+18],fill=(30,112,250,255))
+    m=m.convert('RGBA');mk=Image.new('L',(w,h),0);ImageDraw.Draw(mk).rounded_rectangle([0,0,w-1,h-1],44,fill=255);m.putalpha(mk);X=(W-w)/2;Y=(H-h)/2;c.card(X,Y,w,h,k,r=44);c.put(m,X,Y,k)
+    if u>1:
+        q=ease((u-1)/.6);c.put(card(560,84,42,(24,28,38,238),(0,0,0,0)),W/2,Y+74,k*q,1,'cm');c.text('GPS signal lost',W/2,Y+74,38,WHITE,k*q,w='Medium',glow=False)
+def dots(c,t,T,p):
+    # 49 satellites, 38 of them go out
+    k=inout(t,p['a'],p['b'],.5,.4)
+    if k<=0:return
+    g=104;x0=W/2-470-3*g;y0=H/2-3*g;o=np.random.RandomState(11).permutation(49);out=0
+    for i in range(49):
+        r=int(np.where(o==i)[0][0]);x,y=x0+i%7*g,y0+i//7*g;s=ease((t-p['a']-i*.018)/.3)
+        if r<38:
+            v=cl((t-p['go']-r*.045)/.5);out+=v>0
+        else:v=0
+        if v<=0:c.put(card(44,44,22,(236,242,255,255),(0,0,0,0)),x,y,k*s,1,'cm')
+        elif v<1:c.put(card(44,44,22,(255,int(190-110*v),int(120-90*v),255),(0,0,0,0)),x,y+60*v*v,k*(1-v),1+.4*v,'cm')
+        c.put(card(44,44,22,(255,255,255,18),(255,255,255,60),False),x,y,k*s*(v>0),1,'cm')
+    c.text(str(out) if t>=p['go'] else '49',W/2+330,H/2-40,300,CORAL if t>=p['go'] else WHITE,k);c.text('of 49 lost' if t>=p['go'] else 'satellites launched',W/2+330,H/2+140,52,WHITE,k,w='Medium')
+def figure(c,t,T,p):
+    # one large figure with a line under it
+    k=inout(t,p['a'],p['b'],.45,.35)
+    if k<=0:return
+    x=p.get('x',W/2);y=p.get('y',H/2);v=p.get('to')
+    s=p['text'] if v is None else p['text'].replace('#',(f"{p.get('from',0)+(v-p.get('from',0))*ease((t-p['a'])/p.get('d',1.2)):.{p.get('dec',0)}f}"));c.text(s,x,y,p.get('size',190),WHITE,k,.97+.03*ease((t-p['a'])/1.5));c.text(p['sub'],x,y+p.get('size',190)*.72,46,GOLD,k*ease((t-p['a']-.3)/.5),w='Medium')
+def word(c,t,T,p):
+    k=inout(t,p['a'],p['b'],.18,.12)
+    if k>0:c.text(p['text'],W/2,H-170,92,WHITE,k)
+def five(c,t,T,p):
+    # five empty lines to fill in
+    k=inout(t,p['a'],p['b'],.5,.4)
+    if k<=0:return
+    x=W/2-430;c.text(p['head'],W/2,200,62,GOLD,k)
+    for i in range(5):
+        u=ease((t-p['go']-i*.28)/.45);y=330+i*122
+        if u<=0:continue
+        c.text(str(i+1),x,y,76,WHITE,k*u);w=int(740*u)
+        c.put(card(max(8,w),5,2,(255,255,255,200),(255,255,255,200),False),x+90-40,y+34-40,k)
+K=dict(cap=cap,signal=signal,nav=nav,dots=dots,figure=figure,word=word,five=five,stamp=stamp,wave=wave,price=price,apps=apps,lines=lines,title=title,note=note,big=big,hook=hook,ledger=ledger,month=month,notify=notify,tally=tally,bars=bars,pair=pair,shift=shift,versus=versus,pills=pills)
 def draw(fr,t,T,els):
     c=Canvas()
     for e in els:

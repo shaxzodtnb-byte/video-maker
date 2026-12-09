@@ -27,6 +27,7 @@ MOOD=dict(night=dict(ch=[(45,[57,60,64,71]),(41,[57,60,65,69]),(45,[57,60,64,71]
  tick=dict(ch=[(45,[57,60,64,69]),(45,[57,60,65,69]),(44,[56,59,64,68]),(40,[56,59,62,68])],arp=[0,None,1,None,2,None,1,None],pad=.06,f=620,tick=1,pulse=1),
  warm=dict(ch=[(48,[60,64,67,72]),(43,[59,62,67,74]),(45,[60,64,69,72]),(41,[57,60,65,72])],arp=[0,1,2,3,2,1,2,1],pad=.05,f=800),
  curious=dict(ch=[(50,[62,65,69,72]),(46,[58,62,65,74]),(41,[57,60,65,72]),(43,[59,62,67,71])],arp=[0,None,2,1,None,3,None,2],pad=.05,f=760,shk=.5),
+ deep=dict(ch=[(45,[57,60,64,69]),(45,[57,62,65,69]),(41,[53,60,65,69]),(40,[52,59,62,68])],arp=[0,None,None,None,None,None,2,None],pad=.1,f=360,pulse=.5),
  none=dict(ch=[(45,[])],arp=[],pad=0,f=400,mute=1),
  low=dict(ch=[(45,[57,60,64,69]),(41,[57,60,65,69])],arp=[0,None,None,None,2,None,None,None],pad=.08,f=420),
  hope=dict(ch=[(41,[57,60,65,72]),(48,[60,64,67,76]),(43,[59,62,67,74]),(45,[60,64,69,72])],arp=[0,1,2,3,1,2,3,2],pad=.07,f=1000,shk=1,kick=1))
@@ -49,7 +50,7 @@ def music(plan,total):
             for i,m in((0,ch[3]+0),(3,ch[2]+12),(5,ch[1]+12)):put(K(m,1.),t+i*b,.09,-.2,.7)
         for i in range(8):
             if M.get('tick'):put(tick(2500 if i%2 else 1900),t+i*b,.11,.35 if i%2 else -.35,.5)
-            if M.get('pulse') and i%2==0:put(thud(46),t+i*b,.2,0,.1)
+            if M.get('pulse') and i%(2 if M['pulse']==1 else 4)==0:put(thud(46),t+i*b,.2*M['pulse'],0,.1)
             if M.get('shk') and not last:put(shk(),t+i*b,.05*M['shk']*(1 if i%2 else .5),.25,.2)
             if M.get('kick') and c>=2 and i in(0,5) and not last:put(thud(50),t+i*b,.26,0,.1)
         n+=1
@@ -61,7 +62,7 @@ def music(plan,total):
             tt=np.arange(N)/sr;out*=(1-np.clip((tt-x)/.5,0,1)*np.clip((q[i+1]-.05-tt)/.05,0,1))[:,None]
     out=out[:int(total*sr)];f=int(3.2*sr);out[-f:]*=np.linspace(1,0,f)[:,None]**1.4;return out/np.abs(out).max()*.6
 def fx(kind):
-    X=dict(scrape=scrape,scream=scream,radio=radio,click=click,rain=rain)
+    X=dict(scrape=scrape,scream=scream,radio=radio,click=click,rain=rain,off=off,boom=boom,morse=morse,sparks=sparks,rumble=rumble,wind=wind,glitch=glitch,fire=fire)
     if kind in X:return X[kind]()
     if kind=='tick':return tick(2100,.06)*.5
     if kind=='thud':return np.concatenate([thud(60,.45)*.75])+np.pad(tick(1200,.05)*.25,(0,int(.45*sr)-int(.05*sr)))
@@ -87,6 +88,35 @@ def click():
     t=np.arange(int(.05*sr))/sr;return (flt(rs.randn(len(t)),[900,4000],'band')*np.exp(-t*160))*1.2
 def rain(d=12.):
     n=int(d*sr);t=np.arange(n)/sr;return flt(rs.randn(n),[700,7000],'band')*(.8+.2*np.sin(2*np.pi*.4*t))*np.minimum(1,t/1.5)*np.minimum(1,(d-t)/1.2)*.085
+def off(d=1.7):
+    # mains hum that runs down, with the click of a relay
+    n=int(d*sr);t=np.arange(n)/sr;f=118*np.exp(-np.maximum(0,t-.36)*1.5);p=2*np.pi*np.cumsum(f)/sr;x=sum(g*np.sin(h*p) for h,g in((.5,.5),(1,1),(2,.5),(3,.3),(5,.12)))
+    g=np.where(t<.07,.3,np.where(t<.2,1,np.where(t<.27,.2,np.where(t<.36,.8,np.exp(-(t-.36)*2.6)))));x=x*flt(g,60)*.2;k=click();i=int(.36*sr);x[i:i+len(k)]+=k*.8;return x*np.minimum(1,(d-t)/.2)
+def boom(d=3.4):
+    n=int(d*sr);t=np.arange(n)/sr;return (np.sin(2*np.pi*(34*t+2.2*(1-np.exp(-t*9))))*np.exp(-t*1.5)+.5*flt(rs.randn(n),160)*np.exp(-t*2.2)*3)*np.minimum(1,t/.008)*np.minimum(1,(d-t)/.5)*.75
+def rumble(d=6.):
+    n=int(d*sr);t=np.arange(n)/sr;return flt(rs.randn(n),90,o=3)*4.5*np.sin(np.pi*t/d)**1.2*.5
+def wind(d=9.):
+    n=int(d*sr);t=np.arange(n)/sr;x=flt(rs.randn(n),[180,900],'band');return x*(.55+.45*np.sin(2*np.pi*.23*t+1))*np.minimum(1,t/1.5)*np.minimum(1,(d-t)/2)*.16
+def morse(s='-.-. --.- -..',u=.062):
+    o=np.zeros(int(4.2*sr));t=.02
+    for ch in s:
+        if ch==' ':t+=2*u;continue
+        for q,g in((t,1.),(t+(u if ch=='.' else 3*u),.55)):
+            n=int(.03*sr);y=np.arange(n)/sr;x=(flt(rs.randn(n),[1400,5200],'band')+.5*np.sin(2*np.pi*2900*y))*np.exp(-y*170)*g;i=int(q*sr);o[i:i+n]+=x
+        t+=(2 if ch=='.' else 4)*u
+    return o*.8
+def sparks(d=1.5):
+    n=int(d*sr);o=np.zeros(n)
+    for q in np.sort(rs.rand(46)**1.6)*(d-.06):
+        m=int(rs.uniform(.003,.03)*sr);y=np.arange(m)/sr;i=int(q*sr);o[i:i+m]+=(flt(rs.randn(m),[1800,9000],'band')*np.exp(-y*140)*rs.uniform(.3,1.1))[:n-i]
+    return o*.6
+def fire(d=2.6):
+    n=int(d*sr);t=np.arange(n)/sr;o=flt(rs.randn(n),[120,700],'band')*.2
+    for q in rs.rand(26)*(d-.05):m=int(.012*sr);y=np.arange(m)/sr;i=int(q*sr);o[i:i+m]+=flt(rs.randn(m),[900,5000],'band')*np.exp(-y*300)*rs.uniform(.2,.9)
+    return o*np.minimum(1,t/.4)*np.minimum(1,(d-t)/.8)*.5
+def glitch(d=.34):
+    n=int(d*sr);t=np.arange(n)/sr;return np.sign(np.sin(2*np.pi*(610*t)))*(np.floor(t*38)%2)*np.exp(-t*7)*.1+flt(rs.randn(n),3000,'high')*np.exp(-t*16)*.1
 def effects(ev,total):
     o=np.zeros(int(total*sr))
     for e in ev:
