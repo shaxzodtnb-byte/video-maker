@@ -456,7 +456,7 @@
   {
    "k": "cap",
    "a": "persp+0.4",
-   "b": "persp:end-0.1",
+   "b": "persp.1-0.3",
    "text": "Space weather team at work",
    "sub": "NASA Goddard"
   },
@@ -857,8 +857,7 @@
      "url": "https://svs.gsfc.nasa.gov/vis/a000000/a005300/a005375/enlil_BMag_topcamA_1080p30.mp4",
      "start": 8,
      "at": "cme.2",
-     "blur": 6,
-     "dim": 0.6
+     "dim": 0.9
     },
     {
      "url": "https://svs.gsfc.nasa.gov/vis/a010000/a011800/a011864/G2015-042_4.21.Phoenix_Eruption_youtube_hq.mov",
@@ -1363,7 +1362,7 @@
    "clips": [
     {
      "url": "https://svs.gsfc.nasa.gov/vis/a010000/a014100/a014126/4033_Eclipse_mkII-1.mp4",
-     "start": 5
+     "start": 12
     }
    ],
    "speed": 0.9
