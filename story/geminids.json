@@ -151,7 +151,7 @@
   {
    "k": "cap",
    "a": "furn2+0.4",
-   "b": "furn2:end-0.3",
+   "b": "furn2+4.5",
    "text": "Phaethon's tail",
    "sub": "NASA / NRL STEREO"
   },
@@ -185,8 +185,8 @@
      "how2+2.0"
     ]
    ],
-   "size": 130,
-   "y": 0.5
+   "size": 120,
+   "y": 540
   },
   {
    "k": "big",
@@ -198,8 +198,8 @@
      "end2+1.5"
     ]
    ],
-   "size": 100,
-   "y": 0.5
+   "size": 90,
+   "y": 540
   }
  ],
  "beats": [
@@ -442,12 +442,16 @@
    "speed": 0.94,
    "clips": [
     {
-     "url": "http://svs.gsfc.nasa.gov/vis/a000000/a005600/a005686/lucy_trajectory_2026_labeled_1080p60.mp4",
-     "start": 5
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/3200_Phaethon_skypath_Dec_2017.png/1920px-3200_Phaethon_skypath_Dec_2017.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "whole": 1,
+     "zoom": [
+      1.0,
+      1.06
+     ]
     },
     {
-     "url": "http://svs.gsfc.nasa.gov/vis/a000000/a005100/a005155/lucy_dinkinesh_withDates_1080p60.mp4",
-     "start": 0
+     "url": "http://svs.gsfc.nasa.gov/vis/a000000/a005600/a005628/donaldjohanson_rotation_1080p60.mp4",
+     "start": 20
     }
    ]
   },
@@ -625,7 +629,7 @@
    "speed": 0.94,
    "clips": [
     {
-     "url": "https://cdn.pixabay.com/video/2015/10/16/1028-142624363_medium.mp4",
+     "url": "https://cdn.pixabay.com/video/2024/05/18/212404_medium.mp4",
      "start": 0
     }
    ]
