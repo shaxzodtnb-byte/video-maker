@@ -3,6 +3,11 @@ import json,sys,os,io,subprocess
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image,ImageDraw,ImageFont
 J=json.load(open(sys.argv[1]));name=os.path.splitext(os.path.basename(sys.argv[1]))[0];os.makedirs('out',exist_ok=True)
+if J.get('grab'):
+    for i,g in enumerate(J['grab']):
+        for k,t in enumerate(g['times']):
+            subprocess.run(['ffmpeg','-v','error','-y','-user_agent','Mozilla/5.0','-ss',str(t),'-i',g['url'],'-frames:v','1','-q:v','2',f'out/grab_{g["id"]}_{k}.jpg'],timeout=120)
+    print('READY grab');sys.exit()
 F=ImageFont.truetype('voice/Poppins-Bold.ttf',15);w,h,n=256,144,5
 def one(u):
     try:
