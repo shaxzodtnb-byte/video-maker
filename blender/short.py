@@ -12,7 +12,7 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
 sc.render.fps = FPS; sc.frame_start = 0; sc.frame_end = 1199
 sc.render.engine = 'CYCLES'; cy = sc.cycles
-cy.device = 'CPU'; cy.samples = 24; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.02
+cy.device = 'CPU'; cy.samples = 16; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.02
 cy.use_denoising = True
 try: cy.denoiser = 'OPENIMAGEDENOISE'
 except Exception as e: print('DENOISER', e)
@@ -115,7 +115,6 @@ box((-4.0, 0, 2), (0.08, 6, 2), wallm); box((4.0, 0, 2), (0.08, 6, 2), wallm)
 box((0, 0, 4.02), (5, 6, 0.05), wood2)
 box((0, 6.0, 2), (5, 0.05, 2), outside)                   # dusk sky outside
 for x in (-0.7, 0.7): box((x, 2.98, 2.1), (0.03, 0.05, 1.0), wood, bevel=0.01)
-box((0, 2.98, 2.1), (1.4, 0.05, 0.03), wood, bevel=0.01)
 box((0, 2.95, 1.08), (1.55, 0.12, 0.05), wood, bevel=0.01)
 # silhouette trees/buildings outside
 for i in range(6):
@@ -208,9 +207,9 @@ def arm_key(side, f, pos):
 B = empty('Bobo', (1.45, 1.2, 0.81)); B.scale = (0.62, 0.62, 0.62)
 sph((0, 0, 0.36), (0.38, 0.44, 0.33), fur, 32, parent=B)
 sph((0, -0.12, 0.42), (0.42, 0.36, 0.36), furl, 32, parent=B)
-for i in range(14):
-    a = random.uniform(0, 6.28)
-    sph((math.cos(a) * 0.3, -0.1 + math.sin(a) * 0.3, 0.5 + random.uniform(-.1, .12)), (0.17, 0.17, 0.17), random.choice([fur, furl]), 16, parent=B)
+for i in range(7):
+    a = R(200 + i * 20)
+    sph((math.cos(a) * 0.24, -0.22 + math.sin(a) * 0.12, 0.5 + 0.06 * math.sin(i)), (0.16, 0.14, 0.17), furl, 20, parent=B)
 for sx in (-1, 1):
     for sy in (-1, 1): sph((sx * 0.2, sy * 0.25, 0.08), (0.09, 0.11, 0.09), furl, 16, parent=B)
 BH = empty('Bhead', (0, -0.32, 0.62), B)
@@ -262,9 +261,9 @@ for a, b in TYPE: typing('R', a, b, RB)
 typing('Lf', 0, 596, LB)
 # left hand: catch
 arm_key('Lf', 612, (0.2, 1.0, 1.05))
-arm_key('Lf', 636, (0.22, 0.9, 1.2))
-arm_key('Lf', 640, (0.2, 0.88, 1.22))
-arm_key('Lf', 700, (0.21, 0.89, 1.21))
+arm_key('Lf', 636, (0.3, 0.92, 1.5))
+arm_key('Lf', 640, (0.29, 0.9, 1.5))
+arm_key('Lf', 700, (0.3, 0.91, 1.49))
 arm_key('Lf', 740, (0.5, 1.15, 0.96))
 arm_key('Lf', 760, (0.5, 1.15, 0.96))
 arm_key('Lf', 790, LB)
@@ -339,10 +338,10 @@ key(tg_, 0, scl=(0.03, 0.02, 0.012)); key(tg_, 1050, scl=(0.03, 0.02, 0.012)); k
 
 # cup flight (slow motion) and catch
 key(CUP, 0, loc=(0.6, 0.5, 0.835), rot=(0, 0, 0)); key(CUP, 500, loc=(0.6, 0.5, 0.835), rot=(0, 0, 0))
-key(CUP, 560, loc=(0.45, 0.62, 1.52), rot=(R(40), R(-25), R(30)))
-key(CUP, 610, loc=(0.3, 0.8, 1.45), rot=(R(80), R(-40), R(60)))
-key(CUP, 640, loc=(0.2, 0.88, 1.17), rot=(R(15), 0, R(20)))
-key(CUP, 700, loc=(0.21, 0.89, 1.16), rot=(R(15), 0, R(20)))
+key(CUP, 560, loc=(0.45, 0.62, 1.7), rot=(R(40), R(-25), R(30)))
+key(CUP, 610, loc=(0.3, 0.8, 1.68), rot=(R(80), R(-40), R(60)))
+key(CUP, 640, loc=(0.22, 0.9, 1.45), rot=(R(15), 0, R(20)))
+key(CUP, 700, loc=(0.23, 0.91, 1.44), rot=(R(15), 0, R(20)))
 key(CUP, 740, loc=(0.5, 1.15, 0.84), rot=(0, 0, R(20))); key(CUP, 1199, loc=(0.5, 1.15, 0.84), rot=(0, 0, R(20)))
 
 # ---------- lights ----------
@@ -372,11 +371,11 @@ for i in range(7):
     t = i / 6; a = R(-128 + 76 * t); f = 120 + int(144 * t)
     orb.append((f, (0.25 + math.cos(a) * 4.0, 1.0 + math.sin(a) * 4.0, 2.1 - 0.2 * t)))
 cC = cam('C', 34, orb, (0.25, 1.1, 1.15), 3.5)
-cD = cam('D', 42, [(264, (2.7, -0.3, 1.15)), (432, (2.1, -0.75, 1.2))], B, 2.4)
+cD = cam('D', 40, [(264, (0.2, -1.1, 1.3)), (432, (0.0, -1.3, 1.25))], B, 2.4)
 cE = cam('E', 36, [(432, (1.95, -1.1, 1.55)), (600, (1.75, -1.0, 1.65))], (0.55, 0.7, 1.12), 3.2)
 cF = cam('F', 46, [(600, (0.45, -2.2, 1.45)), (768, (0.38, -1.85, 1.48))], (0.2, 0.95, 1.3), 3.0)
 cG = cam('G', 38, [(768, (1.9, -2.3, 1.7)), (936, (1.75, -2.1, 1.72)), (1000, (2.0, -2.2, 1.6)), (1104, (1.75, -1.9, 1.62))], (0.45, 1.2, 1.25), 3.2)
-cH = cam('H', 30, [(1104, (-1.4, -3.4, 1.7)), (1199, (-0.9, -2.5, 1.85))], (0.2, 2.2, 1.7), 5.6)
+cH = cam('H', 30, [(1104, (-1.0, -3.6, 1.7)), (1199, (-0.6, -2.7, 1.8))], (0.55, 2.0, 1.55), 5.6)
 for f, c in [(0, cA), (60, cB), (120, cC), (264, cD), (432, cE), (600, cF), (768, cG), (936, cA), (1000, cG), (1104, cH)]:
     m = sc.timeline_markers.new(c.name + str(f), frame=f); m.camera = c
 
