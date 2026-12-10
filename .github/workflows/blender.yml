@@ -2,7 +2,7 @@ name: blender-sample
 on:
   workflow_dispatch:
   push:
-    paths: ['blender/**', '.github/workflows/blender.yml']
+    paths: ['blender/scene.py']
 jobs:
   render:
     runs-on: ubuntu-latest
