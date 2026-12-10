@@ -48,6 +48,11 @@
    "gap": 1.0
   },
   {
+   "id": "idea6",
+   "say": "Why one web page? Because a single file works on almost any phone. It does not need an app store, and you can keep it in your files or send it to a business partner. You open it, fill it in, and close it. Nothing to install, and nothing to update.",
+   "gap": 1.0
+  },
+  {
    "id": "v1a",
    "say": "Now the first request goes to a free AI chatbot. I kept it short on purpose, the way most people would write it. Build me a simple invoice maker as one web page that works on a phone.",
    "gap": 0.6
@@ -55,6 +60,11 @@
   {
    "id": "v1b",
    "say": "The answer comes back in seconds, a complete page of code. You do not need to understand every line. You only need to save it as a file and open it.",
+   "gap": 0.6
+  },
+  {
+   "id": "v1i",
+   "say": "Getting that code onto a phone is easier than it sounds. Copy the whole answer, paste it into any plain text or code editor app, and save it with a name that ends in html, like invoice dot html. Then open the file, and the phone shows it in the browser, just like a website.",
    "gap": 0.6
   },
   {
@@ -138,6 +148,16 @@
    "gap": 1.0
   },
   {
+   "id": "fix11",
+   "say": "Here is what actually changed inside the code, so you understand it, even if you never write it yourself. One small helper turns every input into a real number, and anything empty or invalid becomes zero. Another helper rounds every amount to whole cents. Three small changes, and the app went from embarrassing to usable.",
+   "gap": 0.6
+  },
+  {
+   "id": "fix12",
+   "say": "There is one more test that people forget, the printed version. A customer should never see an add button or a remove button on their invoice. In print mode, all the controls disappear, and only the names, the items, and the totals remain.",
+   "gap": 1.0
+  },
+  {
    "id": "fin1",
    "say": "Time for a final run, start to finish, like a real customer job. The business is Rivera Home Repairs, and the customer is Linda Park.",
    "gap": 0.6
@@ -163,6 +183,16 @@
    "gap": 1.0
   },
   {
+   "id": "fin6",
+   "say": "A quick word on tax. Sales tax rules differ by state and even by city, and some services are not taxed at all. The app only multiplies by the rate you type in. Checking which rate applies to your work is still your job, or your accountant's.",
+   "gap": 0.6
+  },
+  {
+   "id": "fin7",
+   "say": "And be honest about what this version cannot do. It does not save your invoices, so if you close the page, the data is gone, unless you saved the PDF. It has no invoice numbers and no logo yet. For a one person business sending a few invoices a week, that is fine. For anything bigger, it is a starting point.",
+   "gap": 1.0
+  },
+  {
    "id": "end1",
    "say": "So today we built a working invoice maker with no coding and no subscription. But it is only a prototype, and the next step is even more interesting.",
    "gap": 0.5
@@ -177,6 +207,5 @@
    "say": "Tell me in the comments which business tool you want built and tested next. A quote calculator for contractors, a booking page for appointments, or a simple stock tracker for a small shop. The most requested one is the next video.",
    "gap": 1.5
   }
- ],
- "title": "Invoice app build"
+ ]
 }
