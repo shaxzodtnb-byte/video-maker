@@ -1,0 +1,634 @@
+{
+ "voice": "af_heart",
+ "speed": 0.94,
+ "music": [
+  [
+   0,
+   "deep"
+  ],
+  [
+   "night1",
+   "night"
+  ],
+  [
+   "night4",
+   "curious"
+  ],
+  [
+   "rock1",
+   "low"
+  ],
+  [
+   "rock3",
+   "curious"
+  ],
+  [
+   "furn1",
+   "deep"
+  ],
+  [
+   "furn4",
+   "night"
+  ],
+  [
+   "young1",
+   "low"
+  ],
+  [
+   "col1",
+   "warm"
+  ],
+  [
+   "how1",
+   "tick"
+  ],
+  [
+   "how4",
+   "warm"
+  ],
+  [
+   "end1",
+   "hope"
+  ]
+ ],
+ "sounds": [
+  [
+   "hook2",
+   "boom",
+   0.9
+  ],
+  [
+   "hook3+3.2",
+   "whoosh",
+   0.5
+  ],
+  [
+   "night4",
+   "whoosh",
+   0.5
+  ],
+  [
+   "rock1",
+   "rumble",
+   0.6
+  ],
+  [
+   "furn2+3",
+   "rumble",
+   0.6
+  ],
+  [
+   "col1+0.2",
+   "whoosh",
+   0.4
+  ],
+  [
+   "end1-0.2",
+   "boom",
+   0.7
+  ]
+ ],
+ "graphics": [
+  {
+   "k": "title",
+   "a": "hook3+3.0",
+   "b": "hook3:end-0.3",
+   "top": "DECEMBER 13-14",
+   "text": "NOT A COMET",
+   "size": 150
+  },
+  {
+   "k": "cap",
+   "a": "hook3+0.4",
+   "b": "hook3:end-0.3",
+   "text": "Geminid meteor",
+   "sub": "Photo: John Flannery, CC BY-SA 2.0"
+  },
+  {
+   "k": "cap",
+   "a": "night1+0.4",
+   "b": "night1:end-0.3",
+   "text": "Geminids over a tree",
+   "sub": "Photo: Dai Jianfeng / IAU OAE, CC BY 4.0"
+  },
+  {
+   "k": "figure",
+   "a": "night2+0.8",
+   "b": "night2:end-0.2",
+   "text": "# per hour",
+   "to": 120,
+   "sub": "Dark sky, ideal conditions",
+   "size": 120
+  },
+  {
+   "k": "cap",
+   "a": "night2+0.4",
+   "b": "night2:end-0.3",
+   "text": "Geminids over Kitt Peak",
+   "sub": "Photo: R. Sparks / NOIRLab / NSF / AURA, CC BY 4.0"
+  },
+  {
+   "k": "cap",
+   "a": "night4+0.4",
+   "b": "night4:end-0.3",
+   "text": "Geminid meteor shower simulation",
+   "sub": "NASA Scientific Visualization Studio"
+  },
+  {
+   "k": "cap",
+   "a": "rock3+0.4",
+   "b": "rock3:end-0.3",
+   "text": "Asteroid 3200 Phaethon",
+   "sub": "Marcoaliaslama, CC BY-SA 3.0 / Arecibo Observatory, NASA, NSF"
+  },
+  {
+   "k": "cap",
+   "a": "rock5+0.4",
+   "b": "rock5:end-0.3",
+   "text": "Orbit of Phaethon",
+   "sub": "Mungany (public domain) / Tomruen, CC BY-SA 4.0"
+  },
+  {
+   "k": "cap",
+   "a": "furn2+0.4",
+   "b": "furn2:end-0.3",
+   "text": "Phaethon's tail",
+   "sub": "NASA / NRL STEREO"
+  },
+  {
+   "k": "cap",
+   "a": "furn1+0.4",
+   "b": "furn1:end-0.3",
+   "text": "The Sun",
+   "sub": "NASA"
+  },
+  {
+   "k": "stamp",
+   "a": "young1+1.6",
+   "b": "young1+4.0",
+   "text": "1862"
+  },
+  {
+   "k": "cap",
+   "a": "young1+0.4",
+   "b": "young1:end-0.3",
+   "text": "Geminids and a Chilean observatory",
+   "sub": "ESO / G. Lombardi, CC BY 4.0"
+  },
+  {
+   "k": "big",
+   "a": "how2+2.0",
+   "b": "how2:end-0.2",
+   "lines": [
+    [
+     "30 MINUTES",
+     "how2+2.0"
+    ]
+   ],
+   "size": 130,
+   "y": 0.5
+  },
+  {
+   "k": "big",
+   "a": "end2+1.5",
+   "b": "end2:end-0.3",
+   "lines": [
+    [
+     "WHERE WILL YOU WATCH?",
+     "end2+1.5"
+    ]
+   ],
+   "size": 100,
+   "y": 0.5
+  }
+ ],
+ "beats": [
+  {
+   "id": "hook1",
+   "say": "Almost every shooting star you have ever seen came from a comet. A ball of ice and dust that wandered in from the cold, and left a trail behind it.",
+   "gap": 0.5,
+   "speed": 0.94,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2017/06/28/10339-865412856_medium.mp4",
+     "start": 0
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2018/03/12/14955-260176883_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "hook2",
+   "say": "This one did not.",
+   "gap": 0.5,
+   "speed": 0.94,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2015/10/19/1096-143052463_medium.mp4",
+     "start": 2
+    }
+   ]
+  },
+  {
+   "id": "hook3",
+   "say": "On the night of December thirteenth, the sky is going to put on the best show of the year. And the thing that is causing it is not a comet at all. It is a rock.",
+   "gap": 0.5,
+   "speed": 0.94,
+   "clips": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Geminid_Meteor_-_Dec._2012.jpg/1920px-Geminid_Meteor_-_Dec._2012.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "zoom": [
+      1.0,
+      1.12
+     ]
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Geminids_over_Gemini_North_2020_%2820201213_sworl-cc%29.tiff/lossy-page1-1920px-Geminids_over_Gemini_North_2020_%2820201213_sworl-cc%29.tiff.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "zoom": [
+      1.0,
+      1.12
+     ]
+    }
+   ]
+  },
+  {
+   "id": "night1",
+   "say": "Here is what is going to happen. Around the night of December thirteenth into the fourteenth, Earth will plow through a river of dust.",
+   "gap": 0.5,
+   "speed": 0.94,
+   "clips": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Meteor_showers%2C_First_Place_%28ann21047j%29.jpg/1920px-Meteor_showers%2C_First_Place_%28ann21047j%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "zoom": [
+      1.0,
+      1.12
+     ]
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2015/10/19/1099-143052470_medium.mp4",
+     "start": 1
+    }
+   ]
+  },
+  {
+   "id": "night2",
+   "say": "Under a dark sky, you could see about one hundred and twenty meteors an hour. That is two every minute.",
+   "gap": 0.5,
+   "speed": 0.94,
+   "clips": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Geminids_Over_Kitt_Peak_National_Observatory_%28iotw2352a%29.jpg/1920px-Geminids_Over_Kitt_Peak_National_Observatory_%28iotw2352a%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "zoom": [
+      1.0,
+      1.12
+     ]
+    }
+   ]
+  },
+  {
+   "id": "night3",
+   "say": "And this year, the Moon will get out of the way. A thin crescent, just sixteen percent lit, sets soon after the Sun. So the sky stays dark, and even the faint meteors show up.",
+   "gap": 0.5,
+   "speed": 0.94,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2022/10/29/137009-765458037_medium.mp4",
+     "start": 2
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2017/08/30/11721-231759067_medium.mp4",
+     "start": 2
+    }
+   ]
+  },
+  {
+   "id": "night4",
+   "say": "It is called the Geminid meteor shower. And it is the strongest and most reliable one of the whole year.",
+   "gap": 0.5,
+   "speed": 0.94,
+   "clips": [
+    {
+     "url": "http://svs.gsfc.nasa.gov/vis/a020000/a020200/a020271/Geminid-v05_2160p60.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "rock1",
+   "say": "Now, here is the strange part.",
+   "gap": 0.5,
+   "speed": 0.94,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2016/12/31/6961-197634411_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "rock2",
+   "say": "A meteor shower is dust. And dust comes from something that sheds. Comets shed all the time. As they get warm, their ice boils off and drags dust along with it.",
+   "gap": 0.5,
+   "speed": 0.94,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2022/06/04/119213-717347087_medium.mp4",
+     "start": 1
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2016/12/31/6962-197634410_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "rock3",
+   "say": "But the Geminids come from an asteroid. Its name is three thousand two hundred Fay-eh-thon. It is a rock about five kilometers wide. And rocks are not supposed to shed.",
+   "gap": 0.5,
+   "speed": 0.94,
+   "clips": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Asteroid_Phaethon_25dec2010_stack.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "zoom": [
+      1.0,
+      1.12
+     ],
+     "whole": 1
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/PIA22185.tif/lossy-page1-1280px-PIA22185.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "zoom": [
+      1.0,
+      1.12
+     ],
+     "whole": 1
+    }
+   ]
+  },
+  {
+   "id": "rock4",
+   "say": "Astronomers noticed it in nineteen eighty-three, when a satellite scanning the sky for heat found a moving object nobody had seen before.",
+   "gap": 0.5,
+   "speed": 0.94,
+   "clips": [
+    {
+     "url": "http://svs.gsfc.nasa.gov/vis/a000000/a005600/a005609/helio_fleet_2026_1080p60.mp4",
+     "start": 5
+    }
+   ]
+  },
+  {
+   "id": "rock5",
+   "say": "Its orbit made no sense for an asteroid. It swings out beyond Mars. Then it dives in toward the Sun, closer than Mercury ever goes. About half of Mercury's distance.",
+   "gap": 0.5,
+   "speed": 0.94,
+   "clips": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/3200_Phaethon_orbit.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "zoom": [
+      1.0,
+      1.12
+     ],
+     "whole": 1
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/e/e9/3200_Phaethon_orbit_dec_2017.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "zoom": [
+      1.0,
+      1.06
+     ],
+     "whole": 1
+    }
+   ]
+  },
+  {
+   "id": "furn1",
+   "say": "Imagine that. A rock, five kilometers across, falling into the Sun every year and a half.",
+   "gap": 0.5,
+   "speed": 0.94,
+   "clips": [
+    {
+     "url": "http://svs.gsfc.nasa.gov/vis/a010000/a013400/a013494/euvi304_nov0911_1.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "furn2",
+   "say": "At its closest, the surface gets hot enough to glow. And NASA's solar spacecraft have watched it do something no ordinary rock does. It brightens. It grows a faint tail.",
+   "gap": 0.5,
+   "speed": 0.94,
+   "clips": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Phaeton-trail-copy.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "zoom": [
+      1.0,
+      1.12
+     ],
+     "whole": 1
+    },
+    {
+     "url": "http://svs.gsfc.nasa.gov/vis/a000000/a005600/a005628/donaldjohanson_rotation_1080p60.mp4",
+     "start": 3
+    }
+   ]
+  },
+  {
+   "id": "furn3",
+   "say": "So something is being cooked off its surface. Cracking. Flaking. Boiling. Scientists still argue about what exactly is happening. Some call it a rock comet, a new kind of object that is neither one thing nor the other.",
+   "gap": 0.5,
+   "speed": 0.94,
+   "clips": [
+    {
+     "url": "http://svs.gsfc.nasa.gov/vis/a000000/a005600/a005686/lucy_trajectory_2026_labeled_1080p60.mp4",
+     "start": 5
+    },
+    {
+     "url": "http://svs.gsfc.nasa.gov/vis/a000000/a005100/a005155/lucy_dinkinesh_withDates_1080p60.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "furn4",
+   "say": "Whatever it is, it is leaving a trail. And every December, Earth crosses it.",
+   "gap": 0.5,
+   "speed": 0.94,
+   "clips": [
+    {
+     "url": "http://svs.gsfc.nasa.gov/vis/a010000/a014700/a014749/OpenUniverseFullZoom_4k_Good.mp4",
+     "start": 5
+    }
+   ]
+  },
+  {
+   "id": "young1",
+   "say": "And here is another surprise. This shower is young. People first noticed the Geminids in eighteen sixty-two. And back then, it was weak. Just a few meteors an hour.",
+   "gap": 0.5,
+   "speed": 0.94,
+   "clips": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/It%C2%B4s_Raining_Stars_%E2%80%94_a_video_podcast_celebrating_the_Geminid_meteor_shower.jpg/1920px-It%C2%B4s_Raining_Stars_%E2%80%94_a_video_podcast_celebrating_the_Geminid_meteor_shower.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "zoom": [
+      1.0,
+      1.12
+     ]
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2020/09/27/50971-462807804_medium.mp4",
+     "start": 1
+    }
+   ]
+  },
+  {
+   "id": "young2",
+   "say": "Since then it has grown, year after year, until it beat nearly every other shower in the sky. Nobody saw it before, because it was not there to see.",
+   "gap": 0.5,
+   "speed": 0.94,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2021/12/05/99735-657132210_medium.mp4",
+     "start": 1
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2019/04/03/22555-328624767_medium.mp4",
+     "start": 1
+    }
+   ]
+  },
+  {
+   "id": "col1",
+   "say": "One more thing makes this shower special. The colors. Most meteors are just white streaks. But Geminids come in white, and yellow, and sometimes green. Even a few red and blue ones.",
+   "gap": 0.5,
+   "speed": 0.94,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2021/10/05/90877-629483574_medium.mp4",
+     "start": 2
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2022/06/23/121878-724720103_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "col2",
+   "say": "They are bright, and only moderately fast, so your eyes can catch them.",
+   "gap": 0.5,
+   "speed": 0.94,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2022/01/16/104602-666929864_medium.mp4",
+     "start": 3
+    }
+   ]
+  },
+  {
+   "id": "how1",
+   "say": "So how do you see it? First, get away from city lights. A dark rural sky can give you up to one hundred and fifty an hour. In a suburb, maybe thirty or fifty.",
+   "gap": 0.5,
+   "speed": 0.94,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2018/11/29/19627-304735769_medium.mp4",
+     "start": 0
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2020/06/01/40797-426939500_medium.mp4",
+     "start": 1
+    }
+   ]
+  },
+  {
+   "id": "how2",
+   "say": "Second, give your eyes thirty minutes in the dark. Do not look at your phone. One glance resets it.",
+   "gap": 0.5,
+   "speed": 0.94,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2021/01/11/61702-500316065_medium.mp4",
+     "start": 2
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2023/07/31/174003-850361299_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "how3",
+   "say": "Third, you do not need a telescope or binoculars. Lie back and look at the whole sky. The meteors seem to come from the constellation Gemini, near the bright star Castor, but they show up everywhere. You can even have your back to it.",
+   "gap": 0.5,
+   "speed": 0.94,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2020/03/27/34412-402333383_medium.mp4",
+     "start": 5
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2019/09/17/26967-361107936_medium.mp4",
+     "start": 2
+    }
+   ]
+  },
+  {
+   "id": "how4",
+   "say": "And dress warmer than you think. You will be lying still, in December. Bring a blanket and a reclining chair.",
+   "gap": 0.5,
+   "speed": 0.94,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2023/11/12/188778-883818276_medium.mp4",
+     "start": 2
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2023/12/10/192687-893427276_medium.mp4",
+     "start": 2
+    }
+   ]
+  },
+  {
+   "id": "how5",
+   "say": "The best time is after midnight. And the shower is active for days, so if the clouds win on the peak night, try the night before, or the night after.",
+   "gap": 0.5,
+   "speed": 0.94,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2025/10/25/311970_medium.mp4",
+     "start": 0
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2026/08/04/368458_medium.mp4",
+     "start": 2
+    }
+   ]
+  },
+  {
+   "id": "end1",
+   "say": "One rock. Falling into the Sun every year and a half. Leaving a trail that Earth runs into every December. Do not miss it.",
+   "gap": 0.5,
+   "speed": 0.94,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2016/09/14/5278-182817488_medium.mp4",
+     "start": 10
+    }
+   ]
+  },
+  {
+   "id": "end2",
+   "say": "Here is my question for you. Where are you going to watch it from? Tell me in the comments. And if you see a green one, tell me that too.",
+   "gap": 0.5,
+   "speed": 0.94,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2015/10/16/1028-142624363_medium.mp4",
+     "start": 0
+    }
+   ]
+  }
+ ]
+}
