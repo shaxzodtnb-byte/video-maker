@@ -1,0 +1,182 @@
+{
+ "voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "id": "hook1",
+   "say": "This little app just turned a messy list of jobs into a clean, professional invoice in about ten seconds.",
+   "gap": 0.5
+  },
+  {
+   "id": "hook2",
+   "say": "It runs in a phone browser. It costs nothing. And no one on this channel wrote a single line of its code by hand.",
+   "gap": 0.5
+  },
+  {
+   "id": "hook3",
+   "say": "But the first version was broken. The total was wrong, and half the screen was cut off. If a business had sent that to a customer, it would have been embarrassing.",
+   "gap": 0.5
+  },
+  {
+   "id": "hook4",
+   "say": "So today you will see the whole build, mistakes included, and how each mistake got fixed. By the end, you can make one for your own business in an afternoon.",
+   "gap": 1.0
+  },
+  {
+   "id": "idea1",
+   "say": "Here is the problem. If you run a small business, maybe a cleaning service, a handyman job, or a bakery that takes custom orders, you probably send prices to customers in a text message.",
+   "gap": 0.5
+  },
+  {
+   "id": "idea2",
+   "say": "It looks unprofessional, numbers get lost in the chat, and when the customer asks what they paid for three weeks later, nobody can find it. Paid invoicing apps solve this, but many of them charge somewhere between ten and thirty dollars a month.",
+   "gap": 0.6
+  },
+  {
+   "id": "idea3",
+   "say": "So before touching any AI tool, I wrote the goal down in plain words. One page, on a phone, that does exactly three things.",
+   "gap": 0.4
+  },
+  {
+   "id": "idea4",
+   "say": "First, you type your business name and the customer's name. Second, you add line items, each with a description, a quantity, and a price. Third, the page adds up a subtotal, applies sales tax, and shows a total you can save as a PDF.",
+   "gap": 0.5
+  },
+  {
+   "id": "idea5",
+   "say": "No accounts, no logins, and nothing stored on someone else's server. Writing the goal down this clearly matters, because an AI can only build what you are able to describe.",
+   "gap": 1.0
+  },
+  {
+   "id": "v1a",
+   "say": "Now the first request goes to a free AI chatbot. I kept it short on purpose, the way most people would write it. Build me a simple invoice maker as one web page that works on a phone.",
+   "gap": 0.6
+  },
+  {
+   "id": "v1b",
+   "say": "The answer comes back in seconds, a complete page of code. You do not need to understand every line. You only need to save it as a file and open it.",
+   "gap": 0.6
+  },
+  {
+   "id": "v1c",
+   "say": "And here it is in a phone sized browser. At first glance, it looks fine. There is a field for the business, a field for the customer, and a table for the items.",
+   "gap": 0.5
+  },
+  {
+   "id": "v1d",
+   "say": "Let's test it like a real job. Two hours of labor at forty dollars an hour. Then one box of supplies at twelve dollars and fifty cents.",
+   "gap": 1.2
+  },
+  {
+   "id": "v1e",
+   "say": "Now look at the subtotal. It should say ninety two dollars and fifty cents. Instead, it shows a strange string of digits, zero, eighty, and twelve fifty, all glued together.",
+   "gap": 0.5
+  },
+  {
+   "id": "v1f",
+   "say": "The page is joining the amounts like pieces of text instead of adding them like numbers. It is a classic beginner bug, and the AI made it with total confidence.",
+   "gap": 0.5
+  },
+  {
+   "id": "v1g",
+   "say": "There is a second problem. On a narrow phone screen, the table is wider than the display. The price column and the remove button are pushed off the edge, and you have to scroll sideways to reach them.",
+   "gap": 0.5
+  },
+  {
+   "id": "v1h",
+   "say": "If a customer received this, they would see the wrong total and a broken layout. This is exactly why you never trust a first version. You test it with real numbers before anyone else sees it.",
+   "gap": 1.0
+  },
+  {
+   "id": "fix1",
+   "say": "So I went back to the AI, and this time I was specific. I did not just say it is broken. I described what I saw and what I expected instead.",
+   "gap": 0.5
+  },
+  {
+   "id": "fix2",
+   "say": "The subtotal shows the amounts glued together like text. Treat every amount as a number, and round money to two decimal places. The table does not fit a phone screen. Show each item as a stacked card that fits a screen three hundred and sixty pixels wide.",
+   "gap": 0.5
+  },
+  {
+   "id": "fix3",
+   "say": "And one more thing. Add a sales tax field, and a button that prints the invoice or saves it as a PDF, with the buttons hidden on paper.",
+   "gap": 0.6
+  },
+  {
+   "id": "fix4",
+   "say": "Notice the difference between the two requests. The first one described a wish. The second one describes a test result. That is the real skill with these tools. You do not have to be a programmer. You have to be a careful checker.",
+   "gap": 1.0
+  },
+  {
+   "id": "fix5",
+   "say": "Version two comes back. Same test, same numbers. Two hours at forty dollars, and one box of supplies at twelve fifty.",
+   "gap": 1.2
+  },
+  {
+   "id": "fix6",
+   "say": "Subtotal, ninety two dollars and fifty cents. Correct this time.",
+   "gap": 0.6
+  },
+  {
+   "id": "fix7",
+   "say": "Now the tax. In New York City, the combined sales tax rate is eight point eight seven five percent, so let's type that in. The page says eight dollars and twenty one cents of tax, and a total of one hundred dollars and seventy one cents.",
+   "gap": 0.6
+  },
+  {
+   "id": "fix8",
+   "say": "Never take the app's word for it. Let's check on a calculator. Ninety two point five times zero point zero eight eight seven five is eight point two one, after rounding. Add that to ninety two fifty, and you get one hundred point seven one. It matches.",
+   "gap": 0.8
+  },
+  {
+   "id": "fix9",
+   "say": "Now the layout. Each item sits on its own card. The fields are big enough for a thumb, and nothing runs off the screen. Compare that with version one, where you had to scroll sideways just to see a price.",
+   "gap": 0.6
+  },
+  {
+   "id": "fix10",
+   "say": "Let's also try to break it. What happens if someone leaves the quantity empty? The line counts as zero instead of crashing the total. And what about a typo, like a price with three decimals? The total still rounds to whole cents, the way a real invoice should.",
+   "gap": 1.0
+  },
+  {
+   "id": "fin1",
+   "say": "Time for a final run, start to finish, like a real customer job. The business is Rivera Home Repairs, and the customer is Linda Park.",
+   "gap": 0.6
+  },
+  {
+   "id": "fin2",
+   "say": "First item, replace the kitchen faucet, one at one hundred and forty dollars. Second, parts, one at eighty five dollars and ninety nine cents. Third, haul away the old fixture, one at twenty five dollars. And a sales tax of six percent.",
+   "gap": 1.0
+  },
+  {
+   "id": "fin3",
+   "say": "Subtotal, two hundred fifty dollars and ninety nine cents. Tax, fifteen dollars and six cents. Total, two hundred sixty six dollars and five cents. Then one tap to save it as a PDF, and the customer sees a clean invoice with no buttons on it.",
+   "gap": 0.8
+  },
+  {
+   "id": "fin4",
+   "say": "Three takeaways from this build. One. Describe problems to the AI as test results, not as wishes. Two. Check the math with a calculator before you send anything to a customer.",
+   "gap": 0.4
+  },
+  {
+   "id": "fin5",
+   "say": "Three. Never type card numbers or passwords into a tool like this. It is a document maker, not a payment system. And keep a copy of every invoice you send.",
+   "gap": 1.0
+  },
+  {
+   "id": "end1",
+   "say": "So today we built a working invoice maker with no coding and no subscription. But it is only a prototype, and the next step is even more interesting.",
+   "gap": 0.5
+  },
+  {
+   "id": "end2",
+   "say": "What if it remembered your regular customers, numbered every invoice automatically, or turned a price quote into an invoice with a single tap?",
+   "gap": 0.6
+  },
+  {
+   "id": "end3",
+   "say": "Tell me in the comments which business tool you want built and tested next. A quote calculator for contractors, a booking page for appointments, or a simple stock tracker for a small shop. The most requested one is the next video.",
+   "gap": 1.5
+  }
+ ],
+ "title": "Invoice app build"
+}

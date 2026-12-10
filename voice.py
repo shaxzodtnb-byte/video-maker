@@ -1,4 +1,4 @@
-"""Narration only: voice/<name>.json -> out/<name>.wav and out/<name>.timing.json (start and end of every beat and sentence)."""
+"""Narration only: narration/<name>.json -> out/<name>.wav and out/<name>.timing.json (start and end of every beat and sentence)."""
 import json,os,sys,wave,numpy as np
 from voice_track import track,SR
 job=json.load(open(sys.argv[1]));name=os.path.splitext(os.path.basename(sys.argv[1]))[0]

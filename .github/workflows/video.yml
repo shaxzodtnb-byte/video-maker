@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["jobs/*.json", "search/*.json", "look/*.json", "story/*.json", "voice/*.json"]
+    paths: ["jobs/*.json", "search/*.json", "look/*.json", "story/*.json", "narration/*.json"]
 permissions:
   contents: write
 concurrency: video
@@ -36,9 +36,9 @@ jobs:
         env:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
         run: |
-          for f in $(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- jobs search look story voice | grep '\.json$'); do
+          for f in $(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- jobs search look story narration | grep '\.json$'); do
             n=$(basename "$f" .json); rm -rf out tmp; mkdir -p out
-            case "${f%%/*}" in jobs) s=make.py;; search) s=find.py;; look) s=look.py;; story) s=story.py;; voice) s=voice.py;; esac
+            case "${f%%/*}" in jobs) s=make.py;; search) s=find.py;; look) s=look.py;; story) s=story.py;; narration) s=voice.py;; esac
             python -u $s "$f" > out/$n.log 2>&1 && ok=ready || ok=failed
             tail -40 out/$n.log
             gh release delete "$n" --yes --cleanup-tag 2>/dev/null || true
