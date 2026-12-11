@@ -8,7 +8,7 @@ def poll(pr,s):
             d=urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'}),timeout=180).read()
             if len(d)>20000:return d
             print('small',len(d))
-        except Exception as e:print('poll err',e);time.sleep(8)
+        except Exception as e:print("poll err",e);time.sleep(J.get("pause",3))
 c=None
 if use_hf:
     try:
@@ -17,7 +17,7 @@ if use_hf:
     except Exception as e:print('hf off',e)
 ok=0
 for i,pr in enumerate(J['prompts']):
-    k=start+i;name=f'out/img{k}'
+    k=J['idx'][i] if 'idx' in J else start+i;name=f'out/img{k}'
     if c:
         try:
             r=c.predict(api_name='/infer',prompt=pr,seed=seed,randomize_seed=False,width=768,height=1344);v=r[0] if isinstance(r,(list,tuple)) else r
@@ -27,5 +27,5 @@ for i,pr in enumerate(J['prompts']):
     d=poll(pr,seed+k)
     if d:open(name+'.jpg','wb').write(d);print('OK poll',k);ok+=1
     else:print('FAILED',k)
-    time.sleep(3)
+    time.sleep(J.get("pause",3))
 sys.exit(0 if ok else 1)
