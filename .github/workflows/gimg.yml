@@ -1,0 +1,28 @@
+name: gimg
+on:
+  push:
+    branches: [main]
+    paths: ["gimg/*.json"]
+permissions:
+  contents: write
+concurrency: gimg
+jobs:
+  gimg:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - name: Draw
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          for f in $(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- gimg | grep '\.json$'); do
+            n=gimg-$(basename "$f" .json); rm -rf out; mkdir -p out
+            python -u gimg.py "$f" > out/run.log 2>&1 && ok=ready || ok=failed
+            tail -40 out/run.log
+            gh release delete "$n" --yes --cleanup-tag 2>/dev/null || true
+            gh release create "$n" out/* --title "$n: $ok" --notes "$ok" --target "$GITHUB_SHA"
+          done
