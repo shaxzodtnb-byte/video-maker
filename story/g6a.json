@@ -1,6 +1,6 @@
 {
- "voice": "af_heart",
- "speed": 0.94,
+ "voice": "am_michael",
+ "speed": 0.93,
  "music": [
   [
    0,
@@ -722,5 +722,5 @@
   ]
  ],
  "credits_music": "US Air Force Band; Philadelphia Orchestra / Stokowski (public domain)",
- "rev": 2
+ "rev": 3
 }
