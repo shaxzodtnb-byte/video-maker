@@ -688,5 +688,38 @@
     }
    ]
   }
- ]
+ ],
+ "tracks": [
+  [
+   0,
+   "https://github.com/shaxzodtnb-byte/video-maker/releases/download/ms-xmas-get/m0.org.utm_campaign.imageinfo.utm_content.original",
+   0,
+   0
+  ],
+  [
+   "fail1",
+   "https://github.com/shaxzodtnb-byte/video-maker/releases/download/ms-xmas-get/m5.org.utm_campaign.imageinfo.utm_content.original",
+   10,
+   0
+  ],
+  [
+   "meet1",
+   "https://github.com/shaxzodtnb-byte/video-maker/releases/download/ms-xmas-get/m2.org.utm_campaign.imageinfo.utm_content.original",
+   130,
+   0
+  ],
+  [
+   "santa1",
+   "https://github.com/shaxzodtnb-byte/video-maker/releases/download/ms-xmas-get/m1.org.utm_campaign.imageinfo.utm_content.original",
+   40,
+   -1
+  ],
+  [
+   "end1",
+   "https://github.com/shaxzodtnb-byte/video-maker/releases/download/ms-xmas-get/m4.org.utm_campaign.imageinfo.utm_content.original",
+   0,
+   0
+  ]
+ ],
+ "credits_music": "US Air Force Band; Philadelphia Orchestra / Stokowski (public domain)"
 }
