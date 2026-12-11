@@ -32,8 +32,9 @@ jobs:
           json.dump({"id":f"{u}/{s}","title":s,"code_file":"run.py","language":"python","kernel_type":"script","is_private":True,"enable_gpu":True,"enable_internet":True,"machine_shape":"NvidiaTeslaT4"},open('kd/kernel-metadata.json','w'))
           P
             kaggle kernels push -p kd 2>&1 | tee out/push.log
+            if grep -qi "error" out/push.log; then st="push failed: $(cat out/push.log)"; gh release delete "kg-$n" --yes --cleanup-tag 2>/dev/null || true; gh release create "kg-$n" out/push.log --title "kg-$n: failed" --notes "$st" --target "$GITHUB_SHA"; continue; fi
             st=""
-            for i in $(seq 1 280); do sleep 60; st=$(kaggle kernels status "$U/$slug" 2>&1 | tail -1); echo "$i $st"; case "$st" in *COMPLETE*|*ERROR*|*CANCEL*|*complete*|*error*) break;; esac; done
+            for i in $(seq 1 280); do sleep 60; st=$(kaggle kernels status "$U/$slug" 2>&1 | tail -1); echo "$i $st"; case "$st" in *COMPLETE*|*ERROR*|*CANCEL*|*complete*|*error*|*search*|*404*) break;; esac; done
             kaggle kernels output "$U/$slug" -p out 2>&1 | tail -5 || true
             find out -name "*.mp4" -exec mv {} out/ \; ; ls -la out
             ok=failed; ls out/*.mp4 >/dev/null 2>&1 && ok=ready
