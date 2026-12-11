@@ -2,7 +2,7 @@ import json,os,sys,shutil,traceback
 from gradio_client import Client,handle_file
 J=json.load(open(sys.argv[1]));os.makedirs('out',exist_ok=True)
 tok=os.environ.get('HF_TOKEN')
-spaces=J.get('spaces',['zerogpu-aoti/wan2-2-fp8da-aoti','r3gm/wan2-2-fp8da-aoti-preview','multimodalart/wan2-1-fast'])
+spaces=J.get('spaces',['r3gm/wan2-2-fp8da-aoti-preview','multimodalart/wan2-1-fast'])
 img=handle_file(J['image'])
 def pick(params):
     a={}
@@ -12,6 +12,9 @@ def pick(params):
         elif n in('prompt','input_prompt','text','prompt_text'): a[p['parameter_name']]=J['prompt']
         elif 'negative' in n and J.get('negative'): a[p['parameter_name']]=J['negative']
         elif 'duration' in n or n=='seconds': a[p['parameter_name']]=J.get('seconds',5)
+        elif n in('height','h'): a[p['parameter_name']]=J.get('height',832)
+        elif n in('width','w'): a[p['parameter_name']]=J.get('width',480)
+        elif ('last' in n or 'end' in n) and 'image' in n: a[p['parameter_name']]=None
     return a
 for sp in spaces:
     try:
@@ -20,7 +23,7 @@ for sp in spaces:
         print('SPACE',sp,list(eps))
         for name,ep in eps.items():
             ps=ep['parameters']
-            if not any('image' in p['parameter_name'].lower() for p in ps):continue
+            if name!='/generate_video':continue
             print(' EP',name,[(p['parameter_name'],p.get('parameter_default')) for p in ps])
             args=pick(ps);print(' CALL',list(args))
             r=c.predict(api_name=name,**args)
