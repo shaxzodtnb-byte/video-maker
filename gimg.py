@@ -4,7 +4,7 @@ os.makedirs('out',exist_ok=True)
 B='https://generativelanguage.googleapis.com/v1beta/'
 def call(url,body=None):
     r=urllib.request.Request(url,data=json.dumps(body).encode() if body else None,headers={'Content-Type':'application/json','x-goog-api-key':K})
-    return json.load(urllib.request.urlopen(r,timeout=180))
+    return json.load(urllib.request.urlopen(r,timeout=90))
 models=[]
 if K:
     try:
@@ -18,14 +18,15 @@ if K:
 print('TRY',models)
 style=J['style']; ar=J.get('aspect','9:16')
 ref=None; used={}
+bad=set()
 def gem(prompt,refimg):
     last=None
-    for m in models:
+    for m in [x for x in models if x not in bad]:
         parts=[{'text':prompt}]
         if refimg: parts.append({'inline_data':{'mime_type':'image/png','data':refimg}})
         body={'contents':[{'parts':parts}],'generationConfig':{'responseModalities':['TEXT','IMAGE']}}
         if '2.5' in m or '3' in m: body['generationConfig']['imageConfig']={'aspectRatio':ar}
-        for attempt in range(3):
+        for attempt in range(2):
             try:
                 r=call(B+m+':generateContent',body)
                 for p in r['candidates'][0]['content']['parts']:
@@ -34,20 +35,21 @@ def gem(prompt,refimg):
                 last='no image in reply'; break
             except urllib.error.HTTPError as e:
                 last=f'{e.code} {e.read().decode()[:200]}'
-                if e.code==429: time.sleep(20); continue
+                if e.code==429: time.sleep(10); continue
                 break
             except Exception as e:
                 last=str(e); break
-        print('  ',m,'->',last)
+        print('  ',m,'->',last,flush=True)
+        if last and (last.startswith('429') or last.startswith('400') or last.startswith('404') or last.startswith('403')): bad.add(m)
     return None,None
 def poll(prompt,seed):
     w,h=(768,1344) if ar=='9:16' else (1344,768)
     u='https://image.pollinations.ai/prompt/'+urllib.parse.quote(prompt)+f'?width={w}&height={h}&seed={seed}&nologo=true&model=flux'
-    for attempt in range(4):
+    for attempt in range(2):
         try:
-            d=urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'}),timeout=240).read()
+            d=urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'}),timeout=100).read()
             if len(d)>20000: return d
-        except Exception as e: print('   pollinations',e); time.sleep(15)
+        except Exception as e: print('   pollinations',e); time.sleep(5)
     return None
 for i,s in enumerate(J['scenes'],1):
     prompt=s+' '+style

@@ -9,7 +9,7 @@ concurrency: gimg
 jobs:
   gimg:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 40
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -21,7 +21,7 @@ jobs:
         run: |
           for f in $(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- gimg | grep '\.json$'); do
             n=gimg-$(basename "$f" .json); rm -rf out; mkdir -p out
-            python -u gimg.py "$f" > out/run.log 2>&1 && ok=ready || ok=failed
+            python -u gimg.py "$f" 2>&1 | tee out/run.log && ok=ready || ok=failed
             tail -40 out/run.log
             gh release delete "$n" --yes --cleanup-tag 2>/dev/null || true
             gh release create "$n" out/* --title "$n: $ok" --notes "$ok" --target "$GITHUB_SHA"
