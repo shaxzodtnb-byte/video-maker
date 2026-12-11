@@ -16,7 +16,7 @@ jobs:
       - run: |
           for f in $(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- msearch | grep '\.json$'); do
             n=ms-$(basename "$f" .json); rm -rf out; mkdir -p out
-            python3 -u msearch.py "$f" > out/run.log 2>&1 || true
+            python3 -u msearch.py "$f" > out/run.log 2>&1 || true; ls -la out >> out/run.log
             gh release delete "$n" --yes --cleanup-tag 2>/dev/null || true
             gh release create "$n" out/* --title "$n" --notes "-" --target "$GITHUB_SHA"
           done
