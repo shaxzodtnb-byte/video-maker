@@ -59,7 +59,7 @@ def tracks(TR,total):
         f=int(1.5*sr);f=min(f,L//2);env=np.ones(L);env[:f]=np.linspace(0,1,f);env[-f:]=np.linspace(1,0,f)
         if k==0:env[:f]=1
         out[s0:s0+L]+=seg*env[:,None]
-    f=int(3*sr);out[-f:]*=np.linspace(1,0,f)[:,None];return out/max(1e-9,np.abs(out).max())*.6
+    f=int(3*sr);out[-f:]*=np.linspace(1,0,f)[:,None];r=np.sqrt((out**2).mean()+1e-12);out=np.tanh(out/r*.16/.9)*.9;return out
 M=tracks(job['tracks'],total) if job.get('tracks') else score.music(plan,total);E=score.effects(ev,total);wavfile.write('tmp/music.wav',score.sr,M.astype(np.float32));wavfile.write('tmp/fx.wav',score.sr,E.astype(np.float32))
 run('ffmpeg','-v','error','-y','-i','tmp/music.wav','-i','tmp/voice.wav','-i','tmp/fx.wav','-filter_complex','[1:a]aresample=48000,highpass=f=70,equalizer=f=3500:t=q:w=1:g=1.5,loudnorm=I=-16:TP=-2:LRA=7,aresample=48000,aformat=channel_layouts=stereo,asplit[v][k];[0:a]volume=-3.5dB,aresample=48000[m];[m][k]sidechaincompress=threshold=0.03:ratio=3:attack=80:release=700[d];[2:a]volume=-7dB,aformat=channel_layouts=stereo[f];[v][d][f]amix=inputs=3:normalize=0:duration=longest,volume=1.6dB,alimiter=limit=0.84:level=false,aresample=48000[a]','-map','[a]','-t',total,'tmp/mix.wav');print('sound ready',flush=True)
 # 2. shots: each beat lists its clips; they share its time by weight
