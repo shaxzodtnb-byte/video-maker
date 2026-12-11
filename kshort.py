@@ -59,7 +59,7 @@ caps=[]
 for i,s in enumerate(J['scenes']):
     c=s.get('cap')
     caps.append(cap_png(c,s.get('cap_size',84),s.get('cap_y',260)) if c else None)
-hook=cap_png(J['hook'],108,300,box=(214,40,57,235)) if J.get('hook') else None
+hook=cap_png(J['hook'],88,300,box=(214,40,57,235)) if J.get('hook') else None
 rs=np.random.RandomState(3);NS=70;SP=[(rs.uniform(0,W),rs.uniform(0,H),rs.uniform(.5,2.2),rs.uniform(0,6.28),rs.uniform(.3,1.)) for _ in range(NS)]
 def sparkles(fr,t,kind):
     if kind=='none':return fr

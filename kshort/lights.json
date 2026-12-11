@@ -5,8 +5,7 @@
   "https://github.com/shaxzodtnb-byte/video-maker/releases/download/t2i-lights/img1.webp",
   "https://github.com/shaxzodtnb-byte/video-maker/releases/download/t2i-lights/img2.webp",
   "https://github.com/shaxzodtnb-byte/video-maker/releases/download/t2i-lights/img3.webp",
-  "https://github.com/shaxzodtnb-byte/video-maker/releases/download/t2i-lights/img4.webp",
-  "https://github.com/shaxzodtnb-byte/video-maker/releases/download/t2i-lights2/img6.jpg"
+  "https://github.com/shaxzodtnb-byte/video-maker/releases/download/t2i-lights/img4.webp"
  ],
  "scenes": [
   {
@@ -16,7 +15,7 @@
   },
   {
    "img": 1,
-   "say": "Shh. It's the Tiny Night Shift.",
+   "say": "Hush. It's the Tiny Night Shift.",
    "cap": "THE TINY\nNIGHT SHIFT",
    "move": "left"
   },
@@ -34,19 +33,14 @@
   },
   {
    "img": 4,
-   "say": "Uh oh. Here comes Marmalade the cat. Tangled. Again.",
+   "say": "Uh oh. Here comes Marmalade the cat. And now it's tangled. Again.",
    "cap": "UH OH...",
    "move": "in"
   },
   {
-   "img": 5,
-   "say": "But wait. Marmalade wants to help! Up we go!",
-   "cap": "TEAMWORK!",
-   "move": "up"
-  },
-  {
    "img": 0,
-   "say": "So if your lights are untangled in the morning, now you know who did it. Goodnight, Night Shift!",
+   "say": "So tomorrow night, the Night Shift will try again. Goodnight, little helpers!",
+   "cap": "SEE YOU\nTOMORROW NIGHT",
    "move": "out",
    "par": 25
   }
@@ -55,11 +49,11 @@
  "music": "warm",
  "music_at": [
   [
-   6,
+   5,
    "hope"
   ]
  ],
- "min_scene": 4.6,
+ "min_scene": 4.8,
  "speed": 1.0,
  "fx": "glow"
 }
