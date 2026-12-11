@@ -1,0 +1,29 @@
+name: t2i
+on:
+  push:
+    branches: [main]
+    paths: ["t2i/*.json"]
+permissions:
+  contents: write
+concurrency: t2i
+jobs:
+  t2i:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - run: pip install -q gradio_client
+      - name: Generate
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          for f in $(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- t2i | grep '\.json$'); do
+            n=t2i-$(basename "$f" .json); rm -rf out; mkdir -p out
+            python -u t2i.py "$f" > out/run.log 2>&1 && ok=ready || ok=failed
+            tail -40 out/run.log
+            gh release delete "$n" --yes --cleanup-tag 2>/dev/null || true
+            gh release create "$n" out/* --title "$n: $ok" --notes "$ok" --target "$GITHUB_SHA"
+          done
