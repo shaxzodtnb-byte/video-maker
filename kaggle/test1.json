@@ -1,0 +1,3 @@
+{"h":832,"w":480,"frames":81,"steps":30,"cfg":5.0,"fps":24,
+"negative":"blurry, distorted face, extra limbs, flicker, text, watermark, fast motion, camera shake",
+"jobs":[{"name":"mia1","image":"https://raw.githubusercontent.com/shaxzodtnb-byte/video-maker/main/assets/mia1.jpg","prompt":"3D animated family film style. The little girl lies on the grass at night, slowly blinks and smiles softly, her eyes follow the stars. Fireflies drift slowly. Stars twinkle. Gentle slow camera push-in. Smooth calm motion."}]}
