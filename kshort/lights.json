@@ -1,0 +1,65 @@
+{
+ "name": "lights",
+ "images": [
+  "https://github.com/shaxzodtnb-byte/video-maker/releases/download/t2i-lights/img0.webp",
+  "https://github.com/shaxzodtnb-byte/video-maker/releases/download/t2i-lights/img1.webp",
+  "https://github.com/shaxzodtnb-byte/video-maker/releases/download/t2i-lights/img2.webp",
+  "https://github.com/shaxzodtnb-byte/video-maker/releases/download/t2i-lights/img3.webp",
+  "https://github.com/shaxzodtnb-byte/video-maker/releases/download/t2i-lights/img4.webp",
+  "https://github.com/shaxzodtnb-byte/video-maker/releases/download/t2i-lights2/img6.jpg"
+ ],
+ "scenes": [
+  {
+   "img": 0,
+   "say": "Who untangles the Christmas lights while you sleep?",
+   "move": "in"
+  },
+  {
+   "img": 1,
+   "say": "Shh. It's the Tiny Night Shift.",
+   "cap": "THE TINY\nNIGHT SHIFT",
+   "move": "left"
+  },
+  {
+   "img": 2,
+   "say": "Ready, team? Pull! Pull! Pull!",
+   "cap": "PULL! PULL!",
+   "move": "in"
+  },
+  {
+   "img": 3,
+   "say": "Ta-da! One perfectly straight string of lights.",
+   "cap": "TA-DA!",
+   "move": "out"
+  },
+  {
+   "img": 4,
+   "say": "Uh oh. Here comes Marmalade the cat. Tangled. Again.",
+   "cap": "UH OH...",
+   "move": "in"
+  },
+  {
+   "img": 5,
+   "say": "But wait. Marmalade wants to help! Up we go!",
+   "cap": "TEAMWORK!",
+   "move": "up"
+  },
+  {
+   "img": 0,
+   "say": "So if your lights are untangled in the morning, now you know who did it. Goodnight, Night Shift!",
+   "move": "out",
+   "par": 25
+  }
+ ],
+ "hook": "WHO UNTANGLES\nTHE LIGHTS?",
+ "music": "warm",
+ "music_at": [
+  [
+   6,
+   "hope"
+  ]
+ ],
+ "min_scene": 4.6,
+ "speed": 1.0,
+ "fx": "glow"
+}
