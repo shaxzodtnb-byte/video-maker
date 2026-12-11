@@ -1,0 +1,692 @@
+{
+ "voice": "af_heart",
+ "speed": 0.94,
+ "music": [
+  [
+   0,
+   "curious"
+  ],
+  [
+   "hook3",
+   "warm"
+  ],
+  [
+   "fail1",
+   "low"
+  ],
+  [
+   "fail2",
+   "deep"
+  ],
+  [
+   "plan1",
+   "curious"
+  ],
+  [
+   "abort1",
+   "tick"
+  ],
+  [
+   "abort4",
+   "none"
+  ],
+  [
+   "meet1",
+   "hope"
+  ],
+  [
+   "santa1",
+   "curious"
+  ],
+  [
+   "santa2",
+   "warm"
+  ],
+  [
+   "after1",
+   "warm"
+  ],
+  [
+   "end1",
+   "night"
+  ],
+  [
+   "end3",
+   "hope"
+  ]
+ ],
+ "sounds": [
+  [
+   "hook2",
+   "radio",
+   0.6
+  ],
+  [
+   "fail2+0.4",
+   "boom",
+   0.8
+  ],
+  [
+   "abort2",
+   "rumble",
+   0.7
+  ],
+  [
+   "abort2+1.0",
+   "off",
+   0.6
+  ],
+  [
+   "meet1",
+   "whoosh",
+   0.5
+  ],
+  [
+   "santa2",
+   "radio",
+   0.5
+  ]
+ ],
+ "graphics": [
+  {
+   "k": "title",
+   "a": "hook1+0.3",
+   "b": "hook1+4.2",
+   "top": "DECEMBER 16, 1965",
+   "text": "\"WE HAVE AN OBJECT\"",
+   "size": 110
+  },
+  {
+   "k": "cap",
+   "a": "hook4+0.4",
+   "b": "hook4:end-0.3",
+   "text": "Gemini VI on the pad",
+   "sub": "NASA (public domain)"
+  },
+  {
+   "k": "cap",
+   "a": "fail2+0.4",
+   "b": "fail2:end-0.3",
+   "text": "Agena target vehicle",
+   "sub": "NASA (public domain)"
+  },
+  {
+   "k": "cap",
+   "a": "plan1+0.4",
+   "b": "plan1:end-0.3",
+   "text": "Gemini 7: Frank Borman and Jim Lovell",
+   "sub": "NASA (public domain)"
+  },
+  {
+   "k": "stamp",
+   "a": "abort2+0.5",
+   "b": "abort2:end-0.2",
+   "text": "ENGINE SHUTDOWN"
+  },
+  {
+   "k": "cap",
+   "a": "abort3+0.4",
+   "b": "abort3:end-0.3",
+   "text": "Launch abort, December 12, 1965",
+   "sub": "NASA (public domain)"
+  },
+  {
+   "k": "big",
+   "a": "abort4+0.3",
+   "b": "abort4:end-0.3",
+   "lines": [
+    [
+     "EJECT?",
+     "abort4+0.3"
+    ],
+    [
+     "OR WAIT?",
+     "abort4+1.6"
+    ]
+   ],
+   "size": 130,
+   "y": 540
+  },
+  {
+   "k": "cap",
+   "a": "meet1+0.4",
+   "b": "meet1:end-0.3",
+   "text": "Gemini 6A launch, December 15, 1965",
+   "sub": "NASA (public domain)"
+  },
+  {
+   "k": "cap",
+   "a": "meet3+0.4",
+   "b": "meet3:end-0.3",
+   "text": "Gemini 7 seen from Gemini 6A",
+   "sub": "NASA (public domain)"
+  },
+  {
+   "k": "figure",
+   "a": "meet3+1.2",
+   "b": "meet3+5.5",
+   "text": "# FT APART",
+   "to": 1,
+   "sub": "At the closest point",
+   "size": 120
+  },
+  {
+   "k": "big",
+   "a": "santa3+0.6",
+   "b": "santa3:end-0.3",
+   "lines": [
+    [
+     "FIRST INSTRUMENTS",
+     "santa3+0.6"
+    ],
+    [
+     "PLAYED IN SPACE",
+     "santa3+1.2"
+    ]
+   ],
+   "size": 96,
+   "y": 540
+  },
+  {
+   "k": "cap",
+   "a": "after1+0.4",
+   "b": "after1:end-0.3",
+   "text": "Recovery, Atlantic Ocean",
+   "sub": "NASA (public domain)"
+  },
+  {
+   "k": "cap",
+   "a": "end1+0.4",
+   "b": "end1:end-0.3",
+   "text": "Borman and Lovell",
+   "sub": "NASA (public domain)"
+  },
+  {
+   "k": "big",
+   "a": "end2+1.0",
+   "b": "end2:end-0.2",
+   "lines": [
+    [
+     "NEXT: CHRISTMAS EVE",
+     "end2+1.0"
+    ],
+    [
+     "ON THE MOON",
+     "end2+1.5"
+    ]
+   ],
+   "size": 96,
+   "y": 540
+  },
+  {
+   "k": "big",
+   "a": "end3+1.0",
+   "b": "end3:end-0.3",
+   "lines": [
+    [
+     "WHAT SONG",
+     "end3+1.0"
+    ],
+    [
+     "WOULD YOU PLAY?",
+     "end3+1.4"
+    ]
+   ],
+   "size": 104,
+   "y": 540
+  }
+ ],
+ "beats": [
+  {
+   "id": "hook1",
+   "say": "December sixteenth, nineteen sixty-five. Two NASA astronauts are in orbit, and one of them calls the ground with an urgent report. An unidentified object. Very low. And it looks like it is trying to signal them.",
+   "gap": 0.55,
+   "speed": 0.94,
+   "clips": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Gemini_6_7.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "zoom": [
+      1.0,
+      1.1
+     ]
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2015/09/08/732-138678113_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "hook2",
+   "say": "For a few seconds, Mission Control does not know what to say.",
+   "gap": 0.55,
+   "speed": 0.94,
+   "clips": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Gemini_Mission_Control_-_GPN-2000-001405.jpg/1920px-Gemini_Mission_Control_-_GPN-2000-001405.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "zoom": [
+      1.0,
+      1.1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hook3",
+   "say": "Then the radio fills with a sound nobody on Earth had ever heard from space. A harmonica. And sleigh bells. Playing Jingle Bells.",
+   "gap": 0.55,
+   "speed": 0.94,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2022/12/14/142926-781314440_medium.mp4",
+     "start": 0
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2022/12/07/141964-778907198_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "hook4",
+   "say": "It was a joke. But it came at the end of one of the most nerve-racking weeks of the whole space race. And it almost never happened.",
+   "gap": 0.55,
+   "speed": 0.94,
+   "clips": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Gemini_VI_Launch_-_GPN-2000-000612.jpg/1920px-Gemini_VI_Launch_-_GPN-2000-000612.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "zoom": [
+      1.0,
+      1.1
+     ],
+     "whole": 1
+    }
+   ]
+  },
+  {
+   "id": "fail1",
+   "say": "To understand why, go back two months. October twenty-fifth. Wally Schirra and Tom Stafford are strapped into their Gemini capsule, waiting to launch. Their job is to chase an uncrewed target rocket called Agena, and meet it in orbit. Nobody had ever done that.",
+   "gap": 0.55,
+   "speed": 0.94,
+   "clips": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Insertion_of_Gemini_6A_astronauts_into_spacecraft_prior_to_launch_on_December_15%2C_1965.jpg/1920px-Insertion_of_Gemini_6A_astronauts_into_spacecraft_prior_to_launch_on_December_15%2C_1965.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "zoom": [
+      1.0,
+      1.1
+     ],
+     "whole": 1
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Wally_Schirra_and_Tom_Stafford_in_Gemini_simulator.jpg/1920px-Wally_Schirra_and_Tom_Stafford_in_Gemini_simulator.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "zoom": [
+      1.0,
+      1.1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fail2",
+   "say": "The Agena launches first. About six minutes later, it explodes.",
+   "gap": 0.55,
+   "speed": 0.94,
+   "clips": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Profile_of_Agena_Docking_Target_-_GPN-2000-001345_%28cropped%29.jpg/1920px-Profile_of_Agena_Docking_Target_-_GPN-2000-001345_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "zoom": [
+      1.0,
+      1.1
+     ],
+     "whole": 1
+    }
+   ]
+  },
+  {
+   "id": "fail3",
+   "say": "No target, no mission. Gemini Six is cancelled. Schirra and Stafford climb out of a rocket that never left the ground.",
+   "gap": 0.55,
+   "speed": 0.94,
+   "clips": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Wally_Schirra%2C_Thomas_P._Stafford_and_Alan_Shepard_pre-flight_breakfast_for_Gemini_6_-_1965_-_S65-61880.jpg/1920px-Wally_Schirra%2C_Thomas_P._Stafford_and_Alan_Shepard_pre-flight_breakfast_for_Gemini_6_-_1965_-_S65-61880.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "zoom": [
+      1.0,
+      1.1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "plan1",
+   "say": "Then someone at NASA suggests something bold. Gemini Seven is about to fly a fourteen-day mission, with Frank Borman and Jim Lovell on board. Why not use Gemini Seven as the target? Launch it first. Then launch Gemini Six right after it, and make the two crews find each other in space.",
+   "gap": 0.55,
+   "speed": 0.94,
+   "clips": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Portrait_of_Gemini_7_Prime_Crew_Borman_and_Lovell_DVIDS730405.jpg/1920px-Portrait_of_Gemini_7_Prime_Crew_Borman_and_Lovell_DVIDS730405.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "zoom": [
+      1.0,
+      1.1
+     ]
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Ortrait_of_the_Gemini-7_prime_and_backup_crew_members_around_a_model_of_the_Gemini-7_spacecraft.jpg/1920px-Ortrait_of_the_Gemini-7_prime_and_backup_crew_members_around_a_model_of_the_Gemini-7_spacecraft.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "zoom": [
+      1.0,
+      1.1
+     ],
+     "whole": 1
+    }
+   ]
+  },
+  {
+   "id": "plan2",
+   "say": "Gemini Seven lifts off on December fourth. The pad crews then rebuild the launch site for Schirra and Stafford in just eight days.",
+   "gap": 0.55,
+   "speed": 0.94,
+   "clips": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/S65-61650.jpg/1920px-S65-61650.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "zoom": [
+      1.0,
+      1.1
+     ],
+     "whole": 1
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Lovell_pre-launch_gemini_7.jpg/1920px-Lovell_pre-launch_gemini_7.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "zoom": [
+      1.0,
+      1.1
+     ],
+     "whole": 1
+    }
+   ]
+  },
+  {
+   "id": "abort1",
+   "say": "December twelfth. The countdown is perfect. The engines ignite.",
+   "gap": 0.55,
+   "speed": 0.94,
+   "clips": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Gemini_6A_astronauts_at_launch_pad_on_December_12%2C_1965.jpg/1920px-Gemini_6A_astronauts_at_launch_pad_on_December_12%2C_1965.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "zoom": [
+      1.0,
+      1.1
+     ],
+     "whole": 1
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Personnel_in_the_Blockhouse_at_Launch_Complex_19_during_the_launch_of_the_Gemini-7_spacecraft.jpg/1920px-Personnel_in_the_Blockhouse_at_Launch_Complex_19_during_the_launch_of_the_Gemini-7_spacecraft.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "zoom": [
+      1.0,
+      1.1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "abort2",
+   "say": "And about one second later, they shut down.",
+   "gap": 0.55,
+   "speed": 0.94,
+   "clips": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Gemini_6_launch_abort_on_December_12%2C_1965.jpg/1920px-Gemini_6_launch_abort_on_December_12%2C_1965.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "zoom": [
+      1.0,
+      1.1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "abort3",
+   "say": "An electrical plug had fallen out of the bottom of the rocket too early, and the engines were shut down. Later, engineers found a second hidden problem: a small plastic dust cover, forgotten inside the engine plumbing. It was the first time an American crewed launch had been stopped after ignition.",
+   "gap": 0.55,
+   "speed": 0.94,
+   "clips": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Gemini_6_launch_abort.jpg/1920px-Gemini_6_launch_abort.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "zoom": [
+      1.0,
+      1.1
+     ]
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2021/01/10/61621-499906216_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "abort4",
+   "say": "Schirra had a split second to decide whether to pull the ejection ring and blast both men out of the capsule. He did not. He was sure they had never left the pad. He was right, and that choice saved the mission.",
+   "gap": 0.55,
+   "speed": 0.94,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2017/02/26/7955-205810628_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "meet1",
+   "say": "Three days later, on December fifteenth, they launch for real. For the first time in history, four people are in space at the same time.",
+   "gap": 0.55,
+   "speed": 0.94,
+   "clips": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Gemini_6A_launch_on_December_15%2C_1965.jpg/1920px-Gemini_6A_launch_on_December_15%2C_1965.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "zoom": [
+      1.0,
+      1.1
+     ]
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Gemini_6A_launch.jpg/1920px-Gemini_6A_launch.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "zoom": [
+      1.0,
+      1.1
+     ],
+     "whole": 1
+    }
+   ]
+  },
+  {
+   "id": "meet2",
+   "say": "Schirra and Stafford spend hours chasing Gemini Seven around the planet, using radar and careful engine burns. And that afternoon, they catch it.",
+   "gap": 0.55,
+   "speed": 0.94,
+   "clips": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Gemini_5_control_center2.jpg/1920px-Gemini_5_control_center2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "zoom": [
+      1.0,
+      1.1
+     ]
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2024/03/19/204739-925166451_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "meet3",
+   "say": "For more than five hours, the two capsules fly together. At times, they are about one foot apart. Close enough to see each other's faces through the windows. It is the first rendezvous of two crewed spacecraft. Without it, nobody could ever dock in orbit. And without docking, there would be no trip to the Moon.",
+   "gap": 0.55,
+   "speed": 0.94,
+   "clips": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Gemini_6_Views_Gemini_7.jpg/1920px-Gemini_6_Views_Gemini_7.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "zoom": [
+      1.0,
+      1.1
+     ]
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/8/87/S65-63204_Gemini_7_over_the_Pacific_Ocean_during_rendezvous_with_Gemini_6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "zoom": [
+      1.0,
+      1.1
+     ]
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/S65-63221_-_Gemini_6_Views_Gemini_7_%28Raw_scan%29.tif/lossy-page1-1920px-S65-63221_-_Gemini_6_Views_Gemini_7_%28Raw_scan%29.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "zoom": [
+      1.0,
+      1.1
+     ],
+     "whole": 1
+    }
+   ]
+  },
+  {
+   "id": "santa1",
+   "say": "Which brings us back to December sixteenth. Gemini Six is about to come home. And Stafford makes his report. An object in a polar orbit. Very low. It looks like he might be going to re-enter soon. It looks like he is trying to signal us, he says.",
+   "gap": 0.55,
+   "speed": 0.94,
+   "clips": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Gemini-4_NASA_Mission_Control_Center.jpg/1920px-Gemini-4_NASA_Mission_Control_Center.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "zoom": [
+      1.0,
+      1.1
+     ]
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2023/07/13/171435-845465118_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "santa2",
+   "say": "Then Schirra pulls out a tiny harmonica, and Stafford shakes a set of small bells. Neither one was on the official flight list. They had smuggled them on board.",
+   "gap": 0.55,
+   "speed": 0.94,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2022/12/16/143126-781982652_medium.mp4",
+     "start": 0
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2022/12/14/142899-781314391_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "santa3",
+   "say": "The harmonica was a Hohner Little Lady. Just eight notes, and small enough to hide in your fist. The bells were five little sleigh bells. And together, they became the first musical instruments ever played in space.",
+   "gap": 0.55,
+   "speed": 0.94,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2022/12/13/142784-780943478_medium.mp4",
+     "start": 0
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2022/04/29/115427-704729730_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "after1",
+   "say": "A few hours later, Gemini Six splashed down in the Atlantic Ocean, and was picked up by the aircraft carrier U.S.S. Wasp.",
+   "gap": 0.55,
+   "speed": 0.94,
+   "clips": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Gemini_6_recovery_December_1965.jpg/1920px-Gemini_6_recovery_December_1965.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "zoom": [
+      1.0,
+      1.1
+     ]
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Crewmen_of_the_aircraft_carrier_USS_Wasp_%28CVS_18%29_gather_on_deck_to_watch_the_recovery_of_the_Gemini-6_spacecraft_and_astronauts_-_1965_-_S65-59990_%2826090019523%29.jpg/1920px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "zoom": [
+      1.0,
+      1.1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "after2",
+   "say": "And the instruments? In nineteen sixty-seven, the astronauts gave them to the Smithsonian. Schirra even said he had re-tested the harmonica first, and it still performed quite well. Today, both are on display at the National Air and Space Museum in Washington.",
+   "gap": 0.55,
+   "speed": 0.94,
+   "clips": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Gemini-7_%28left%29_and_Gemini-6_spacecraft_meet_up_once_again%2C_this_time_at_Mayport_Naval_Station_near_Jacksonville_%28Fla.%29_after_unloading_Dec._20%2C_1965%2C_from_the_carrier_USS_Wasp.jpg/1920px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "zoom": [
+      1.0,
+      1.1
+     ]
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2019/01/30/21061-315136939_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "end1",
+   "say": "Here is the part most people miss. The two men in Gemini Seven, the ones who heard that song in orbit, were Frank Borman and Jim Lovell.",
+   "gap": 0.55,
+   "speed": 0.94,
+   "clips": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Astronauts_James_A._Lovell_Jr._%28left%29_and_Frank_Borman_are_shown_just_after_they_arrived_aboard_the_aircraft_carrier_USS_Wasp.jpg/1920px-Astronauts_James_A._Lovell_Jr._%28left%29_and_Frank_Borman_are_shown_just_after_they_arrived_aboard_the_aircraft_carrier_USS_Wasp.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "zoom": [
+      1.0,
+      1.1
+     ]
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/ASTRONAUT_JAMES_A_LOVELL%2C_JR_-_MISC_-_GT-7_PRELAUNCH_ACTIVITY_%28s65-60981%29.jpg/1920px-ASTRONAUT_JAMES_A_LOVELL%2C_JR_-_MISC_-_GT-7_PRELAUNCH_ACTIVITY_%28s65-60981%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "zoom": [
+      1.0,
+      1.1
+     ],
+     "whole": 1
+    }
+   ]
+  },
+  {
+   "id": "end2",
+   "say": "Three years later, on Christmas Eve, the same two men would be on their way around the Moon. And what they said from there would become one of the most watched broadcasts of its time.",
+   "gap": 0.55,
+   "speed": 0.94,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2020/11/09/55990-478348906_medium.mp4",
+     "start": 5
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2021/10/03/90675-626984803_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "end3",
+   "say": "That is the next story. So tell me in the comments. If you were up there, what song would you have played? And subscribe, so you do not miss Christmas Eve on the Moon.",
+   "gap": 0.55,
+   "speed": 0.94,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2015/10/19/1096-143052463_medium.mp4",
+     "start": 0
+    }
+   ]
+  }
+ ]
+}
