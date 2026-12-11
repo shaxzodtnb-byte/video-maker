@@ -10,7 +10,7 @@ if K:
     try:
         ms=[m['name'] for m in call(B+'models?pageSize=200')['models']]
         print('IMAGE MODELS',[m for m in ms if 'image' in m])
-        pref=['gemini-2.5-flash-image','gemini-3-pro-image','gemini-2.0-flash-preview-image-generation','gemini-2.0-flash-exp-image-generation','gemini-2.0-flash-exp']
+        pref=['gemini-3.1-flash-lite-image','gemini-3.1-flash-image','gemini-2.5-flash-image','gemini-3-pro-image','gemini-2.0-flash-preview-image-generation','gemini-2.0-flash-exp-image-generation','gemini-2.0-flash-exp']
         for p in pref:
             models+= [m for m in ms if m.endswith(p) or p in m and 'image' in m and m not in models]
         models=list(dict.fromkeys(models))
