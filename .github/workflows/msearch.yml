@@ -1,0 +1,22 @@
+name: msearch
+on:
+  push:
+    branches: [main]
+    paths: ["msearch/*.json"]
+permissions:
+  contents: write
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - run: |
+          for f in $(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- msearch | grep '\.json$'); do
+            n=ms-$(basename "$f" .json); rm -rf out; mkdir -p out
+            python3 -u msearch.py "$f" > out/run.log 2>&1 || true
+            gh release delete "$n" --yes --cleanup-tag 2>/dev/null || true
+            gh release create "$n" out/* --title "$n" --notes "-" --target "$GITHUB_SHA"
+          done
