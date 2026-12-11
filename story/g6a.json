@@ -126,7 +126,7 @@
   {
    "k": "cap",
    "a": "abort3+0.4",
-   "b": "abort3:end-0.3",
+   "b": "abort3+3.2",
    "text": "Launch abort, December 12, 1965",
    "sub": "NASA (public domain)"
   },
@@ -252,7 +252,7 @@
     },
     {
      "url": "https://cdn.pixabay.com/video/2015/09/08/732-138678113_medium.mp4",
-     "start": 0
+     "start": 9
     }
    ]
   },
