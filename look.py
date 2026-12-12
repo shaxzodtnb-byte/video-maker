@@ -3,6 +3,8 @@ import json,sys,os,io,subprocess
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image,ImageDraw,ImageFont
 J=json.load(open(sys.argv[1]));name=os.path.splitext(os.path.basename(sys.argv[1]))[0];os.makedirs('out',exist_ok=True)
+if J.get('thumb'):
+    exec(open(J['thumb']).read());print('READY thumb');sys.exit()
 if J.get('grab'):
     for i,g in enumerate(J['grab']):
         for k,t in enumerate(g['times']):
