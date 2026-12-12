@@ -1,0 +1,27 @@
+name: thumb
+on:
+  push:
+    branches: [main]
+    paths: ["thumb/*.json"]
+permissions:
+  contents: write
+concurrency: thumb
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q numpy pillow opencv-python-headless
+          mkdir -p voice && curl -fsSL https://raw.githubusercontent.com/google/fonts/main/ofl/poppins/Poppins-Bold.ttf -o voice/Poppins-Bold.ttf
+      - run: |
+          for f in $(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- thumb | grep '\.json$'); do
+            n=th-$(basename "$f" .json); rm -rf out; mkdir -p out
+            python -u thumb.py "$f" > out/run.log 2>&1 && ok=ready || ok=failed; cat out/run.log
+            gh release delete "$n" --yes --cleanup-tag 2>/dev/null || true
+            gh release create "$n" out/* --title "$n: $ok" --notes "$ok" --target "$GITHUB_SHA"
+          done
