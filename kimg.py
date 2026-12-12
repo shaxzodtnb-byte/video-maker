@@ -9,13 +9,22 @@ t0=time.time()
 pipe=StableDiffusionXLPipeline.from_pretrained(J.get('model','stabilityai/stable-diffusion-xl-base-1.0'),torch_dtype=torch.float16,variant='fp16',use_safetensors=True).to('cuda')
 try:pipe.enable_vae_tiling()
 except Exception:pass
+from diffusers.utils import load_image
+refs={}
+if J.get('refs'):
+    pipe.load_ip_adapter('h94/IP-Adapter',subfolder='sdxl_models',weight_name='ip-adapter_sdxl.bin')
+    for k,u in J['refs'].items():
+        import urllib.request;urllib.request.urlretrieve(u,k+'.png');refs[k]=load_image(k+'.png').convert('RGB')
 print('loaded',round(time.time()-t0),'s',flush=True)
 os.makedirs('/kaggle/working/out',exist_ok=True)
 for j in J['jobs']:
     for v in range(J.get('variants',2)):
         t1=time.time()
         try:
-            im=pipe(prompt=j['prompt'],negative_prompt=J.get('negative',''),width=J.get('w',768),height=J.get('h',1344),num_inference_steps=J.get('steps',30),guidance_scale=J.get('cfg',6.0),generator=torch.Generator('cuda').manual_seed(j.get('seed',J.get('seed',1213))+v*101)).images[0]
+            kw={}
+            if refs:
+                r=j.get('ref');pipe.set_ip_adapter_scale(j.get('ip',J.get('ip',.5)) if r else 0.0);kw['ip_adapter_image']=refs[r] if r else next(iter(refs.values()))
+            im=pipe(**kw,prompt=j['prompt'],negative_prompt=J.get('negative','')+j.get('neg',''),width=J.get('w',768),height=J.get('h',1344),num_inference_steps=J.get('steps',30),guidance_scale=J.get('cfg',6.0),generator=torch.Generator('cuda').manual_seed(j.get('seed',J.get('seed',1213))+v*101)).images[0]
             im.save(f"/kaggle/working/out/{j['name']}_{v}.png");print('OK',j['name'],v,round(time.time()-t1),'s',flush=True)
         except Exception as e:
             import traceback;traceback.print_exc();print('FAIL',j['name'],flush=True)
