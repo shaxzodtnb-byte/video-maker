@@ -6,7 +6,7 @@ J=json.load(open(sys.argv[1]));name=J['name'];os.makedirs('out',exist_ok=True)
 FD=os.environ.get('VOICE_DIR','voice');W,H=1280,720
 def F(z):return ImageFont.truetype(f'{FD}/Poppins-Bold.ttf',z)
 src=J['src'];p='bg'+os.path.splitext(src.split('?')[0])[1]
-urllib.request.urlretrieve(src,p) if src.startswith('http') else None
+open(p,'wb').write(urllib.request.urlopen(urllib.request.Request(src,headers={'User-Agent':'video-maker/1.0 (https://github.com/shaxzodtnb-byte/video-maker)'}),timeout=120).read()) if src.startswith('http') else None
 if p.endswith(('.mp4','.webm','.mov')):subprocess.run(['ffmpeg','-v','error','-y','-ss',str(J.get('t',0)),'-i',p,'-frames:v','1','bg.png'],check=True);p='bg.png'
 im=Image.open(p).convert('RGB');s=max(W/im.width,H/im.height)*J.get('zoom',1.0);im=im.resize((round(im.width*s),round(im.height*s)),Image.LANCZOS)
 x=int((im.width-W)*J.get('x',.5));y=int((im.height-H)*J.get('y',.5));im=im.crop((x,y,x+W,y+H))
