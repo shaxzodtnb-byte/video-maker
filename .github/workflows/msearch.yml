@@ -18,5 +18,5 @@ jobs:
             n=ms-$(basename "$f" .json); rm -rf out; mkdir -p out
             python3 -u msearch.py "$f" > out/run.log 2>&1 || true; ls -la out >> out/run.log
             gh release delete "$n" --yes --cleanup-tag 2>/dev/null || true
-            gh release create "$n" out/* --title "$n" --notes "-" --target "$GITHUB_SHA"
+            gh release create "$n" out/* --title "$n" --notes "-" --target "$GITHUB_SHA" || gh release create "$n" out/* --title "$n" --notes "-"
           done

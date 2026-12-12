@@ -25,5 +25,5 @@ jobs:
             python -u t2i.py "$f" > out/run.log 2>&1 && ok=ready || ok=failed
             tail -40 out/run.log
             gh release delete "$n" --yes --cleanup-tag 2>/dev/null || true
-            gh release create "$n" out/* --title "$n: $ok" --notes "$ok" --target "$GITHUB_SHA"
+            gh release create "$n" out/* --title "$n: $ok" --notes "$ok" --target "$GITHUB_SHA" || gh release create "$n" out/* --title "$n: $ok" --notes "$ok"
           done

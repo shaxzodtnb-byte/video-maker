@@ -30,5 +30,5 @@ jobs:
             FONT_DIR=$PWD/fonts python -u shorts.py "$f" > out/$n.log 2>&1 && ok=ready || ok=failed
             tail -40 out/$n.log
             gh release delete "$n" --yes --cleanup-tag 2>/dev/null || true
-            gh release create "$n" out/* --title "$n: $ok" --notes "$ok" --target "$GITHUB_SHA"
+            gh release create "$n" out/* --title "$n: $ok" --notes "$ok" --target "$GITHUB_SHA" || gh release create "$n" out/* --title "$n: $ok" --notes "$ok"
           done

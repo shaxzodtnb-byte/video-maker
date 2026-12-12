@@ -39,5 +39,5 @@ jobs:
             find out -mindepth 2 \( -name "*.mp4" -o -name "*.png" \) -exec mv {} out/ \; ; ls -la out
             ok=failed; ls out/*.mp4 out/*.png >/dev/null 2>&1 && ok=ready
             gh release delete "kg-$n" --yes --cleanup-tag 2>/dev/null || true
-            gh release create "kg-$n" $(find out -maxdepth 1 -type f) --title "kg-$n: $ok" --notes "$st" --target "$GITHUB_SHA"
+            gh release create "kg-$n" $(find out -maxdepth 1 -type f) --title "kg-$n: $ok" --notes "$st" --target "$GITHUB_SHA" || gh release create "kg-$n" $(find out -maxdepth 1 -type f) --title "kg-$n: $ok" --notes "$st"
           done

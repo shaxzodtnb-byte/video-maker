@@ -1,0 +1,91 @@
+{
+"script": "kimg",
+"seed": 2213,
+"variants": 2,
+"w": 768,
+"h": 1344,
+"steps": 32,
+"cfg": 6.5,
+"ip": 0.5,
+"refs": {
+"juni": "https://raw.githubusercontent.com/shaxzodtnb-byte/video-maker/main/assets/juni_ref.png",
+"pebble": "https://raw.githubusercontent.com/shaxzodtnb-byte/video-maker/main/assets/pebble_ref.png"
+},
+"negative": "photo, photorealistic, text, letters, watermark, logo, deformed, extra fingers, extra limbs, ugly, blurry, lowres, scary, dark",
+"jobs": [
+{
+"name": "b0",
+"prompt": "3D animated family movie still, cute stylized cartoon, big expressive eyes, soft rounded shapes, warm soft light, macro close-up, a single soap bubble lying on fresh snow, feathery white frost crystals spreading over the bubble, golden sunrise, sparkling"
+},
+{
+"name": "b1",
+"prompt": "3D animated family movie still, cute stylized cartoon, big expressive eyes, soft rounded shapes, warm soft light, little girl with curly red hair, green knit hat, lime green puffy coat standing on a snowy wooden porch at sunrise with grandpa with white beard and red plaid coat and flat cap, orange and white corgi puppy with blue collar sitting beside them, frosty breath",
+"ref": "juni",
+"neg": ", glasses, eyeglasses"
+},
+{
+"name": "b2",
+"prompt": "3D animated family movie still, cute stylized cartoon, big expressive eyes, soft rounded shapes, warm soft light, little girl with curly red hair, green knit hat, lime green puffy coat blowing a big soap bubble through a bubble wand, cheeks puffed, snowy backyard at sunrise",
+"ref": "juni",
+"neg": ", glasses, eyeglasses"
+},
+{
+"name": "b3",
+"prompt": "3D animated family movie still, cute stylized cartoon, big expressive eyes, soft rounded shapes, warm soft light, little girl with curly red hair, green knit hat, lime green puffy coat kneeling in snow, looking amazed at a frozen bubble covered in frost crystals on the snow in front of her",
+"ref": "juni",
+"neg": ", glasses, eyeglasses"
+},
+{
+"name": "b4",
+"prompt": "3D animated family movie still, cute stylized cartoon, big expressive eyes, soft rounded shapes, warm soft light, close-up of orange and white corgi puppy with blue collar with a tiny frozen sparkly bubble sitting on its nose, cross-eyed, funny, snowy yard",
+"ref": "pebble"
+},
+{
+"name": "b5",
+"prompt": "3D animated family movie still, cute stylized cartoon, big expressive eyes, soft rounded shapes, warm soft light, little girl with curly red hair, green knit hat, lime green puffy coat laughing with joy, tiny ice sparkles bursting in the air around her, golden sunlight, snowy yard",
+"ref": "juni",
+"neg": ", glasses, eyeglasses"
+},
+{
+"name": "b6",
+"prompt": "3D animated family movie still, cute stylized cartoon, big expressive eyes, soft rounded shapes, warm soft light, little girl with curly red hair, green knit hat, lime green puffy coat holding a red mug of hot cocoa in a cozy warm kitchen, smiling, snowy window behind",
+"ref": "juni",
+"neg": ", glasses, eyeglasses"
+},
+{
+"name": "s0",
+"prompt": "3D animated family movie still, cute stylized cartoon, big expressive eyes, soft rounded shapes, warm soft light, orange and white corgi puppy with blue collar popping its head out of a deep fluffy snow pile, snow flying, funny, snowy morning",
+"ref": "pebble"
+},
+{
+"name": "s1",
+"prompt": "3D animated family movie still, cute stylized cartoon, big expressive eyes, soft rounded shapes, warm soft light, little girl with curly red hair, green knit hat, lime green puffy coat whispering to small boy in blue coat and blue pompom hat in a cozy hallway with winter coats on hooks, excited",
+"ref": "juni",
+"neg": ", glasses, eyeglasses"
+},
+{
+"name": "s2",
+"prompt": "3D animated family movie still, cute stylized cartoon, big expressive eyes, soft rounded shapes, warm soft light, little girl with curly red hair, green knit hat, lime green puffy coat shoveling snow off a front walkway with a small red plastic shovel, sunrise, snow flying",
+"ref": "juni",
+"neg": ", glasses, eyeglasses"
+},
+{
+"name": "s3",
+"prompt": "3D animated family movie still, cute stylized cartoon, big expressive eyes, soft rounded shapes, warm soft light, little girl with curly red hair, green knit hat, lime green puffy coat and small boy in blue coat and blue pompom hat tiptoeing away along a clean shoveled walkway, fingers on lips, giggling, sunrise",
+"ref": "juni",
+"neg": ", glasses, eyeglasses"
+},
+{
+"name": "s4",
+"prompt": "3D animated family movie still, cute stylized cartoon, big expressive eyes, soft rounded shapes, warm soft light, old man with white mustache, brown cardigan and wooden cane standing in his open front door, delighted surprised smile, clean shoveled walkway, morning"
+},
+{
+"name": "s5",
+"prompt": "3D animated family movie still, cute stylized cartoon, big expressive eyes, soft rounded shapes, warm soft light, cheerful snowman with striped scarf holding a small wooden sign with a big red heart, snowy front yard, morning"
+},
+{
+"name": "s6",
+"prompt": "3D animated family movie still, cute stylized cartoon, big expressive eyes, soft rounded shapes, warm soft light, old man with white mustache, brown cardigan and wooden cane waving from inside a frosty window of his house, smiling warmly, morning light"
+}
+]
+}

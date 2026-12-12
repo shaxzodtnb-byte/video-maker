@@ -27,5 +27,10 @@ for j in J['jobs']:
             im=pipe(**kw,prompt=j['prompt'],negative_prompt=J.get('negative','')+j.get('neg',''),width=J.get('w',768),height=J.get('h',1344),num_inference_steps=J.get('steps',30),guidance_scale=J.get('cfg',6.0),generator=torch.Generator('cuda').manual_seed(j.get('seed',J.get('seed',1213))+v*101)).images[0]
             im.save(f"/kaggle/working/out/{j['name']}_{v}.png");print('OK',j['name'],v,round(time.time()-t1),'s',flush=True)
         except Exception as e:
-            import traceback;traceback.print_exc();print('FAIL',j['name'],flush=True)
+            import traceback;traceback.print_exc();print('FAIL',j['name'],'retry without ref',flush=True)
+            try:
+                if refs:pipe.set_ip_adapter_scale(0.0)
+                im=pipe(**kw,prompt=j['prompt'],negative_prompt=J.get('negative','')+j.get('neg',''),width=J.get('w',768),height=J.get('h',1344),num_inference_steps=J.get('steps',30),guidance_scale=J.get('cfg',6.0),generator=torch.Generator('cuda').manual_seed(j.get('seed',J.get('seed',1213))+v*101)).images[0]
+                im.save(f"/kaggle/working/out/{j['name']}_{v}_noref.png");print('OK noref',j['name'],v,flush=True)
+            except Exception:traceback.print_exc()
 print('DONE',round(time.time()-t0),'s')

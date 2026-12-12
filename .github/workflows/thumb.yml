@@ -23,5 +23,5 @@ jobs:
             n=th-$(basename "$f" .json); rm -rf out; mkdir -p out
             python -u thumb.py "$f" > out/run.log 2>&1 && ok=ready || ok=failed; cat out/run.log
             gh release delete "$n" --yes --cleanup-tag 2>/dev/null || true
-            gh release create "$n" out/* --title "$n: $ok" --notes "$ok" --target "$GITHUB_SHA"
+            gh release create "$n" out/* --title "$n: $ok" --notes "$ok" --target "$GITHUB_SHA" || gh release create "$n" out/* --title "$n: $ok" --notes "$ok"
           done
