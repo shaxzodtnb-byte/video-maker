@@ -1,0 +1,3 @@
+{"h":832,"w":480,"frames":81,"steps":25,"cfg":5.0,"fps":24,
+"negative":"blurry, distorted face, extra limbs, flicker, text, watermark, fast motion, camera shake, morphing",
+"jobs":[{"name":"t_corgi","image":"https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-starik-img/b4_0.png","prompt":"3D animated family film style. The cute corgi puppy tilts its head, blinks, wags its tail happily. Snowflakes drift slowly. Gentle slow camera push-in. Smooth calm motion."}]}
