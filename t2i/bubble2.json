@@ -1,0 +1,15 @@
+{
+ "seed": 777,
+ "hf": true,
+ "pause": 20,
+ "idx": [
+  1,
+  4,
+  6
+ ],
+ "prompts": [
+  "a 6-year-old girl Juni with bright red curly hair, freckles, big green eyes, yellow puffy winter coat, green knitted hat and green mittens and her grandpa with round glasses, short grey beard, red plaid wool coat and brown flat cap standing on a frosty wooden porch at sunrise, breath clouds in the cold air, a small fluffy orange-and-white corgi dog with a blue collar the only dog in the scene, sitting beside them, snowy backyard, 3D animated family feature film still, stylized characters with big expressive eyes and soft rounded shapes, rich textures, soft fluffy snow, warm cinematic lighting, cozy winter morning mood, vertical composition, no text, no letters, no watermark",
+  "a small fluffy orange-and-white corgi dog with a blue collar and no hat, a tiny round sparkling frozen soap bubble balanced on the tip of its black nose, eyes crossed looking at it, a 6-year-old girl Juni with bright red curly hair, freckles, big green eyes, yellow puffy winter coat, green knitted hat and green mittens giggling behind, snowy backyard, 3D animated family feature film still, stylized characters with big expressive eyes and soft rounded shapes, rich textures, soft fluffy snow, warm cinematic lighting, cozy winter morning mood, vertical composition, no text, no letters, no watermark",
+  "a 6-year-old girl Juni with bright red curly hair, freckles, big green eyes, yellow puffy winter coat, green knitted hat and green mittens and her grandpa with round glasses, short grey beard, red plaid wool coat and brown flat cap holding mugs of hot cocoa in a warm cozy kitchen doorway, a small fluffy orange-and-white corgi dog with a blue collar shaking snow off its fur, warm golden light, 3D animated family feature film still, stylized characters with big expressive eyes and soft rounded shapes, rich textures, soft fluffy snow, warm cinematic lighting, cozy winter morning mood, vertical composition, no text, no letters, no watermark"
+ ]
+}
