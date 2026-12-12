@@ -1,0 +1,55 @@
+{
+ "name": "fessenden",
+ "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Fessenden_alternator_transmitter_%281906%29.jpg/1920px-Fessenden_alternator_transmitter_%281906%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+ "mono": 1,
+ "tint": [
+  0.7,
+  0.88,
+  1.2
+ ],
+ "contrast": 1.25,
+ "x": 0.5,
+ "y": 0.45,
+ "vx": 0.75,
+ "texts": [
+  {
+   "text": "CHRISTMAS EVE 1906",
+   "size": 54,
+   "x": 60,
+   "y": 70,
+   "box": [
+    214,
+    140,
+    40,
+    240
+   ],
+   "col": [
+    20,
+    15,
+    10
+   ]
+  },
+  {
+   "text": "THE FIRST",
+   "size": 110,
+   "x": 56,
+   "y": 360,
+   "col": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "text": "BROADCAST?",
+   "size": 110,
+   "x": 56,
+   "y": 480,
+   "col": [
+    255,
+    206,
+    84
+   ]
+  }
+ ]
+}
