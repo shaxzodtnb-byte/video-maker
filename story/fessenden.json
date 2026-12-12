@@ -1,6 +1,50 @@
 {
- "voice": "bm_george",
- "speed": 0.95,
+ "voice": "af_heart",
+ "speed": 0.94,
+ "tracks": [
+  [
+   0,
+   "https://github.com/shaxzodtnb-byte/video-maker/releases/download/ms-fess-get/m3.mp3",
+   0,
+   -2
+  ],
+  [
+   "wire1",
+   "https://github.com/shaxzodtnb-byte/video-maker/releases/download/ms-fess-get/m1.oga",
+   0,
+   0
+  ],
+  [
+   "demo1",
+   "https://github.com/shaxzodtnb-byte/video-maker/releases/download/ms-fess-get/m0.ogg",
+   0,
+   0
+  ],
+  [
+   "eve1",
+   "https://github.com/shaxzodtnb-byte/video-maker/releases/download/ms-fess-get/m4.mp3",
+   20,
+   0
+  ],
+  [
+   "sil1",
+   "https://github.com/shaxzodtnb-byte/video-maker/releases/download/ms-fess-get/m2.ogg",
+   0,
+   -1
+  ],
+  [
+   "kd1",
+   "https://github.com/shaxzodtnb-byte/video-maker/releases/download/ms-fess-get/m1.oga",
+   60,
+   0
+  ],
+  [
+   "end1",
+   "https://github.com/shaxzodtnb-byte/video-maker/releases/download/ms-fess-get/m3.mp3",
+   150,
+   0
+  ]
+ ],
  "music": [
   [
    0,
@@ -9,291 +53,401 @@
  ],
  "sounds": [
   [
-   "first",
-   "whoosh"
+   "hook2",
+   "whoosh",
+   0.5
   ],
   [
-   "prob.1",
-   "thud"
+   "hook5",
+   "boom",
+   0.9
   ],
   [
-   "am.2",
-   "ding"
+   "hook6+2.5",
+   "rumble",
+   0.5
   ],
   [
-   "dec21",
-   "thud"
+   "demo2",
+   "thud",
+   0.6
   ],
   [
-   "legend",
-   "whoosh"
+   "demo3+3",
+   "whoosh",
+   0.4
   ],
   [
-   "letter.1",
-   "thud"
+   "eve1",
+   "whoosh",
+   0.5
   ],
   [
-   "loved.2",
-   "pop"
+   "eve4.1",
+   "thud",
+   0.6
   ],
   [
-   "loved.3",
-   "pop"
+   "sil1",
+   "boom",
+   0.7
   ],
   [
-   "but",
-   "whoosh"
+   "sil4",
+   "thud",
+   0.6
   ],
   [
-   "q.1",
-   "ding"
+   "side4",
+   "whoosh",
+   0.5
   ],
   [
-   "kdka",
-   "whoosh"
+   "kd1",
+   "boom",
+   0.6
+  ],
+  [
+   "end2",
+   "whoosh",
+   0.4
   ]
  ],
  "graphics": [
   {
    "k": "title",
-   "a": "first",
-   "b": "first:end+0.6",
+   "a": "hook6+0.3",
+   "b": "hook6:end-0.2",
    "top": "CHRISTMAS EVE, 1906",
-   "text": "THE FIRST BROADCAST?",
-   "size": 120
+   "text": "ONE LETTER",
+   "size": 150
+  },
+  {
+   "k": "cap",
+   "a": "hook1+3.5",
+   "b": "hook1:end-0.3",
+   "text": "Ships at sea, 1901",
+   "sub": "The Web of Empire (1902), Internet Archive, no known restrictions"
+  },
+  {
+   "k": "cap",
+   "a": "wire1+4.5",
+   "b": "wire1:end-0.3",
+   "text": "Scientific American, October 1907",
+   "sub": "Internet Archive Book Images, no known restrictions"
+  },
+  {
+   "k": "cap",
+   "a": "wire2+0.4",
+   "b": "wire2:end-0.3",
+   "text": "Reginald Fessenden, c. 1914",
+   "sub": "Photo: public domain, via Wikimedia Commons"
   },
   {
    "k": "big",
-   "a": "prob.1",
-   "b": "prob:end",
-   "lines": [
-    [
-     "25 years later",
-     "prob.1"
-    ]
-   ],
-   "cols": [
-    "coral"
-   ],
-   "size": 120
-  },
-  {
-   "k": "big",
-   "a": "am.2",
-   "b": "am.3+1.5",
+   "a": "wire3.1+1.8",
+   "b": "wire3:end-0.2",
    "lines": [
     [
      "AM",
-     "am.2"
+     "wire3.1+1.8"
     ]
    ],
-   "cols": [
-    "gold"
-   ],
-   "size": 180
+   "size": 170,
+   "y": 540
   },
   {
-   "k": "big",
-   "a": "alt.0+3",
-   "b": "alt.1+0.5",
-   "lines": [
-    [
-     "50,000 cycles / second",
-     "alt.0+3"
-    ]
-   ],
-   "cols": [
-    "gold"
-   ],
-   "size": 90
+   "k": "cap",
+   "a": "wire4+0.4",
+   "b": "wire4+5.0",
+   "text": "Brant Rock, Massachusetts (postcard)",
+   "sub": "Tichnor Bros., public domain"
   },
   {
-   "k": "big",
-   "a": "alt.2",
-   "b": "alt:end",
-   "lines": [
-    [
-     "≈ 36 watts",
-     "alt.2"
-    ]
-   ],
-   "cols": [
-    "coral"
-   ],
-   "size": 130
+   "k": "cap",
+   "a": "wire4+5.3",
+   "b": "wire4:end-0.3",
+   "text": "Base of the Brant Rock tower today",
+   "sub": "Photo: Garrett A. Wollman, CC BY 2.5"
+  },
+  {
+   "k": "cap",
+   "a": "demo1+0.4",
+   "b": "demo1+5.5",
+   "text": "Fessenden's alternator transmitter, 1906",
+   "sub": "Magazine illustration, public domain"
+  },
+  {
+   "k": "figure",
+   "a": "demo1.2",
+   "b": "demo1:end-0.2",
+   "text": "# watts",
+   "to": 36,
+   "sub": "Measured output, Dec. 1906",
+   "size": 120
   },
   {
    "k": "stamp",
-   "a": "dec21",
-   "b": "dec21:end",
-   "text": "DECEMBER 21, 1906 · BRANT ROCK"
+   "a": "demo2+0.3",
+   "b": "demo2.1",
+   "text": "FRIDAY, DECEMBER 21, 1906"
+  },
+  {
+   "k": "cap",
+   "a": "demo2.1+2.5",
+   "b": "demo2:end-0.3",
+   "text": "Elihu Thomson, General Electric",
+   "sub": "Bain News Service, Library of Congress, public domain"
   },
   {
    "k": "big",
-   "a": "heard",
-   "b": "heard:end",
+   "a": "demo3+2.5",
+   "b": "demo3:end-0.2",
    "lines": [
     [
-     "Brant Rock to Plymouth",
-     "heard"
+     "BRANT ROCK TO PLYMOUTH",
+     "demo3+2.5"
     ],
     [
-     "≈ 11 miles",
-     "heard+2.5"
+     "~11 MILES",
+     "demo3+3.6"
     ]
    ],
    "cols": [
     null,
     "gold"
    ],
-   "size": 90
-  },
-  {
-   "k": "stamp",
-   "a": "trail.2",
-   "b": "trail:end",
-   "text": "WITNESSED · DOCUMENTED"
-  },
-  {
-   "k": "stamp",
-   "a": "legend",
-   "b": "legend:end",
-   "text": "DECEMBER 24, 1906 · THE LEGEND"
-  },
-  {
-   "k": "stamp",
-   "a": "letter.1",
-   "b": "letter.2+3",
-   "text": "JANUARY 29, 1932 · ONE LETTER"
-  },
-  {
-   "k": "pair",
-   "a": "loved.2",
-   "b": "loved:end",
-   "rows": [
-    {
-     "head": "1925 articles",
-     "val": "none",
-     "col": "coral",
-     "at": "loved.2"
-    },
-    {
-     "head": "1910 Boston Globe",
-     "val": "none",
-     "col": "coral",
-     "at": "loved.3"
-    }
-   ]
+   "size": 90,
+   "y": 540
   },
   {
    "k": "big",
-   "a": "but.3",
-   "b": "but:end",
+   "a": "demo4.4",
+   "b": "demo4:end-0.2",
    "lines": [
     [
-     "Can't prove a negative",
-     "but.3"
+     "WITNESSED",
+     "demo4.4"
     ]
    ],
    "cols": [
     "mint"
    ],
-   "size": 90
+   "size": 140,
+   "y": 540
   },
   {
    "k": "stamp",
-   "a": "early",
-   "b": "early:end",
-   "text": "1928 · HARVARD TALK"
+   "a": "eve1+0.3",
+   "b": "eve1:end-0.2",
+   "text": "DECEMBER 24, 1906 ?"
   },
   {
    "k": "big",
-   "a": "q.1",
-   "b": "q:end",
+   "a": "eve2.1",
+   "b": "eve2:end-0.2",
    "lines": [
     [
-     "What counts",
-     "q.1"
+     "Handel's \"Largo\"",
+     "eve2.1"
     ],
     [
-     "as a broadcast?",
-     "q.1+0.8"
+     "\"O Holy Night\" on violin",
+     "eve2.2"
+    ],
+    [
+     "A Bible verse",
+     "eve2.3"
+    ]
+   ],
+   "size": 80,
+   "y": 480
+  },
+  {
+   "k": "cap",
+   "a": "eve3+0.4",
+   "b": "eve3+6",
+   "text": "A United Fruit Company steamer",
+   "sub": "Public domain, via Wikimedia Commons"
+  },
+  {
+   "k": "stamp",
+   "a": "eve4.1",
+   "b": "eve4:end-0.2",
+   "text": "JANUARY 29, 1932 \u00b7 THE LETTER"
+  },
+  {
+   "k": "pair",
+   "a": "sil2.2",
+   "b": "sil2:end-0.2",
+   "rows": [
+    {
+     "head": "1910 Boston Globe profile",
+     "val": "Not mentioned",
+     "col": "coral",
+     "at": "sil2.3"
+    },
+    {
+     "head": "1925 magazine series",
+     "val": "Not mentioned",
+     "col": "coral",
+     "at": "sil2.2"
+    }
+   ]
+  },
+  {
+   "k": "big",
+   "a": "sil4+1.5",
+   "b": "sil4:end-0.2",
+   "lines": [
+    [
+     "\"all surviving evidence\"",
+     "sil4+1.5"
+    ]
+   ],
+   "cols": [
+    "coral"
+   ],
+   "size": 90,
+   "y": 540
+  },
+  {
+   "k": "stamp",
+   "a": "side2.1",
+   "b": "side2:end-0.2",
+   "text": "1928 \u00b7 HARVARD TALK"
+  },
+  {
+   "k": "big",
+   "a": "side4.1",
+   "b": "side4:end-0.2",
+   "lines": [
+    [
+     "WHAT COUNTS",
+     "side4.1"
+    ],
+    [
+     "AS A BROADCAST?",
+     "side4.1+0.6"
     ]
    ],
    "cols": [
     null,
     "gold"
    ],
-   "size": 100
+   "size": 110,
+   "y": 540
+  },
+  {
+   "k": "cap",
+   "a": "kd1+0.4",
+   "b": "kd1+7",
+   "text": "Microphone used for KDKA's 1920 election broadcast",
+   "sub": "Harris & Ewing, Library of Congress, public domain"
   },
   {
    "k": "stamp",
-   "a": "kdka.2",
-   "b": "kdka:end",
-   "text": "NOVEMBER 1920 · KDKA PITTSBURGH"
+   "a": "kd1.2",
+   "b": "kd1:end-0.2",
+   "text": "1920 \u00b7 KDKA, PITTSBURGH"
+  },
+  {
+   "k": "big",
+   "a": "end2",
+   "b": "end2:end-0.2",
+   "lines": [
+    [
+     "WHAT DO YOU THINK?",
+     "end2"
+    ]
+   ],
+   "size": 100,
+   "y": 540
   }
  ],
  "beats": [
   {
-   "id": "open",
-   "say": "Christmas Eve, 1906. Somewhere off the coast of Massachusetts, a ship's radio operator is listening to the usual dots and dashes of Morse code.",
+   "id": "hook1",
+   "say": "Christmas Eve, 1906. Somewhere off the coast of Massachusetts, a ship's wireless operator sits with headphones on, listening to the usual dots and dashes of Morse code.",
+   "gap": 0.5,
+   "speed": 0.94,
    "clips": [
     {
      "url": "https://cdn.pixabay.com/video/2018/05/11/16160-269534741_medium.mp4",
-     "start": 3,
-     "dim": 1.0
+     "start": 4,
+     "grade": "night"
     },
     {
-     "url": "https://cdn.pixabay.com/video/2024/07/31/224161_medium.mp4",
-     "start": 2,
-     "grade": "night"
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/The_web_of_empire_-_a_diary_of_the_imperial_tour_of_their_Royal_Highnesses_the_Duke_and_Duchess_of_Cornwall_and_York_in_1901_%281902%29_%2814741134406%29.jpg/1920px-The_web_of_empire_-_a_diary_of_the_imperial_tour_of_their_Royal_Highnesses_the_Duke_and_Duchess_of_Cornwall_and_York_in_1901_%281902%29_%2814741134406%29.jpg",
+     "start": 0,
+     "whole": true,
+     "grade": "mono"
     }
    ]
   },
   {
-   "id": "voice",
-   "say": "Then, suddenly, a man's voice. A violin playing O Holy Night. A verse from the Bible.",
+   "id": "hook2",
+   "say": "Then, out of the static, a human voice.",
+   "gap": 0.8,
+   "speed": 0.94,
    "clips": [
     {
      "url": "https://cdn.pixabay.com/video/2023/07/13/171435-845465118_medium.mp4",
-     "start": 1,
-     "grade": "warm"
-    },
+     "start": 0,
+     "dim": 0.8
+    }
+   ]
+  },
+  {
+   "id": "hook3",
+   "say": "A violin playing O Holy Night. A Bible verse. A Christmas greeting. The first radio broadcast in history.",
+   "gap": 0.5,
+   "speed": 0.94,
+   "clips": [
     {
      "url": "https://cdn.pixabay.com/video/2023/08/26/177800-858513221_medium.mp4",
      "start": 0
-    }
-   ]
-  },
-  {
-   "id": "first",
-   "say": "The first radio broadcast in history.",
-   "gap": 0.8,
-   "clips": [
-    {
-     "url": "https://cdn.pixabay.com/video/2023/01/26/148100-793525275_medium.mp4",
-     "start": 4
-    }
-   ]
-  },
-  {
-   "id": "story",
-   "say": "That's the story. It's in textbooks, on museum plaques, and in every December on-this-day post.",
-   "clips": [
-    {
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Reginald_Fessenden_Commemorative_Plaque.JPG/1920px-Reginald_Fessenden_Commemorative_Plaque.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-     "whole": 1
     },
+    {
+     "url": "https://cdn.pixabay.com/video/2021/10/21/92795-637677800_medium.mp4",
+     "start": 2
+    }
+   ]
+  },
+  {
+   "id": "hook4",
+   "say": "That's the story in textbooks, on museum plaques, and in every December \"on this day\" post.",
+   "gap": 0.5,
+   "speed": 0.94,
+   "clips": [
     {
      "url": "https://cdn.pixabay.com/video/2024/04/14/207982_medium.mp4",
      "start": 0
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2020/06/08/41506-429661323_medium.mp4",
+     "start": 1
     }
    ]
   },
   {
-   "id": "prob",
-   "say": "There's just one problem. The only real evidence for it is a letter the inventor wrote twenty-five years later.",
-   "gap": 1.0,
+   "id": "hook5",
+   "say": "There's just one problem.",
+   "gap": 0.8,
+   "speed": 0.94,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2023/01/26/148100-793525275_medium.mp4",
+     "start": 5,
+     "dim": 0.8
+    }
+   ]
+  },
+  {
+   "id": "hook6",
+   "say": "Almost the only evidence for it is a letter the inventor wrote twenty-five years later.",
+   "gap": 0.5,
+   "speed": 0.94,
    "clips": [
     {
      "url": "https://cdn.pixabay.com/video/2022/02/09/107240-678130070_medium.mp4",
@@ -303,183 +457,203 @@
    ]
   },
   {
-   "id": "morse",
-   "say": "In 1906, wireless meant Morse code. Sparks jumping a gap, sending clicks across the ocean.",
+   "id": "wire1",
+   "say": "In 1906, wireless meant Morse code. Sparks jumping a gap, sending clicks across the ocean. Marconi had made it famous.",
+   "gap": 0.5,
+   "speed": 0.94,
    "clips": [
     {
      "url": "https://cdn.pixabay.com/video/2015/09/16/777-139519729_medium.mp4",
-     "start": 5,
-     "dim": 0.85
+     "start": 3
     },
     {
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/The_web_of_empire_-_a_diary_of_the_imperial_tour_of_their_Royal_Highnesses_the_Duke_and_Duchess_of_Cornwall_and_York_in_1901_%281902%29_%2814741134406%29.jpg/1920px-The_web_of_empire_-_a_diary_of_the_imperial_tour_of_their_Royal_Highnesses_the_Duke_and_Duchess_of_Cornwall_and_York_in_1901_%281902%29_%2814741134406%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-     "whole": 1
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Scientific_American_Volume_97_Number_16_%28October_1907%29_%281907%29_%2814569624519%29.jpg/1920px-Scientific_American_Volume_97_Number_16_%28October_1907%29_%281907%29_%2814569624519%29.jpg",
+     "start": 0,
+     "whole": true,
+     "grade": "mono"
     }
    ]
   },
   {
-   "id": "who",
+   "id": "wire2",
    "say": "Reginald Fessenden, a Quebec-born engineer, thought that was far too small an idea. He wanted radio to carry a human voice.",
+   "gap": 0.5,
+   "speed": 0.94,
    "clips": [
     {
-     "url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Reginald_Fessenden_and_Fessenden_oscillator%2C_c._1914.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-     "whole": 1,
+     "url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Reginald_Fessenden_and_Fessenden_oscillator%2C_c._1914.jpg",
+     "start": 0,
+     "whole": true,
      "zoom": [
-      1,
-      1.07
+      1.0,
+      1.08
      ]
     }
    ]
   },
   {
-   "id": "am",
-   "say": "His trick was a smooth, continuous radio wave, with sound shaping how strong that wave was. Today we call it amplitude modulation. A M. The same two letters still on your car radio.",
+   "id": "wire3",
+   "say": "His trick was a smooth, continuous radio wave, with sound shaping how strong that wave was. Today we call it amplitude modulation, or A M, the same two letters still on your car radio.",
+   "gap": 0.5,
+   "speed": 0.94,
    "clips": [
-    {
-     "url": "https://cdn.pixabay.com/video/2022/07/28/125871-735656275_medium.mp4",
-     "start": 3
-    },
     {
      "url": "https://cdn.pixabay.com/video/2022/12/16/143126-781982652_medium.mp4",
-     "start": 2
-    }
-   ]
-  },
-  {
-   "id": "money",
-   "say": "Two Pittsburgh businessmen, Hay Walker Junior and Thomas Given, paid for his company, the National Electric Signaling Company. Its station stood at Brant Rock, on the Massachusetts shore, under a tall steel radio tower.",
-   "clips": [
-    {
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Bird%27s_eye_view_of_Brant_Rock%2C_from_tower%2C_Ocean_Bluffs%2C_Mass_%2866376%29.jpg/1920px-Bird%27s_eye_view_of_Brant_Rock%2C_from_tower%2C_Ocean_Bluffs%2C_Mass_%2866376%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-     "whole": 1
-    },
-    {
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Base_of_Fessenden_antenna_at_Brant_Rock.jpg/1920px-Base_of_Fessenden_antenna_at_Brant_Rock.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-     "whole": 1
-    }
-   ]
-  },
-  {
-   "id": "alt",
-   "say": "By late 1906, Fessenden had a new high-frequency alternator, a machine spinning out a wave at fifty thousand cycles a second. Its measured output was tiny. About thirty-six watts. Less than a bright light bulb.",
-   "clips": [
-    {
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Fessenden_alternator_transmitter_%281906%29.jpg/1920px-Fessenden_alternator_transmitter_%281906%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-     "whole": 1
-    },
-    {
-     "url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Fessenden_alternator.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-     "whole": 1
-    }
-   ]
-  },
-  {
-   "id": "dec21",
-   "say": "On Friday, December twenty-first, 1906, he invited guests. In his own report the next day, he listed who came.",
-   "clips": [
-    {
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Fessenden_synchronous_spark_transmitter.jpg/1920px-Fessenden_synchronous_spark_transmitter.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-     "whole": 1,
-     "zoom": [
-      1.06,
-      1
-     ]
-    }
-   ]
-  },
-  {
-   "id": "guests",
-   "say": "A man from the Bell Telephone company. Professor Elihu Thomson of General Electric. A writer from the American Telephone Journal. And two Associated Press reporters.",
-   "clips": [
-    {
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Elihu_Thomson_portrait_LCCN2014717236_%28cropped%29.jpg/1920px-Elihu_Thomson_portrait_LCCN2014717236_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-     "whole": 1
-    },
-    {
-     "url": "https://cdn.pixabay.com/video/2023/07/13/171435-845465118_medium.mp4",
-     "start": 8,
-     "grade": "warm"
-    }
-   ]
-  },
-  {
-   "id": "heard",
-   "say": "They heard speech and music sent by radio from Brant Rock to Plymouth, about eleven miles away.",
-   "clips": [
-    {
-     "url": "https://cdn.pixabay.com/video/2023/07/13/171435-845465118_medium.mp4",
-     "start": 4,
-     "grade": "warm"
-    }
-   ]
-  },
-  {
-   "id": "trail",
-   "say": "That day left a paper trail. Letters, a trade journal write-up, even a New York Times story, which got the date wrong. This one, historians agree, really happened.",
-   "gap": 1.0,
-   "clips": [
-    {
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Scientific_American_Volume_97_Number_16_%28October_1907%29_%281907%29_%2814569624519%29.jpg/1920px-Scientific_American_Volume_97_Number_16_%28October_1907%29_%281907%29_%2814569624519%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-     "whole": 1
-    },
-    {
-     "url": "https://cdn.pixabay.com/video/2024/04/14/207982_medium.mp4",
-     "start": 3
-    }
-   ]
-  },
-  {
-   "id": "legend",
-   "say": "Now, the legend. According to Fessenden, three days later, on Christmas Eve, he went bigger.",
-   "clips": [
-    {
-     "url": "https://cdn.pixabay.com/video/2025/09/05/301958_medium.mp4",
      "start": 1
     },
     {
-     "url": "https://cdn.pixabay.com/video/2021/10/21/92795-637677800_medium.mp4",
-     "start": 2,
-     "grade": "night"
+     "url": "https://cdn.pixabay.com/video/2022/07/28/125871-735656275_medium.mp4",
+     "start": 4
     }
    ]
   },
   {
-   "id": "prog",
-   "say": "He described a short speech. A phonograph record of Handel's Largo. Then himself, playing O Holy Night on the violin and singing a verse. And a Bible text.",
+   "id": "wire4",
+   "say": "Two Pittsburgh businessmen bankrolled his company, the National Electric Signaling Company. Its station stood at Brant Rock, on the Massachusetts shore.",
+   "gap": 0.5,
+   "speed": 0.94,
+   "clips": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Bird%27s_eye_view_of_Brant_Rock%2C_from_tower%2C_Ocean_Bluffs%2C_Mass_%2866376%29.jpg/1920px-Bird%27s_eye_view_of_Brant_Rock%2C_from_tower%2C_Ocean_Bluffs%2C_Mass_%2866376%29.jpg",
+     "start": 0,
+     "whole": true
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Base_of_Fessenden_antenna_at_Brant_Rock.jpg/1920px-Base_of_Fessenden_antenna_at_Brant_Rock.jpg",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "demo1",
+   "say": "By late 1906 he had a new high-frequency alternator, a machine spinning out a radio wave fifty thousand times a second. Its measured output was tiny. About thirty-six watts.",
+   "gap": 0.5,
+   "speed": 0.94,
+   "clips": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Fessenden_alternator_transmitter_%281906%29.jpg/1920px-Fessenden_alternator_transmitter_%281906%29.jpg",
+     "start": 0,
+     "whole": true,
+     "grade": "mono"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Fessenden_synchronous_spark_transmitter.jpg/1920px-Fessenden_synchronous_spark_transmitter.jpg",
+     "start": 0,
+     "whole": true,
+     "grade": "mono"
+    }
+   ]
+  },
+  {
+   "id": "demo2",
+   "say": "On Friday, December 21st, 1906, he invited guests. In his own report the next day, he listed who came: a man from the Bell Telephone company, Professor Elihu Thomson of General Electric, an editor from the American Telephone Journal, and two Associated Press reporters.",
+   "gap": 0.5,
+   "speed": 0.94,
+   "clips": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/The_practical_telephone_handbook_and_guide_to_the_telephonic_exchange_%281906%29_%2814569619648%29.jpg/1920px-The_practical_telephone_handbook_and_guide_to_the_telephonic_exchange_%281906%29_%2814569619648%29.jpg",
+     "start": 0,
+     "whole": true,
+     "grade": "mono"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Elihu_Thomson_portrait_LCCN2014717236_%28cropped%29.jpg/1920px-Elihu_Thomson_portrait_LCCN2014717236_%28cropped%29.jpg",
+     "start": 0,
+     "whole": true
+    }
+   ]
+  },
+  {
+   "id": "demo3",
+   "say": "They heard speech and music, sent by radio from Brant Rock to Plymouth, about eleven miles away.",
+   "gap": 0.5,
+   "speed": 0.94,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2021/04/15/71122-537102350_medium.mp4",
+     "start": 2
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2025/12/09/320787_medium.mp4",
+     "start": 3
+    }
+   ]
+  },
+  {
+   "id": "demo4",
+   "say": "That day left a paper trail. Letters. A trade journal write-up. Even a New York Times story, which got the date wrong. This one, historians agree, really happened.",
+   "gap": 0.5,
+   "speed": 0.94,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2019/09/11/26771-359604145_medium.mp4",
+     "start": 5
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2020/05/12/38918-418897629_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "eve1",
+   "say": "Now, the legend. According to Fessenden, three days later, on Christmas Eve, he went bigger.",
+   "gap": 0.5,
+   "speed": 0.94,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2021/10/21/92795-637677800_medium.mp4",
+     "start": 6
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2025/09/05/301958_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "eve2",
+   "say": "He described a short speech. A phonograph record of Handel's Largo. Then himself, playing O Holy Night on the violin, and singing a verse. And a Bible text.",
+   "gap": 0.5,
+   "speed": 0.94,
    "clips": [
     {
      "url": "https://cdn.pixabay.com/video/2022/02/03/106528-673518182_medium.mp4",
      "start": 2
     },
     {
-     "url": "https://cdn.pixabay.com/video/2023/08/26/177800-858513221_medium.mp4",
-     "start": 1
+     "url": "https://cdn.pixabay.com/video/2017/01/15/7350-199627510_medium.mp4",
+     "start": 5
     },
     {
      "url": "https://cdn.pixabay.com/video/2022/07/11/123762-729019600_medium.mp4",
-     "start": 4
+     "start": 3
     }
    ]
   },
   {
-   "id": "ships",
-   "say": "He said wireless operators on U.S. Navy ships and United Fruit Company banana boats heard it. And a week later, on New Year's Eve, he did it again.",
+   "id": "eve3",
+   "say": "He said wireless operators on American Navy ships and United Fruit Company banana boats heard it. And that a week later, on New Year's Eve, he did it again.",
+   "gap": 0.5,
+   "speed": 0.94,
    "clips": [
     {
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/United_fruit_steamer_%22San_Pablo%22_on_rocks_at_entrance_to_Havana_Harbor.jpg/1920px-United_fruit_steamer_%22San_Pablo%22_on_rocks_at_entrance_to_Havana_Harbor.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-     "whole": 1
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/United_fruit_steamer_%22San_Pablo%22_on_rocks_at_entrance_to_Havana_Harbor.jpg/1920px-United_fruit_steamer_%22San_Pablo%22_on_rocks_at_entrance_to_Havana_Harbor.jpg",
+     "start": 0,
+     "whole": true,
+     "grade": "mono"
     },
     {
-     "url": "https://cdn.pixabay.com/video/2019/02/25/21640-319452373_medium.mp4",
-     "start": 10,
-     "grade": "night"
+     "url": "https://cdn.pixabay.com/video/2024/07/31/224161_medium.mp4",
+     "start": 3
     }
    ]
   },
   {
-   "id": "letter",
-   "say": "Where does that description come from? A letter, dated January twenty-ninth, 1932, written from his home in Bermuda to Sam Kintner, a vice president at Westinghouse. Fessenden died that July.",
-   "gap": 1.0,
+   "id": "eve4",
+   "say": "Where does that description come from? A letter, dated January 29th, 1932, written from his home in Bermuda to Sam Kintner, a vice president at Westinghouse.",
+   "gap": 0.5,
+   "speed": 0.94,
    "clips": [
     {
      "url": "https://cdn.pixabay.com/video/2022/02/09/107240-678130070_medium.mp4",
@@ -487,197 +661,224 @@
      "grade": "warm"
     },
     {
-     "url": "https://cdn.pixabay.com/video/2021/04/15/71122-537102350_medium.mp4",
+     "url": "https://cdn.pixabay.com/video/2024/04/14/207982_medium.mp4",
      "start": 2
     }
    ]
   },
   {
-   "id": "bother",
-   "say": "Here's what bothers historians.",
+   "id": "eve5",
+   "say": "Fessenden died that July.",
+   "gap": 0.8,
+   "speed": 0.94,
    "clips": [
     {
-     "url": "https://cdn.pixabay.com/video/2015/09/27/846-140823862_medium.mp4",
-     "start": 1
+     "url": "https://cdn.pixabay.com/video/2023/01/26/148100-793525275_medium.mp4",
+     "start": 15,
+     "dim": 0.7
     }
    ]
   },
   {
-   "id": "loved",
-   "say": "Fessenden loved publicity. He wrote about his own achievements constantly. Yet in a 1925 series of magazine articles listing his accomplishments, there is no Christmas Eve. In a glowing 1910 Boston Globe profile, no Christmas Eve.",
+   "id": "sil1",
+   "say": "Here's what bothers historians.",
+   "gap": 0.8,
+   "speed": 0.94,
    "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2020/06/08/41506-429661323_medium.mp4",
+     "start": 5,
+     "dim": 0.75
+    }
+   ]
+  },
+  {
+   "id": "sil2",
+   "say": "Fessenden loved publicity. He wrote about his own achievements constantly. Yet in a 1925 series of magazine articles listing his accomplishments, there's no Christmas Eve. In a glowing 1910 Boston Globe profile, no Christmas Eve.",
+   "gap": 0.5,
+   "speed": 0.94,
+   "clips": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Radio_for_everybody%3B_being_a_popular_guide_to_practical_radio-phone_reception_and_transmission_and_to_the_dot-and-dash_reception_and_transmission_of_the_radio_telegraph%2C_for_the_layman_who_wants_to_%2814777715583%29.jpg/1920px-thumbnail.jpg",
+     "start": 0,
+     "whole": true,
+     "grade": "mono"
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2019/09/11/26771-359604145_medium.mp4",
+     "start": 15
+    }
+   ]
+  },
+  {
+   "id": "sil3",
+   "say": "Radio historian James O'Neal went looking for newspaper coverage and ships' logs. He found nothing. A wireless operator who was well placed to hear it logged nothing unusual. Even the station's own record books for that stretch are missing.",
+   "gap": 0.5,
+   "speed": 0.94,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2020/05/12/38918-418897629_medium.mp4",
+     "start": 2
+    },
     {
      "url": "https://cdn.pixabay.com/video/2024/04/14/207982_medium.mp4",
-     "start": 1
+     "start": 0
     },
     {
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Reginald_Fessenden_Commemorative_Plaque_2.JPG/1920px-Reginald_Fessenden_Commemorative_Plaque_2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-     "whole": 1
+     "url": "https://cdn.pixabay.com/video/2019/03/03/21774-321309749_medium.mp4",
+     "start": 2
     }
    ]
   },
   {
-   "id": "oneal",
-   "say": "Radio historian James O'Neal went looking for ships' logs and newspaper coverage, and found nothing. A wireless operator well placed to hear it logged nothing unusual. And the station's own record books for that stretch are missing.",
+   "id": "sil4",
+   "say": "His conclusion, in Radio World: all surviving evidence points to the broadcast not happening.",
+   "gap": 0.8,
+   "speed": 0.94,
    "clips": [
     {
-     "url": "https://cdn.pixabay.com/video/2015/09/27/846-140823862_medium.mp4",
-     "start": 6,
-     "grade": "cool"
-    },
-    {
-     "url": "https://cdn.pixabay.com/video/2018/05/11/16160-269534741_medium.mp4",
-     "start": 15,
-     "grade": "night"
+     "url": "https://cdn.pixabay.com/video/2023/07/13/171435-845465118_medium.mp4",
+     "start": 4,
+     "dim": 0.85
     }
    ]
   },
   {
-   "id": "concl",
-   "say": "His conclusion, in the trade paper Radio World: all surviving evidence points to the broadcast not happening.",
-   "gap": 1.0,
+   "id": "side1",
+   "say": "But not everyone agrees. Historians Donna Halper and Christopher Sterling dug through the same archives. They didn't find proof either. But they point out that missing logbooks are not proof that nothing happened.",
+   "gap": 0.5,
+   "speed": 0.94,
    "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2020/06/08/41506-429661323_medium.mp4",
+     "start": 8
+    },
     {
      "url": "https://cdn.pixabay.com/video/2022/02/09/107240-678130070_medium.mp4",
-     "start": 14,
+     "start": 12,
+     "grade": "warm"
+    }
+   ]
+  },
+  {
+   "id": "side2",
+   "say": "And the earliest mention they found didn't come from Fessenden at all. It came from a Westinghouse executive, in a 1928 talk at Harvard. Four years before the letter.",
+   "gap": 0.5,
+   "speed": 0.94,
+   "clips": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Radio_for_everybody%3B_being_a_popular_guide_to_practical_radio-phone_reception_and_transmission_and_to_the_dot-and-dash_reception_and_transmission_of_the_radio_telegraph%2C_for_the_layman_who_wants_to_%2814734832296%29.jpg/1920px-thumbnail.jpg",
+     "start": 0,
+     "whole": true,
      "grade": "mono"
     }
    ]
   },
   {
-   "id": "but",
-   "say": "But not everyone agrees. Historians Donna Halper and Christopher Sterling dug through the archives. They found no proof either. But they point out that you can't prove a negative. Missing logbooks are not evidence of nothing.",
+   "id": "side3",
+   "say": "Then Fessenden added his own twist. In that same letter, he wrote: if you count the December 21st demonstration as a broadcast, then that was the first. If you don't, then Christmas Eve was.",
+   "gap": 0.5,
+   "speed": 0.94,
    "clips": [
     {
-     "url": "https://cdn.pixabay.com/video/2024/04/14/207982_medium.mp4",
-     "start": 3,
-     "grade": "warm"
-    },
-    {
-     "url": "https://cdn.pixabay.com/video/2023/07/13/171435-845465118_medium.mp4",
-     "start": 6
-    }
-   ]
-  },
-  {
-   "id": "early",
-   "say": "The earliest mention they found came from a Westinghouse executive, in a 1928 talk at Harvard. Four years before the letter.",
-   "clips": [
-    {
-     "url": "https://cdn.pixabay.com/video/2024/04/14/207982_medium.mp4",
-     "start": 4,
-     "grade": "warm"
-    }
-   ]
-  },
-  {
-   "id": "twist",
-   "say": "And Fessenden himself added a twist. In that same 1932 letter, he wrote that if you count the December twenty-first demonstration as a broadcast, then that was the first. If you don't, then Christmas Eve was.",
-   "clips": [
-    {
-     "url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Reginald_Fessenden_and_Fessenden_oscillator%2C_c._1914.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-     "whole": 1,
+     "url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Reginald_Fessenden_and_Fessenden_oscillator%2C_c._1914.jpg",
+     "start": 0,
+     "whole": true,
      "zoom": [
       1.08,
-      1
+      1.0
      ]
     }
    ]
   },
   {
-   "id": "q",
+   "id": "side4",
    "say": "So the real question might not be, did it happen? It might be, what counts as a broadcast?",
-   "gap": 1.0,
+   "gap": 0.8,
+   "speed": 0.94,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2022/12/16/143126-781982652_medium.mp4",
+     "start": 8
+    }
+   ]
+  },
+  {
+   "id": "kd1",
+   "say": "Here's the strange part. Sam Kintner, the man who received that letter, worked for Westinghouse. And in 1920, Westinghouse launched KDKA in Pittsburgh, the station usually called the first commercial radio broadcaster.",
+   "gap": 0.5,
+   "speed": 0.94,
+   "clips": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/%27Tomato_Can%27_radio_microphone_presented_to_Smithsonian_Institution._Washington%2C_D.C.%2C_Oct._28._The_%27Tomato_Can%27_radio_microphone_which_was_used_to_broadcast_the_Harding-Cox_election_returns_LCCN2016874234.jpg/1920px-thumbnail.jpg",
+     "start": 0,
+     "whole": true,
+     "grade": "mono"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Radio_for_everybody%3B_being_a_popular_guide_to_practical_radio-phone_reception_and_transmission_and_to_the_dot-and-dash_reception_and_transmission_of_the_radio_telegraph%2C_for_the_layman_who_wants_to_%2814734832296%29.jpg/1920px-thumbnail.jpg",
+     "start": 0,
+     "whole": true,
+     "grade": "mono",
+     "zoom": [
+      1.08,
+      1.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kd2",
+   "say": "The legend of radio's first night ended up in the hands of the company that claimed radio's other beginning.",
+   "gap": 0.5,
+   "speed": 0.94,
    "clips": [
     {
      "url": "https://cdn.pixabay.com/video/2022/07/28/125871-735656275_medium.mp4",
+     "start": 15
+    }
+   ]
+  },
+  {
+   "id": "end1",
+   "say": "Maybe a violin really did play over the ocean that Christmas Eve. Or maybe the most famous broadcast in history is a story told by one man, a quarter of a century later.",
+   "gap": 0.5,
+   "speed": 0.94,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2023/08/26/177800-858513221_medium.mp4",
+     "start": 0
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2023/01/26/148100-793525275_medium.mp4",
+     "start": 20
+    }
+   ]
+  },
+  {
+   "id": "end2",
+   "say": "Which one do you believe? Tell me in the comments.",
+   "gap": 0.8,
+   "speed": 0.94,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2021/10/21/92795-637677800_medium.mp4",
      "start": 10
     }
    ]
   },
   {
-   "id": "kdka",
-   "say": "Here's the strange part. Kintner, the man who got the letter, worked for Westinghouse. In 1920, Westinghouse launched K D K A in Pittsburgh, the station usually called the first commercial broadcaster.",
-   "clips": [
-    {
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/%27Tomato_Can%27_radio_microphone_presented_to_Smithsonian_Institution._Washington%2C_D.C.%2C_Oct._28._The_%27Tomato_Can%27_radio_microphone_which_was_used_to_broadcast_the_Harding-Cox_election_returns_LCCN2016874234.jpg/1920px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-     "whole": 1
-    },
-    {
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Radio_for_everybody%3B_being_a_popular_guide_to_practical_radio-phone_reception_and_transmission_and_to_the_dot-and-dash_reception_and_transmission_of_the_radio_telegraph%2C_for_the_layman_who_wants_to_%2814777714723%29.jpg/1920px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-     "whole": 1
-    }
-   ]
-  },
-  {
-   "id": "hands",
-   "say": "The story of radio's first night ended up in the hands of the company that claimed radio's other beginning.",
-   "gap": 0.9,
-   "clips": [
-    {
-     "url": "https://cdn.pixabay.com/video/2022/12/16/143126-781982652_medium.mp4",
-     "start": 6
-    }
-   ]
-  },
-  {
-   "id": "maybe",
-   "say": "Maybe a violin really did play over the ocean that night. Or maybe the most famous Christmas broadcast is a story told by one man, a quarter century later.",
-   "gap": 1.0,
-   "clips": [
-    {
-     "url": "https://cdn.pixabay.com/video/2023/01/26/148100-793525275_medium.mp4",
-     "start": 12
-    },
-    {
-     "url": "https://cdn.pixabay.com/video/2023/08/26/177800-858513221_medium.mp4",
-     "start": 2
-    }
-   ]
-  },
-  {
    "id": "next",
-   "say": "Next time, another story everyone knows by heart, and the documents that say something different. Subscribe, so you don't miss it.",
-   "gap": 1.5,
+   "say": "Next time: another story everyone knows by heart, and the documents that say something different. Subscribe, so you don't miss it.",
+   "gap": 0.5,
+   "speed": 0.94,
    "clips": [
     {
-     "url": "https://cdn.pixabay.com/video/2025/09/05/301958_medium.mp4",
-     "start": 3
+     "url": "https://cdn.pixabay.com/video/2018/05/11/16160-269534741_medium.mp4",
+     "start": 20,
+     "dim": 0.7
     }
    ]
   }
- ],
- "tracks": [
-  [
-   0,
-   "https://upload.wikimedia.org/wikipedia/commons/a/a3/Cantique_de_No%C3%ABl_%28O_Holy_Night%29_-_Concert_Band_-_United_States_Air_Force_Band_of_the_Golden_West.mp3",
-   0,
-   0
-  ],
-  [
-   "morse",
-   "https://upload.wikimedia.org/wikipedia/commons/2/2d/Handel_-_Concerto_for_Organ_Op._7_No._1_HWV_306_-_3._Largo_e_piano.oga",
-   0,
-   -2
-  ],
-  [
-   "legend",
-   "https://upload.wikimedia.org/wikipedia/commons/8/87/O_Holy_Night_-_Concert_Band_-_United_States_Air_Force_Heritage_of_America_Band.mp3",
-   0,
-   -1
-  ],
-  [
-   "bother",
-   "https://upload.wikimedia.org/wikipedia/commons/2/2d/Handel_-_Concerto_for_Organ_Op._7_No._1_HWV_306_-_3._Largo_e_piano.oga",
-   95,
-   -3
-  ],
-  [
-   "kdka",
-   "https://upload.wikimedia.org/wikipedia/commons/8/87/O_Holy_Night_-_Concert_Band_-_United_States_Air_Force_Heritage_of_America_Band.mp3",
-   120,
-   0
-  ]
- ],
- "rev": 3
+ ]
 }
