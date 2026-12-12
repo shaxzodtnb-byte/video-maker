@@ -1,0 +1,47 @@
+{
+ "note": "Shorts cut from the Fessenden video, Geminid formula.",
+ "shorts": [
+  {
+   "id": "fess-hook",
+   "src": "fessenden",
+   "beats": [
+    [
+     "open",
+     "prob"
+    ]
+   ],
+   "top": "ONE LETTER",
+   "title": "The First Radio Broadcast Has Only One Piece of Evidence #shorts",
+   "full": "https://www.youtube.com/watch?v=XTZH9C_ucrA",
+   "desc": "Full video: https://www.youtube.com/watch?v=XTZH9C_ucrA\n\nSources and image credits are in the full video's description (Radio World, AWA Review, Wikimedia Commons, Library of Congress).\nFootage: Pixabay contributors and the public-domain images credited on screen.\n\n#shorts #history #radio"
+  },
+  {
+   "id": "fess-dec21",
+   "src": "fessenden",
+   "beats": [
+    [
+     "dec21",
+     "trail"
+    ]
+   ],
+   "top": "DEC 21, 1906",
+   "title": "The Radio Broadcast We CAN Prove Happened in 1906 #shorts",
+   "full": "https://www.youtube.com/watch?v=XTZH9C_ucrA",
+   "desc": "Full video: https://www.youtube.com/watch?v=XTZH9C_ucrA\n\nSources and image credits are in the full video's description (Radio World, AWA Review, Wikimedia Commons, Library of Congress).\nFootage: Pixabay contributors and the public-domain images credited on screen.\n\n#shorts #history #radio"
+  },
+  {
+   "id": "fess-eve",
+   "src": "fessenden",
+   "beats": [
+    [
+     "legend",
+     "letter"
+    ]
+   ],
+   "top": "CHRISTMAS EVE 1906?",
+   "title": "O Holy Night on the Radio in 1906? Here's the Problem #shorts",
+   "full": "https://www.youtube.com/watch?v=XTZH9C_ucrA",
+   "desc": "Full video: https://www.youtube.com/watch?v=XTZH9C_ucrA\n\nSources and image credits are in the full video's description (Radio World, AWA Review, Wikimedia Commons, Library of Congress).\nFootage: Pixabay contributors and the public-domain images credited on screen.\n\n#shorts #history #radio"
+  }
+ ]
+}
