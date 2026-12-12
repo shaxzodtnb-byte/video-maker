@@ -42,5 +42,11 @@ jobs:
             python -u $s "$f" > out/$n.log 2>&1 && ok=ready || ok=failed
             tail -40 out/$n.log
             gh release delete "$n" --yes --cleanup-tag 2>/dev/null || true
-            gh release create "$n" out/* --title "$n: $ok" --notes "$ok" --target "$GITHUB_SHA"
+            gh release create "$n" out/* --title "$n: $ok" --notes "$ok" --target "$GITHUB_SHA" || gh release create "$n" out/* --title "$n: $ok" --notes "$ok" || echo "release upload failed, see artifact"
           done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: out
+          path: out/
+          retention-days: 7
