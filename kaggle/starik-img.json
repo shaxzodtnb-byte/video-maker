@@ -1,0 +1,68 @@
+{
+"script": "kimg",
+"seed": 1213,
+"variants": 2,
+"w": 768,
+"h": 1344,
+"steps": 30,
+"cfg": 6.5,
+"negative": "photo, photorealistic, realistic skin, text, letters, watermark, logo, deformed, extra fingers, extra limbs, ugly, blurry, lowres, scary, dark",
+"jobs": [
+{
+"name": "b0",
+"prompt": "3D animated family movie still, cute stylized cartoon characters, big expressive eyes, soft rounded shapes, warm soft lighting, snow, extreme close-up of a soap bubble on snow covered in feathery ice crystals, golden sunrise glow, magical, macro"
+},
+{
+"name": "b1",
+"prompt": "3D animated family movie still, cute stylized cartoon characters, big expressive eyes, soft rounded shapes, warm soft lighting, snow, little girl Juni with short curly red hair, freckles, yellow puffy coat, green knit hat and grandpa with round glasses, short grey beard, red plaid coat, brown flat cap standing on a snowy wooden porch at sunrise, small orange and white corgi puppy with blue collar beside them, breath clouds"
+},
+{
+"name": "b2",
+"prompt": "3D animated family movie still, cute stylized cartoon characters, big expressive eyes, soft rounded shapes, warm soft lighting, snow, little girl Juni with short curly red hair, freckles, yellow puffy coat, green knit hat blowing a big soap bubble with a bubble wand in a snowy backyard, sunrise, grandpa with round glasses, short grey beard, red plaid coat, brown flat cap smiling behind"
+},
+{
+"name": "b3",
+"prompt": "3D animated family movie still, cute stylized cartoon characters, big expressive eyes, soft rounded shapes, warm soft lighting, snow, frozen soap bubble like a crystal ball sitting on snow, little girl Juni with short curly red hair, freckles, yellow puffy coat, green knit hat kneeling behind it amazed, sunrise"
+},
+{
+"name": "b4",
+"prompt": "3D animated family movie still, cute stylized cartoon characters, big expressive eyes, soft rounded shapes, warm soft lighting, snow, close-up of small orange and white corgi puppy with blue collar sniffing a glittering frozen bubble floating at its nose, cross-eyed, funny, snowy yard"
+},
+{
+"name": "b5",
+"prompt": "3D animated family movie still, cute stylized cartoon characters, big expressive eyes, soft rounded shapes, warm soft lighting, snow, little girl Juni with short curly red hair, freckles, yellow puffy coat, green knit hat and grandpa with round glasses, short grey beard, red plaid coat, brown flat cap laughing as tiny ice sparkles burst in golden sunlight, snowy backyard"
+},
+{
+"name": "b6",
+"prompt": "3D animated family movie still, cute stylized cartoon characters, big expressive eyes, soft rounded shapes, warm soft lighting, snow, cozy warm kitchen, little girl Juni with short curly red hair, freckles, yellow puffy coat, green knit hat holding a mug of hot cocoa, grandpa with round glasses, short grey beard, red plaid coat, brown flat cap smiling, small orange and white corgi puppy with blue collar sleeping on a rug, snowy window"
+},
+{
+"name": "s0",
+"prompt": "3D animated family movie still, cute stylized cartoon characters, big expressive eyes, soft rounded shapes, warm soft lighting, snow, small orange and white corgi puppy with blue collar popping its head out of a deep fluffy snow pile, snow flying, funny, small house with snowy path behind"
+},
+{
+"name": "s1",
+"prompt": "3D animated family movie still, cute stylized cartoon characters, big expressive eyes, soft rounded shapes, warm soft lighting, snow, little girl Juni with short curly red hair, freckles, yellow puffy coat, green knit hat whispering a secret plan to little boy in blue puffy coat and blue pompom hat and mom in red coat with brown ponytail in a cozy hallway with coats on hooks"
+},
+{
+"name": "s2",
+"prompt": "3D animated family movie still, cute stylized cartoon characters, big expressive eyes, soft rounded shapes, warm soft lighting, snow, mom in red coat with brown ponytail, little girl Juni with short curly red hair, freckles, yellow puffy coat, green knit hat and little boy in blue puffy coat and blue pompom hat shoveling snow from a neighbor's front walkway with small plastic shovels, sunrise, small orange and white corgi puppy with blue collar digging"
+},
+{
+"name": "s3",
+"prompt": "3D animated family movie still, cute stylized cartoon characters, big expressive eyes, soft rounded shapes, warm soft lighting, snow, clean shoveled walkway to a small house, little girl Juni with short curly red hair, freckles, yellow puffy coat, green knit hat and little boy in blue puffy coat and blue pompom hat tiptoeing away giggling, sunrise"
+},
+{
+"name": "s4",
+"prompt": "3D animated family movie still, cute stylized cartoon characters, big expressive eyes, soft rounded shapes, warm soft lighting, snow, old man with white mustache, brown cardigan, wooden cane standing in his open front door, delighted smile, looking at a clean shoveled walkway, morning"
+},
+{
+"name": "s5",
+"prompt": "3D animated family movie still, cute stylized cartoon characters, big expressive eyes, soft rounded shapes, warm soft lighting, snow, cheerful snowman with striped scarf holding a small wooden sign with a big red heart, snowy front yard, morning, no text"
+},
+{
+"name": "s6",
+"prompt": "3D animated family movie still, cute stylized cartoon characters, big expressive eyes, soft rounded shapes, warm soft lighting, snow, old man with white mustache, brown cardigan, wooden cane waving from a frosty window, little girl Juni with short curly red hair, freckles, yellow puffy coat, green knit hat and little boy in blue puffy coat and blue pompom hat waving back from the snowy yard, warm morning light"
+}
+]
+}

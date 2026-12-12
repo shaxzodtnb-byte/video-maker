@@ -25,7 +25,7 @@ jobs:
             n=$(basename "$f" .json); slug="vm-$n-$(date +%H%M)"; rm -rf kd out; mkdir -p kd out
             U="$KAGGLE_USERNAME"; [ -n "$U" ] || U=$(kaggle config view 2>/dev/null | grep username | awk '{print $NF}')
             echo "user=$U slug=$slug"
-            { echo "JOBS_INLINE=$(cat $f)"; cat kgen.py; } > kd/run.py
+            sc=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1])).get('script','kgen'))" $f); { echo "JOBS_INLINE=$(cat $f)"; cat $sc.py; } > kd/run.py
             python3 - "$U" "$slug" <<'P'
           import json,sys
           u,s=sys.argv[1],sys.argv[2]
@@ -36,8 +36,8 @@ jobs:
             st=""
             for i in $(seq 1 280); do sleep 60; st=$(kaggle kernels status "$U/$slug" 2>&1 | tail -1); echo "$i $st"; case "$st" in *COMPLETE*|*ERROR*|*CANCEL*|*complete*|*error*|*search*|*404*) break;; esac; done
             kaggle kernels output "$U/$slug" -p out 2>&1 | tail -5 || true
-            find out -name "*.mp4" -exec mv {} out/ \; ; ls -la out
-            ok=failed; ls out/*.mp4 >/dev/null 2>&1 && ok=ready
+            find out -mindepth 2 \( -name "*.mp4" -o -name "*.png" \) -exec mv {} out/ \; ; ls -la out
+            ok=failed; ls out/*.mp4 out/*.png >/dev/null 2>&1 && ok=ready
             gh release delete "kg-$n" --yes --cleanup-tag 2>/dev/null || true
             gh release create "kg-$n" $(find out -maxdepth 1 -type f) --title "kg-$n: $ok" --notes "$st" --target "$GITHUB_SHA"
           done
