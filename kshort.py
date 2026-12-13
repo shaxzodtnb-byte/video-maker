@@ -4,6 +4,7 @@ import numpy as np,cv2
 from PIL import Image,ImageDraw,ImageFont
 from scipy.io import wavfile
 J=json.load(open(sys.argv[1]));name=J['name'];os.makedirs('out',exist_ok=True);os.makedirs('tmp',exist_ok=True)
+import related;related.note(name,related.need(J,name),J.get('title',''))  # every Short links a long video
 import voice_track,score
 W,H,FPS=1080,1920,30
 FD=os.environ.get('VOICE_DIR','voice')

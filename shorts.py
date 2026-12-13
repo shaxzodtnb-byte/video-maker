@@ -1,13 +1,17 @@
 """Cut vertical Shorts from finished story videos.
 
 shorts/<name>.json:
-{"shorts": [{"id": "gem-1", "src": "geminids", "beats": [["hook1", "night3"]], "top": "NOT A COMET"}]}
+{"shorts": [{"id": "gem-1", "src": "geminids", "beats": [["hook1", "night3"]], "top": "NOT A COMET",
+             "full": "https://www.youtube.com/watch?v=<long video id>"}]}
+
+"full" is required: every Short gets the long video as its Related video (see related.py).
 
 "beats" is a list of [first_beat, last_beat] ranges from story/<src>.json; they are joined in order.
 Needs out/../src/<src>.mp4 and <src>_timing.json (downloaded by the workflow, or by this script with gh).
 Result: out/<id>.mp4 (1080x1920) and out/<id>.jpg (a still to check).
 """
 import json, os, re, subprocess, sys
+import related
 
 SRC = os.environ.get('SRC_DIR', 'src')
 OUT = 'out'
@@ -140,10 +144,11 @@ def main(job):
     os.makedirs(OUT, exist_ok=True); os.makedirs('tmp', exist_ok=True)
     spec = json.load(open(job))
     only = set(sys.argv[2:])
+    todo = [s for s in spec['shorts'] if not only or s['id'] in only]
+    full = {s['id']: related.need(s, s['id']) for s in todo}   # stop before any rendering
     report = {}
-    for s in spec['shorts']:
-        if only and s['id'] not in only:
-            continue
+    for s in todo:
+        related.note(s['id'], full[s['id']], s.get('title', ''))
         fetch(s['src'])
         story = json.load(open(f'story/{s["src"]}.json'))
         timing = json.load(open(f'{SRC}/{s["src"]}_timing.json'))
