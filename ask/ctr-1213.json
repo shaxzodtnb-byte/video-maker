@@ -1,0 +1,45 @@
+{
+ "prompt": "You are a YouTube packaging (title + thumbnail) expert. Goal: raise click-through rate (CTR) of our LONG videos. Images above: OURS A-D are our current thumbnails, then competitor long-form thumbnails on the same topics with their view counts.\nContext: channel \"Everything for science\", 6 subscribers, US audience, upcoming sky events + astonishing TRUE science/history. Our long videos get almost no impressions/clicks. Meanwhile, in this niche, monthly \"sky events\" Shorts get millions of views, e.g. \"3 Must-See Astronomical Events in December 2026!\" 7.9M, \"13 December: 100+ shooting stars an hour (Geminids 2026)\" 1.7M, \"6 Amazing Sky Events You Must Not Miss in December 2026!\" 1.25M, \"December 2026: Jupiter, Mars & The Final Supermoon!\" 946K. Solar storm Shorts: \"The Day the Sun Attacked Earth\" 38M.\nRules: titles must be honest (no false claims), under 60 characters, English for Americans. Thumbnails are made by our script: one background picture (a frame from our own video or a public-domain/CC image such as NASA, Wikimedia), color grade, vignette, and 1-3 text blocks in Poppins Bold with optional colored box. No faces of real people we don't have rights to.\n\nAnswer:\n1. For each of OURS A-D: what is wrong vs the competitors (be specific about what you SEE: contrast, focal point, text size/amount, readability at phone size, emotion, curiosity gap), then 3 better titles, ranked, and ONE exact thumbnail spec: background subject, crop/zoom, color grade, text lines (max 3 words big + optional small tag), colors (hex), placement.\n2. Note: Geminid peaks tonight (Dec 13-14) so A becomes stale tomorrow; propose an evergreen-but-timely title (e.g. reusable for future Geminids or \"rock comet\" angle).\n3. 8 general CTR rules for our upcoming long videos (sky events 3-7 days before the date), with 3 title templates and 2 thumbnail templates.\n4. Should we also make a monthly \"Must-See Sky Events in [Month] 2027 (USA)\" long video + Shorts? Pros/cons and best publish day.\nCompact, numbered. Max 1100 words.",
+ "images": [
+  {
+   "label": "OURS A: \"Geminid Meteor Shower 2026: It Comes From a Rock, Not a Comet\" 3:55, 14 views",
+   "url": "https://i.ytimg.com/vi/8r8XKGiKPqs/maxresdefault.jpg"
+  },
+  {
+   "label": "OURS B: \"The First Radio Broadcast Was on Christmas Eve 1906. Or Was It?\" 5:30, 0 views",
+   "url": "https://i.ytimg.com/vi/XTZH9C_ucrA/maxresdefault.jpg"
+  },
+  {
+   "label": "OURS C: \"66 Satellites. $5 Billion. Dead in 9 Months.\" 8:27, 4 views",
+   "url": "https://i.ytimg.com/vi/Cnm9b4gD0m4/maxresdefault.jpg"
+  },
+  {
+   "label": "OURS D: \"If the 1859 Solar Superstorm Hit Today, What Happens to You?\" 6:00, 2 views",
+   "url": "https://i.ytimg.com/vi/JzeFNqJf7SU/maxresdefault.jpg"
+  },
+  {
+   "label": "COMPETITOR: \"How to Survive The Carrington Event: The Global Blackout\" How to Survive Show, 17:21, 501,914 views",
+   "url": "https://i.ytimg.com/vi/8XjWWOYbMK4/maxresdefault.jpg"
+  },
+  {
+   "label": "COMPETITOR: \"Reginald Fessenden & the Physics of the First Radio Broadcast\" Kathy Loves Physics, 10:00, 45,406 views",
+   "url": "https://i.ytimg.com/vi/RYHaihLhBvc/maxresdefault.jpg"
+  },
+  {
+   "label": "COMPETITOR: \"Reginald Fessenden: On The Air | Full Episode\" Cody Crouch TV, 22:21, 52,191 views",
+   "url": "https://i.ytimg.com/vi/JjIsYPdf14c/maxresdefault.jpg"
+  },
+  {
+   "label": "COMPETITOR: \"First Radio Broadcast Christmas Eve 1906\" Bob Underdown, 5:26, 121,151 views",
+   "url": "https://i.ytimg.com/vi/i76dCrHzaJM/maxresdefault.jpg"
+  },
+  {
+   "label": "COMPETITOR: \"How They Bought A $5 Billion Space Failure For $25 Million\" Stock Sharks, 2:05, 12,990 views",
+   "url": "https://i.ytimg.com/vi/RIT47sJ_JiQ/maxresdefault.jpg"
+  },
+  {
+   "label": "COMPETITOR: \"Iridium Motorola's $5 Billion Satellite Phone That Went Bankrupt in 9 Months \u2014 Then Came Back\" 24:58, 5,181 views",
+   "url": "https://i.ytimg.com/vi/ub0Q_GJ2zaA/maxresdefault.jpg"
+  }
+ ]
+}
