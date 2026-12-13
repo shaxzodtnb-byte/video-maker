@@ -12,7 +12,7 @@ Built with Gemini (ask-growth-1213b) and checked by Claude. Removed from Gemini'
 
 | Release | Title (draft) | Event, date | Astonishing true facts |
 |---|---|---|---|
-| Tue Dec 15 | The Longest Night Has a Supermoon Hiding In It | Solstice Dec 21, 9:42 p.m. EST; Ursids peak Dec 22-23; Christmas Eve supermoon, late evening Dec 23 in North America | Earliest sunset is in early December, not on the solstice; Earth is speeding up toward its closest point to the Sun; the Ursid radiant is near the North Star, so it never sets |
+| Tue Dec 15 | The Longest Night Has a Supermoon Hiding In It | Solstice Dec 21, 3:50 p.m. EST (USNO; 20:50 UTC); Ursids peak Dec 22-23; Christmas Eve supermoon, late evening Dec 23 in North America | Earliest sunset is in early December, not on the solstice; Earth is speeding up toward its closest point to the Sun; the Ursid radiant is near the North Star, so it never sets |
 | Thu Dec 17 | What Was the Star of Bethlehem? What Astronomers Think | Christmas | Kepler's idea: a triple Jupiter-Saturn conjunction in 7 BC; other candidates (comet, nova) as hypotheses; how astronomers rewind the sky 2,000 years |
 | Sun Dec 20 | Earth Is Closest to the Sun in January. So Why Is It Freezing? | Perihelion, early January (Jan 2-3, verify) | About 3 million miles closer than in July; about 7% more sunlight; the seasons will flip relative to perihelion over thousands of years |
 | Sun Dec 27 | The 6-Hour Meteor Shower From a Constellation That No Longer Exists | Quadrantids, night of Jan 3-4 | Up to 100-120 meteors an hour in a peak only hours wide; named after Quadrans Muralis, dropped from the official list; parent body 2003 EH1 may be a dead comet |
@@ -34,7 +34,7 @@ Video 1, The Longest Night (Related video = that long video)
 1. "The earliest sunset of the year already happened." Top: EARLIEST SUNSET WASN'T TODAY
 2. "There's a supermoon on Christmas Eve night." Top: CHRISTMAS EVE SUPERMOON
 3. "These meteors fall out of the North Star." Top: METEORS FROM THE NORTH STAR
-4. "Winter starts at 9:42 tonight. Not midnight. 9:42." Top: WINTER STARTS AT 9:42 PM
+4. "Winter starts at 3:50 this afternoon. Not midnight. 3:50." Top: WINTER STARTS AT 3:50 PM
 5. "Earth is moving faster right now than it does in July." Top: EARTH IS SPEEDING UP
 
 Video 2, Star of Bethlehem
