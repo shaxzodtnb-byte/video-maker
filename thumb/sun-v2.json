@@ -1,0 +1,52 @@
+{
+ "name": "sun-v2",
+ "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Magnificent_CME_Erupts_on_the_Sun_-_August_31.jpg?width=1920",
+ "contrast": 1.2,
+ "bright": 0.02,
+ "x": 0.5,
+ "y": 0.5,
+ "vx": 0.65,
+ "texts": [
+  {
+   "text": "THE 1859 STORM",
+   "size": 52,
+   "x": 60,
+   "y": 60,
+   "box": [
+    220,
+    38,
+    38,
+    255
+   ],
+   "col": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "text": "LIGHTS",
+   "size": 170,
+   "x": 48,
+   "y": 330,
+   "col": [
+    255,
+    255,
+    255
+   ],
+   "stroke": 12
+  },
+  {
+   "text": "OUT?",
+   "size": 170,
+   "x": 48,
+   "y": 500,
+   "col": [
+    255,
+    214,
+    0
+   ],
+   "stroke": 12
+  }
+ ]
+}

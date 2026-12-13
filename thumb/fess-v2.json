@@ -1,0 +1,45 @@
+{
+ "name": "fess-v2",
+ "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Reginald_Fessenden_and_Fessenden_oscillator,_c._1914.jpg?width=1920",
+ "mono": 1,
+ "tint": [
+  1.12,
+  0.96,
+  0.74
+ ],
+ "contrast": 1.3,
+ "x": 0.5,
+ "y": 0.35,
+ "vx": 0.7,
+ "texts": [
+  {
+   "text": "CHRISTMAS EVE 1906",
+   "size": 52,
+   "x": 60,
+   "y": 60,
+   "box": [
+    245,
+    158,
+    11,
+    255
+   ],
+   "col": [
+    15,
+    12,
+    8
+   ]
+  },
+  {
+   "text": "MYTH?",
+   "size": 210,
+   "x": 48,
+   "y": 400,
+   "col": [
+    255,
+    214,
+    0
+   ],
+   "stroke": 12
+  }
+ ]
+}
