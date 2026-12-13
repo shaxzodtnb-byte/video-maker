@@ -61,3 +61,16 @@ Video 3, Closest to the Sun
 ## Upload times (US Eastern)
 - Long: Tue, Thu, Sun. Test 20:30 ET (current rule) against 14:00 ET (10:00 ET Sun) and keep the better one.
 - Shorts: about 07:30, 12:00, 15:30, 19:00, 21:30 ET.
+
+## Monthly sky guide (added Dec 13 after competitor check)
+In this niche, "Must-See Sky Events in [Month] 2026" Shorts got 0.8-7.9M views in December. Make it a fixed format:
+- Long video "Must-See Sky Events in [Month] 2027 (USA)", ~15 min, published 3-4 days before the month starts
+  (January guide: Sun Dec 27 or Mon Dec 28), plus 3-5 Shorts spread over the month, each linking the guide.
+- US times (ET/PT) for every event, what you need (eyes / binoculars), where to look.
+
+## Packaging rules for long videos (CTR)
+- Title under 50-60 characters, hook first; date or number when there is one; honest (no "faked", "scientists terrified").
+- Thumbnail: one focal object, 1-3 big words that do not repeat the title, a small colored date tag, readable at stamp size.
+- Thumbnail + title ask one question together; the video answers it in the first 30 seconds.
+- Every change goes into plan/ctr-log.md with the date, so CTR can be compared in Studio 7 days before vs after.
+- Use YouTube Studio "Test & Compare" (A/B thumbnails) when a video starts getting impressions.
