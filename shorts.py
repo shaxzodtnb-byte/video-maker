@@ -4,7 +4,7 @@ shorts/<name>.json:
 {"shorts": [{"id": "gem-1", "src": "geminids", "beats": [["hook1", "night3"]], "top": "NOT A COMET",
              "full": "https://www.youtube.com/watch?v=<long video id>"}]}
 
-"full" is required: every Short gets the long video as its Related video (see related.py).
+"full" is optional but wanted: it becomes the Short's Related video (see related.py). Without it the Short is still made.
 
 "beats" is a list of [first_beat, last_beat] ranges from story/<src>.json; they are joined in order.
 Needs out/../src/<src>.mp4 and <src>_timing.json (downloaded by the workflow, or by this script with gh).
@@ -145,10 +145,9 @@ def main(job):
     spec = json.load(open(job))
     only = set(sys.argv[2:])
     todo = [s for s in spec['shorts'] if not only or s['id'] in only]
-    full = {s['id']: related.need(s, s['id']) for s in todo}   # stop before any rendering
     report = {}
     for s in todo:
-        related.note(s['id'], full[s['id']], s.get('title', ''))
+        related.note(s['id'], s)   # never blocks; flags a Short with no long video
         fetch(s['src'])
         story = json.load(open(f'story/{s["src"]}.json'))
         timing = json.load(open(f'{SRC}/{s["src"]}_timing.json'))
