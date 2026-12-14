@@ -17,3 +17,6 @@ Gemini review: ask-ctr-1213. Rejected from it: "FAKED?" thumbnail, "Why Scientis
 ## 2026-12-13 thumbnails
 - XTZH9C_ucrA: thumbs/fessenden.jpg -> thumbs/fessenden-v2.jpg (Fessenden photo, MYTH?)
 - JzeFNqJf7SU: thumbs/sun-storm-1859.jpg -> thumbs/sun-storm-v2.jpg (NASA SDO CME Aug 31 2012, LIGHTS OUT?)
+
+## 2026-12-14
+- 8r8XKGiKPqs: "Geminids Peak Tonight: The Meteor Shower From a Rock" -> "The Bizarre Asteroid Behind the Geminid Meteor Shower" (peak passed; evergreen title)
