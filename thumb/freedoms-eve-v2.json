@@ -1,0 +1,59 @@
+{
+ "name": "freedoms-eve-v2",
+ "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Frederick_Douglass_%28circa_1879%29.jpg/1920px-Frederick_Douglass_%28circa_1879%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+ "mono": 1,
+ "tint": [
+  1.18,
+  1.0,
+  0.78
+ ],
+ "contrast": 1.25,
+ "bright": 0.1,
+ "x": 0.5,
+ "y": 0.3,
+ "vx": 0.8,
+ "zoom": 1.0,
+ "texts": [
+  {
+   "text": "DECEMBER 31, 1862",
+   "size": 50,
+   "x": 60,
+   "y": 60,
+   "box": [
+    255,
+    196,
+    70,
+    255
+   ],
+   "col": [
+    20,
+    14,
+    6
+   ]
+  },
+  {
+   "text": "FREEDOM'S",
+   "size": 135,
+   "x": 52,
+   "y": 380,
+   "col": [
+    255,
+    255,
+    255
+   ],
+   "stroke": 12
+  },
+  {
+   "text": "EVE",
+   "size": 135,
+   "x": 52,
+   "y": 520,
+   "col": [
+    255,
+    205,
+    100
+   ],
+   "stroke": 12
+  }
+ ]
+}

@@ -1,0 +1,558 @@
+{
+ "voice": "am_michael",
+ "speed": 0.92,
+ "music": [
+  [
+   0,
+   "deep"
+  ],
+  [
+   "p1a",
+   "low"
+  ],
+  [
+   "p2a",
+   "night"
+  ],
+  [
+   "p3a",
+   "low"
+  ],
+  [
+   "p4a",
+   "deep"
+  ],
+  [
+   "e1",
+   "hope"
+  ]
+ ],
+ "sounds": [
+  [
+   "h4",
+   "boom",
+   0.6
+  ],
+  [
+   "p1c-0.3",
+   "whoosh",
+   0.3
+  ],
+  [
+   "e1-0.2",
+   "boom",
+   0.5
+  ]
+ ],
+ "graphics": [
+  {
+   "k": "title",
+   "a": "h1+0.3",
+   "b": "h1:end-0.2",
+   "top": "DECEMBER 31, 1862",
+   "text": "FREEDOM'S EVE",
+   "size": 130,
+   "style": "left",
+   "accent": [
+    255,
+    212,
+    110
+   ]
+  },
+  {
+   "k": "cap",
+   "a": "p1a+0.4",
+   "b": "p1a:end-0.3",
+   "text": "Emancipation Proclamation facsimile",
+   "sub": "Library of Congress, public domain",
+   "top": true
+  },
+  {
+   "k": "cap",
+   "a": "p1c+0.4",
+   "b": "p1c:end-0.3",
+   "text": "Frederick Douglass, c. 1879",
+   "sub": "Photo: George K. Warren, public domain",
+   "top": true
+  },
+  {
+   "k": "cap",
+   "a": "p1d+0.4",
+   "b": "p1d:end-0.3",
+   "text": "Camp of Contrabands, Manchester, Va.",
+   "sub": "Mathew Brady / U.S. National Archives, public domain",
+   "top": true
+  },
+  {
+   "k": "cap",
+   "a": "p2b+0.4",
+   "b": "p2b:end-0.3",
+   "text": "Contraband camps, 1860s",
+   "sub": "U.S. National Archives, public domain",
+   "top": true
+  },
+  {
+   "k": "cap",
+   "a": "p4a+0.4",
+   "b": "p4a:end-0.3",
+   "text": "Frederick Douglass, 1840s",
+   "sub": "Public domain",
+   "top": true
+  },
+  {
+   "k": "stamp",
+   "a": "p3a+3.2",
+   "b": "p3a+5.5",
+   "text": "1733"
+  }
+ ],
+ "beats": [
+  {
+   "id": "h1",
+   "say": "On December thirty-first, eighteen sixty-two, thousands of people across America did something strange. They did not go to bed.",
+   "gap": 0.5,
+   "speed": 0.92,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2022/06/20/120944-724685253_medium.mp4",
+     "start": 0,
+     "grade": "night"
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2023/01/06/145491-787039562_medium.mp4",
+     "start": 0,
+     "grade": "night"
+    }
+   ],
+   "txt": "On December 31, 1862, thousands of people across America did something strange. They did not go to bed."
+  },
+  {
+   "id": "h2",
+   "say": "Churches stayed open past dark. Families sat in kitchens, in barns, in camps, and waited.",
+   "gap": 0.5,
+   "speed": 0.92,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2016/08/10/4340-178324604_medium.mp4",
+     "start": 0,
+     "grade": "night"
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2022/03/19/111281-690770684_medium.mp4",
+     "start": 0,
+     "grade": "night"
+    }
+   ]
+  },
+  {
+   "id": "h3",
+   "say": "For what? A piece of paper that nobody there could see yet. And what they were waiting for would come at midnight, and it would not quite do what they hoped.",
+   "gap": 0.5,
+   "speed": 0.92,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2022/02/08/107189-678129960_medium.mp4",
+     "start": 0,
+     "grade": "night"
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2020/11/13/56285-479197581_medium.mp4",
+     "start": 0,
+     "grade": "night"
+    }
+   ]
+  },
+  {
+   "id": "h4",
+   "say": "This is the story of Freedom's Eve.",
+   "gap": 0.5,
+   "speed": 0.92,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2026/01/13/327388_medium.mp4",
+     "start": 0,
+     "grade": "night"
+    }
+   ]
+  },
+  {
+   "id": "p1a",
+   "say": "President Lincoln had promised that on January first, eighteen sixty-three, he would issue an order declaring enslaved people in the states fighting the Union to be free.",
+   "gap": 0.5,
+   "speed": 0.92,
+   "clips": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Facsimile_of_the_emancipation_proclamation%2C_%28Thomas_B._Bryan%29._%28Library_of_Congress%29.jpg/1920px-Facsimile_of_the_emancipation_proclamation%2C_%28Thomas_B._Bryan%29._%28Library_of_Congress%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "zoom": [
+      1.0,
+      1.12
+     ]
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Facsimile_of_the_Emancipation_proclamation._Executive_Mansion%2C_%28Bryan_%26_Mendel%29._%28Library_of_Congress%29.jpg/1920px-Facsimile_of_the_Emancipation_proclamation._Executive_Mansion%2C_%28Bryan_%26_Mendel%29._%28Library_of_Congress%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "zoom": [
+      1.0,
+      1.1
+     ]
+    }
+   ],
+   "txt": "President Lincoln had promised that on January 1, 1863, he would issue an order declaring enslaved people in the states fighting the Union to be free."
+  },
+  {
+   "id": "p1b",
+   "say": "According to the National Park Service, enslaved and free Black Americans across the country stayed up until midnight to await it.",
+   "gap": 0.5,
+   "speed": 0.92,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2022/10/06/133840-758182520_medium.mp4",
+     "start": 0,
+     "grade": "night"
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2023/01/06/145491-787039562_medium.mp4",
+     "start": 0,
+     "grade": "night"
+    }
+   ]
+  },
+  {
+   "id": "p1c",
+   "say": "Frederick Douglass, who spent that night in Boston, later remembered: We were waiting and listening as for a bolt from the sky.",
+   "gap": 0.5,
+   "speed": 0.92,
+   "clips": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Frederick_Douglass_%28circa_1879%29.jpg/1920px-Frederick_Douglass_%28circa_1879%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "zoom": [
+      1.0,
+      1.1
+     ],
+     "whole": true
+    }
+   ]
+  },
+  {
+   "id": "p1d",
+   "say": "But there was a catch. This order could only be enforced where the Union army arrived.",
+   "gap": 0.5,
+   "speed": 0.92,
+   "clips": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Camp_of_Contrabands%2C_Manchester%2C_Va_-_NARA_-_528955.jpg/1920px-Camp_of_Contrabands%2C_Manchester%2C_Va_-_NARA_-_528955.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "zoom": [
+      1.0,
+      1.1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p1e",
+   "say": "Freedom would follow the arrival of the United States military into Confederate territory. It did not free everyone at once.",
+   "gap": 0.5,
+   "speed": 0.92,
+   "clips": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Camp_of_Contrabands%2C_Richmond%2C_Va_-_NARA_-_525135.jpg/1920px-Camp_of_Contrabands%2C_Richmond%2C_Va_-_NARA_-_525135.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "zoom": [
+      1.0,
+      1.1
+     ]
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Contraband_camp_at_Harpers_Ferry.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "zoom": [
+      1.0,
+      1.1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p1f",
+   "say": "But for the people waiting, even half a promise was worth staying up for.",
+   "gap": 0.5,
+   "speed": 0.92,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2022/06/20/120944-724685253_medium.mp4",
+     "start": 0,
+     "grade": "night"
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2018/11/29/19621-304070519_medium.mp4",
+     "start": 0,
+     "grade": "night"
+    }
+   ]
+  },
+  {
+   "id": "p2a",
+   "say": "People gathered, many in secret, to ring in the new year.",
+   "gap": 0.5,
+   "speed": 0.92,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2019/11/18/29224-374487088_medium.mp4",
+     "start": 0,
+     "grade": "night"
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2016/08/10/4340-178324604_medium.mp4",
+     "start": 0,
+     "grade": "night"
+    }
+   ]
+  },
+  {
+   "id": "p2b",
+   "say": "A newspaper correspondent in Alexandria, Virginia, wrote on December thirty-first that enslaved people near Portobago were jubilant beyond description. They sang, danced and feasted.",
+   "gap": 0.5,
+   "speed": 0.92,
+   "clips": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Camp_of_Contrabands%2C_Richmond%2C_Va_%284153676868%29.jpg/1920px-Camp_of_Contrabands%2C_Richmond%2C_Va_%284153676868%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "zoom": [
+      1.0,
+      1.1
+     ]
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Contraband_camp_at_Harpers_Ferry.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "zoom": [
+      1.0,
+      1.1
+     ],
+     "whole": true
+    }
+   ],
+   "txt": "A newspaper correspondent in Alexandria, Virginia, wrote on December 31 that enslaved people near Portobago were jubilant beyond description. They sang, danced and feasted."
+  },
+  {
+   "id": "p2c",
+   "say": "There were prayers, shouts and songs, with people falling to their knees to give thanks.",
+   "gap": 0.5,
+   "speed": 0.92,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2022/07/22/125071-732633287_medium.mp4",
+     "start": 0,
+     "grade": "night"
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2017/01/13/7335-199430355_medium.mp4",
+     "start": 0,
+     "grade": "night"
+    }
+   ]
+  },
+  {
+   "id": "p2d",
+   "say": "Here is the part most people get wrong. Watch Night services did not start that night. They are older, and they did not begin in the Black church.",
+   "gap": 0.5,
+   "speed": 0.92,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2022/03/19/111281-690770684_medium.mp4",
+     "start": 0,
+     "grade": "night"
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2022/02/08/107189-678129960_medium.mp4",
+     "start": 0,
+     "grade": "night"
+    }
+   ]
+  },
+  {
+   "id": "p3a",
+   "say": "The practice is believed to start with the Moravians, in Germany, in seventeen thirty-three. John Wesley brought it to the Methodists around seventeen forty. Sources disagree on the exact start, so we say around.",
+   "gap": 0.5,
+   "speed": 0.92,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2016/08/10/4340-178324604_medium.mp4",
+     "start": 0,
+     "grade": "night"
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2022/10/06/133840-758182520_medium.mp4",
+     "start": 0,
+     "grade": "night"
+    }
+   ],
+   "txt": "The practice is believed to start with the Moravians, in Germany, in 1733. John Wesley brought it to the Methodists around 1740. Sources disagree on the exact start, so we say around."
+  },
+  {
+   "id": "p3b",
+   "say": "What changed on December thirty-first, eighteen sixty-two was the meaning.",
+   "gap": 0.5,
+   "speed": 0.92,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2022/03/19/111281-690770684_medium.mp4",
+     "start": 0,
+     "grade": "night"
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2023/01/06/145491-787039562_medium.mp4",
+     "start": 0,
+     "grade": "night"
+    }
+   ],
+   "txt": "What changed on December 31, 1862 was the meaning."
+  },
+  {
+   "id": "p3c",
+   "say": "Black congregations turned an old Christian vigil into a night of waiting for freedom.",
+   "gap": 0.5,
+   "speed": 0.92,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2022/06/20/120944-724685253_medium.mp4",
+     "start": 0,
+     "grade": "night"
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2026/01/13/327388_medium.mp4",
+     "start": 0,
+     "grade": "night"
+    }
+   ]
+  },
+  {
+   "id": "p3d",
+   "say": "And they kept it. The Black Watch Night services we know today are traced back to those gatherings.",
+   "gap": 0.5,
+   "speed": 0.92,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2018/11/29/19621-304070519_medium.mp4",
+     "start": 0,
+     "grade": "night"
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2019/11/18/29224-374487088_medium.mp4",
+     "start": 0,
+     "grade": "night"
+    }
+   ]
+  },
+  {
+   "id": "p4a",
+   "say": "There is a darker side to that date. January first was widely known as Hiring Day, or Heartbreak Day, a name the abolitionist journalist William Cooper Nell used. Enslaved people spent New Year's Eve waiting to learn whether they would be rented out, which could split up their families.",
+   "gap": 0.5,
+   "speed": 0.92,
+   "clips": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/0/03/Frederick_Douglass_%281840s%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "zoom": [
+      1.0,
+      1.1
+     ],
+     "whole": true
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2020/11/13/56285-479197581_medium.mp4",
+     "start": 0,
+     "grade": "night"
+    }
+   ],
+   "txt": "There is a darker side to that date. January 1 was widely known as Hiring Day, or Heartbreak Day, a name the abolitionist journalist William Cooper Nell used. Enslaved people spent New Year's Eve waiting to learn whether they would be rented out, which could split up their families."
+  },
+  {
+   "id": "p4b",
+   "say": "Some were put up for auction that day. Historian Alexis McCrossen notes it was tied to the economic cycle, when most debts were settled on New Year's Day. Whether that is why Watch Night began is not established, and Snopes calls that origin story dubious. But it shows how much was riding on that midnight.",
+   "gap": 0.5,
+   "speed": 0.92,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2022/02/08/107189-678129960_medium.mp4",
+     "start": 0,
+     "grade": "night"
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2022/07/22/125071-732633287_medium.mp4",
+     "start": 0,
+     "grade": "night"
+    }
+   ]
+  },
+  {
+   "id": "e1",
+   "say": "Today, many Black churches still hold Watch Night on New Year's Eve. Services usually begin around seven in the evening and last until midnight.",
+   "gap": 0.5,
+   "speed": 0.92,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2023/01/06/145491-787039562_medium.mp4",
+     "start": 0,
+     "grade": "night"
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2016/08/10/4340-178324604_medium.mp4",
+     "start": 0,
+     "grade": "night"
+    }
+   ],
+   "txt": "Today, many Black churches still hold Watch Night on New Year's Eve. Services usually begin around 7 p.m. and last until midnight."
+  },
+  {
+   "id": "e2",
+   "say": "Many families eat black-eyed peas and rice, called Hoppin' John, and collard greens, said to bring good fortune.",
+   "gap": 0.5,
+   "speed": 0.92,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2026/01/13/327388_medium.mp4",
+     "start": 0,
+     "grade": "night"
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2022/10/06/133840-758182520_medium.mp4",
+     "start": 0,
+     "grade": "night"
+    }
+   ]
+  },
+  {
+   "id": "e3",
+   "say": "A New Year's tradition that began as a hope, kept alive for more than one hundred and sixty years.",
+   "gap": 0.5,
+   "speed": 0.92,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2022/06/20/120944-724685253_medium.mp4",
+     "start": 0,
+     "grade": "night"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Frederick_Douglass_%28circa_1879%29.jpg/1920px-Frederick_Douglass_%28circa_1879%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "zoom": [
+      1.0,
+      1.08
+     ],
+     "whole": true
+    }
+   ]
+  },
+  {
+   "id": "e4",
+   "say": "Next: the quiet threat in every message you send, and the machine that might read it years from now. Subscribe.",
+   "gap": 0.5,
+   "speed": 0.92,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2018/11/29/19621-304070519_medium.mp4",
+     "start": 0,
+     "grade": "night"
+    }
+   ]
+  }
+ ],
+ "subs": {
+  "style": "left",
+  "size": 46
+ }
+}

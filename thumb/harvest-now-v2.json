@@ -1,0 +1,53 @@
+{
+ "name": "harvest-now-v2",
+ "src": "https://cdn.pixabay.com/video/2018/03/09/14900-259623335_medium.mp4",
+ "t": 5,
+ "contrast": 1.2,
+ "bright": 0.1,
+ "x": 0.5,
+ "y": 0.5,
+ "vx": 0.6,
+ "texts": [
+  {
+   "text": "QUANTUM",
+   "size": 50,
+   "x": 60,
+   "y": 60,
+   "box": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "col": [
+    20,
+    60,
+    180
+   ]
+  },
+  {
+   "text": "CAN'T READ",
+   "size": 135,
+   "x": 52,
+   "y": 400,
+   "col": [
+    255,
+    255,
+    255
+   ],
+   "stroke": 12
+  },
+  {
+   "text": "IT. YET.",
+   "size": 135,
+   "x": 52,
+   "y": 540,
+   "col": [
+    255,
+    225,
+    90
+   ],
+   "stroke": 12
+  }
+ ]
+}
