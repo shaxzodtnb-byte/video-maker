@@ -1,0 +1,36 @@
+{
+ "name": "freedoms-eve-v5",
+ "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Frederick_Douglass_%28circa_1879%29.jpg/1920px-Frederick_Douglass_%28circa_1879%29.jpg",
+ "contrast": 1.2,
+ "bright": 0.0,
+ "x": 0.5,
+ "y": 0.25,
+ "vx": 0.75,
+ "zoom": 1.0,
+ "texts": [
+  {
+   "text": "THEY WAITED",
+   "size": 112,
+   "x": 50,
+   "y": 420,
+   "col": [
+    255,
+    255,
+    255
+   ],
+   "stroke": 12
+  },
+  {
+   "text": "AWAKE",
+   "size": 140,
+   "x": 50,
+   "y": 545,
+   "col": [
+    255,
+    205,
+    100
+   ],
+   "stroke": 12
+  }
+ ]
+}
