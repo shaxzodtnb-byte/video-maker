@@ -37,6 +37,14 @@ def res(o,k=None):
     if isinstance(o,dict):return {q:res(v,q) for q,v in o.items()}
     if isinstance(o,list):return [[v[0],at(v[1])] if k in('lines','pills') and isinstance(v,list) else res(v) for v in o]
     return at(o) if k in TK else o
+if job.get('subs'):
+    # subtitles from the narration: one piece per ~9 words, timed inside its sentence; a beat may carry "txt" (digits, spelling) for what is shown
+    for b in job['beats']:
+        tb=T[b['id']];tx=b.get('txt',b['say']).strip();ss=re.split(r'(?<=[.?!])\s+',tx);ts=tb['s']
+        if len(ss)!=len(ts):ss=[tx];ts=[[tb['at'],tb['end']]]
+        for q,(a0,e0) in zip(ss,ts):
+            w=q.split();n=max(1,round(len(w)/9));ch=[list(x) for x in np.array_split(w,n)];tot=sum(len(x) for x in ch);t0=a0
+            for x in ch:d=(e0-a0)*len(x)/tot;job['graphics'].append(dict(job['subs'],k='sub',a=t0,b=t0+d+.05,text=' '.join(x)));t0+=d
 G=[]
 for g in job['graphics']:
     if g['k']=='pills':g['rows']=[[a,at(b)] for a,b in g['rows']]

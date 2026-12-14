@@ -51,42 +51,53 @@
    "b": "h1:end-0.2",
    "top": "DECEMBER 31, 1862",
    "text": "FREEDOM'S EVE",
-   "size": 130
+   "size": 130,
+   "style": "left",
+   "accent": [
+    255,
+    212,
+    110
+   ]
   },
   {
    "k": "cap",
    "a": "p1a+0.4",
    "b": "p1a:end-0.3",
    "text": "Emancipation Proclamation facsimile",
-   "sub": "Library of Congress, public domain"
+   "sub": "Library of Congress, public domain",
+   "top": true
   },
   {
    "k": "cap",
    "a": "p1c+0.4",
    "b": "p1c:end-0.3",
    "text": "Frederick Douglass, c. 1879",
-   "sub": "Photo: George K. Warren, public domain"
+   "sub": "Photo: George K. Warren, public domain",
+   "top": true
   },
   {
    "k": "cap",
    "a": "p1d+0.4",
    "b": "p1d:end-0.3",
    "text": "Camp of Contrabands, Manchester, Va.",
-   "sub": "Mathew Brady / U.S. National Archives, public domain"
+   "sub": "Mathew Brady / U.S. National Archives, public domain",
+   "top": true
   },
   {
    "k": "cap",
    "a": "p2b+0.4",
    "b": "p2b:end-0.3",
-   "text": "Camp of Contrabands, Richmond, Va.",
-   "sub": "U.S. National Archives, public domain"
+   "text": "Contraband camps, 1860s",
+   "sub": "U.S. National Archives, public domain",
+   "top": true
   },
   {
    "k": "cap",
    "a": "p4a+0.4",
    "b": "p4a:end-0.3",
    "text": "Frederick Douglass, 1840s",
-   "sub": "Public domain"
+   "sub": "Public domain",
+   "top": true
   },
   {
    "k": "stamp",
@@ -112,7 +123,8 @@
      "start": 0,
      "grade": "night"
     }
-   ]
+   ],
+   "txt": "On December 31, 1862, thousands of people across America did something strange. They did not go to bed."
   },
   {
    "id": "h2",
@@ -183,7 +195,8 @@
       1.1
      ]
     }
-   ]
+   ],
+   "txt": "President Lincoln had promised that on January 1, 1863, he would issue an order declaring enslaved people in the states fighting the Union to be free."
   },
   {
    "id": "p1b",
@@ -306,14 +319,15 @@
      ]
     },
     {
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Camp_Brightwood%2C_D.C.-Contrabands_in_2nd_R.I._Camp_LCCN98500959.jpg/1920px-Camp_Brightwood%2C_D.C.-Contrabands_in_2nd_R.I._Camp_LCCN98500959.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Contraband_camp_at_Harpers_Ferry.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
      "zoom": [
       1.0,
       1.1
      ],
      "whole": true
     }
-   ]
+   ],
+   "txt": "A newspaper correspondent in Alexandria, Virginia, wrote on December 31 that enslaved people near Portobago were jubilant beyond description. The Park Service says they sang, danced and feasted."
   },
   {
    "id": "p2c",
@@ -367,7 +381,8 @@
      "start": 0,
      "grade": "night"
     }
-   ]
+   ],
+   "txt": "The practice is believed to begin with the Moravians, who held a service on the last night of the year in 1733, on Count Zinzendorf's estate, in what is now Germany."
   },
   {
    "id": "p3b",
@@ -385,7 +400,8 @@
      "start": 0,
      "grade": "night"
     }
-   ]
+   ],
+   "txt": "John Wesley picked it up for the Methodists around 1740. The Park Service gives a slightly different start, January 1, 1740. The sources disagree, so we say around."
   },
   {
    "id": "p3c",
@@ -403,7 +419,8 @@
      "start": 0,
      "grade": "night"
     }
-   ]
+   ],
+   "txt": "What changed on December 31, 1862 was the meaning. Black congregations turned an old Christian vigil into a night of waiting for freedom."
   },
   {
    "id": "p3d",
@@ -442,7 +459,8 @@
      "start": 0,
      "grade": "night"
     }
-   ]
+   ],
+   "txt": "You may have heard that enslaved people gathered on the last night of every year because families were sold on January 1."
   },
   {
    "id": "p4b",
@@ -460,7 +478,8 @@
      "start": 0,
      "grade": "night"
     }
-   ]
+   ],
+   "txt": "Snopes calls that a legend, and says to take it with a large grain of salt. January 1 was a day for social calls. We have no good evidence for the story, so we leave it out."
   },
   {
    "id": "e1",
@@ -478,7 +497,8 @@
      "start": 0,
      "grade": "night"
     }
-   ]
+   ],
+   "txt": "Today, many Black churches still hold Watch Night on New Year's Eve. The Smithsonian says services usually begin around 7 p.m. and last until midnight."
   },
   {
    "id": "e2",
@@ -517,7 +537,8 @@
      ],
      "whole": true
     }
-   ]
+   ],
+   "txt": "A New Year's tradition that began as a hope, kept alive for more than 160 years."
   },
   {
    "id": "e4",
@@ -532,5 +553,8 @@
     }
    ]
   }
- ]
+ ],
+ "subs": {
+  "style": "left"
+ }
 }

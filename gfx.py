@@ -48,8 +48,14 @@ def clock(m):return f'12:{int(m):02d}'
 # every element: (canvas, t, T) with T the beat table; returns nothing. Parameters come from the story file.
 def inout(t,a,b,i=.45,o=.35):return min(ease((t-a)/i),cl((b-t)/o))
 def title(c,t,T,p):
-    a,b=p['a'],p['b'];k=inout(t,a,b,.5,.4)
+    a,b=p['a'],p['b'];k=inout(t,a,b,.5,.4);st=p.get('style','center');ac=tuple(p.get('accent',GOLD))
     if k<=0:return
+    if st=='left':
+        x=150+(1-ease((t-a)/.8))*-60;c.put(card(8,int(p.get('size',124)*1.25),4,ac+(255,),ac+(255,),False),x-40-30,H/2-78-40,k)
+        c.text(p.get('top',''),x+10,H/2-96,32,ac,k,w='Medium',anchor='lm');c.text(p['text'],x+10,H/2-6,p.get('size',124),WHITE,k,anchor='lm');return
+    if st=='band':
+        c.card(-40,H/2-120,W+80,240,k*.82,r=0,fill=tuple(p.get('fill',[0,28,52]))+(215,),edge=ac+(0,),shadow=False)
+        c.text(p.get('top',''),W/2,H/2-70,34,ac,k,w='Medium');c.text(p['text'],W/2+(1-ease((t-a)/.7))*80,H/2+22,p.get('size',110),WHITE,k);return
     c.text(p.get('top',''),W/2,H/2-118,34,GOLD,k,w='Medium');c.text(p['text'],W/2,H/2+4,p.get('size',124),WHITE,k,.94+.06*ease((t-a)/1.6))
     w=int(340*smooth((t-a-.2)/.9))
     if w>8:c.put(card(w,6,3,GOLD+(255,),GOLD+(255,),False),W/2-w/2-40,H/2+88,k)
@@ -263,7 +269,24 @@ def five(c,t,T,p):
         if u<=0:continue
         c.text(str(i+1),x,y,76,WHITE,k*u);w=int(740*u)
         c.put(card(max(8,w),5,2,(255,255,255,200),(255,255,255,200),False),x+90-40,y+34-40,k)
-K=dict(cap=cap,signal=signal,nav=nav,dots=dots,figure=figure,word=word,five=five,stamp=stamp,wave=wave,price=price,apps=apps,lines=lines,title=title,note=note,big=big,hook=hook,ledger=ledger,month=month,notify=notify,tally=tally,bars=bars,pair=pair,shift=shift,versus=versus,pills=pills)
+def wrap(t,z,w,maxw):
+    f=F(z,w);L=[];cur=''
+    for x in t.split():
+        u=(cur+' '+x).strip()
+        if f.getlength(u)<=maxw or not cur:cur=u
+        else:L.append(cur);cur=x
+    return L+[cur]
+SUBS=dict(card=dict(size=40,w='Medium',col=WHITE,glow=False,bg=(8,10,16,205),case=None),bold=dict(size=56,w='Bold',col=WHITE,glow=True,bg=None,case='upper'),left=dict(size=38,w='Medium',col=(236,240,248),glow=True,bg=None,case=None),tint=dict(size=44,w='Bold',col=(20,24,40),glow=False,bg=(255,212,110,235),case=None),mint=dict(size=42,w='Medium',col=(8,16,12),glow=False,bg=(104,230,168,225),case=None))
+def sub(c,t,T,p):
+    k=inout(t,p['a'],p['b'],.14,.12)
+    if k<=0:return
+    s=SUBS[p.get('style','card')];z=p.get('size',s['size']);txt=p['text'].upper() if s['case']=='upper' else p['text'];L=wrap(txt,z,s['w'],p.get('maxw',1500));lh=int(z*1.4);yb=p.get('y',H-80);y0=yb-(len(L)-1)*lh;left=p.get('style')=='left';wd=max(F(z,s['w']).getlength(x) for x in L)
+    if s['bg']:c.card(W/2-wd/2-34,y0-z*.82,wd+68,(len(L)-1)*lh+z*1.6,k,r=18,fill=s['bg'],edge=(255,255,255,0),shadow=False)
+    if left:c.put(card(6,int((len(L)-1)*lh+z*1.3),3,GOLD+(255,),GOLD+(255,),False),110-40-24,y0-z*.65-40,k)
+    for i,x in enumerate(L):
+        if left:c.text(x,110,y0+i*lh,z,s['col'],k,w=s['w'],anchor='lm',glow=s['glow'])
+        else:c.text(x,W/2,y0+i*lh,z,s['col'],k,w=s['w'],anchor='cm',glow=s['glow'])
+K=dict(sub=sub,cap=cap,signal=signal,nav=nav,dots=dots,figure=figure,word=word,five=five,stamp=stamp,wave=wave,price=price,apps=apps,lines=lines,title=title,note=note,big=big,hook=hook,ledger=ledger,month=month,notify=notify,tally=tally,bars=bars,pair=pair,shift=shift,versus=versus,pills=pills)
 def draw(fr,t,T,els):
     c=Canvas()
     for e in els:
