@@ -12,10 +12,12 @@ Built with Gemini (ask-growth-1213b) and checked by Claude. Removed from Gemini'
 
 | Release | Title (draft) | Event, date | Astonishing true facts |
 |---|---|---|---|
-| Tue Dec 15 | The Longest Night Has a Supermoon Hiding In It | Solstice Dec 21, 3:50 p.m. EST (USNO; 20:50 UTC); Ursids peak Dec 22-23; Christmas Eve supermoon, late evening Dec 23 in North America | Earliest sunset is in early December, not on the solstice; Earth is speeding up toward its closest point to the Sun; the Ursid radiant is near the North Star, so it never sets |
-| Thu Dec 17 | What Was the Star of Bethlehem? What Astronomers Think | Christmas | Kepler's idea: a triple Jupiter-Saturn conjunction in 7 BC; other candidates (comet, nova) as hypotheses; how astronomers rewind the sky 2,000 years |
-| Sun Dec 20 | Earth Is Closest to the Sun in January. So Why Is It Freezing? | Perihelion, early January (Jan 2-3, verify) | About 3 million miles closer than in July; about 7% more sunlight; the seasons will flip relative to perihelion over thousands of years |
-| Sun Dec 27 | The 6-Hour Meteor Shower From a Constellation That No Longer Exists | Quadrantids, night of Jan 3-4 | Up to 100-120 meteors an hour in a peak only hours wide; named after Quadrans Muralis, dropped from the official list; parent body 2003 EH1 may be a dead comet |
+| Tue Dec 15 | The Closest Full Moon Since 2018 Rises on Christmas Eve | Supermoon Dec 23, 8:28 p.m. EST (221,667 mi); solstice Dec 21, 3:50 p.m. EST; Ursids peak night of Dec 21-22 (moon washes it out); Moon covers part of the Pleiades Dec 21 ~5 p.m. EST (binoculars) | Closest full moon this decade so far; earliest sunset was early December; Ursid radiant near the North Star never sets |
+| Thu Dec 17 | The Night the Mississippi Ran Backward | 215 years since the New Madrid quakes: Dec 16, 1811, ~2:15 a.m. (about M7.5), then Jan 23 and Feb 7, 1812 | Waves made the river appear to run upstream; sand blows shot sand and water tens of feet up; felt in New York, Washington and Charleston SC (the "Boston bells" story is a myth, say so) |
+| Sun Dec 20 | What Was the Star of Bethlehem? What Astronomers Think | Christmas | Kepler's 7 BC triple Jupiter-Saturn conjunction; comet/nova as hypotheses; rewinding the sky 2,000 years |
+| Tue Dec 22 | Earthrise: The Photo Nobody Planned | Apollo 8, Christmas Eve 1968 (lunar orbit Dec 24-25) | Anders' unscheduled color Earthrise; radio silence behind the Moon every orbit; the engine burn on Christmas morning ("Please be informed there is a Santa Claus", Lovell) |
+| Thu Dec 24 | Earth Is Closest to the Sun in January. So Why Is It Freezing? | Perihelion Jan 2, 2027, 9:33 p.m. EST (Jan 3, 02:33 UTC), 91,406,559 mi (EarthSky) | About 3 million miles closer than in July; ~7% more sunlight; the seasons will flip relative to perihelion over thousands of years |
+| Sun Dec 27 | Must-See Sky Events in January 2027 (USA) | Quadrantids peak Jan 4 ~03:30 UTC (= 10:30 p.m. EST Jan 3), thin crescent moon; Moon near Mars and Jupiter Dec 27-28; perihelion Jan 2; Wolf supermoon Jan 22 | Quadrantid peak lasts ~6 hours; named after a constellation that no longer exists; parent 2003 EH1 may be a dead comet |
 | mid-Jan | The Closest Full Moon of 2027 | Wolf supermoon, Jan 22 (about 222,000 miles away) | Why "supermoon" size is hard to see by eye; the Moon is drifting away from Earth every year (verify figure) |
 | ~Jan 24 | Apollo 1: 60 Years Since the Fire | Jan 27, 1967 anniversary | Pure-oxygen cabin; inward-opening hatch; every US spacecraft since was redesigned because of it |
 | ~Feb 7 | Two Giant Planets, Nine Days Apart | Jupiter opposition Feb 10-11, Mars opposition Feb 19 | Binoculars show Jupiter's four big moons; Mars comes close only every 26-27 months |
@@ -28,28 +30,22 @@ Built with Gemini (ask-growth-1213b) and checked by Claude. Removed from Gemini'
 On-demand topics (make when the news comes): polar vortex / extreme US cold, big solar storms and auroras over the US,
 Artemis III (planned 2027 as a test flight in Earth orbit, not a landing; check the status first).
 
-## Shorts for the first three long videos (5 each)
+## Shorts for the next six long videos (5 each; Related video = that long video). Updated Dec 14, checked by Claude.
 
-Video 1, The Longest Night (Related video = that long video)
-1. "The earliest sunset of the year already happened." Top: EARLIEST SUNSET WASN'T TODAY
-2. "There's a supermoon on Christmas Eve night." Top: CHRISTMAS EVE SUPERMOON
-3. "These meteors fall out of the North Star." Top: METEORS FROM THE NORTH STAR
-4. "Winter starts at 3:50 this afternoon. Not midnight. 3:50." Top: WINTER STARTS AT 3:50 PM
-5. "Earth is moving faster right now than it does in July." Top: EARTH IS SPEEDING UP
+Dec 15 Supermoon: 1) "The closest full moon since 2018 is on Christmas Eve night." CHRISTMAS EVE SUPERMOON 2) "Winter starts at 3:50 p.m. Not midnight." WINTER STARTS AT 3:50 PM 3) "The earliest sunset already happened." EARLIEST SUNSET WASN'T TODAY 4) "These meteors fall out of the North Star." METEORS FROM THE NORTH STAR 5) "On Dec 21 the Moon swallows part of the Pleiades." MOON EATS THE SEVEN SISTERS
+Dec 17 New Madrid: 1) "In 1811 the Mississippi seemed to run backward." THE RIVER RAN BACKWARD 2) "Missouri shook. People woke up in Washington." FELT 1,000 MILES AWAY 3) "The ground spat sand tens of feet in the air." THE GROUND EXPLODED 4) "Church bells in Boston? That part is a myth." THE BOSTON BELLS MYTH 5) "The biggest quakes east of the Rockies weren't in California." NOT CALIFORNIA
+Dec 20 Star of Bethlehem: 1) REWINDING THE SKY 2) KEPLER'S CHRISTMAS STAR 3) 7 BC: A TRIPLE MEETING 4) A COMET? THE PROBLEM 5) LOOK EAST AFTER 10 PM: Mars and Jupiter rising (real sky, late Dec)
+Dec 22 Apollo 8: 1) "The most famous Earth photo wasn't on the schedule." EARTHRISE WASN'T PLANNED 2) "Every orbit they lost all contact with Earth." SILENCE BEHIND THE MOON 3) "One engine burn on Christmas morning decided if they came home." ONE BURN TO COME HOME 4) "Please be informed there is a Santa Claus." 1968 CHRISTMAS MESSAGE 5) "First humans to see the whole Earth as a ball." THE FIRST TO SEE IT
+Dec 24 Perihelion: 1) CLOSEST TO THE SUN 2) 7% MORE SUN, STILL FREEZING 3) IT'S NOT DISTANCE 4) WHY THE SOUTH ISN'T BOILING 5) THE SEASONS WILL FLIP
+Dec 27 January guide: 1) "Tonight's meteor peak lasts six hours." 6-HOUR METEOR SHOWER 2) "This shower is named after a constellation that was deleted." A DELETED CONSTELLATION 3) "The Moon parks next to Mars and Jupiter this week." MOON + MARS + JUPITER 4) "Earth is closest to the Sun on Jan 2." CLOSEST TO THE SUN 5) "January's full moon is a supermoon too." WOLF SUPERMOON JAN 22
 
-Video 2, Star of Bethlehem
-1. "Astronomers can rewind the sky 2,000 years." Top: REWINDING THE SKY
-2. "Kepler thought the Christmas star was two planets." Top: KEPLER'S CHRISTMAS STAR
-3. "Three times in one year, Jupiter and Saturn met." Top: 7 BC: A TRIPLE MEETING
-4. "Was it a comet? Here's the problem." Top: A COMET? THE PROBLEM
-5. "Look west after sunset this week: here's what you'll see." Top: LOOK WEST TONIGHT (fill from the real sky for that week)
+Every Short ends with a reason to subscribe tied to a date ("We cover every US sky event before it happens - next: <date>")
+and a spoken pointer to the full video. Pin a comment with the long video link.
 
-Video 3, Closest to the Sun
-1. "In January you're 3 million miles closer to the Sun." Top: CLOSEST TO THE SUN
-2. "Earth gets 7% more sunlight in January. So why is it cold?" Top: 7% MORE SUN, STILL FREEZING
-3. "Distance doesn't make summer. Here's what does." Top: IT'S NOT DISTANCE
-4. "Australia's summer should be brutal. It isn't." Top: WHY THE SOUTH ISN'T BOILING
-5. "One day, July will be winter-close to the Sun." Top: THE SEASONS WILL FLIP
+Dropped from Gemini (ask-growth-261214): "auroras are stronger at solstices" (Russell-McPherron effect favors equinoxes);
+"Boston church bells" as fact (myth per USGS seismologist Susan Hough); "Pflueger sand boils" (invented name);
+"lunar soil smelled like gunpowder" for Apollo 8 (that was later moonwalkers); "navigation error almost stranded Apollo 8" (no source);
+"Why Scientists Are Watching This Dead Comet" title (misleading). Wright brothers Dec 17 left out (123rd, heavily covered).
 
 ## 15-minute retention (stock footage + AI voice)
 - Open a small mystery every ~3 minutes and resolve it in the next chapter; end chapters mid-question.
