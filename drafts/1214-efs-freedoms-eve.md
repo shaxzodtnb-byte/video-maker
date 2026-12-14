@@ -1,6 +1,6 @@
 # EFS — "The Night Nobody Slept: Freedom's Eve, December 31, 1862"
 Status: topic APPROVED by owner (Dec 14). Script drafted; clips + render not done. Upload only after owner approves the preview and gives a date.
-Format: 16:9, ~6 min, category 27 (Education) or 28; Kokoro voice (not af_heart/bm_george/am_michael used before), new music. Release suggestion: Mon Dec 28 or Tue Dec 29 (owner decides).
+Format: 16:9, ~6 min, category 27 (Education) or 28; Voice: am_michael, speed 0.92 (serious, warm, dignified; chosen by Claude for a solemn topic). Music: slow, low, no drums. Thumbnail made by Claude. Release suggestion: Mon Dec 28 or Tue Dec 29 (owner decides).
 Competition (YouTube search, Dec 14): small channels only (Gist of Freedom, Past Files, History News ...). No big long-form.
 
 ## Sources (put in description)
@@ -32,7 +32,7 @@ You may have heard that enslaved people gathered on the last night of every year
 ## ENDING (5:15-6:00)
 Today, many Black churches still hold Watch Night on New Year's Eve. The Smithsonian says services usually begin around 7 p.m. and last until midnight, and many families eat black-eyed peas and rice, called Hoppin' John, and collard greens, said to bring good fortune.
 A New Year's tradition that began as a hope, kept alive for more than 160 years.
-Next: the other time the world watched a clock on December 25th, 1991. A flag, a pen, and a nuclear briefcase. Subscribe.
+Next: the quiet threat in every message you send, and the machine that might read it years from now. Subscribe.
 
 ## Check before lock
 - Exact quotes against pages (short quotes only). NPS 1740 vs Snopes 1733: wording kept as "around".

@@ -1,6 +1,6 @@
 # EFS — "Hackers Are Stealing Your Data They Can't Read. Yet."
 Status: topic APPROVED by owner (Dec 14). Script drafted; clips + render not done. Upload only after owner approves the preview and gives a date.
-Format: 16:9, ~6 min. No hype: no promise of a date for a quantum computer. Release: owner decides.
+Format: 16:9, ~6 min. Voice: af_bella, speed 1.0 (lighter, modern tech tone; chosen by Claude). Music: light electronic. Thumbnail made by Claude. No hype: no promise of a date for a quantum computer. Release: owner decides.
 Competition (YouTube Dec 14): only the topic search done; explainers exist but few narrate it for general US viewers.
 
 ## Sources (description)
@@ -31,7 +31,7 @@ These are rules for federal systems, not for your phone. Help Net Security notes
 
 ## ENDING (5:20-6:00)
 So no, your messages are not being read today. The honest risk is later. What you can do: keep your apps and phone updated, because the switch will arrive as an update.
-Next: a Christmas-night story from 1991 ... Subscribe.
+Subscribe: every week we explain one thing the news only mentions.
 
 ## Check before lock
 - Do NOT say RSA is "deprecated in 2030 / disallowed in 2035" (only a news paraphrase; not read in the NIST report). Read NIST IR 8547 before locking.
