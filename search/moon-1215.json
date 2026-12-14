@@ -1,0 +1,24 @@
+{
+ "per_query": 6,
+ "queries": [
+  "full moon rising",
+  "moonrise over trees",
+  "supermoon",
+  "moon time lapse night sky",
+  "winter sunset city",
+  "sunset time lapse winter",
+  "snow evening twilight",
+  "meteor shower night sky",
+  "milky way time lapse",
+  "north star trails",
+  "winter night stars",
+  "christmas night sky"
+ ],
+ "commons": [
+  "filetype:video full moon rising",
+  "filetype:video moon orbit",
+  "supermoon perigee comparison",
+  "filetype:video winter solstice sunset",
+  "Ursid meteor"
+ ]
+}
