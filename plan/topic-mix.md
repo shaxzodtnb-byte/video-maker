@@ -18,3 +18,11 @@
 | Dec 31 | Why we make New Year's resolutions (verify "Babylonians" claim) | tradition origin |
 | ongoing | AI / tech news explainer when a real story breaks | news |
 | 1 slot / 4 wks | Astronomy: Christmas Eve full Moon (Short only this time) | astronomy |
+
+## Niche check Dec 14 (Gemini ask-niches-1214 + YouTube search, past 30 days, US/en, medium length, by views)
+Gemini has NO live data (it said so): its niche list is general pattern, not current data. Use it only as ideas, verify every fact.
+Real signals from YouTube search: (1) AI + encryption/security is hot right now (BBC "Tech firms issue rare joint warning over AI" Dec 3; "Did AI Just Break RSA Encryption?" Nov 30; cryptographer-panic videos Dec 1). Our harvest-now video must NOT claim AI broke RSA.
+(2) "True story of a strange event" narrative titles (Paricutin 1943 volcano in a farm; star fell on Australia; Einstein's brain; Bermuda Triangle) fill the top. Many are small or non-US channels: view counts not checked.
+(3) Gemini's under-served idea: engineering/material failures, everyday physics (de-icing, brittle failure in cold, food coma). Fits free stock + public-domain archives.
+Title rules (Gemini, consistent with our CTR notes): state the mechanism or consequence, one big object in the thumbnail, no hype words.
+Rejected from Gemini: "day 14 synaptic abandonment" (invented), "alcohol metabolite DNA overnight" (needs a medical source), unverified numbers.
