@@ -1,0 +1,53 @@
+{
+ "name": "freedoms-eve-v4",
+ "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Frederick_Douglass_%28circa_1879%29.jpg/1920px-Frederick_Douglass_%28circa_1879%29.jpg",
+ "contrast": 1.2,
+ "bright": 0.0,
+ "x": 0.5,
+ "y": 0.3,
+ "vx": 0.75,
+ "zoom": 1.0,
+ "texts": [
+  {
+   "text": "DEC 31, 1862",
+   "size": 48,
+   "x": 60,
+   "y": 60,
+   "box": [
+    255,
+    196,
+    70,
+    255
+   ],
+   "col": [
+    20,
+    14,
+    6
+   ]
+  },
+  {
+   "text": "THE MIDNIGHT",
+   "size": 118,
+   "x": 50,
+   "y": 300,
+   "col": [
+    255,
+    255,
+    255
+   ],
+   "stroke": 12
+  },
+  {
+   "text": "PROMISE",
+   "size": 150,
+   "x": 50,
+   "y": 440,
+   "col": [
+    255,
+    205,
+    100
+   ],
+   "stroke": 12
+  }
+ ]
+}
