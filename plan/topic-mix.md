@@ -1,4 +1,11 @@
-# Topic mix for Everything for science (owner rule, Dec 14)
+# Topic mix for Everything for science (owner rule, updated Dec 15)
+- Cadence: 3-4 long videos a week (not daily). Shorts link to a long video.
+- Pillars (owner chose "1,2,3" from Gemini's evergreen list): (1) engineering/material failures, (2) astrophysics paradoxes (astronomy: a bit BELOW an equal share, so about 1 of every 5 videos), (3) medical-history anomalies.
+- Plus the older directions: history and anniversaries, holiday/tradition origins, news explainers, everyday science, tech/AI.
+- Rotation idea per week: 1 engineering failure, 1 medical history, 1 history/holiday/news, 1 astrophysics paradox only every second week.
+- Evergreen first (searchable for years); dated hooks only when they fit.
+- Old note below (astronomy 7-8%) is replaced by the line above.
+
 - Astronomy / sky events: ONLY 7-8% of output (about 1 long video in 4 weeks, 1-2 Shorts a week). Everything else is NOT space.
 - 92%: history (events and anniversaries), holiday and tradition origins, news-driven explainers, everyday science (body, food, weather, materials),
   nature and animals, technology and AI, inventions, geography, "how things work", famous mysteries (true facts only).
