@@ -3,6 +3,11 @@ on:
   push:
     branches: [main]
     paths: ["ask/*.json"]
+  workflow_dispatch:
+    inputs:
+      file:
+        description: "Ask file to run, e.g. ask/evergreen-musics-1215.json"
+        required: true
 permissions:
   contents: write
 concurrency: ask
@@ -18,11 +23,14 @@ jobs:
       - name: Ask
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ASK_FILE: ${{ inputs.file }}
         run: |
-          for f in $(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- ask | grep '\.json$'); do
+          if [ -n "$ASK_FILE" ]; then files="$ASK_FILE"; else files=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- ask | grep '\.json$'); fi
+          for f in $files; do
             n=ask-$(basename "$f" .json); rm -rf out; mkdir -p out
             python -u ask.py "$f" > out/run.log 2>&1 && ok=ready || ok=failed
             tail -20 out/run.log
+            if [ -f out/answer.txt ]; then { echo "## $n"; echo; cat out/answer.txt; } >> "$GITHUB_STEP_SUMMARY"; fi
             gh release delete "$n" --yes --cleanup-tag 2>/dev/null || true
             gh release create "$n" out/* --title "$n: $ok" --notes "$ok" --target "$GITHUB_SHA" || gh release create "$n" out/* --title "$n: $ok" --notes "$ok"
           done
