@@ -1,0 +1,55 @@
+{
+ "name": "xmas-C2",
+ "src": "https://raw.githubusercontent.com/shaxzodtnb-byte/video-maker/main/thumb/bg/xmas-C2.png",
+ "font_url": "https://raw.githubusercontent.com/google/fonts/main/ofl/oswald/static/Oswald-Bold.ttf",
+ "mono": 0,
+ "tint": [
+  1,
+  1,
+  1
+ ],
+ "contrast": 1.0,
+ "x": 0.5,
+ "y": 0.5,
+ "vx": 0,
+ "zoom": 1.0,
+ "v": 3,
+ "texts": [
+  {
+   "text": "1¢ SAVED A",
+   "size": 130,
+   "x": 60,
+   "y": 170,
+   "col": [
+    255,
+    253,
+    208
+   ],
+   "stroke": 8
+  },
+  {
+   "text": "HOSPITAL",
+   "size": 175,
+   "x": 60,
+   "y": 320,
+   "col": [
+    255,
+    230,
+    0
+   ],
+   "stroke": 8
+  },
+  {
+   "text": "1¢",
+   "size": 230,
+   "x": 915,
+   "y": 210,
+   "col": [
+    255,
+    230,
+    0
+   ],
+   "stroke": 10
+  }
+ ]
+}
