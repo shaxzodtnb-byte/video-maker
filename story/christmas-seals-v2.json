@@ -1,0 +1,658 @@
+{
+ "voice": "piper:en_US-amy-medium",
+ "speed": 0.94,
+ "music": [
+  [
+   0,
+   "warm"
+  ]
+ ],
+ "sounds": [],
+ "graphics": [
+  {
+   "k": "title",
+   "a": "h1+0.3",
+   "b": "h1:end-0.3",
+   "top": "1907",
+   "text": "ONE-CENT STICKER",
+   "size": 150
+  },
+  {
+   "k": "title",
+   "a": "end+0.5",
+   "b": "end:end-0.2",
+   "top": "",
+   "text": "FOLLOW US FOR INTERESTING VIDEOS",
+   "size": 110
+  }
+ ],
+ "beats": [
+  {
+   "id": "h1",
+   "say": "In December 1907, a tiny hospital near Wilmington, Delaware, needed three hundred dollars, or it would have to close. A woman named Emily Bissell decided to raise it by selling stickers. For one penny each.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2022/06/15/120417-720892009_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "h2",
+   "say": "By the end of that Christmas season, she had raised three thousand dollars. Ten times the goal. And the same idea still raises money today.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2022/12/27/144490-784867257_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "intro",
+   "say": "Before we get to Emily, let's understand the disease she was fighting, and why a sanatorium could decide whether a patient lived.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2022/10/23/136188-764387473_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "tb1",
+   "say": "Tuberculosis is caused by a bacterium. It usually attacks the lungs, and it spreads through the air when a person with active disease coughs, sneezes, or even speaks.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2024/02/21/201355-915375301_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "tb2",
+   "say": "In the early twentieth century, tuberculosis was the leading cause of death in the United States. It did not care who you were. Rich families and poor families both lost people.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2019/06/26/24745-344986279_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "tb3",
+   "say": "There was no effective antibiotic against it yet. The first one, streptomycin, would not arrive until the 1940s. Until then, doctors relied on rest, good food, and fresh air.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2025/03/03/262188_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "tb4",
+   "say": "The fear was real. Families worried about living near a sick relative, and towns sometimes wanted patients kept away from the center of the community.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2019/03/04/21782-321298091_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "san1",
+   "say": "That is why sanatoriums were built. These were residential hospitals, often in the countryside, where patients spent months resting in the open air.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2022/12/11/142579-780232342_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "san2",
+   "say": "Patients were usually separated from their families. Visitors were limited. Treatment was slow, and many patients never went home.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2020/04/18/36510-411342239_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "san3",
+   "say": "The Brandywine Sanatorium, near Wilmington, was one of these small places. It was tiny, underfunded, and always one bad winter away from trouble.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2015/09/27/846-140823862_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "den1",
+   "say": "The idea that would save it came from Denmark. In 1904, a Danish postal clerk named Einar Holbøll wanted to add an extra charity stamp to the Christmas mail.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2025/03/04/262412_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "den2",
+   "say": "The Danish seal worked. People bought it to add to their holiday letters, and the money went to fight tuberculosis. Its story traveled across the Atlantic.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2016/08/22/4721-179738611_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "den3",
+   "say": "Jacob Riis, a Danish-born American journalist and photographer, wrote about the Danish campaign and pushed the idea in America.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2021/08/20/85781-592491398_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "nopost",
+   "say": "Here is something that surprises people. A Christmas Seal is not postage. You cannot use it to mail a letter. It is a sticker that says you care, and the money goes to health.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2023/10/27/186703-878842518_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "mail",
+   "say": "Holiday mail was enormous at the turn of the century. Families sent cards to relatives across the country, and every envelope became a chance to give.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2021/09/01/87146-601076915_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "wales",
+   "say": "Meanwhile, in Delaware, one of the doctors at Brandywine was Joseph Wales. He had a cousin named Emily Bissell.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2017/08/29/11620-231571928_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "bis1",
+   "say": "Bissell was a volunteer with the American Red Cross in Delaware. She knew how to organize people, and she knew how to get attention.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2023/07/21/172667-849651709_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "bis2",
+   "say": "Her plan was simple. Design a holiday seal, print it, and sell it at the post office for one penny. People could put it on their Christmas mail.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2022/02/09/107240-678130070_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "bis3",
+   "say": "A penny was small enough that almost nobody would refuse. But added up across many envelopes, it could keep a sanatorium's doors open.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2021/03/21/68560-528689161_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "launch1",
+   "say": "The seal went on sale on December 7, 1907, in Wilmington. The first day brought in about twenty-five dollars. That was a good start, but nowhere near enough.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2020/10/02/51367-464623471_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "launch2",
+   "say": "So Emily did something bold. She took the train to Philadelphia and went looking for help from the press.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2019/10/31/28530-370317123_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "phil1",
+   "say": "She found it at The North American, one of the city's popular newspapers. The paper ran daily pieces under the banner Stamp Out Tuberculosis.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2021/12/06/99856-658707374_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "phil2",
+   "say": "The effect was immediate. Sales took off so fast that Bissell had to order another two hundred fifty thousand seals.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2016/02/24/2241-156683607_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "vol",
+   "say": "Emily did not do this alone. Volunteers, printers, postal workers, and newspaper editors all helped the campaign move from one town to the next.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2022/02/09/107240-678130070_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "roos1",
+   "say": "President Theodore Roosevelt endorsed the campaign. A sitting president putting his name behind a one-cent seal gave it national attention.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2015/11/25/1366-147055432_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "roos2",
+   "say": "By the end of the season, the total came to three thousand dollars. The goal had been three hundred. The sanatorium stayed open.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2022/08/01/126332-735976696_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "nat1",
+   "say": "The seal did not stay local. The American Red Cross ran the campaign nationally, and by 1909 sales had reached two hundred fifty thousand dollars a year.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2026/01/13/327388_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "nat2",
+   "say": "As the seals spread, local committees formed in cities and towns, each raising money for its own sanatoriums and clinics.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2019/12/03/29771-377520656_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "nat3",
+   "say": "By 1920, the National Tuberculosis Association was running the program on its own. That year, the seal carried the red double-barred cross, the symbol of the fight against tuberculosis.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2022/03/22/111568-692612955_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "nat4",
+   "say": "The association later became the American Lung Association, in 1973. And the seals never went away. Today they still support lung health work in America.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2022/02/17/107995-678971289_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "why1",
+   "say": "Look at what made this work. Bissell did not ask anyone for a large donation. She asked for one penny, attached to something people already did every December: mailing Christmas cards.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2021/08/31/87050-601076258_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "why2",
+   "say": "Millions of small gifts added up. Each one was easy to say yes to, and it made the giver feel part of something bigger.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2023/11/12/188778-883818276_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "why3",
+   "say": "The seal was also a conversation starter. It gave people a reason to talk about a disease that many families preferred to hide.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2023/03/01/152798-803733100_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "why4",
+   "say": "That lesson is still useful today. Small, repeated acts can outlast a single big gesture.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2016/12/20/6838-196573695_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "cure1",
+   "say": "Of course, the seals did not cure anyone. Cure came later, through better drugs, better diagnosis, and public health work. The seals paid for the fight while it was still being won.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2021/08/24/86259-593601058_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "cure2",
+   "say": "Think about Brandywine. It bought time. Time for doctors to learn, and time for patients to recover or to be moved to better care.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2019/11/30/29699-377392971_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "cure3",
+   "say": "Public health campaigns like this one taught people how the disease spread, and encouraged everyday habits: covering coughs, opening windows, and seeing a doctor early.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2022/12/23/144040-784164382_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "cal",
+   "say": "The calendar matters too. Early December is when families mailed holiday cards, and that timing gave the seal its power.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2021/12/24/102353-659979893_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "counter",
+   "say": "Imagine the choice a family made at the post office counter. One extra penny, and a small sticker. It may have felt tiny. But it was the start of a national habit.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2022/02/09/107240-678130070_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "design",
+   "say": "Early seals were simple by design. They were meant to be noticed on an envelope and easy to stick on by hand, without any special tools.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2015/10/16/1046-142621379_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "near",
+   "say": "Notice the message. This was not charity for strangers far away. It was a neighbor's hospital, a short trip down the road from the people who bought the seals.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2024/12/12/246391_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "press",
+   "say": "Local news made the story travel. Editors saw that readers cared about a disease that touched almost every family.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2023/01/18/147041-790648837_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "share",
+   "say": "Over the next decade, the Red Cross and the tuberculosis organizations worked out how to share the responsibility for the campaign.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2024/01/27/198281-907094605_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "school",
+   "say": "Doctors and nurses took the message into schools and churches. Children were taught to cover their mouths when they coughed, and some carried those lessons home.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2021/02/18/65615-515098432_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "today",
+   "say": "Even today, the basics hold. Good ventilation, early testing, and finishing the full course of treatment all matter, because tuberculosis is still treatable and still dangerous.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2022/12/11/142542-780232247_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "world",
+   "say": "Tuberculosis has not disappeared. It still affects people around the world, and public health workers still work on it every day.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2015/10/16/1044-142621375_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "gap",
+   "say": "Remember three numbers. Three hundred dollars was needed. Twenty-five dollars came in on the first day. Three thousand dollars came in by the end. That gap is why the campaign worked.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2021/03/24/68878-529867110_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "say": "Let's recap. A tiny hospital was about to close. A Danish idea crossed the ocean. A Delaware volunteer sold one-cent seals. A newspaper and a president carried the message. And the sanatorium stayed open.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2016/09/05/4933-181466740_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "lesson",
+   "say": "So the story of one penny is not only history. It is a model for how ordinary people can fund something that matters, one small act at a time.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2020/03/12/33572-397143934_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "word",
+   "say": "Let's talk about the word sanatorium. It comes from the idea of healing, a place where the sick could rest and be watched carefully.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2019/11/21/29314-374760999_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "rest",
+   "say": "Rest was a treatment. Doctors prescribed long hours outside, good meals, and a steady schedule, in the hope that the body could fight the infection on its own.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2019/02/16/21472-318172509_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "notall",
+   "say": "Not every patient got better. But for many, a stay at a sanatorium meant a chance they would not otherwise have had.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2025/03/04/262334_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "stakes",
+   "say": "For the people at Brandywine, the question was simple: the difference between closing and staying open. A few dollars could mean a bed, a meal, and a doctor for one more season.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2016/09/21/5457-184226809_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "table",
+   "say": "Picture a family writing holiday cards at the kitchen table. Each envelope got a seal in the corner, a quiet sign that someone, somewhere, was being helped.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2026/01/06/326271_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "yearly",
+   "say": "In the years that followed, the seal became part of American life. Households, schools, and churches joined the yearly sale.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2020/01/14/31240-385265591_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "ask",
+   "say": "If you take one idea from this story, let it be this: ask for something small, and ask many people.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2025/01/03/250582_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "say": "Thank you for watching. Follow us for more interesting videos about history, science, and the stories behind everyday things.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2021/03/03/66810-520427372_medium.mp4",
+     "start": 0
+    }
+   ]
+  }
+ ]
+}
