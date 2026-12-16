@@ -3,7 +3,7 @@ import math,os
 from functools import lru_cache
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
 import numpy as np
-W,H=1920,1080;FD=os.environ.get('FONT_DIR','voice')
+W,H=int(os.environ.get('VW',1920)),int(os.environ.get('VH',1080));FD=os.environ.get('FONT_DIR','voice')
 CORAL,MINT,GOLD,INK,SOFT=(255,112,97),(104,230,168),(255,212,110),(13,18,32),(176,188,212);WHITE=(255,255,255)
 @lru_cache(None)
 def F(z,w='Bold'):return ImageFont.truetype(f'{FD}/Poppins-{w}.ttf',z)

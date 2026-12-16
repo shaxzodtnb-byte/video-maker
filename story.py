@@ -3,7 +3,8 @@ import json,sys,os,subprocess,shutil,urllib.request,re,time
 import numpy as np,cv2
 from scipy.io import wavfile
 W,H,FPS=1920,1080,30;BW,BH=2016,1134
-job=json.load(open(sys.argv[1]));name=os.path.splitext(os.path.basename(sys.argv[1]))[0];[os.makedirs(d,exist_ok=True) for d in('out','tmp','clips')]
+
+job=json.load(open(sys.argv[1]));W,H=job.get('W',1920),job.get('H',1080);BW,BH=round(W*1.05),round(H*1.05);os.environ['VW']=str(W);os.environ['VH']=str(H);name=os.path.splitext(os.path.basename(sys.argv[1]))[0];[os.makedirs(d,exist_ok=True) for d in('out','tmp','clips')]
 def run(*a):
     r=subprocess.run([str(x) for x in a],capture_output=True,text=True)
     if r.returncode:print(r.stderr[-3000:]);raise SystemExit('failed: '+' '.join(map(str,a))[:200])
@@ -23,7 +24,7 @@ def get(u,alt=None):
 # 1. voice
 import voice_track,score,gfx
 V,T,total=voice_track.track(job['beats'],job.get('voice','af_heart'),job.get('speed',.92));total=round(total*FPS)/FPS;wavfile.write('tmp/voice.wav',voice_track.SR,V.astype(np.float32));print('voice',round(total,2),'s',flush=True)
-if total<90:raise SystemExit('shorter than 90 seconds')
+if total<job.get('min',90):raise SystemExit('shorter than '+str(job.get('min',90))+' seconds')
 json.dump(T,open(f'out/{name}_timing.json','w'))
 # times in the story file: a number, or "beat", "beat:end", "beat.2" (third sentence), each with an optional +/- seconds
 def at(x):
