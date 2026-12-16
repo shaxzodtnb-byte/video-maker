@@ -1,0 +1,55 @@
+{
+ "name": "xmas-seals-thumb",
+ "src": "https://raw.githubusercontent.com/shaxzodtnb-byte/video-maker/main/thumb/bg/xmas-seals-bg.png",
+ "font_url": "https://raw.githubusercontent.com/google/fonts/main/ofl/archivoblack/ArchivoBlack-Regular.ttf",
+ "mono": 0,
+ "tint": [
+  1,
+  1,
+  1
+ ],
+ "contrast": 1.0,
+ "x": 0.5,
+ "y": 0.5,
+ "vx": 0,
+ "zoom": 1.0,
+ "v": 3,
+ "texts": [
+  {
+   "text": "1¢ SAVED IT",
+   "size": 128,
+   "x": 60,
+   "y": 150,
+   "col": [
+    244,
+    238,
+    219
+   ],
+   "stroke": 10
+  },
+  {
+   "text": "A DELAWARE HOSPITAL",
+   "size": 54,
+   "x": 62,
+   "y": 330,
+   "col": [
+    255,
+    206,
+    84
+   ],
+   "stroke": 6
+  },
+  {
+   "text": "1907 CHRISTMAS SEAL",
+   "size": 46,
+   "x": 62,
+   "y": 400,
+   "col": [
+    244,
+    238,
+    219
+   ],
+   "stroke": 5
+  }
+ ]
+}
