@@ -1,0 +1,55 @@
+{
+ "name": "xmas-A",
+ "src": "https://raw.githubusercontent.com/shaxzodtnb-byte/video-maker/main/thumb/bg/xmas-A.png",
+ "font_url": "https://raw.githubusercontent.com/google/fonts/main/ofl/anton/Anton-Regular.ttf",
+ "mono": 0,
+ "tint": [
+  1,
+  1,
+  1
+ ],
+ "contrast": 1.0,
+ "x": 0.5,
+ "y": 0.5,
+ "vx": 0,
+ "zoom": 1.0,
+ "v": 3,
+ "texts": [
+  {
+   "text": "ONE PENNY",
+   "size": 150,
+   "x": 640,
+   "y": 140,
+   "col": [
+    30,
+    20,
+    16
+   ],
+   "stroke": 0
+  },
+  {
+   "text": "SAVED A",
+   "size": 110,
+   "x": 640,
+   "y": 300,
+   "col": [
+    30,
+    20,
+    16
+   ],
+   "stroke": 0
+  },
+  {
+   "text": "HOSPITAL",
+   "size": 110,
+   "x": 640,
+   "y": 420,
+   "col": [
+    170,
+    22,
+    22
+   ],
+   "stroke": 0
+  }
+ ]
+}

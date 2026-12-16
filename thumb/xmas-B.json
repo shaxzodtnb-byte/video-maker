@@ -1,0 +1,55 @@
+{
+ "name": "xmas-B",
+ "src": "https://raw.githubusercontent.com/shaxzodtnb-byte/video-maker/main/thumb/bg/xmas-B.png",
+ "font_url": "https://raw.githubusercontent.com/google/fonts/main/ofl/archivoblack/ArchivoBlack-Regular.ttf",
+ "mono": 0,
+ "tint": [
+  1,
+  1,
+  1
+ ],
+ "contrast": 1.0,
+ "x": 0.5,
+ "y": 0.5,
+ "vx": 0,
+ "zoom": 1.0,
+ "v": 3,
+ "texts": [
+  {
+   "text": "$300 OR",
+   "size": 120,
+   "x": 60,
+   "y": 120,
+   "col": [
+    244,
+    236,
+    210
+   ],
+   "stroke": 8
+  },
+  {
+   "text": "CLOSE?",
+   "size": 160,
+   "x": 60,
+   "y": 250,
+   "col": [
+    255,
+    206,
+    84
+   ],
+   "stroke": 8
+  },
+  {
+   "text": "1¢ SAVED IT",
+   "size": 60,
+   "x": 62,
+   "y": 470,
+   "col": [
+    244,
+    236,
+    210
+   ],
+   "stroke": 6
+  }
+ ]
+}

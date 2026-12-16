@@ -1,0 +1,67 @@
+{
+ "name": "xmas-C",
+ "src": "https://raw.githubusercontent.com/shaxzodtnb-byte/video-maker/main/thumb/bg/xmas-C.png",
+ "font_url": "https://raw.githubusercontent.com/google/fonts/main/ofl/oswald/static/Oswald-Bold.ttf",
+ "mono": 0,
+ "tint": [
+  1,
+  1,
+  1
+ ],
+ "contrast": 1.0,
+ "x": 0.5,
+ "y": 0.5,
+ "vx": 0,
+ "zoom": 1.0,
+ "v": 3,
+ "texts": [
+  {
+   "text": "THE 1¢ STAMP",
+   "size": 120,
+   "x": 60,
+   "y": 90,
+   "col": [
+    250,
+    240,
+    210
+   ],
+   "stroke": 8
+  },
+  {
+   "text": "THAT SAVED",
+   "size": 96,
+   "x": 60,
+   "y": 240,
+   "col": [
+    250,
+    240,
+    210
+   ],
+   "stroke": 8
+  },
+  {
+   "text": "A HOSPITAL",
+   "size": 96,
+   "x": 60,
+   "y": 350,
+   "col": [
+    255,
+    206,
+    84
+   ],
+   "stroke": 8
+  },
+  {
+   "text": "1907",
+   "size": 54,
+   "x": 60,
+   "y": 640,
+   "col": [
+    30,
+    30,
+    30
+   ],
+   "stroke": 0
+  }
+ ]
+}
