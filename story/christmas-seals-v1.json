@@ -1,0 +1,181 @@
+{
+ "voice": "piper:en_US-amy-medium",
+ "speed": 0.94,
+ "music": [
+  [
+   0,
+   "warm"
+  ]
+ ],
+ "sounds": [],
+ "graphics": [
+  {
+   "k": "title",
+   "a": "hook+0.3",
+   "b": "hook:end-0.3",
+   "top": "1907",
+   "text": "ONE-CENT STICKER",
+   "size": 150
+  },
+  {
+   "k": "title",
+   "a": "cta+0.5",
+   "b": "cta:end-0.2",
+   "top": "",
+   "text": "FOLLOW US FOR INTERESTING VIDEOS",
+   "size": 110
+  }
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "say": "In December 1907, a tiny hospital near Wilmington, Delaware, needed three hundred dollars, or it would have to close. A woman named Emily Bissell decided to raise it by selling stickers. For one penny each.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2024/02/28/202332-917776851_medium.mp4",
+     "start": 0
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2021/02/01/63749-507811827_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "hook2",
+   "say": "By the end of that Christmas season, she had raised three thousand dollars. Ten times the goal. And the same idea still raises money today.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2024/02/28/202332-917776851_medium.mp4",
+     "start": 0
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2021/02/01/63749-507811827_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "problem",
+   "say": "To see why this mattered, picture tuberculosis in the early twentieth century. It was the leading cause of death in the United States. It spreads through the air when a sick person coughs. There were no antibiotics against it yet. Those arrived in the 1940s. Doctors relied on rest, food, and fresh air, in places called sanatoriums. The Brandywine Sanatorium, near Wilmington, was one of them. Small, underfunded, and running out of money.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2020/09/07/49346-459436707_medium.mp4",
+     "start": 0
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2021/02/28/66601-518836686_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "denmark",
+   "say": "The idea that saved it came from Denmark. In 1904, a Danish postal clerk named Einar Holbøll wanted to add an extra charity stamp to Christmas mail. Jacob Riis, a Danish-born American journalist, wrote about the Danish seals. A doctor at Brandywine, Joseph Wales, told his cousin Emily Bissell about the sanatorium's trouble.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2025/03/04/262412_medium.mp4",
+     "start": 0
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2021/08/20/85783-592491404_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "penny",
+   "say": "Bissell designed a seal herself. On December 7, 1907, it went on sale at the post office for one penny. The first day brought in about twenty-five dollars. Not nearly enough.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2022/02/09/107240-678130070_medium.mp4",
+     "start": 0
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2015/11/12/1335-145564309_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "philly",
+   "say": "So she took the train to Philadelphia and found help at The North American, a popular newspaper. It ran daily pieces under the banner Stamp Out Tuberculosis. Sales took off so fast that she had to order another two hundred fifty thousand seals.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2016/06/27/3608-172488324_medium.mp4",
+     "start": 0
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2020/03/30/34594-402634196_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "roosevelt",
+   "say": "President Theodore Roosevelt endorsed the campaign. By the end of the season, three thousand dollars had been raised. The sanatorium stayed open.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2020/01/06/30984-384234061_medium.mp4",
+     "start": 0
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2024/09/21/232517_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "national",
+   "say": "The seal spread across the country. By 1909, national sales had reached two hundred fifty thousand dollars. By 1920, the National Tuberculosis Association was running the program. Today, the American Lung Association still benefits from Christmas Seals.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2025/03/29/268537_medium.mp4",
+     "start": 0
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2022/08/11/127494-738829475_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "why",
+   "say": "Look at what Bissell did. She didn't ask anyone for a big donation. She asked for one penny, attached to something people already did: mailing Christmas cards.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2015/10/16/1046-142621379_medium.mp4",
+     "start": 0
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2020/06/20/42694-432087092_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "say": "That's how one penny helped save a hospital. Follow us for more interesting videos, and tell us in the comments where you want to go next in history.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2016/11/15/6390-191704476_medium.mp4",
+     "start": 0
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2022/12/11/142579-780232342_medium.mp4",
+     "start": 0
+    }
+   ]
+  }
+ ]
+}

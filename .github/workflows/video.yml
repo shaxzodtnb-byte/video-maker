@@ -32,6 +32,13 @@ jobs:
           [ -d ko ] || git clone -q --depth 1 https://github.com/thewh1teagle/kokoro-onnx ko
           [ -s Poppins-Bold.ttf ] || curl -fsSL https://raw.githubusercontent.com/google/fonts/main/ofl/poppins/Poppins-Bold.ttf -o Poppins-Bold.ttf
           [ -s Poppins-Medium.ttf ] || curl -fsSL https://raw.githubusercontent.com/google/fonts/main/ofl/poppins/Poppins-Medium.ttf -o Poppins-Medium.ttf
+      - name: Piper voice
+        run: |
+          pip install -q piper-tts==1.3.0
+          mkdir -p voice/piper && cd voice/piper
+          H=https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/amy/medium
+          [ -s en_US-amy-medium.onnx ] || curl -fsSL $H/en_US-amy-medium.onnx -o en_US-amy-medium.onnx
+          [ -s en_US-amy-medium.onnx.json ] || curl -fsSL $H/en_US-amy-medium.onnx.json -o en_US-amy-medium.onnx.json
       - name: Make
         env:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
