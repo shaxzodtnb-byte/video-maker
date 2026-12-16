@@ -4,7 +4,11 @@ import numpy as np,cv2
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
 J=json.load(open(sys.argv[1]));name=J['name'];os.makedirs('out',exist_ok=True)
 FD=os.environ.get('VOICE_DIR','voice');W,H=1280,720
-def F(z):return ImageFont.truetype(f'{FD}/Poppins-Bold.ttf',z)
+FONT=f'{FD}/Poppins-Bold.ttf'
+if J.get('font_url'):
+    FONT=f'{FD}/custom-font.ttf'
+    if not os.path.exists(FONT):open(FONT,'wb').write(urllib.request.urlopen(urllib.request.Request(J['font_url'],headers={'User-Agent':'video-maker/1.0 (https://github.com/shaxzodtnb-byte/video-maker)'}),timeout=120).read())
+def F(z):return ImageFont.truetype(FONT,z)
 src=J['src'];p='bg'+os.path.splitext(src.split('?')[0])[1]
 open(p,'wb').write(urllib.request.urlopen(urllib.request.Request(src,headers={'User-Agent':'video-maker/1.0 (https://github.com/shaxzodtnb-byte/video-maker)'}),timeout=120).read()) if src.startswith('http') else None
 if p.endswith(('.mp4','.webm','.mov')):subprocess.run(['ffmpeg','-v','error','-y','-ss',str(J.get('t',0)),'-i',p,'-frames:v','1','bg.png'],check=True);p='bg.png'
