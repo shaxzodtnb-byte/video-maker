@@ -1,0 +1,55 @@
+{
+ "src": "https://raw.githubusercontent.com/shaxzodtnb-byte/video-maker/main/thumb/bg/xs-b.png",
+ "font_url": "https://raw.githubusercontent.com/google/fonts/main/ofl/archivoblack/ArchivoBlack-Regular.ttf",
+ "mono": 0,
+ "tint": [
+  1,
+  1,
+  1
+ ],
+ "contrast": 1.0,
+ "x": 0.5,
+ "y": 0.5,
+ "vx": 0,
+ "zoom": 1.0,
+ "v": 3,
+ "name": "xs-b",
+ "texts": [
+  {
+   "text": "1¢",
+   "size": 250,
+   "x": 70,
+   "y": 70,
+   "col": [
+    255,
+    206,
+    84
+   ],
+   "stroke": 10
+  },
+  {
+   "text": "→ $3,000",
+   "size": 150,
+   "x": 70,
+   "y": 320,
+   "col": [
+    244,
+    238,
+    219
+   ],
+   "stroke": 10
+  },
+  {
+   "text": "IN ONE YEAR",
+   "size": 70,
+   "x": 70,
+   "y": 485,
+   "col": [
+    8,
+    30,
+    36
+   ],
+   "stroke": 0
+  }
+ ]
+}

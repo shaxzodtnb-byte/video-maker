@@ -1,0 +1,55 @@
+{
+ "src": "https://raw.githubusercontent.com/shaxzodtnb-byte/video-maker/main/thumb/bg/xs-c.png",
+ "font_url": "https://raw.githubusercontent.com/google/fonts/main/ofl/archivoblack/ArchivoBlack-Regular.ttf",
+ "mono": 0,
+ "tint": [
+  1,
+  1,
+  1
+ ],
+ "contrast": 1.0,
+ "x": 0.5,
+ "y": 0.5,
+ "vx": 0,
+ "zoom": 1.0,
+ "v": 3,
+ "name": "xs-c",
+ "texts": [
+  {
+   "text": "COULD ONE",
+   "size": 110,
+   "x": 60,
+   "y": 140,
+   "col": [
+    244,
+    238,
+    219
+   ],
+   "stroke": 10
+  },
+  {
+   "text": "PENNY",
+   "size": 200,
+   "x": 60,
+   "y": 250,
+   "col": [
+    255,
+    206,
+    84
+   ],
+   "stroke": 10
+  },
+  {
+   "text": "SAVE A HOSPITAL?",
+   "size": 84,
+   "x": 60,
+   "y": 470,
+   "col": [
+    244,
+    238,
+    219
+   ],
+   "stroke": 8
+  }
+ ]
+}
