@@ -1,0 +1,55 @@
+{
+ "font_url": "https://raw.githubusercontent.com/google/fonts/main/ofl/archivoblack/ArchivoBlack-Regular.ttf",
+ "mono": 0,
+ "tint": [
+  1,
+  1,
+  1
+ ],
+ "contrast": 1.0,
+ "x": 0.5,
+ "y": 0.5,
+ "vx": 0,
+ "zoom": 1.0,
+ "v": 3,
+ "name": "xs-a2",
+ "src": "https://raw.githubusercontent.com/shaxzodtnb-byte/video-maker/main/thumb/bg/xs-a2.png",
+ "texts": [
+  {
+   "text": "$300 OR",
+   "size": 120,
+   "x": 60,
+   "y": 120,
+   "col": [
+    244,
+    238,
+    219
+   ],
+   "stroke": 10
+  },
+  {
+   "text": "SHUT DOWN",
+   "size": 118,
+   "x": 60,
+   "y": 280,
+   "col": [
+    255,
+    206,
+    84
+   ],
+   "stroke": 10
+  },
+  {
+   "text": "1¢",
+   "size": 240,
+   "x": 990,
+   "y": 230,
+   "col": [
+    244,
+    238,
+    219
+   ],
+   "stroke": 8
+  }
+ ]
+}
