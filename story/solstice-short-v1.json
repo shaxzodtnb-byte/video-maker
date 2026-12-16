@@ -1,0 +1,100 @@
+{
+ "voice": "piper:en_US-amy-medium",
+ "speed": 0.94,
+ "W": 1080,
+ "H": 1920,
+ "min": 20,
+ "music": [
+  [
+   0,
+   "warm"
+  ]
+ ],
+ "sounds": [],
+ "graphics": [
+  {
+   "k": "title",
+   "a": "hook+0.2",
+   "b": "hook:end-0.2",
+   "top": "",
+   "text": "SHORTEST DAY",
+   "size": 110
+  },
+  {
+   "k": "title",
+   "a": "cta+0.3",
+   "b": "cta:end-0.2",
+   "top": "",
+   "text": "FOLLOW FOR MORE",
+   "size": 100
+  }
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "say": "The shortest day of the year is almost here.",
+   "gap": 0.4,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2019/07/24/25477-350507890_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "date",
+   "say": "On Monday, December 21, the winter solstice arrives at 3:50 p.m. Eastern.",
+   "gap": 0.4,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2024/04/08/207307_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "sun",
+   "say": "After that, the Sun starts climbing higher, and the days get longer, slowly.",
+   "gap": 0.4,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2024/12/12/246391_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "early",
+   "say": "The earliest sunset of the year already happened, weeks before the solstice.",
+   "gap": 0.4,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2023/03/09/153976-817104245_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "city",
+   "say": "Sunrise and sunset times change at different speeds. Check your own city.",
+   "gap": 0.4,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2026/02/10/333819_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "say": "Follow for more science like this.",
+   "gap": 0.4,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2017/12/17/13441-247710869_medium.mp4",
+     "start": 0
+    }
+   ]
+  }
+ ]
+}
