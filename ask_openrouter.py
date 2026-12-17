@@ -11,9 +11,10 @@ def run(J):
             b=urllib.request.urlopen(urllib.request.Request(im['url'],headers={'User-Agent':'video-maker/1.0'}),timeout=60).read()
         except Exception as e:
             print('IMG FAIL',im['url'],e);continue
-        open(f'out/img-{i}.jpg','wb').write(b)
+        mt='image/png' if b[:8]==b'\x89PNG\r\n\x1a\n' else 'image/gif' if b[:4]==b'GIF8' else 'image/webp' if b[8:12]==b'WEBP' else 'image/jpeg'
+        open(f'out/img-{i}.'+mt.split('/')[1].replace('jpeg','jpg'),'wb').write(b)
         content.append({'type':'text','text':f'Image {i}: {im.get("label","")}'})
-        content.append({'type':'image_url','image_url':{'url':'data:image/jpeg;base64,'+base64.b64encode(b).decode()}})
+        content.append({'type':'image_url','image_url':{'url':'data:'+mt+';base64,'+base64.b64encode(b).decode()}})
     content.append({'type':'text','text':J['prompt']})
     msg=content[0]['text'] if len(content)==1 else content
     m=J.get('model') or DEFAULT
@@ -27,8 +28,12 @@ def run(J):
             d=json.load(urllib.request.urlopen(r,timeout=600))
         except urllib.error.HTTPError as e:
             print('ERR',m,e.code,e.read().decode()[:300]);continue
+        except Exception as e:
+            print('ERR',m,repr(e)[:300]);continue
         if 'error' in d or not d.get('choices'):
             print('ERR',m,str(d)[:300]);continue
-        t=d['choices'][0]['message'].get('content') or ''
+        t=(d['choices'][0].get('message') or {}).get('content') or ''
+        if not t.strip():
+            print('ERR',m,'empty answer',str(d)[:300]);continue
         open('out/answer.txt','w').write(d.get('model',m)+'\n\n'+t);print('OK',m,len(t),d.get('usage'));return
     sys.exit(1)
