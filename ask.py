@@ -2,7 +2,8 @@ import json,os,sys,base64,urllib.request,urllib.error
 J=json.load(open(sys.argv[1]));K=os.environ.get('GEMINI_API_KEY','')
 os.makedirs('out',exist_ok=True)
 # OpenRouter: {"provider":"openrouter"} or a "model" with a slash (e.g. "nvidia/nemotron-3-ultra-550b-a55b")
-if J.get('provider')=='openrouter' or '/' in (J.get('model') or ''):
+_m=J.get('model') or ''
+if J.get('provider')=='openrouter' or ('/' in _m and not _m.startswith(('models/','tunedModels/'))):
     import ask_openrouter;ask_openrouter.run(J);sys.exit(0)
 if not K:print('NO KEY');sys.exit(1)
 def call(url,body=None):

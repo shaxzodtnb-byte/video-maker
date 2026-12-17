@@ -27,7 +27,7 @@ def run(J):
         try:
             d=json.load(urllib.request.urlopen(r,timeout=600))
         except urllib.error.HTTPError as e:
-            print('ERR',m,e.code,e.read().decode()[:300]);continue
+            print('ERR',m,e.code,e.read().decode('utf-8','replace')[:300]);continue
         except Exception as e:
             print('ERR',m,repr(e)[:300]);continue
         if 'error' in d or not d.get('choices'):
@@ -35,5 +35,5 @@ def run(J):
         t=(d['choices'][0].get('message') or {}).get('content') or ''
         if not t.strip():
             print('ERR',m,'empty answer',str(d)[:300]);continue
-        open('out/answer.txt','w').write(d.get('model',m)+'\n\n'+t);print('OK',m,len(t),d.get('usage'));return
+        open('out/answer.txt','w',encoding='utf-8').write(d.get('model',m)+'\n\n'+t);print('OK',m,len(t),d.get('usage'));return
     sys.exit(1)
