@@ -22,7 +22,7 @@ def run(J):
     pick=[m]+([m+':free'] if not m.endswith(':free') else [])
     for m in pick:
         body={'model':m,'messages':[{'role':'user','content':msg}]}
-        if J.get('max_tokens'):body['max_tokens']=J['max_tokens']
+        body['max_tokens']=J.get('max_tokens',8000)  # default keeps paid requests within small credit balances
         r=urllib.request.Request(URL,data=json.dumps(body).encode(),headers={'Content-Type':'application/json','Authorization':'Bearer '+K,'X-Title':'video-maker'})
         try:
             d=json.load(urllib.request.urlopen(r,timeout=600))
