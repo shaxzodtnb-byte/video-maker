@@ -1,0 +1,124 @@
+{
+ "script": "kimg",
+ "seed": 1924,
+ "variants": 1,
+ "w": 1344,
+ "h": 768,
+ "steps": 28,
+ "cfg": 6.5,
+ "negative": "photo, photorealistic, color photo, text, letters, numbers, watermark, logo, deformed, extra fingers, extra limbs, ugly, blurry, lowres, modern, cartoon",
+ "jobs": [
+  {
+   "name": "p1",
+   "prompt": "wide view of downtown Los Angeles street at dusk in 1924, old brick buildings, a streetcar, a line of armed guards in silhouette stretched across the street behind a rope barrier, vintage 1920s newspaper editorial illustration, sepia and charcoal ink wash with muted red accents, grainy paper texture, dramatic moody lighting, wide cinematic composition, no text, no letters, no numbers, no watermark"
+  },
+  {
+   "name": "p2",
+   "prompt": "a lone guard with a rifle in silhouette beside a rope barrier on an empty city street at dawn, long shadows, vintage 1920s newspaper editorial illustration, sepia and charcoal ink wash with muted red accents, grainy paper texture, dramatic moody lighting, wide cinematic composition, no text, no letters, no numbers, no watermark"
+  },
+  {
+   "name": "p3",
+   "prompt": "1920s doctor's office, a doctor seen from behind bending over a sick man lying on a cot, a single dim lamp, vintage 1920s newspaper editorial illustration, sepia and charcoal ink wash with muted red accents, grainy paper texture, dramatic moody lighting, wide cinematic composition, no text, no letters, no numbers, no watermark"
+  },
+  {
+   "name": "p4",
+   "prompt": "modest wooden cottages in a working-class neighborhood beside a dry river bed in 1920s Los Angeles, evening, warm lamplight in small windows, vintage 1920s newspaper editorial illustration, sepia and charcoal ink wash with muted red accents, grainy paper texture, dramatic moody lighting, wide cinematic composition, no text, no letters, no numbers, no watermark"
+  },
+  {
+   "name": "p5",
+   "prompt": "a boxy 1920s ambulance driving through a wet city street at night under streetlights, vintage 1920s newspaper editorial illustration, sepia and charcoal ink wash with muted red accents, grainy paper texture, dramatic moody lighting, wide cinematic composition, no text, no letters, no numbers, no watermark"
+  },
+  {
+   "name": "p6",
+   "prompt": "1920s hospital ward with rows of iron beds and nurses in long white uniforms and caps, moody light through tall windows, vintage 1920s newspaper editorial illustration, sepia and charcoal ink wash with muted red accents, grainy paper texture, dramatic moody lighting, wide cinematic composition, no text, no letters, no numbers, no watermark"
+  },
+  {
+   "name": "p7",
+   "prompt": "a California ground squirrel standing on a dry grassy hillside, detailed ink and wash drawing, vintage 1920s newspaper editorial illustration, sepia and charcoal ink wash with muted red accents, grainy paper texture, dramatic moody lighting, wide cinematic composition, no text, no letters, no numbers, no watermark"
+  },
+  {
+   "name": "p8",
+   "prompt": "a black rat on a wooden dock beam with a steamship moored behind it, harbor at dusk, vintage 1920s newspaper editorial illustration, sepia and charcoal ink wash with muted red accents, grainy paper texture, dramatic moody lighting, wide cinematic composition, no text, no letters, no numbers, no watermark"
+  },
+  {
+   "name": "p9",
+   "prompt": "close-up vintage scientific engraving of a flea on rat fur, very detailed, no text, vintage 1920s newspaper editorial illustration, sepia and charcoal ink wash with muted red accents, grainy paper texture, dramatic moody lighting, wide cinematic composition, no text, no letters, no numbers, no watermark"
+  },
+  {
+   "name": "p10",
+   "prompt": "vintage anatomical engraving of human lungs, sepia, no text, no labels, vintage 1920s newspaper editorial illustration, sepia and charcoal ink wash with muted red accents, grainy paper texture, dramatic moody lighting, wide cinematic composition, no text, no letters, no numbers, no watermark"
+  },
+  {
+   "name": "p11",
+   "prompt": "mourners in dark clothing seen from behind inside a small chapel lit by candles, vintage 1920s newspaper editorial illustration, sepia and charcoal ink wash with muted red accents, grainy paper texture, dramatic moody lighting, wide cinematic composition, no text, no letters, no numbers, no watermark"
+  },
+  {
+   "name": "p12",
+   "prompt": "a priest in black robes in a candlelit doorway giving a blessing, seen from the side, small figure, quiet mood, vintage 1920s newspaper editorial illustration, sepia and charcoal ink wash with muted red accents, grainy paper texture, dramatic moody lighting, wide cinematic composition, no text, no letters, no numbers, no watermark"
+  },
+  {
+   "name": "p13",
+   "prompt": "1920s laboratory wooden bench with a brass microscope, glass slides and a gas lamp, a scientist seen from behind at night, vintage 1920s newspaper editorial illustration, sepia and charcoal ink wash with muted red accents, grainy paper texture, dramatic moody lighting, wide cinematic composition, no text, no letters, no numbers, no watermark"
+  },
+  {
+   "name": "p14",
+   "prompt": "circular view through a microscope showing small rod-shaped bacteria stained pink on a pale field, illustration, vintage 1920s newspaper editorial illustration, sepia and charcoal ink wash with muted red accents, grainy paper texture, dramatic moody lighting, wide cinematic composition, no text, no letters, no numbers, no watermark"
+  },
+  {
+   "name": "p15",
+   "prompt": "a newsboy on a 1920s street corner with a stack of newspapers, crowd of men passing, small faces, rainy evening, vintage 1920s newspaper editorial illustration, sepia and charcoal ink wash with muted red accents, grainy paper texture, dramatic moody lighting, wide cinematic composition, no text, no letters, no numbers, no watermark"
+  },
+  {
+   "name": "p16",
+   "prompt": "1920s city officials seated around a long table with maps and papers, cigar smoke, seen as dark silhouettes in dim light, vintage 1920s newspaper editorial illustration, sepia and charcoal ink wash with muted red accents, grainy paper texture, dramatic moody lighting, wide cinematic composition, no text, no letters, no numbers, no watermark"
+  },
+  {
+   "name": "p17",
+   "prompt": "men carrying wire rat traps and cages along a street in the 1920s, bundles of cages, early morning, vintage 1920s newspaper editorial illustration, sepia and charcoal ink wash with muted red accents, grainy paper texture, dramatic moody lighting, wide cinematic composition, no text, no letters, no numbers, no watermark"
+  },
+  {
+   "name": "p18",
+   "prompt": "men in coveralls fumigating a small wooden house with hoses and sprayers, thick mist, 1920s, vintage 1920s newspaper editorial illustration, sepia and charcoal ink wash with muted red accents, grainy paper texture, dramatic moody lighting, wide cinematic composition, no text, no letters, no numbers, no watermark"
+  },
+  {
+   "name": "p19",
+   "prompt": "wooden shacks burning at night with firefighters in silhouette and thick smoke, orange glow, vintage 1920s newspaper editorial illustration, sepia and charcoal ink wash with muted red accents, grainy paper texture, dramatic moody lighting, wide cinematic composition, no text, no letters, no numbers, no watermark"
+  },
+  {
+   "name": "p20",
+   "prompt": "1920s harbor docks of San Pedro, a steamship, cargo crates, mooring ropes with round metal rat guards on them, vintage 1920s newspaper editorial illustration, sepia and charcoal ink wash with muted red accents, grainy paper texture, dramatic moody lighting, wide cinematic composition, no text, no letters, no numbers, no watermark"
+  },
+  {
+   "name": "p21",
+   "prompt": "an inspector with a clipboard knocking at a wooden front door of a small house in the 1920s, afternoon light, vintage 1920s newspaper editorial illustration, sepia and charcoal ink wash with muted red accents, grainy paper texture, dramatic moody lighting, wide cinematic composition, no text, no letters, no numbers, no watermark"
+  },
+  {
+   "name": "p22",
+   "prompt": "guards walking away at sunrise from a removed rope barrier on a quiet empty street, hopeful golden light, vintage 1920s newspaper editorial illustration, sepia and charcoal ink wash with muted red accents, grainy paper texture, dramatic moody lighting, wide cinematic composition, no text, no letters, no numbers, no watermark"
+  },
+  {
+   "name": "p23",
+   "prompt": "vintage hand-drawn map of the Los Angeles area, rivers and rail lines, parchment, no text, no labels, vintage 1920s newspaper editorial illustration, sepia and charcoal ink wash with muted red accents, grainy paper texture, dramatic moody lighting, wide cinematic composition, no text, no letters, no numbers, no watermark"
+  },
+  {
+   "name": "p24",
+   "prompt": "wide painterly landscape of a New Mexico mesa at sunset with a prairie dog burrow mound in the foreground, vintage 1920s newspaper editorial illustration, sepia and charcoal ink wash with muted red accents, grainy paper texture, dramatic moody lighting, wide cinematic composition, no text, no letters, no numbers, no watermark"
+  },
+  {
+   "name": "p25",
+   "prompt": "shelves of old apothecary glass bottles in a 1920s pharmacy, warm light, no labels, vintage 1920s newspaper editorial illustration, sepia and charcoal ink wash with muted red accents, grainy paper texture, dramatic moody lighting, wide cinematic composition, no text, no letters, no numbers, no watermark"
+  },
+  {
+   "name": "p26",
+   "prompt": "a quiet foggy city street at night with a single street lamp and long shadows, uneasy mood, vintage 1920s newspaper editorial illustration, sepia and charcoal ink wash with muted red accents, grainy paper texture, dramatic moody lighting, wide cinematic composition, no text, no letters, no numbers, no watermark"
+  },
+  {
+   "name": "p27",
+   "prompt": "residents on tenement porches watching guards in the street below, seen from behind, evening, 1920s, vintage 1920s newspaper editorial illustration, sepia and charcoal ink wash with muted red accents, grainy paper texture, dramatic moody lighting, wide cinematic composition, no text, no letters, no numbers, no watermark"
+  },
+  {
+   "name": "p28",
+   "prompt": "sunrise over a 1920s Los Angeles street with a streetcar and palm trees, hopeful light, vintage 1920s newspaper editorial illustration, sepia and charcoal ink wash with muted red accents, grainy paper texture, dramatic moody lighting, wide cinematic composition, no text, no letters, no numbers, no watermark"
+  }
+ ]
+}
