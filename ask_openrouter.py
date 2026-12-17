@@ -1,0 +1,34 @@
+# OpenRouter backend for ask.py. Key: OPENROUTER_API_KEY. Default model: NVIDIA Nemotron 3 Ultra.
+import json,os,sys,base64,urllib.request,urllib.error
+DEFAULT='nvidia/nemotron-3-ultra-550b-a55b'
+URL='https://openrouter.ai/api/v1/chat/completions'
+def run(J):
+    K=os.environ.get('OPENROUTER_API_KEY','')
+    if not K:print('NO OPENROUTER_API_KEY');sys.exit(1)
+    content=[]
+    for i,im in enumerate(J.get('images',[])):
+        try:
+            b=urllib.request.urlopen(urllib.request.Request(im['url'],headers={'User-Agent':'video-maker/1.0'}),timeout=60).read()
+        except Exception as e:
+            print('IMG FAIL',im['url'],e);continue
+        open(f'out/img-{i}.jpg','wb').write(b)
+        content.append({'type':'text','text':f'Image {i}: {im.get("label","")}'})
+        content.append({'type':'image_url','image_url':{'url':'data:image/jpeg;base64,'+base64.b64encode(b).decode()}})
+    content.append({'type':'text','text':J['prompt']})
+    msg=content[0]['text'] if len(content)==1 else content
+    m=J.get('model') or DEFAULT
+    # paid id first, then the :free variant (works without credits, rate-limited)
+    pick=[m]+([m+':free'] if not m.endswith(':free') else [])
+    for m in pick:
+        body={'model':m,'messages':[{'role':'user','content':msg}]}
+        if J.get('max_tokens'):body['max_tokens']=J['max_tokens']
+        r=urllib.request.Request(URL,data=json.dumps(body).encode(),headers={'Content-Type':'application/json','Authorization':'Bearer '+K,'X-Title':'video-maker'})
+        try:
+            d=json.load(urllib.request.urlopen(r,timeout=600))
+        except urllib.error.HTTPError as e:
+            print('ERR',m,e.code,e.read().decode()[:300]);continue
+        if 'error' in d or not d.get('choices'):
+            print('ERR',m,str(d)[:300]);continue
+        t=d['choices'][0]['message'].get('content') or ''
+        open('out/answer.txt','w').write(d.get('model',m)+'\n\n'+t);print('OK',m,len(t),d.get('usage'));return
+    sys.exit(1)
