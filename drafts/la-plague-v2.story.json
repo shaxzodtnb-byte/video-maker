@@ -1,0 +1,624 @@
+{
+ "voice": "af_heart",
+ "speed": 0.94,
+ "music": [
+  [
+   0,
+   "deep"
+  ],
+  [
+   "x1",
+   "night"
+  ],
+  [
+   "b1",
+   "curious"
+  ],
+  [
+   "c1",
+   "low"
+  ],
+  [
+   "d1",
+   "hope"
+  ]
+ ],
+ "sounds": [
+  [
+   "hook",
+   "boom",
+   0.9
+  ],
+  [
+   "a1-0.1",
+   "whoosh",
+   0.4
+  ],
+  [
+   "b4",
+   "thud",
+   0.7
+  ],
+  [
+   "c1",
+   "whoosh",
+   0.5
+  ],
+  [
+   "c6",
+   "fire",
+   0.5
+  ],
+  [
+   "d1-0.1",
+   "whoosh",
+   0.4
+  ],
+  [
+   "end-0.2",
+   "boom",
+   0.6
+  ]
+ ],
+ "graphics": [
+  {
+   "k": "title",
+   "a": "hook+0.3",
+   "b": "hook:end-0.3",
+   "top": "LOS ANGELES",
+   "text": "NOVEMBER 1924",
+   "size": 130
+  },
+  {
+   "k": "title",
+   "a": "b3+0.2",
+   "b": "b3:end-0.2",
+   "top": "SEPT 28 TO OCT 30",
+   "text": "A MONTH WITHOUT A NAME",
+   "size": 100
+  },
+  {
+   "k": "title",
+   "a": "b4+0.5",
+   "b": "b4:end-0.2",
+   "top": "OCTOBER 30",
+   "text": "PLAGUE CONFIRMED",
+   "size": 120
+  },
+  {
+   "k": "title",
+   "a": "d2+0.3",
+   "b": "d2:end-0.3",
+   "top": "1978 PUBLIC HEALTH REPORT",
+   "text": "39 CASES, 33 DEATHS",
+   "size": 100
+  },
+  {
+   "k": "title",
+   "a": "end+0.3",
+   "b": "end:end-0.2",
+   "top": "",
+   "text": "FOLLOW FOR MORE",
+   "size": 110
+  }
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "say": "November 1924. Armed guards seal off blocks of downtown Los Angeles. Nobody goes in. Nobody comes out. The reason is a disease most Americans thought belonged to the Middle Ages.",
+   "gap": 0.45,
+   "clips": [
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p1_0.png",
+     "start": 0
+    },
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p2_0.png",
+     "start": 0
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Broadway%2C_north_from_Sixth_Street%2C_Los_Angeles%2C_ca.1906_%28CHS-5200%29.jpg/1920px-Broadway%2C_north_from_Sixth_Street%2C_Los_Angeles%2C_ca.1906_%28CHS-5200%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "h2",
+   "say": "It was plague. And before it ended, more than thirty people would be dead.",
+   "gap": 0.45,
+   "clips": [
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p14_0.png",
+     "start": 0
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Thrassis_bacchi_subsp._johnsoni_38.tif/lossy-page1-1920px-Thrassis_bacchi_subsp._johnsoni_38.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "h3",
+   "say": "This is the story of the last time plague swept through an American city, and how a missed diagnosis at the start made it harder to stop.",
+   "gap": 0.45,
+   "clips": [
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p26_0.png",
+     "start": 0
+    },
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p23_0.png",
+     "start": 0
+    },
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p3_0.png",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "x1",
+   "say": "Plague has a terrible reputation. In the fourteenth century, the Black Death swept across Europe. By 1924, scientists understood much more. They knew that a bacterium causes plague, and that fleas living on rats and other rodents can carry it to people.",
+   "gap": 0.45,
+   "clips": [
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p8_0.png",
+     "start": 0
+    },
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p9_0.png",
+     "start": 0
+    },
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p14_0.png",
+     "start": 0
+    },
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p7_0.png",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "x2",
+   "say": "Plague had been reported in the United States since nineteen hundred. It spread from city rats to rodents in the countryside, and that is where it still lives in the western states today.",
+   "gap": 0.45,
+   "clips": [
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p20_0.png",
+     "start": 0
+    },
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p24_0.png",
+     "start": 0
+    },
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p7_0.png",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "a1",
+   "say": "Our story begins in late September, in a poor neighborhood near the Los Angeles River, where many Mexican American families lived.",
+   "gap": 0.45,
+   "clips": [
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p4_0.png",
+     "start": 0
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/External_view_of_the_Herman_W._Hellman_building_on_Spring_Street_and_4th_Street%2C_Los_Angeles%2C_1908_%28CHS-5194%29.jpg/1920px-External_view_of_the_Herman_W._Hellman_building_on_Spring_Street_and_4th_Street%2C_Los_Angeles%2C_1908_%28CHS-5194%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "start": 0
+    },
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p25_0.png",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "a2",
+   "say": "A man falls ill with a fever and a painful swelling. His doctor does not think of plague. Early on, he is treated for a different illness.",
+   "gap": 0.45,
+   "clips": [
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p3_0.png",
+     "start": 0
+    },
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p13_0.png",
+     "start": 0
+    },
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p6_0.png",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "a3",
+   "say": "His teenage daughter gets sick too. She dies on the way to the county hospital.",
+   "gap": 0.45,
+   "clips": [
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p5_0.png",
+     "start": 0
+    },
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p6_0.png",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "a4",
+   "say": "Where did it come from? Investigators first suspected a ground squirrel. State and federal officers later ruled that out.",
+   "gap": 0.45,
+   "clips": [
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p7_0.png",
+     "start": 0
+    },
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p14_0.png",
+     "start": 0
+    },
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p8_0.png",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "a5",
+   "say": "There are two forms to know. In bubonic plague, the bacteria move from rodents to people through flea bites. But sometimes the bacteria reach the lungs. Then it is pneumonic plague, and it can spread from person to person when someone coughs.",
+   "gap": 0.45,
+   "clips": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Thrassis_bacchi_subsp._johnsoni_38.tif/lossy-page1-1920px-Thrassis_bacchi_subsp._johnsoni_38.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "start": 0
+    },
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p9_0.png",
+     "start": 0
+    },
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p10_0.png",
+     "start": 0
+    },
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p13_0.png",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "say": "A nurse who cared for the family dies. Her funeral brings mourners together in one small room.",
+   "gap": 0.45,
+   "clips": [
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p11_0.png",
+     "start": 0
+    },
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p4_0.png",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "say": "Among them is a Catholic priest. Within days, he is dead too.",
+   "gap": 0.45,
+   "clips": [
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p12_0.png",
+     "start": 0
+    },
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p11_0.png",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "say": "Now more people are sick, and nobody has named the disease. More than a month has passed since the first illness.",
+   "gap": 0.45,
+   "clips": [
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p6_0.png",
+     "start": 0
+    },
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p26_0.png",
+     "start": 0
+    },
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p13_0.png",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "say": "On October thirtieth, a pathologist at the county hospital examines a sample and recognizes what he is looking at: plague.",
+   "gap": 0.45,
+   "clips": [
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p13_0.png",
+     "start": 0
+    },
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p14_0.png",
+     "start": 0
+    },
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p13_0.png",
+     "start": 0,
+     "zoom": [
+      1.05,
+      1.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b5",
+   "say": "The next day, autopsies confirm it. Los Angeles has a plague epidemic.",
+   "gap": 0.45,
+   "clips": [
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p15_0.png",
+     "start": 0
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/External_view_of_the_Herman_W._Hellman_building_on_Spring_Street_and_4th_Street%2C_Los_Angeles%2C_1908_%28CHS-5194%29.jpg/1920px-External_view_of_the_Herman_W._Hellman_building_on_Spring_Street_and_4th_Street%2C_Los_Angeles%2C_1908_%28CHS-5194%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "start": 0
+    },
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p16_0.png",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "say": "The city moves fast, and hard. Armed police and guards surround the blocks where the sick had lived. Homes are quarantined.",
+   "gap": 0.45,
+   "clips": [
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p1_0.png",
+     "start": 0
+    },
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p27_0.png",
+     "start": 0
+    },
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p2_0.png",
+     "start": 0
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Broadway%2C_north_from_Sixth_Street%2C_Los_Angeles%2C_ca.1906_%28CHS-5200%29.jpg/1920px-Broadway%2C_north_from_Sixth_Street%2C_Los_Angeles%2C_ca.1906_%28CHS-5200%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "say": "Health officers go door to door, inspecting houses twice a day. A vaccine is offered, but it is largely ineffective.",
+   "gap": 0.45,
+   "clips": [
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p21_0.png",
+     "start": 0
+    },
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p25_0.png",
+     "start": 0
+    },
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p6_0.png",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "say": "Until the first of November, newspapers had barely mentioned it. And some city leaders and local media tried to cover the story up.",
+   "gap": 0.45,
+   "clips": [
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p15_0.png",
+     "start": 0
+    },
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p16_0.png",
+     "start": 0
+    },
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p26_0.png",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "say": "Then come the rats. The city puts a bounty on every dead rat. Hunters fan out with traps, dogs, and poison. The city council sets aside twenty-five thousand dollars for a rat survey, the Los Angeles Times reported.",
+   "gap": 0.45,
+   "clips": [
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p17_0.png",
+     "start": 0
+    },
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p8_0.png",
+     "start": 0
+    },
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p16_0.png",
+     "start": 0
+    },
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p17_0.png",
+     "start": 0,
+     "zoom": [
+      1.05,
+      1.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "say": "At the harbor, the port begins clearing rats from the docks. A laboratory is set up to test the animals that are caught.",
+   "gap": 0.45,
+   "clips": [
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p20_0.png",
+     "start": 0
+    },
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p8_0.png",
+     "start": 0
+    },
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p13_0.png",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "say": "In the hardest-hit neighborhoods, buildings are demolished and burned.",
+   "gap": 0.45,
+   "clips": [
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p19_0.png",
+     "start": 0
+    },
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p18_0.png",
+     "start": 0
+    },
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p27_0.png",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "d1",
+   "say": "On November thirteenth, after six days with no new cases, the quarantine is lifted.",
+   "gap": 0.45,
+   "clips": [
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p22_0.png",
+     "start": 0
+    },
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p28_0.png",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "d2",
+   "say": "A 1978 public health report counts thirty-nine human cases and thirty-three deaths. Twenty-eight of the cases were in the Mexican community. Other sources give slightly different totals.",
+   "gap": 0.45,
+   "clips": [
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p15_0.png",
+     "start": 0
+    },
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p23_0.png",
+     "start": 0
+    },
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p4_0.png",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "d3",
+   "say": "It was the last urban plague epidemic in the United States. The C D C still says so.",
+   "gap": 0.45,
+   "clips": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Broadway%2C_north_from_Sixth_Street%2C_Los_Angeles%2C_ca.1906_%28CHS-5200%29.jpg/1920px-Broadway%2C_north_from_Sixth_Street%2C_Los_Angeles%2C_ca.1906_%28CHS-5200%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "start": 0
+    },
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p28_0.png",
+     "start": 0
+    },
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p26_0.png",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "d4",
+   "say": "Plague did not disappear. Today the C D C reports an average of five human cases a year, mostly in northern New Mexico and Arizona.",
+   "gap": 0.45,
+   "clips": [
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p24_0.png",
+     "start": 0
+    },
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p7_0.png",
+     "start": 0
+    },
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p25_0.png",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "d5",
+   "say": "The lesson of 1924 is about the first days: a missed diagnosis, a quiet press, a delay. Every day of delay is a day sick people meet other people.",
+   "gap": 0.45,
+   "clips": [
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p3_0.png",
+     "start": 0
+    },
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p15_0.png",
+     "start": 0
+    },
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p26_0.png",
+     "start": 0
+    },
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p13_0.png",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "say": "Next time: how a one-cent Christmas sticker fought another deadly disease. Follow for more.",
+   "gap": 0.45,
+   "clips": [
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p28_0.png",
+     "start": 0
+    },
+    {
+     "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/kg-plague-il/p22_0.png",
+     "start": 0
+    }
+   ]
+  }
+ ]
+}
