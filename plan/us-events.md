@@ -70,3 +70,30 @@ In this niche, "Must-See Sky Events in [Month] 2026" Shorts got 0.8-7.9M views i
 - Thumbnail + title ask one question together; the video answers it in the first 30 seconds.
 - Every change goes into plan/ctr-log.md with the date, so CTR can be compared in Studio 7 days before vs after.
 - Use YouTube Studio "Test & Compare" (A/B thumbnails) when a video starts getting impressions.
+
+## Update Dec 17 (growth review ask-growth-261217, checked by Claude)
+Reality check: 8 subs, 1.5 long-form watch hours in 365 days, Shorts ~8,100 views/28 days, daily views fell from 4,930 (Dec 12) to 490 (Dec 14).
+Planned Dec 15 supermoon and Dec 17 New Madrid long videos were not made. Pre-made Shorts queue is empty after Dec 17. Money Shorts kept auto-publishing until Dec 17.
+
+Next six long videos (replace the Dec 20-27 rows above if the owner approves; length is the owner's call: 15 min plan vs Gemini's 6-8 min):
+| Release | Working title | Hook / date | Checked facts | Pillar |
+|---|---|---|---|---|
+| Sun Dec 20 | Apollo 8: Christmas Behind the Moon | Launch Dec 21, 1968; lunar orbit Dec 24-25; return burn on the far side Dec 25 | Earthrise unplanned; no radio contact behind the Moon each orbit; "Please be informed there is a Santa Claus" | history / space |
+| Tue Dec 22 | The Closest Full Moon Since 2018 (and Why It Won't Look Bigger) | Full moon Dec 23, 8:28 p.m. EST | Moon illusion; winter full moon rides highest; a pill at arm's length covers it (verify size on screen) | astronomy (1 in 5) |
+| Thu Dec 24 | The Christmas Eve Stampede of 1913 | Italian Hall, Calumet MI, Dec 24, 1913 | 73 dead incl. 59 children; false shout of "Fire!" (shouter never identified); crush on the steep stairway; "inward doors" story is a MYTH (doors opened outward: MTU archives) | history / engineering of crowds |
+| Sun Dec 27 | The "Absolutely Fireproof" Theater | Iroquois Theatre, Chicago, Dec 30, 1903 | 602 dead; billed "absolutely fireproof"; asbestos curtain snagged, chemist said it was largely wood pulp; exits locked/hidden behind drapes; led to wide use of panic bars | engineering failure |
+| Tue Dec 29 | The Volunteers Who Slept in Yellow Fever Sheets | Camp Lazear, Cuba, Nov 30 - Dec 1900 | 3 men slept 20 nights with soiled bedding and stayed healthy -> not spread by objects; mosquito tests from Dec 21, 1900; Jesse Lazear died of yellow fever Sept 1900; volunteers paid $100 (+$100 if infected); signed consent forms (verify source) | medical history |
+| Thu Dec 31 | Must-See Sky Events in January 2027 (USA) | Quadrantids peak ~10:30 p.m. EST Sun Jan 3 (Jan 4 03:30 UTC); perihelion Jan 2; Wolf supermoon Jan 22 | 6-hour peak; named after a deleted constellation; parent 2003 EH1 | astronomy guide |
+
+Shorts (5 per long video, Related video = that long video, every Short pointer: "full story on the channel"):
+- Apollo 8: EARTHRISE WASN'T PLANNED / SILENCE BEHIND THE MOON / ONE BURN TO COME HOME / 1968 CHRISTMAS MESSAGE / FIRST TO SEE THE WHOLE EARTH
+- Supermoon: YOUR BRAIN SHRINKS THE MOON / COVER IT WITH A PILL / HIGHEST MOON OF THE YEAR / CAMERAS DON'T LIE / CLOSEST SINCE 2018
+- Italian Hall: ONE WORD, 73 DEAD / THE DOOR MYTH / NO FIRE AT ALL / THE STAIRWAY / WHO SHOUTED? NOBODY KNOWS
+- Iroquois: "ABSOLUTELY FIREPROOF" / THE CURTAIN THAT STUCK / LOCKED EXITS / WHY DOORS HAVE PUSH BARS / 602 IN ONE AFTERNOON
+- Yellow fever: 20 NIGHTS IN DIRTY SHEETS / $100 TO GET BITTEN / THE DOCTOR WHO DIED / IT WASN'T THE DIRT / THE MOSQUITO PROOF
+- January guide: 6-HOUR METEOR SHOWER / A DELETED CONSTELLATION / CLOSEST TO THE SUN JAN 2 / WOLF SUPERMOON JAN 22 / JANUARY SKY IN 40 SECONDS
+
+Dropped from Gemini on Dec 17: "US Navy stole the sky" title and "a 2-second burn error misses Earth" / "photo saved NASA's funding" (no source);
+Italian Hall "doors opened the wrong way" and "how sound travels in stairwells" (doors opened outward; sound claim invented); "Christmas Eve mine catastrophe" (it was a union hall party, not a mine);
+Iroquois "burned in 15 minutes" (timing not confirmed: fire ~3:15 p.m., fireball ~3:50 p.m.); yellow fever "doctors swallowed black vomit" (that was Stubbins Ffirth, ~1804, not the Army) and "let mosquitoes bite his own face";
+"Quadrantids this Saturday" (Jan 3, 2027 is a Sunday); "NASA kept this data secret 20 years" hook example (invented).
