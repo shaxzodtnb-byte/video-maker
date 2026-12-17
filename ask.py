@@ -4,7 +4,7 @@ os.makedirs('out',exist_ok=True)
 if not K:print('NO KEY');sys.exit(1)
 def call(url,body=None):
     r=urllib.request.Request(url,data=json.dumps(body).encode() if body else None,headers={'Content-Type':'application/json','x-goog-api-key':K})
-    return json.load(urllib.request.urlopen(r,timeout=180))
+    return json.load(urllib.request.urlopen(r,timeout=420))
 # optional "images": [{"label": "...", "url": "..."}] -> sent to Gemini and saved to out/img-N.jpg
 parts=[]
 for i,im in enumerate(J.get('images',[])):
