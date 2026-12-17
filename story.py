@@ -99,7 +99,7 @@ def lights(k,off):
 enc=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-i','tmp/mix.wav','-map','0:v','-map','1:a','-c:v','libx264','-crf','19','-preset','medium','-maxrate','11M','-bufsize','22M','-pix_fmt','yuv420p','-colorspace','bt709','-c:a','aac','-b:a','192k','-movflags','+faststart',f'out/{name}.mp4'],stdin=subprocess.PIPE)
 NF=round(total*FPS);n=0;prev=None
 for i,s in enumerate(S):
-    f=get(s['url'],s.get('alt'));e=NF if i==len(S)-1 else round(s['b']*FPS);N=e-n;pic=f.lower().endswith(('.jpg','.jpeg','.png'));L=1e6 if pic else float(run('ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f).strip());d=N/FPS;st=s.get('start',0);slow=s.get('slow',1.)
+    f=get(s['url'],s.get('alt'));e=NF if i==len(S)-1 else round(s['b']*FPS);N=e-n;pic=f.lower().endswith(('.jpg','.jpeg','.png','.webp'));L=1e6 if pic else float(run('ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f).strip());d=N/FPS;st=s.get('start',0);slow=s.get('slow',1.)
     if st+d/slow>L-.1:
         st=max(0,L-.15-d/slow);slow=max(slow,d/(L-.15));print(f"shot {i} {s['id']}: clip {L:.1f}s, start {st:.1f}, slow {slow:.2f}")
     p=None if pic else subprocess.Popen(['ffmpeg','-v','quiet','-ss',str(st),'-i',f,'-an','-vf',f'setpts=(PTS-STARTPTS)*{slow},fps={FPS},scale={BW}:{BH}:force_original_aspect_ratio=increase:flags=lanczos,crop={BW}:{BH},setsar=1','-f','rawvideo','-pix_fmt','bgr24','-'],stdout=subprocess.PIPE);last=still(f,s) if pic else None;z0,z1=(1.,1.05) if i%2==0 else (1.05,1.);z0,z1=s.get('zoom',[z0,z1]);ox=s.get('x',0)
