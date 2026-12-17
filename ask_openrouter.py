@@ -11,7 +11,9 @@ def run(J):
             b=urllib.request.urlopen(urllib.request.Request(im['url'],headers={'User-Agent':'video-maker/1.0'}),timeout=60).read()
         except Exception as e:
             print('IMG FAIL',im['url'],e);continue
-        mt='image/png' if b[:8]==b'\x89PNG\r\n\x1a\n' else 'image/gif' if b[:4]==b'GIF8' else 'image/webp' if b[8:12]==b'WEBP' else 'image/jpeg'
+        mt='image/png' if b[:8]==b'\x89PNG\r\n\x1a\n' else 'image/gif' if b[:4]==b'GIF8' else 'image/webp' if b[8:12]==b'WEBP' else 'image/jpeg' if b[:3]==b'\xff\xd8\xff' else None
+        if not mt:
+            print('IMG FAIL',im['url'],'not an image');continue
         open(f'out/img-{i}.'+mt.split('/')[1].replace('jpeg','jpg'),'wb').write(b)
         content.append({'type':'text','text':f'Image {i}: {im.get("label","")}'})
         content.append({'type':'image_url','image_url':{'url':'data:'+mt+';base64,'+base64.b64encode(b).decode()}})
@@ -33,6 +35,8 @@ def run(J):
         if 'error' in d or not d.get('choices'):
             print('ERR',m,str(d)[:300]);continue
         t=(d['choices'][0].get('message') or {}).get('content') or ''
+        if isinstance(t,list):t=''.join(p.get('text','') for p in t if isinstance(p,dict))
+        if not isinstance(t,str):t=''
         if not t.strip():
             print('ERR',m,'empty answer',str(d)[:300]);continue
         open('out/answer.txt','w',encoding='utf-8').write(d.get('model',m)+'\n\n'+t);print('OK',m,len(t),d.get('usage'));return
