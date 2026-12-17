@@ -1,0 +1,555 @@
+{
+ "voice": "af_heart",
+ "speed": 0.94,
+ "music": [
+  [
+   0,
+   "deep"
+  ],
+  [
+   "b1",
+   "night"
+  ],
+  [
+   "c1",
+   "curious"
+  ],
+  [
+   "d1",
+   "hope"
+  ]
+ ],
+ "sounds": [
+  [
+   "hook",
+   "boom",
+   0.9
+  ]
+ ],
+ "graphics": [
+  {
+   "k": "title",
+   "a": "hook+0.3",
+   "b": "hook:end-0.3",
+   "top": "LOS ANGELES",
+   "text": "NOVEMBER 1924",
+   "size": 130
+  },
+  {
+   "k": "title",
+   "a": "b4+0.5",
+   "b": "b4:end-0.2",
+   "top": "OCTOBER 30",
+   "text": "PLAGUE CONFIRMED",
+   "size": 120
+  },
+  {
+   "k": "title",
+   "a": "d2+0.3",
+   "b": "d2:end-0.3",
+   "top": "1924 OUTBREAK",
+   "text": "39 CASES \u00b7 33 DEATHS",
+   "size": 110
+  },
+  {
+   "k": "title",
+   "a": "end+0.3",
+   "b": "end:end-0.2",
+   "top": "",
+   "text": "FOLLOW FOR MORE",
+   "size": 110
+  }
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "say": "November 1924. Armed guards seal off blocks of downtown Los Angeles. Nobody goes in. Nobody comes out. The reason is a disease most Americans thought belonged to the Middle Ages.",
+   "gap": 0.45,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2016/09/14/5277-182817495_medium.mp4",
+     "start": 0
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Broadway%2C_north_from_Sixth_Street%2C_Los_Angeles%2C_ca.1906_%28CHS-5200%29.jpg/1920px-Broadway%2C_north_from_Sixth_Street%2C_Los_Angeles%2C_ca.1906_%28CHS-5200%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "start": 0
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2020/08/23/47889-452144042_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "h2",
+   "say": "It was plague. And before it ended, more than thirty people would be dead.",
+   "gap": 0.45,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2020/03/05/33267-396488055_medium.mp4",
+     "start": 0
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Thrassis_bacchi_subsp._johnsoni_38.tif/lossy-page1-1920px-Thrassis_bacchi_subsp._johnsoni_38.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "h3",
+   "say": "This is the story of the last time plague swept through an American city, and how a missed diagnosis at the start made it harder to stop.",
+   "gap": 0.45,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2019/01/19/20837-312432073_medium.mp4",
+     "start": 0
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2024/09/11/230851_medium.mp4",
+     "start": 0
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/External_view_of_the_Herman_W._Hellman_building_on_Spring_Street_and_4th_Street%2C_Los_Angeles%2C_1908_%28CHS-5194%29.jpg/1920px-External_view_of_the_Herman_W._Hellman_building_on_Spring_Street_and_4th_Street%2C_Los_Angeles%2C_1908_%28CHS-5194%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "a1",
+   "say": "It begins in late September, in a poor neighborhood near the Los Angeles River, where many Mexican American families lived.",
+   "gap": 0.45,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2021/05/02/72870-544315513_medium.mp4",
+     "start": 0
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Broadway%2C_north_from_Sixth_Street%2C_Los_Angeles%2C_ca.1906_%28CHS-5200%29.jpg/1920px-Broadway%2C_north_from_Sixth_Street%2C_Los_Angeles%2C_ca.1906_%28CHS-5200%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "start": 0
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2023/02/20/151426-800681025_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "a2",
+   "say": "A man falls ill with a fever and a painful swelling. His doctor does not think of plague. Early on, he is treated for a different illness.",
+   "gap": 0.45,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2022/05/09/116429-707851013_medium.mp4",
+     "start": 0
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2025/03/03/262188_medium.mp4",
+     "start": 0
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2019/01/19/20837-312432073_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "a3",
+   "say": "His teenage daughter gets sick too. She dies on the way to the county hospital.",
+   "gap": 0.45,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2017/01/13/7315-199324174_medium.mp4",
+     "start": 0
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2016/09/14/5277-182817495_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "a4",
+   "say": "Where did it come from? Investigators first suspected a ground squirrel. State and federal officers later ruled that out.",
+   "gap": 0.45,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2022/11/19/139658-773417997_medium.mp4",
+     "start": 0
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2025/03/03/262187_medium.mp4",
+     "start": 0
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2016/11/06/6281-190550987_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "a5",
+   "say": "Plague was not new to America. It had been reported here since nineteen hundred, spreading from city rats to rodents in the countryside, where it still lives in the western states today.",
+   "gap": 0.45,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2015/11/09/1288-145117189_medium.mp4",
+     "start": 0
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Thrassis_bacchi_subsp._johnsoni_41.tif/lossy-page1-1920px-Thrassis_bacchi_subsp._johnsoni_41.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "start": 0
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2016/11/06/6281-190550987_medium.mp4",
+     "start": 0
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2020/07/01/43562-436237498_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "a6",
+   "say": "A quick word on the disease. Plague is caused by bacteria. Usually it moves from rodents to people through flea bites. That form is called bubonic plague.",
+   "gap": 0.45,
+   "clips": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Thrassis_bacchi_subsp._johnsoni_38.tif/lossy-page1-1920px-Thrassis_bacchi_subsp._johnsoni_38.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "start": 0
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2020/03/05/33267-396488055_medium.mp4",
+     "start": 0
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Thrassis_bacchi_subsp._johnsoni_41.tif/lossy-page1-1920px-Thrassis_bacchi_subsp._johnsoni_41.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "a7",
+   "say": "But sometimes the bacteria reach the lungs. Then it is pneumonic plague, and it can spread from person to person when someone coughs.",
+   "gap": 0.45,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2024/01/20/197486-905015022_medium.mp4",
+     "start": 0
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2019/01/19/20837-312432073_medium.mp4",
+     "start": 0
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2025/03/03/262187_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "say": "A nurse who cared for the family dies. Her funeral brings mourners together in one room.",
+   "gap": 0.45,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2021/05/02/72870-544315513_medium.mp4",
+     "start": 0
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2024/09/11/230851_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "say": "Among them is a Catholic priest. Within days, he is dead too.",
+   "gap": 0.45,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2022/05/09/116429-707851013_medium.mp4",
+     "start": 0
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2016/09/14/5277-182817495_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "say": "Now there is no doubt that something is spreading from person to person.",
+   "gap": 0.45,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2025/03/03/262188_medium.mp4",
+     "start": 0
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2017/01/13/7315-199324174_medium.mp4",
+     "start": 0
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2020/03/05/33267-396488055_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "say": "On October thirtieth, a pathologist at the county hospital examines a sample and recognizes what he is looking at: plague.",
+   "gap": 0.45,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2025/03/03/262187_medium.mp4",
+     "start": 0
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2024/01/20/197486-905015022_medium.mp4",
+     "start": 0
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2025/03/03/262188_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "b5",
+   "say": "The next day, autopsies confirm it. Los Angeles has a plague epidemic.",
+   "gap": 0.45,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2021/12/06/99856-658707374_medium.mp4",
+     "start": 0
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/External_view_of_the_Herman_W._Hellman_building_on_Spring_Street_and_4th_Street%2C_Los_Angeles%2C_1908_%28CHS-5194%29.jpg/1920px-External_view_of_the_Herman_W._Hellman_building_on_Spring_Street_and_4th_Street%2C_Los_Angeles%2C_1908_%28CHS-5194%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "start": 0
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2017/01/13/7315-199324174_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "say": "The city moves fast, and hard. Armed police and guards surround the blocks where the sick had lived. Homes are quarantined.",
+   "gap": 0.45,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2016/09/14/5277-182817495_medium.mp4",
+     "start": 0
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2023/02/20/151426-800681025_medium.mp4",
+     "start": 0
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Broadway%2C_north_from_Sixth_Street%2C_Los_Angeles%2C_ca.1906_%28CHS-5200%29.jpg/1920px-Broadway%2C_north_from_Sixth_Street%2C_Los_Angeles%2C_ca.1906_%28CHS-5200%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "start": 0
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2024/09/11/230851_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "say": "Until the first of November, newspapers had barely mentioned it. And some city leaders and local media tried to cover the story up.",
+   "gap": 0.45,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2026/11/22/390572_medium.mp4",
+     "start": 0
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2015/11/12/1335-145564309_medium.mp4",
+     "start": 0
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2021/12/06/99856-658707374_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "say": "Then the rats. The city puts a bounty on every dead rat. Hunters fan out with traps, dogs, and poison.",
+   "gap": 0.45,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2016/11/06/6281-190550987_medium.mp4",
+     "start": 0
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2022/11/19/139658-773417997_medium.mp4",
+     "start": 0
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2015/11/09/1288-145117189_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "say": "At the harbor, the port begins clearing rats from the docks. A laboratory is set up to test the animals that are caught.",
+   "gap": 0.45,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2025/03/03/262188_medium.mp4",
+     "start": 0
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2015/11/09/1288-145117189_medium.mp4",
+     "start": 0
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2024/01/20/197486-905015022_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "say": "In the hardest-hit neighborhoods, buildings are demolished and burned.",
+   "gap": 0.45,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2020/08/23/47889-452144042_medium.mp4",
+     "start": 0
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2023/02/20/151426-800681025_medium.mp4",
+     "start": 0
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Broadway%2C_north_from_Sixth_Street%2C_Los_Angeles%2C_ca.1906_%28CHS-5200%29.jpg/1920px-Broadway%2C_north_from_Sixth_Street%2C_Los_Angeles%2C_ca.1906_%28CHS-5200%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "d1",
+   "say": "On November thirteenth, after six days with no new cases, the quarantine is lifted.",
+   "gap": 0.45,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2021/05/02/72870-544315513_medium.mp4",
+     "start": 0
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2024/09/11/230851_medium.mp4",
+     "start": 0
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/External_view_of_the_Herman_W._Hellman_building_on_Spring_Street_and_4th_Street%2C_Los_Angeles%2C_1908_%28CHS-5194%29.jpg/1920px-External_view_of_the_Herman_W._Hellman_building_on_Spring_Street_and_4th_Street%2C_Los_Angeles%2C_1908_%28CHS-5194%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "d2",
+   "say": "A 1978 public health report counts thirty-nine human cases and thirty-three deaths. Twenty-eight of the cases were in the Mexican community. Other sources give slightly different totals.",
+   "gap": 0.45,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2021/12/06/99856-658707374_medium.mp4",
+     "start": 0
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2020/03/05/33267-396488055_medium.mp4",
+     "start": 0
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2019/01/19/20837-312432073_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "d3",
+   "say": "It was the last urban plague epidemic in the United States. The C D C still says so.",
+   "gap": 0.45,
+   "clips": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Broadway%2C_north_from_Sixth_Street%2C_Los_Angeles%2C_ca.1906_%28CHS-5200%29.jpg/1920px-Broadway%2C_north_from_Sixth_Street%2C_Los_Angeles%2C_ca.1906_%28CHS-5200%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "start": 0
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2016/09/14/5277-182817495_medium.mp4",
+     "start": 0
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2025/03/03/262187_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "d4",
+   "say": "Plague did not disappear. Today the C D C reports an average of five human cases a year, mostly in northern New Mexico and Arizona.",
+   "gap": 0.45,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2015/11/09/1288-145117189_medium.mp4",
+     "start": 0
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2020/03/05/33267-396488055_medium.mp4",
+     "start": 0
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Thrassis_bacchi_subsp._johnsoni_41.tif/lossy-page1-1920px-Thrassis_bacchi_subsp._johnsoni_41.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "start": 0
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2020/07/01/43562-436237498_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "d5",
+   "say": "The lesson of 1924 is about the first days: a missed diagnosis, a quiet press, a delay. Every day of delay is a day sick people meet other people.",
+   "gap": 0.45,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2022/05/09/116429-707851013_medium.mp4",
+     "start": 0
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2026/11/22/390572_medium.mp4",
+     "start": 0
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2024/09/11/230851_medium.mp4",
+     "start": 0
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2025/03/03/262188_medium.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "say": "Next time: how a one-cent Christmas sticker fought another deadly disease. Follow for more.",
+   "gap": 0.45,
+   "clips": [
+    {
+     "url": "https://cdn.pixabay.com/video/2021/05/02/72870-544315513_medium.mp4",
+     "start": 0
+    },
+    {
+     "url": "https://cdn.pixabay.com/video/2024/01/20/197486-905015022_medium.mp4",
+     "start": 0
+    }
+   ]
+  }
+ ]
+}
