@@ -1,0 +1,17 @@
+{
+ "seed": 777,
+ "hf": true,
+ "pause": 3,
+ "idx": [
+  21,
+  24,
+  25,
+  26
+ ],
+ "prompts": [
+  "a 6-year-old girl with bright red curly hair, freckles, big green eyes, yellow puffy winter coat, green knitted hat with pom-pom and green mittens and her grandpa with round glasses, short grey beard, red plaid wool coat and brown flat cap standing on a frosty wooden porch at sunrise, breath clouds in cold air, one small orange-and-white corgi dog with a blue collar, no clothes, no hat wagging its tail beside them, snowy backyard, only two people and one dog, 3D animated family feature film still, stylized characters with big expressive eyes and soft rounded shapes, rich textures, soft fluffy snow, warm cinematic lighting, cozy winter morning mood, vertical composition, no text, no letters, no words, no watermark",
+  "close-up of one small orange-and-white corgi dog with a blue collar, no clothes, no hat, a tiny sparkling frozen soap bubble balanced on the tip of its black nose, eyes comically crossed looking at it, snowy backyard behind, only the dog in frame, 3D animated family feature film still, stylized characters with big expressive eyes and soft rounded shapes, rich textures, soft fluffy snow, warm cinematic lighting, cozy winter morning mood, vertical composition, no text, no letters, no words, no watermark",
+  "a 6-year-old girl with bright red curly hair, freckles, big green eyes, yellow puffy winter coat, green knitted hat with pom-pom and green mittens and her grandpa with round glasses, short grey beard, red plaid wool coat and brown flat cap laughing together in a snowy backyard as a frozen bubble bursts into hundreds of tiny glittering ice sparkles in the air between them, one small orange-and-white corgi dog with a blue collar, no clothes, no hat jumping happily, only two people and one dog, 3D animated family feature film still, stylized characters with big expressive eyes and soft rounded shapes, rich textures, soft fluffy snow, warm cinematic lighting, cozy winter morning mood, vertical composition, no text, no letters, no words, no watermark",
+  "a 6-year-old girl with bright red curly hair, freckles, big green eyes, yellow puffy winter coat, green knitted hat with pom-pom and green mittens and her grandpa with round glasses, short grey beard, red plaid wool coat and brown flat cap holding mugs of hot cocoa in a warm cozy kitchen doorway, one small orange-and-white corgi dog with a blue collar, no clothes, no hat shaking snow off its fur on the doormat, warm golden light, only two people and one dog, 3D animated family feature film still, stylized characters with big expressive eyes and soft rounded shapes, rich textures, soft fluffy snow, warm cinematic lighting, cozy winter morning mood, vertical composition, no text, no letters, no words, no watermark"
+ ]
+}
