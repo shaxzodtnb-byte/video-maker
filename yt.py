@@ -11,7 +11,8 @@ for h in J['channels']:
     for tab in J.get('tabs',['videos','shorts']):
         o=ydl('--flat-playlist','-J',f'https://www.youtube.com/{h}/{tab}')
         try:d=json.loads(o)
-        except Exception:print('no',h,tab);continue
+        except Exception:d=None
+        if not d:print('no',h,tab);continue
         C['title']=d.get('channel') or d.get('title');C['followers']=d.get('channel_follower_count');C['channel_id']=d.get('channel_id')
         C['tabs'][tab]=[dict(id=e.get('id'),title=e.get('title'),views=e.get('view_count'),dur=e.get('duration')) for e in d.get('entries',[]) if e]
         print(h,tab,len(C['tabs'][tab]),flush=True)

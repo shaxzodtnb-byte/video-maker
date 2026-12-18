@@ -15,6 +15,15 @@ for i,im in enumerate(J.get('images',[])):
     open(f'out/img-{i}.jpg','wb').write(b)
     parts.append({'text':f'Image {i}: {im.get("label","")}'})
     parts.append({'inline_data':{'mime_type':'image/jpeg','data':base64.b64encode(b).decode()}})
+# optional "videos": [{"label": "...", "url": "https://www.youtube.com/watch?v=...", "start": 0, "end": 180, "fps": 0.5}] -> Gemini watches the public YouTube video (sound and picture)
+for i,v in enumerate(J.get('videos',[])):
+    parts.append({'text':f'Video {i}: {v.get("label","")}'})
+    p={'file_data':{'file_uri':v['url']}};m={}
+    if 'start' in v:m['start_offset']=f"{v['start']}s"
+    if 'end' in v:m['end_offset']=f"{v['end']}s"
+    if 'fps' in v:m['fps']=v['fps']
+    if m:p['video_metadata']=m
+    parts.append(p)
 parts.append({'text':J['prompt']})
 B='https://generativelanguage.googleapis.com/v1beta/'
 ms=[m['name'] for m in call(B+'models?pageSize=200')['models'] if 'generateContent' in m.get('supportedGenerationMethods',[])]
