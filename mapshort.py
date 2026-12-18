@@ -29,7 +29,8 @@ SEG = os.environ.get('SEG')    # "i/n": render only that slice of frames (video 
 PREP = os.environ.get('PREP')  # voice, timing and sound only
 TEST = os.environ.get('TEST')  # "t1,t2,..": only render those stills, with made-up timing
 hexrgb = lambda h: tuple(int(h[i:i + 2], 16) / 255 for i in (1, 3, 5))
-DAY = J.get('map_style', 'day') == 'day' and os.path.exists(f"{os.environ.get('GEO_DIR', 'geo')}/relief.json")
+VIN = J.get('map_style') == 'vintage'  # parchment land + teal sea (competitor look), flat strong fills, serif labels
+DAY = J.get('map_style', 'day') in ('day', 'vintage') and os.path.exists(f"{os.environ.get('GEO_DIR', 'geo')}/relief.json")
 PAL = {'gold': C['gold_bright'], 'gold2': C['gold'], 'blue': C['blue'], 'red': C['red'], 'violet': C['violet'], 'gray': '#3A4C72', 'white': '#FFFFFF'}
 F = lambda role, s: ImageFont.truetype(f"{BR}/fonts/{B['fonts'][role]}", s)
 
@@ -122,8 +123,8 @@ def cam_at(t):
         far = math.hypot(c[0] - prev[0], c[1] - prev[1])
         if far > 25: z *= 1 + (far / 40) * math.sin(math.pi * u)
         c0 = (lon, lat, z * (1 - .03 * max(0, t - tc - dur) / 6))  # slow push-in
-        if DAY: c0 = (c0[0], c0[1], max(c0[2], 800 if WIDE else 480))  # the relief picture gets soft closer than this
-    if DAY: c0 = (c0[0], c0[1], max(c0[2], 800 if WIDE else 480))
+        if DAY: c0 = (c0[0], c0[1], max(c0[2], (1100 if WIDE else 620) if VIN else (800 if WIDE else 480)))  # the relief picture gets soft closer than this
+    if DAY: c0 = (c0[0], c0[1], max(c0[2], (1100 if WIDE else 620) if VIN else (800 if WIDE else 480)))
     return c0
 def beat_at(t):
     cur = state[0]
@@ -145,9 +146,10 @@ def path(ctx, P):
     ctx.close_path()
 
 FONT_L = F('label_bold', 46 if not WIDE else 40); FONT_T = F('headline', 62 if not WIDE else 58); FONT_C = F('headline', 84 if not WIDE else 66); FONT_CARD = F('headline', 230 if not WIDE else 190)
-def text_img(txt, font, fill, stroke=6):
+def text_img(txt, font, fill, stroke=6, sfill=(5, 10, 25, 255)):
     d = ImageDraw.Draw(Image.new('RGBA', (1, 1))); x0, y0, x1, y1 = d.textbbox((0, 0), txt, font=font, stroke_width=stroke)
-    im = Image.new('RGBA', (x1 - x0 + 4, y1 - y0 + 4)); ImageDraw.Draw(im).text((2 - x0, 2 - y0), txt, font=font, fill=fill, stroke_width=stroke, stroke_fill=(5, 10, 25, 255)); return im
+    im = Image.new('RGBA', (x1 - x0 + 4, y1 - y0 + 4)); ImageDraw.Draw(im).text((2 - x0, 2 - y0), txt, font=font, fill=fill, stroke_width=stroke, stroke_fill=sfill); return im
+FONT_V = ImageFont.truetype(f'{BR}/fonts/IMFell-Italic.ttf', 64 if not WIDE else 54); FONT_VC = ImageFont.truetype(f'{BR}/fonts/IMFell-Regular.ttf', 240 if not WIDE else 190)
 CACHE = {}
 def timg(*a):
     if a not in CACHE: CACHE[a] = text_img(*a)
@@ -170,9 +172,9 @@ WM = Image.new('RGBA', (W, H)); ImageDraw.Draw(WM).text((W - 70, H - (300 if not
 # ---------- day map: Natural Earth shaded relief under the vector borders
 if DAY:
     Image.MAX_IMAGE_PIXELS = None
-    RB = json.load(open(f'{GEO}/relief.json')); RIM = {k: Image.open(f'{GEO}/relief_{k}.jpg') for k in RB}
+    RB = json.load(open(f'{GEO}/relief.json')); RIM = {k: Image.open(f'{GEO}/relief_{k}{"_p" if VIN else ""}.jpg') for k in RB}
     for v in RIM.values(): v.load()
-    DPAL = {'gold': '#FFB300', 'gold2': '#F7C948', 'blue': '#3446C8', 'red': '#F4312A', 'violet': '#7E57C2', 'gray': '#5B6470', 'white': '#FFFFFF'}
+    DPAL = {'gold': '#E0A82E', 'gold2': '#E9C46A', 'blue': '#2E4C9E', 'red': '#C0392B', 'violet': '#7E57C2', 'gray': '#8A8174', 'white': '#FFFFFF', 'orange': '#E07B2A', 'teal': '#2A9D8F', 'green': '#4E9F3D', 'navy': '#1F2F5C'} if VIN else {'gold': '#FFB300', 'gold2': '#F7C948', 'blue': '#3446C8', 'red': '#F4312A', 'violet': '#7E57C2', 'gray': '#5B6470', 'white': '#FFFFFF'}
 def relief(cam, k, cl):
     lon0, lat0, _ = cam; l = lon0 - CX / (k * cl); r = lon0 + (W - CX) / (k * cl); tp = lat0 + CY / k; bt = lat0 - (H - CY) / k
     L, T, R_, B_, ppd = RB['eu']; key = 'eu' if (l >= L and r <= R_ and tp <= T and bt >= B_ and (r - l) * ppd > W * .35) else 'world'
@@ -237,7 +239,10 @@ def mapimg(t):
             if DAY:
                 if rc != land:  # lit: translucent colour over the relief, strong white edge
                     a_ = max(abs(rc[i] - land[i]) for i in range(3)) / max(1e-6, max(abs(TG_[iso][i] - land[i]) for i in range(3))) if iso in TG_ else 1
-                    ctx.set_source_rgba(*TG_.get(iso, rc), .74 * min(1, a_)); ctx.fill_preserve(); ctx.set_source_rgba(1, 1, 1, .95); ctx.set_line_width(3.2 if cam[2] < 3500 else 2.2)
+                    ctx.set_source_rgba(*TG_.get(iso, rc), (.86 if VIN else .74) * min(1, a_)); ctx.fill_preserve()
+                    if VIN: ctx.set_source_rgba(.16, .12, .09, .85); ctx.set_line_width(3.0 if cam[2] < 3500 else 2.0)
+                    else: ctx.set_source_rgba(1, 1, 1, .95); ctx.set_line_width(3.2 if cam[2] < 3500 else 2.2)
+                elif VIN: ctx.set_source_rgba(.30, .22, .15, .38); ctx.set_line_width(1.4 if cam[2] < 3500 else 1.0)
                 else: ctx.set_source_rgba(1, 1, 1, .5); ctx.set_line_width(1.5 if cam[2] < 3500 else 1.0)
                 ctx.stroke()
             else:
@@ -274,15 +279,19 @@ def mapimg(t):
         ctx.arc(q[0], q[1], 14, 0, 2 * math.pi); ctx.set_source_rgb(*hexrgb(C['gold_bright'])); ctx.fill_preserve()
         if DAY: ctx.set_source_rgba(.04, .08, .2, .8); ctx.set_line_width(3); ctx.stroke()
         else: ctx.new_path()
+    for ar in b.get('arrows', []): draw_arrow(ctx, P, ar, since)
     im = Image.frombuffer('RGBA', (W, H), bytes(s.get_data()), 'raw', 'BGRA', 0, 1).convert('RGB')
     # labels: fixed ones and the lit sequence names
     labs = list(b.get('label', []))
     if b.get('seq'):
         for iso in b['seq']:
             if lit.get(iso) and iso in G: labs.append([G[iso]['name'], G[iso]['lx'], G[iso]['ly']])
-    for nm, lon, lat in labs:
-        q = P(np.array([[lon, lat]]))[0]; ti = timg(nm, FONT_L, 'white', 5)
+    for lb in labs:
+        nm, lon, lat = lb[:3]; q = P(np.array([[lon, lat]]))[0]
+        if VIN: ti = timg(nm, FONT_V, (255, 250, 238) if (len(lb) > 3 and lb[3] == 'w') else (62, 44, 30), 3, (40, 28, 20, 170) if (len(lb) > 3 and lb[3] == 'w') else (240, 230, 204, 170))
+        else: ti = timg(nm, FONT_L, 'white', 5)
         im.paste(ti, (int(q[0] - ti.width / 2), int(q[1] - ti.height / 2)), ti)
+    im = im.convert('RGBA'); draw_actors(im, b, since, P, t)
     return im
 
 # ---------- illustrated scenes ("art": {"img": "03.png", "from": 0, "to": 1, "fx": "snow|smoke|embers|dust|rays", "move": "in|out|left|right|up|down", "shake": 0})
@@ -357,6 +366,89 @@ def art_at(t):
         return a, (t - s0) / max(.1, s1 - s0), max(0, op)
     return None
 
+if VIN:  # fine paper grain at screen resolution hides the softness of the zoomed relief picture
+    from PIL import ImageChops
+    _r = np.random.RandomState(5); _g = 243 + 12 * _r.rand(H, W) - 10 * np.asarray(Image.fromarray((_r.rand(H // 6, W // 6) * 255).astype(np.uint8)).resize((W, H), Image.BICUBIC)) / 255
+    GRAIN = Image.fromarray(np.clip(_g, 0, 255).astype(np.uint8)).convert('RGBA')
+# ---------- little figures and props on the map (competitor style)
+import actors as ACT
+SPR = {}
+def sprite(who, pose, mouth, ph, h, flip):
+    key = (json.dumps(who, sort_keys=True), pose, mouth, round(ph * 8) % 8, h, flip)
+    if key not in SPR: SPR[key] = ACT.draw(who, pose, mouth, round(ph * 8) / 8, h, flip)
+    return SPR[key]
+def _textbubble(txt):
+    f = ImageFont.truetype(f'{BR}/fonts/{B["fonts"]["label_bold"]}', 40 if not WIDE else 34)
+    d = ImageDraw.Draw(Image.new('RGBA', (1, 1))); x0, y0, x1, y1 = d.textbbox((0, 0), txt, font=f)
+    im = Image.new('RGBA', (x1 - x0 + 4, y1 - y0 + 4)); ImageDraw.Draw(im).text((2 - x0, 2 - y0), txt, font=f, fill=(30, 24, 20)); return im
+BUB = {}
+def bubble_img(c, think):
+    k = (c, think)
+    if k not in BUB:
+        ishex = all(ch in '0123456789abcdef-' for ch in c)
+        BUB[k] = ACT.bubble(ACT.emoji(c, 92 if not WIDE else 78) if ishex else _textbubble(c), think)
+    return BUB[k]
+def pop(u):
+    if u <= 0: return 0
+    if u >= 1: return 1
+    return 1.12 * math.sin(u * math.pi / 2) if u < .7 else 1.12 - .12 * (u - .7) / .3
+def along(Q, u):
+    seg = np.r_[0, np.cumsum(np.hypot(*np.diff(Q, axis=0).T))]; Lr = seg[-1] * u
+    i = min(len(Q) - 2, max(0, int(np.searchsorted(seg, Lr) - 1)))
+    f = (Lr - seg[i]) / max(1e-6, seg[i + 1] - seg[i]); return Q[i] + (Q[i + 1] - Q[i]) * f, Q[i + 1][0] - Q[i][0]
+def draw_actors(im, b, since, P, t):
+    """beat "actors": [{who|emoji, at:[lon,lat], path:[[lon,lat],..], t0, walk, size, pose, mouth, say, think, n, cols, gap, flip, hold}]"""
+    items = []
+    for ai, a in enumerate(b.get('actors', [])):
+        pts = [a['at']] + a.get('path', []); Q = P(np.array(pts, float)); t0 = a.get('t0', .15); walk = a.get('walk', 2.6)
+        if len(Q) > 1: u = ease((since - t0 - .35) / walk); pos, dx = along(Q, u); moving = 0 < (since - t0 - .35) < walk
+        else: pos, dx, moving = Q[0], 0, False
+        n = a.get('n', 1); cols = a.get('cols', min(n, 4)); gap = a.get('gap', 70 if not WIDE else 60)
+        for i in range(n):
+            r, c = divmod(i, cols); ox = (c - (cols - 1) / 2) * gap + (r % 2) * gap * .35; oy = -r * gap * .5
+            items.append((pos[1] + oy, ai, i, a, pos[0] + ox, pos[1] + oy, dx, moving, t0 + .06 * i))
+    for _, ai, i, a, x, y, dx, moving, t0 in sorted(items, key=lambda z: z[0]):
+        sc = pop((since - t0) / .35)
+        if sc <= 0: continue
+        ph = (t * 1.4 + i * .37) % 1
+        hop = 12 * abs(math.sin(math.pi * (t * 3.2 + i * .3))) if moving else 3 * math.sin(2 * math.pi * (t * .9 + i * .21))
+        flip = (dx < 0) if moving or dx else bool(a.get('flip'))
+        size = int(a.get('size', 150 if not WIDE else 120) * (1.25 if not WIDE else 1.3) * sc)
+        if size < 8: continue
+        if 'emoji' in a:
+            sp = ACT.emoji(a['emoji'], size); hr = None
+            if flip and a.get('mirror', True): sp = sp.transpose(Image.FLIP_LEFT_RIGHT)
+        else:
+            talk = a.get('say') and not a.get('think') and (since - t0) > .4 and int(t * 6 + i) % 2 == 0
+            mouth = 'open' if talk else a.get('mouth', 'smile')
+            sp, hr = sprite(a['who'], a.get('pose', 'idle'), mouth, ph, size, flip)
+        px, py = int(x - sp.width / 2), int(y - sp.height - hop)
+        im.alpha_composite(sp, (px, py))
+        if a.get('hold') and hr:
+            e = ACT.emoji(a['hold'], int(size * .42)); im.alpha_composite(e, (int(px + hr[0] - e.width / 2), int(py + hr[1] - e.height * .7)))
+        bub = a.get('think') or a.get('say')
+        if bub and i == 0 and since - t0 > .45:
+            bi = bubble_img(bub, bool(a.get('think'))); k = pop((since - t0 - .45) / .3)
+            if k > 0:
+                bj = bi.resize((max(1, int(bi.width * k)), max(1, int(bi.height * k))))
+                im.alpha_composite(bj, (int(x - bj.width / 2 + (30 if a.get('think') else 0)), int(py - bj.height + 6)))
+def draw_arrow(ctx, P, ar, since):
+    """Big hand-drawn style arrow: {"from":[lon,lat], "to":[lon,lat], "bend":0.25, "t0":0.3, "col":"white"}"""
+    A, Bp = P(np.array([ar['from'], ar['to']], float)); u = ease((since - ar.get('t0', .3)) / ar.get('dur', .7))
+    if u <= 0: return
+    d = Bp - A; nrm = np.array([-d[1], d[0]]) * ar.get('bend', .25); Cp = (A + Bp) / 2 + nrm
+    ts = np.linspace(0, u, 40)[:, None]; pts = (1 - ts) ** 2 * A + 2 * (1 - ts) * ts * Cp + ts ** 2 * Bp
+    tg = pts[-1] - pts[-2]; tg = tg / max(1e-6, np.hypot(*tg)); nn = np.array([-tg[1], tg[0]])
+    wdt = ar.get('width', 16 if not WIDE else 13); hl = wdt * 2.6; tip = pts[-1]; base = tip - tg * hl
+    col = hexrgb(PAL.get(ar.get('col', 'white'), ar.get('col', '#FFFFFF')) if ar.get('col', 'white') in PAL else ar.get('col', '#FFFFFF'))
+    for lw, c_ in ((wdt + 9, (.12, .09, .07)), (wdt, col)):
+        ctx.move_to(*pts[0])
+        for p_ in pts[1:-3]: ctx.line_to(*p_)
+        ctx.line_to(*base); ctx.set_source_rgb(*c_); ctx.set_line_width(lw); ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.set_line_join(cairo.LINE_JOIN_ROUND); ctx.stroke()
+        o = (lw - wdt) * .5
+        ctx.move_to(*(tip + tg * o)); ctx.line_to(*(base + nn * (hl * .62 + o))); ctx.line_to(*(base - nn * (hl * .62 + o))); ctx.close_path(); ctx.fill()
+def b_fx(t): return beat_at(t)[1].get('mapfx')
+
 COVER = J.get('cover') if J.get('cover') and os.path.exists(J.get('cover', '')) else None
 COVER_T = J.get('cover_secs', .2)
 if COVER: COVER = Image.open(COVER).convert('RGB').resize((W, H), Image.LANCZOS)
@@ -367,6 +459,8 @@ def frame(t):
         im = artimg(ar[0], ar[1], t)
     else:
         im = mapimg(t).convert('RGBA')
+        if VIN: im = ImageChops.multiply(im, GRAIN)
+        if b_fx(t): im = particles(im, b_fx(t), 0, t)
         if ar: im = Image.blend(im, artimg(ar[0], ar[1], t), ar[2])
     tb, b, hcol = beat_at(t); since = t - (tb - .25)
     tu = J.get('title_until', 3.0)  # the title plate shows only at the start, then fades
@@ -376,8 +470,8 @@ def frame(t):
         im.alpha_composite(tp)
     im.alpha_composite(WM)
     # year card
-    if b.get('card') and since > .2:
-        u = ease((since - .2) / .35); ti = timg(b['card'], FONT_CARD, ACC, 10)
+    if b.get('card') and since > .2 and t > J.get('title_until', 3.0) + .3:
+        u = ease((since - .2) / .35); ti = timg(b['card'], FONT_VC, (52, 40, 30), 7, (244, 234, 208, 255)) if VIN else timg(b['card'], FONT_CARD, ACC, 10)
         if ti.width > W - 100: ti = ti.resize((W - 100, int(ti.height * (W - 100) / ti.width)))
         sc = .7 + .3 * u; tj = ti.resize((int(ti.width * sc), int(ti.height * sc))); tj.putalpha(Image.eval(tj.getchannel('A'), lambda a: int(a * u)))
         im.alpha_composite(tj, (int(W / 2 - tj.width / 2), int((240 if not WIDE else 70) + (ti.height - tj.height) / 2)))
