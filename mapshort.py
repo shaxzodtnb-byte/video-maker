@@ -145,7 +145,7 @@ lines.append(cur); y = 200; TOPBOT = y + 40 + 76 * len(lines) + 8
 d.rounded_rectangle((60, y - 30, W - 60, y + 40 + 76 * len(lines) + 8), 28, fill=(11, 23, 51, 225), outline=ACC, width=3)
 d.text((W / 2, y + 2), cat['label'], font=F('label_bold', 30), fill=ACC, anchor='mt')
 for i, l in enumerate(lines): d.text((W / 2, y + 44 + 76 * i), l, font=FONT_T, fill='white', anchor='mt')
-wm = F('heading', 26); d.text((W - 70, H - 300), 'EVERYTHING FOR SCIENCE', font=wm, fill=(255, 255, 255, 110), anchor='rs')
+WM = Image.new('RGBA', (W, H)); ImageDraw.Draw(WM).text((W - 70, H - 300), 'EVERYTHING FOR SCIENCE', font=F('heading', 26), fill=(255, 255, 255, 110), anchor='rs')
 
 def mapimg(t):
     cam = cam_at(t); P, k, cl = proj(cam); vb = view_bb(cam, k, cl)
@@ -310,12 +310,17 @@ def frame(t):
         im = mapimg(t).convert('RGBA')
         if ar: im = Image.blend(im, artimg(ar[0], ar[1], t), ar[2])
     tb, b, hcol = beat_at(t); since = t - (tb - .25)
-    im.alpha_composite(TOP)
+    tu = J.get('title_until', 3.0)  # the title plate shows only at the start, then fades
+    if t < tu + .4:
+        tp = TOP if t < tu else Image.eval(TOP, lambda v: v)
+        if t >= tu: tp = TOP.copy(); tp.putalpha(Image.eval(TOP.getchannel('A'), lambda a, k=1 - (t - tu) / .4: int(a * k)))
+        im.alpha_composite(tp)
+    im.alpha_composite(WM)
     # year card
     if b.get('card') and since > .2:
         u = ease((since - .2) / .35); ti = timg(b['card'], FONT_CARD, ACC, 10)
         sc = .7 + .3 * u; tj = ti.resize((int(ti.width * sc), int(ti.height * sc))); tj.putalpha(Image.eval(tj.getchannel('A'), lambda a: int(a * u)))
-        im.alpha_composite(tj, (int(W / 2 - tj.width / 2), int(TOPBOT + 40 + (ti.height - tj.height) / 2)))
+        im.alpha_composite(tj, (int(W / 2 - tj.width / 2), int(240 + (ti.height - tj.height) / 2)))
     # caption
     for ch in CH:
         if ch[0][0] - .05 <= t < (ch[-1][1] + .25):
