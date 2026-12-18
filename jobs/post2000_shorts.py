@@ -157,7 +157,7 @@ S['iberia-blackout'] = dict(category='technology', title='THE DAY SPAIN AND PORT
              flags=[['ES', -3.7, 40.4], ['PT', -8.2, 39.6]], emoji='1f50c', arrow=[-3.7, 40.0]))
 # 8 ---------------------------------------------------------------- notre-dame
 S['notre-dame-rebuilt'] = dict(category='history', title='HOW NOTRE-DAME CAME BACK', mood='tick', beats=[
-  dict(id='hook', say='In April twenty nineteen, the whole world watched the most famous church in Paris burn.', cam=[2.35, 48.85, 90],
+  dict(id='hook', say='In April twenty nineteen, the whole world watched the most famous church in Paris burn.', cam=[2.35, 47.5, 1100],
        hi=dict(FRA='gold'), ring=[[2.35, 48.853]], art=dict(img='01.jpg', to=.55, fx='embers', move='in', shake=1)),
   dict(id='fire', say='The fire started in the roof on the evening of April fifteenth. Its spire fell into the flames.', card='2019',
        art=dict(img='02.jpg', fx='embers', move='up', shake=1)),
@@ -167,7 +167,7 @@ S['notre-dame-rebuilt'] = dict(category='history', title='HOW NOTRE-DAME CAME BA
        art=dict(img='04.jpg', fx='dust', move='right')),
   dict(id='open', say='On December seventh, twenty twenty-four, after just over five years, Notre-Dame opened its doors again.', card='2024',
        art=dict(img='05.jpg', fx='rays', move='in')),
-  dict(id='end', say='It took nearly two centuries to build, and five years to bring back. Would you visit?', cam=[2.35, 48.85, 90], hi=dict(FRA='gold'),
+  dict(id='end', say='It took nearly two centuries to build, and five years to bring back. Would you visit?', cam=[2.35, 47.5, 1100], hi=dict(FRA='gold'),
        ring=[[2.35, 48.853]], label=[['Paris', 2.35, 48.6]])],
   art=['A huge Gothic cathedral in Paris at dusk with flames and orange smoke rising from its roof, crowds watching from a bridge over the Seine',
        'Close view of a tall burning wooden Gothic spire breaking apart, glowing embers falling, dark smoky sky',
@@ -177,7 +177,7 @@ S['notre-dame-rebuilt'] = dict(category='history', title='HOW NOTRE-DAME CAME BA
   cover=dict(kind='art', img='01.jpg', top='BURNED IN 2019', big='BACK IN 5 YEARS', big_col='#FFD60A', emoji='1f525'))
 # 9 ---------------------------------------------------------------- higgs
 S['cern-higgs'] = dict(category='technology', title='THE 27 KM MACHINE UNDER TWO COUNTRIES', mood='curious', beats=[
-  dict(id='hook', say='Under the border of France and Switzerland, there is a ring of tunnel twenty-seven kilometres long.', cam=[6.05, 46.24, 60],
+  dict(id='hook', say='Under the border of France and Switzerland, there is a ring of tunnel twenty-seven kilometres long.', cam=[6.6, 46.5, 450],
        hi=dict(FRA='blue', CHE='gold'), ring=[[6.05, 46.24]], label=[['Geneva', 6.14, 46.2]], art=dict(img='01.jpg', from_=.5, fx='dust', move='in')),
   dict(id='what', say='It is the Large Hadron Collider at CERN. It smashes tiny particles together at nearly the speed of light.',
        art=dict(img='02.jpg', fx='rays', move='up')),
@@ -188,7 +188,7 @@ S['cern-higgs'] = dict(category='technology', title='THE 27 KM MACHINE UNDER TWO
   dict(id='why', say='It helps explain why the tiniest building blocks of everything have mass. Without that, there would be no atoms, and no us.',
        art=dict(img='02.jpg', fx='dust', move='out')),
   dict(id='end', say='Peter Higgs waited forty-eight years to see it, and won the Nobel Prize a year later. What should science hunt next?',
-       cam=[6.05, 46.24, 60], hi=dict(FRA='blue', CHE='gold'), ring=[[6.05, 46.24]])],
+       cam=[6.6, 46.5, 450], hi=dict(FRA='blue', CHE='gold'), ring=[[6.05, 46.24]])],
   art=['Cross-section of a huge circular underground tunnel beneath green fields, mountains and a lake, a glowing blue ring of light in the tunnel',
        'Inside a gigantic particle detector, a cathedral-like machine of metal rings, cables and magnets, tiny engineer for scale, blue and gold light',
        'An older scientist with white hair at a chalkboard covered with equations, 1960s office, pipe smoke, warm lamp',

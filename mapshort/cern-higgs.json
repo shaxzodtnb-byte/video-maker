@@ -9,9 +9,9 @@
    "id": "hook",
    "say": "Under the border of France and Switzerland, there is a ring of tunnel twenty-seven kilometres long.",
    "cam": [
-    6.05,
-    46.24,
-    60
+    6.6,
+    46.5,
+    450
    ],
    "hi": {
     "FRA": "blue",
@@ -78,9 +78,9 @@
    "id": "end",
    "say": "Peter Higgs waited forty-eight years to see it, and won the Nobel Prize a year later. What should science hunt next?",
    "cam": [
-    6.05,
-    46.24,
-    60
+    6.6,
+    46.5,
+    450
    ],
    "hi": {
     "FRA": "blue",
