@@ -58,4 +58,4 @@ jobs:
       - run: |
           for d in up/*/; do n=sd-$(basename $d); c=$(ls $d | wc -l)
             gh release delete "$n" --yes --cleanup-tag -R $GITHUB_REPOSITORY 2>/dev/null || true
-            gh release create "$n" $d* --title "$n: $c pictures" --notes "$c" -R $GITHUB_REPOSITORY --target "$GITHUB_SHA"; done
+            gh release create "$n" $d* --title "$n: $c pictures" --notes "$c" -R $GITHUB_REPOSITORY; done  # no --target: a tag on a commit that changes workflows gets 403
