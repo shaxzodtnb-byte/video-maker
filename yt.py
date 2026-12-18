@@ -1,12 +1,25 @@
 """Collect public stats of YouTube channels with yt-dlp: every video's views and length, full details and transcripts of the top ones."""
-import json,sys,os,subprocess,glob,re
+import json,sys,os,subprocess,glob,re,urllib.parse
 J=json.load(open(sys.argv[1]));os.makedirs('out',exist_ok=True)
 def ydl(*a,timeout=600):
     r=subprocess.run(['yt-dlp','--no-warnings','--ignore-errors',*a],capture_output=True,text=True,timeout=timeout)
     if not r.stdout.strip() or r.stdout.strip()=='null':print('ERR',a[-1],r.stderr[-300:].replace('\n',' | '))
     return r.stdout
 R={}
-for h in J['channels']:
+# "searches": {"label": "query"} -> most viewed long videos uploaded this month (or "period": week/year) for each query
+SP={'week':'CAMSBAgDEAE%3D','month':'CAMSBAgEEAE%3D','year':'CAMSBAgFEAE%3D'}
+if J.get('searches'):
+    S={}
+    for k,q in J['searches'].items():
+        u='https://www.youtube.com/results?search_query='+urllib.parse.quote(q)+'&sp='+SP[J.get('period','month')]
+        o=ydl('--flat-playlist','-J','--playlist-end',str(J.get('per',25)),u)
+        try:d=json.loads(o)
+        except Exception:d=None
+        if not d:print('nosearch',k);continue
+        S[k]=[dict(id=e.get('id'),title=e.get('title'),views=e.get('view_count'),dur=e.get('duration'),channel=e.get('channel') or e.get('uploader'),subs=e.get('channel_follower_count')) for e in d.get('entries',[]) if e]
+        print(k,len(S[k]),flush=True)
+    json.dump(S,open('out/searches.json','w'),indent=1,ensure_ascii=False)
+for h in J.get('channels',[]):
     C={'handle':h,'tabs':{}}
     for tab in J.get('tabs',['videos','shorts']):
         o=ydl('--flat-playlist','-J',f'https://www.youtube.com/{h}/{tab}')
