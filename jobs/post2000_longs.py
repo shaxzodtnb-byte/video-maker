@@ -221,7 +221,7 @@ L['brexit-explained'] = dict(category='world', title='BREXIT EXPLAINED: HOW THE 
       'Diplomats from two sides sitting across a long negotiating table in Brussels with stacks of documents',
       'A quiet country road crossing between Northern Ireland and Ireland, green hills, stone walls, mist, no signs',
       'The packed House of Commons chamber during a dramatic vote, members standing and shouting, green benches',
-      'A politician with messy blond hair on a campaign stage, cheering supporters, confetti, night',
+      'A cheering crowd of campaign supporters at night in a London square, waving small Union Jack flags, confetti in the air, seen from behind, no faces in focus',
       'Big Ben and the Houses of Parliament at night across the Thames, a calm crowd with phones lit, winter air',
       'Lorries queuing at a busy ferry port with customs officers checking papers, cranes, grey sky',
       'A thoughtful still life of a British passport and an EU passport side by side on a desk with a map, soft light'])
