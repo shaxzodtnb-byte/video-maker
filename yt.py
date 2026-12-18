@@ -3,7 +3,7 @@ import json,sys,os,subprocess,glob,re
 J=json.load(open(sys.argv[1]));os.makedirs('out',exist_ok=True)
 def ydl(*a,timeout=600):
     r=subprocess.run(['yt-dlp','--no-warnings','--ignore-errors',*a],capture_output=True,text=True,timeout=timeout)
-    if r.returncode and not r.stdout:print('ERR',a[-1],r.stderr[-400:])
+    if not r.stdout.strip() or r.stdout.strip()=='null':print('ERR',a[-1],r.stderr[-300:].replace('\n',' | '))
     return r.stdout
 R={}
 for h in J['channels']:
@@ -23,8 +23,10 @@ for h in J['channels']:
     for vid in pick:
         o=ydl('-J','--skip-download',f'https://www.youtube.com/watch?v={vid}',timeout=180)
         try:d=json.loads(o)
-        except Exception:print('nodetail',vid);continue
+        except Exception:d=None
+        if not d:continue
         C['detail'].append({k:d.get(k) for k in('id','title','upload_date','view_count','like_count','comment_count','duration','tags','categories','description','chapters','thumbnail')})
+    print(h,'details',len(C['detail']),flush=True)
     # transcripts of the top T by views
     T=J.get('subs',3)
     for x in sorted(v,key=lambda x:-(x['views'] or 0))[:T]+v[:J.get('subs_new',2)]:
