@@ -1,0 +1,12 @@
+{
+ "model": "lightning",
+ "width": 768,
+ "height": 1344,
+ "seed": 31,
+ "prompts": [
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: French soldiers in blue coats and tall black hats marching on a dusty summer road through endless fields, tired horses, hot sun",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: French soldiers in blue coats and tall black hats marching on a dusty summer road through endless fields, tired horses, hot sun",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: French soldiers in blue coats crossing a wooden bridge over an icy river in a snowstorm, broken ice, grey sky",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: French soldiers in blue coats crossing a wooden bridge over an icy river in a snowstorm, broken ice, grey sky"
+ ]
+}
