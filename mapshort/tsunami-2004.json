@@ -202,6 +202,7 @@
     8,
     700
    ],
+   "hi": {},
    "ring": [
     [
      98.3,
@@ -274,6 +275,7 @@
     8,
     900
    ],
+   "hi": {},
    "actors": [
     {
      "who": "girl",
@@ -519,5 +521,5 @@
  },
  "art_dir": "art/tsunami-2004",
  "cover": "covers/short/tsunami-2004.jpg",
- "rev": 1
+ "rev": 2
 }
