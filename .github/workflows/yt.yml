@@ -1,0 +1,25 @@
+name: yt
+on:
+  workflow_dispatch:
+    inputs:
+      file:
+        description: "Channel list, e.g. yt/competitors-1218.json"
+        required: true
+permissions:
+  contents: write
+jobs:
+  yt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q -U yt-dlp
+      - name: Collect
+        run: |
+          n=yt-$(basename "${{ inputs.file }}" .json); mkdir -p out
+          python -u yt.py "${{ inputs.file }}" 2>&1 | tee out/run.log || true
+          rm -f out/*.vtt
+          gh release delete "$n" --yes --cleanup-tag 2>/dev/null || true
+          gh release create "$n" out/* --title "$n" --notes "channel stats" --target "$GITHUB_SHA"

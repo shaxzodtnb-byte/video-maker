@@ -1,0 +1,40 @@
+"""Collect public stats of YouTube channels with yt-dlp: every video's views and length, full details and transcripts of the top ones."""
+import json,sys,os,subprocess,glob,re
+J=json.load(open(sys.argv[1]));os.makedirs('out',exist_ok=True)
+def ydl(*a,timeout=600):
+    r=subprocess.run(['yt-dlp','--no-warnings','--ignore-errors',*a],capture_output=True,text=True,timeout=timeout)
+    if r.returncode and not r.stdout:print('ERR',a[-1],r.stderr[-400:])
+    return r.stdout
+R={}
+for h in J['channels']:
+    C={'handle':h,'tabs':{}}
+    for tab in J.get('tabs',['videos','shorts']):
+        o=ydl('--flat-playlist','-J',f'https://www.youtube.com/{h}/{tab}')
+        try:d=json.loads(o)
+        except Exception:print('no',h,tab);continue
+        C['title']=d.get('channel') or d.get('title');C['followers']=d.get('channel_follower_count');C['channel_id']=d.get('channel_id')
+        C['tabs'][tab]=[dict(id=e.get('id'),title=e.get('title'),views=e.get('view_count'),dur=e.get('duration')) for e in d.get('entries',[]) if e]
+        print(h,tab,len(C['tabs'][tab]),flush=True)
+    # full details for the newest N and the most viewed N long videos
+    v=C['tabs'].get('videos',[]);n=J.get('detail',8)
+    pick=list(dict.fromkeys([x['id'] for x in v[:n]]+[x['id'] for x in sorted(v,key=lambda x:-(x['views'] or 0))[:n]]))
+    C['detail']=[]
+    for vid in pick:
+        o=ydl('-J','--skip-download',f'https://www.youtube.com/watch?v={vid}',timeout=180)
+        try:d=json.loads(o)
+        except Exception:print('nodetail',vid);continue
+        C['detail'].append({k:d.get(k) for k in('id','title','upload_date','view_count','like_count','comment_count','duration','tags','categories','description','chapters','thumbnail')})
+    # transcripts of the top T by views
+    T=J.get('subs',3)
+    for x in sorted(v,key=lambda x:-(x['views'] or 0))[:T]+v[:J.get('subs_new',2)]:
+        ydl('--skip-download','--write-auto-subs','--write-subs','--sub-langs','en.*,en','--sub-format','vtt','-o',f'out/sub_{x["id"]}.%(ext)s',f'https://www.youtube.com/watch?v={x["id"]}',timeout=180)
+    R[h]=C
+for f in glob.glob('out/sub_*.vtt'):
+    t=[];last=''
+    for l in open(f,encoding='utf-8',errors='ignore'):
+        l=re.sub('<[^>]+>','',l).strip()
+        if not l or '-->' in l or l.startswith(('WEBVTT','Kind:','Language:')) or l==last:continue
+        t.append(l);last=l
+    open(f[:-4].split('.')[0]+'.txt','w').write(' '.join(t))
+json.dump(R,open('out/channels.json','w'),indent=1,ensure_ascii=False)
+print('READY',{h:{k:len(v) for k,v in c['tabs'].items()} for h,c in R.items()})
