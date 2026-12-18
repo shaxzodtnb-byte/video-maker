@@ -1,6 +1,7 @@
 """Writes the 10 post-2000 Shorts: mapshort/<n>.json, t2i/<n>-art.json and covers/specs/<n>.json.
 Facts checked Dec 18 2026 (sources listed in the review doc)."""
-import json, os
+import json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 os.chdir(os.path.dirname(os.path.abspath(__file__)) + '/..')
 STYLE = ('. painterly 2D animated documentary illustration, cinematic animated film still, rich textured brushwork, dramatic lighting, '
          'deep navy blue and warm gold palette, atmospheric depth, vertical composition, no text, no letters, no watermark')
@@ -66,7 +67,7 @@ S['brexit-four-years'] = dict(category='world', title='HOW THE UK LEFT THE EU', 
        cam=[-3, 54.5, 1500], hi=dict(GBR='gold'), art=dict(img='02.jpg', from_=.55, fx='dust', move='up')),
   dict(id='split', say='But the four nations did not agree. England and Wales voted to leave. Scotland and Northern Ireland voted to stay.',
        cam=[-4, 55, 1300], hi=dict(GBR='gold'), parts=[['GBR', [-8.3, 54.0, -5.4, 55.4], 'blue']],
-       label=[['Scotland: stay', -4.2, 57.2], ['N. Ireland: stay', -6.7, 54.95], ['England: leave', -1.4, 52.6], ['Wales: leave', -3.7, 52.0]]),
+       label=[['Scotland: stay', -4.2, 57.2], ['N. Ireland: stay', -6.7, 54.95], ['England: leave', -0.9, 52.9], ['Wales: leave', -4.3, 52.2]]),
   dict(id='talks', say='Then came almost four years of talks, two prime ministers stepping down, and a fight over one land border in Ireland.',
        cam=[-7, 54.3, 600], hi=dict(GBR='gold', IRL='blue'), ring=[[-7.3, 54.3]], art=dict(img='03.jpg', from_=.5, fx='none', move='left')),
   dict(id='left', say='On January thirty-first, twenty twenty, at eleven at night London time, the UK officially left.', card='2020',
@@ -114,7 +115,7 @@ S['montenegro-55-percent'] = dict(category='world', title='A COUNTRY BORN BY 0.5
        'People in a small mountain town queuing to vote at a school polling station, ballot box with a seal, 2006, sunny morning',
        'Night celebration in a city square, crowds waving red flags with a golden double-headed eagle emblem, car horns, fireworks',
        'Mountains of Montenegro at dawn, a lone figure on a rocky peak looking over the misty Durmitor range, golden light'],
-  cover=dict(kind='map', cam=[19.5, 43.2, 700], gold=['MNE'], pale=['SRB', 'KOS', 'BIH', 'HRV', 'ALB'], red=[], top='BORN BY', big='0.5%', big_col='#FFD60A',
+  cover=dict(kind='map', cam=[19.5, 43.2, 700], pale=['SRB', 'KOS', 'BIH', 'HRV', 'ALB'], red=['MNE'], top='BORN BY', big='0.5%', big_col='#FFD60A',
              flags=[['ME', 19.3, 42.8]], emoji='1f92f', arrow=[19.3, 42.7]))
 # 6 ---------------------------------------------------------------- germany nuclear
 S['germany-nuclear-off'] = dict(category='tech', title='WHY GERMANY TURNED OFF ALL ITS NUCLEAR POWER', mood='tense', beats=[
@@ -214,13 +215,14 @@ S['gotthard-tunnel'] = dict(category='tech', title='THE LONGEST RAIL TUNNEL ON E
        'A sleek red passenger train exiting a tunnel portal at the foot of snowy Alps, green valley, morning sun'],
   cover=dict(kind='art', img='01.jpg', top='57 KM UNDER', big='THE ALPS', big_col='#FFD60A', emoji='1f686'))
 
+from nums import NUMS
 os.makedirs('covers/specs', exist_ok=True)
 for n, s in S.items():
     for b in s['beats']:
         a = b.get('art')
         if isinstance(a, dict) and 'from_' in a: a['from'] = a.pop('from_')
     job = dict(category=s['category'], title=s['title'], voice='am_michael', speed=1.0, mood=s['mood'], beats=s['beats'],
-               show=s.get('show', {}), art_dir=f'art/{n}', cover=f'covers/out/{n}.jpg')
+               show=dict(NUMS, **s.get('show', {})), art_dir=f'art/{n}', cover=f'covers/out/{n}.jpg')
     json.dump(job, open(f'mapshort/{n}.json', 'w'), indent=1, ensure_ascii=False)
     json.dump(dict(width=768, height=1344, seed=11, pause=2, prompts=[p + STYLE for p in s['art']]), open(f't2i/{n}-art.json', 'w'), indent=1)
     json.dump(dict(s['cover'], name=n), open(f'covers/specs/{n}.json', 'w'), indent=1)

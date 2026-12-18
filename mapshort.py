@@ -23,7 +23,10 @@ from scipy.io import wavfile
 
 J = json.load(open(sys.argv[1])); NAME = os.path.splitext(os.path.basename(sys.argv[1]))[0]
 GEO = os.environ.get('GEO_DIR', 'geo'); BR = 'brand'; OUT = 'out'; os.makedirs(OUT, exist_ok=True); os.makedirs('tmp', exist_ok=True)
-B = json.load(open(f'{BR}/brand.json')); C = B['colors']; W, H = 1080, 1920; FPS = 30
+B = json.load(open(f'{BR}/brand.json')); C = B['colors']; WIDE = bool(J.get('wide'))
+W, H = (1920, 1080) if WIDE else (1080, 1920); FPS = J.get('fps', 30)
+SEG = os.environ.get('SEG')    # "i/n": render only that slice of frames (video only), timing from out/<name>_timing.json
+PREP = os.environ.get('PREP')  # voice, timing and sound only
 TEST = os.environ.get('TEST')  # "t1,t2,..": only render those stills, with made-up timing
 hexrgb = lambda h: tuple(int(h[i:i + 2], 16) / 255 for i in (1, 3, 5))
 PAL = {'gold': C['gold_bright'], 'gold2': C['gold'], 'blue': C['blue'], 'red': C['red'], 'violet': C['violet'], 'gray': '#3A4C72', 'white': '#FFFFFF'}
@@ -54,7 +57,9 @@ for f in json.load(open(f'{GEO}/ne_10m_lakes.geojson'))['features']:
 # ---------- narration
 beats = J['beats']
 def sents(t): return [s.strip() for s in re.findall(r'[^.?!]+[.?!]', t)]
-if TEST:
+if SEG:
+    T = json.load(open(f'{OUT}/{NAME}_timing.json')); total = T.pop('_total')
+elif TEST:
     t = .7; T = {}
     for b in beats:
         ss = [];st = t
@@ -66,14 +71,25 @@ else:
     V, T, total = voice_track.track(beats, J.get('voice', 'am_michael'), J.get('speed', 1.0), lead=.35, inner=.22)
     total = math.ceil((total + .6) * FPS) / FPS
     wavfile.write('tmp/voice.wav', voice_track.SR, V.astype(np.float32))
-json.dump(T, open(f'{OUT}/{NAME}_timing.json', 'w'), indent=1)
+if not SEG: json.dump(dict(T, _total=total), open(f'{OUT}/{NAME}_timing.json', 'w'), indent=1)
 
 # words with times (each sentence's words spread by their letters)
 WORDS = []
+PHR = sorted(([k.lower().split(), v] for k, v in J.get('show', {}).items() if ' ' in k), key=lambda kv: -len(kv[0]))
 for b in beats:
     for s, (a, e) in zip(sents(b['say']), T[b['id']]['s']):
         ws = s.split(); L = sum(len(w) + 2 for w in ws); x = a
-        for w in ws: d = (e - a) * (len(w) + 2) / L; WORDS.append((x, x + d, w)); x += d
+        tw = []
+        for w in ws: d = (e - a) * (len(w) + 2) / L; tw.append([x, x + d, w]); x += d
+        # spoken phrases shown as digits in captions: "show": {"twenty sixteen": "2016"}
+        i = 0
+        while i < len(tw):
+            for k_, v_ in PHR:
+                n_ = len(k_)
+                if [re.sub(r'[^\w-]', '', w[2]).lower() for w in tw[i:i + n_]] == k_:
+                    tail = re.sub(r'^.*?([,.?!]*)$', r'\1', tw[i + n_ - 1][2]); tw[i:i + n_] = [[tw[i][0], tw[i + n_ - 1][1], v_ + tail]]; break
+            i += 1
+        WORDS += [tuple(w) for w in tw]
 # captions: chunks of up to 3 words, cut at sentence ends
 CH = []; cur = []
 if os.environ.get('NOCAP'): WORDS = []
@@ -113,7 +129,7 @@ def beat_at(t):
     return cur
 
 # ---------- drawing
-CX, CY = W / 2, 860
+CX, CY = W / 2, (H / 2 if WIDE else 860)
 def proj(cam):
     lon0, lat0, km = cam; k = W / (km / 111.32); cl = math.cos(math.radians(lat0))
     return (lambda a: np.c_[CX + (a[:, 0] - lon0) * cl * k, CY - (a[:, 1] - lat0) * k]), k, cl
@@ -125,7 +141,7 @@ def path(ctx, P):
     for x, y in P[1:]: ctx.line_to(x, y)
     ctx.close_path()
 
-FONT_L = F('label_bold', 46); FONT_T = F('headline', 62); FONT_C = F('headline', 84); FONT_CARD = F('headline', 230)
+FONT_L = F('label_bold', 46 if not WIDE else 40); FONT_T = F('headline', 62 if not WIDE else 58); FONT_C = F('headline', 84 if not WIDE else 66); FONT_CARD = F('headline', 230 if not WIDE else 190)
 def text_img(txt, font, fill, stroke=6):
     d = ImageDraw.Draw(Image.new('RGBA', (1, 1))); x0, y0, x1, y1 = d.textbbox((0, 0), txt, font=font, stroke_width=stroke)
     im = Image.new('RGBA', (x1 - x0 + 4, y1 - y0 + 4)); ImageDraw.Draw(im).text((2 - x0, 2 - y0), txt, font=font, fill=fill, stroke_width=stroke, stroke_fill=(5, 10, 25, 255)); return im
@@ -142,11 +158,11 @@ for w in words:
     t = (cur + ' ' + w).strip()
     if d.textlength(t, font=FONT_T) > W - 2 * 90 and cur: lines.append(cur); cur = w
     else: cur = t
-lines.append(cur); y = 200; TOPBOT = y + 40 + 76 * len(lines) + 8
+lines.append(cur); y = 200 if not WIDE else 90; TOPBOT = y + 40 + 76 * len(lines) + 8
 d.rounded_rectangle((60, y - 30, W - 60, y + 40 + 76 * len(lines) + 8), 28, fill=(11, 23, 51, 225), outline=ACC, width=3)
 d.text((W / 2, y + 2), cat['label'], font=F('label_bold', 30), fill=ACC, anchor='mt')
 for i, l in enumerate(lines): d.text((W / 2, y + 44 + 76 * i), l, font=FONT_T, fill='white', anchor='mt')
-WM = Image.new('RGBA', (W, H)); ImageDraw.Draw(WM).text((W - 70, H - 300), 'EVERYTHING FOR SCIENCE', font=F('heading', 26), fill=(255, 255, 255, 110), anchor='rs')
+WM = Image.new('RGBA', (W, H)); ImageDraw.Draw(WM).text((W - 70, H - (300 if not WIDE else 40)), 'EVERYTHING FOR SCIENCE', font=F('heading', 26), fill=(255, 255, 255, 110), anchor='rs')
 
 def mapimg(t):
     cam = cam_at(t); P, k, cl = proj(cam); vb = view_bb(cam, k, cl)
@@ -303,7 +319,11 @@ def art_at(t):
         return a, (t - s0) / max(.1, s1 - s0), max(0, op)
     return None
 
+COVER = J.get('cover') if J.get('cover') and os.path.exists(J.get('cover', '')) else None
+COVER_T = J.get('cover_secs', .2)
+if COVER: COVER = Image.open(COVER).convert('RGB').resize((W, H), Image.LANCZOS)
 def frame(t):
+    if COVER and t < COVER_T: return COVER
     ar = art_at(t)
     if ar and ar[2] >= 1:
         im = artimg(ar[0], ar[1], t)
@@ -320,8 +340,9 @@ def frame(t):
     # year card
     if b.get('card') and since > .2:
         u = ease((since - .2) / .35); ti = timg(b['card'], FONT_CARD, ACC, 10)
+        if ti.width > W - 100: ti = ti.resize((W - 100, int(ti.height * (W - 100) / ti.width)))
         sc = .7 + .3 * u; tj = ti.resize((int(ti.width * sc), int(ti.height * sc))); tj.putalpha(Image.eval(tj.getchannel('A'), lambda a: int(a * u)))
-        im.alpha_composite(tj, (int(W / 2 - tj.width / 2), int(240 + (ti.height - tj.height) / 2)))
+        im.alpha_composite(tj, (int(W / 2 - tj.width / 2), int((240 if not WIDE else 70) + (ti.height - tj.height) / 2)))
     # caption
     for ch in CH:
         if ch[0][0] - .05 <= t < (ch[-1][1] + .25):
@@ -329,12 +350,12 @@ def frame(t):
             # active word = the last one already spoken
             act = max([i for i, (_, on) in enumerate(parts) if on] or [0])
             xs = [timg(w, FONT_C, C['gold_bright'] if i == act else 'white', 7) for i, (w, _) in enumerate(parts)]
-            sp = 22; tw = sum(x.width for x in xs) + sp * (len(xs) - 1); x = W / 2 - tw / 2; cy = B['safe']['short']['subtitle_center_y']
+            sp = 22; tw = sum(x.width for x in xs) + sp * (len(xs) - 1); x = W / 2 - tw / 2; cy = B['safe']['short']['subtitle_center_y'] if not WIDE else H - 150
             if tw > W - 140:  # two lines
                 rows = [xs[:2], xs[2:]] if len(xs) == 3 else [xs[:1], xs[1:]]
             else: rows = [xs]
             for ri, row in enumerate(rows):
-                tw = sum(x.width for x in row) + sp * (len(row) - 1); x = W / 2 - tw / 2; yy = cy - 55 * len(rows) + 110 * ri
+                tw = sum(x.width for x in row) + sp * (len(row) - 1); x = W / 2 - tw / 2; yy = cy - 55 * len(rows) + 110 * ri if not WIDE else cy - 45 * len(rows) + 90 * ri
                 for xi in row: im.alpha_composite(xi, (int(x), int(yy - xi.height / 2 + 55))); x += xi.width + sp
             break
     return im.convert('RGB')
@@ -347,12 +368,21 @@ def beat_prev(t):
 
 if TEST:
     ims = [frame(float(x)) for x in TEST.split(',')]
-    sh = Image.new('RGB', (360 * len(ims), 640))
-    for i, m in enumerate(ims): sh.paste(m.resize((360, 640)), (360 * i, 0))
+    tw_, th_ = (W // 3, H // 3); sh = Image.new('RGB', (tw_ * len(ims), th_))
+    for i, m in enumerate(ims): sh.paste(m.resize((tw_, th_)), (tw_ * i, 0))
     sh.save(f'{OUT}/{NAME}_test.jpg', quality=88); ims[0].save(f'{OUT}/{NAME}_still.jpg', quality=92); print('test', total); sys.exit()
 
 # ---------- sound
 import score
+if SEG:
+    i_, n_ = map(int, SEG.split('/')); N = int(round(total * FPS)); a_, b_ = N * i_ // n_, N * (i_ + 1) // n_
+    p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
+                          '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p', f'{OUT}/seg{i_:02d}.mp4'], stdin=subprocess.PIPE)
+    for i in range(a_, b_):
+        im = frame(i / FPS); p.stdin.write(im.tobytes())
+        if i in (a_, (a_ + b_) // 2): im.resize((W // 3, H // 3)).save(f'{OUT}/seg{i_:02d}_{i}.jpg', quality=85)
+        if (i - a_) % 300 == 0: print('frame', i, a_, b_, flush=True)
+    p.stdin.close(); p.wait(); print('READY seg', i_); sys.exit()
 ev = []
 for k, (tc, c) in enumerate(cams[1:], 1): ev.append([max(0, tc - .1), 'whoosh', .7])
 for b in beats:
@@ -367,6 +397,7 @@ subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'tmp/music.wav', '-i', 'tmp
     '[1:a]aresample=48000,highpass=f=70,equalizer=f=3500:t=q:w=1:g=1.5,loudnorm=I=-15:TP=-2:LRA=7,aresample=48000,aformat=channel_layouts=stereo,asplit[v][k];'
     '[0:a]volume=-4dB,aresample=48000[m];[m][k]sidechaincompress=threshold=0.03:ratio=3:attack=80:release=700[d];[2:a]volume=-6dB,aformat=channel_layouts=stereo[f];'
     '[v][d][f]amix=inputs=3:normalize=0:duration=longest,volume=1.6dB,alimiter=limit=0.84:level=false,aresample=48000[a]', '-map', '[a]', '-t', str(total), 'tmp/mix.wav'], check=True)
+if PREP: subprocess.run(['cp', 'tmp/mix.wav', f'{OUT}/{NAME}_mix.wav']); print('READY prep', round(total, 1)); sys.exit()
 
 # ---------- video
 N = int(round(total * FPS))
@@ -375,9 +406,9 @@ p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt
 checks = []; want = set(int(N * f) for f in (.04, .2, .35, .5, .65, .8, .95))
 for i in range(N):
     im = frame(i / FPS); p.stdin.write(im.tobytes())
-    if i in want: checks.append(im.resize((360, 640)))
+    if i in want: checks.append(im.resize((W // 3, H // 3)))
     if i % 150 == 0: print('frame', i, '/', N, flush=True)
 p.stdin.close(); p.wait()
-sh = Image.new('RGB', (360 * len(checks), 640))
-for i, m in enumerate(checks): sh.paste(m, (360 * i, 0))
+sh = Image.new('RGB', (W // 3 * len(checks), H // 3))
+for i, m in enumerate(checks): sh.paste(m, (W // 3 * i, 0))
 sh.save(f'{OUT}/{NAME}_check.jpg', quality=88); print('READY', NAME, round(total, 1), 's')

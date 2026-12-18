@@ -1,0 +1,85 @@
+{
+ "kind": "map",
+ "cam": [
+  14,
+  50,
+  3600
+ ],
+ "blue": [
+  "AUT",
+  "BEL",
+  "DNK",
+  "FIN",
+  "FRA",
+  "DEU",
+  "GRC",
+  "ITA",
+  "LUX",
+  "NLD",
+  "PRT",
+  "ESP",
+  "SWE",
+  "NOR",
+  "ISL",
+  "CZE",
+  "EST",
+  "HUN",
+  "LVA",
+  "LTU",
+  "MLT",
+  "POL",
+  "SVK",
+  "SVN",
+  "CHE",
+  "LIE",
+  "HRV"
+ ],
+ "red": [
+  "ROU",
+  "BGR"
+ ],
+ "top": "NO PASSPORT",
+ "big": "29 COUNTRIES",
+ "big_col": "#FFD60A",
+ "flags": [
+  [
+   "PT",
+   -8,
+   39.6
+  ],
+  [
+   "FI",
+   26,
+   62.5
+  ],
+  [
+   "RO",
+   25,
+   45.8
+  ]
+ ],
+ "emoji": "1f6c2",
+ "arrow": [
+  25,
+  44.5
+ ],
+ "route": [
+  [
+   -9.1,
+   38.7
+  ],
+  [
+   2.3,
+   48.9
+  ],
+  [
+   13.4,
+   52.5
+  ],
+  [
+   24.9,
+   60.2
+  ]
+ ],
+ "name": "schengen-no-borders"
+}

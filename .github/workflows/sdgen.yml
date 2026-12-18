@@ -1,5 +1,5 @@
 name: sdgen
-# CPU pictures, one runner per changed file: push sdgen/<name>.json -> release sd-<name>
+# CPU pictures, one runner per picture: push sdgen/<name>.json -> release sd-<name> with img<k>.jpg
 on:
   push:
     paths: ["sdgen/*.json"]
@@ -11,19 +11,27 @@ jobs:
   list:
     runs-on: ubuntu-latest
     outputs:
+      items: ${{ steps.l.outputs.items }}
       files: ${{ steps.l.outputs.files }}
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 2 }
       - id: l
-        run: echo "files=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- sdgen | grep '\.json$' | python3 -c 'import sys,json;print(json.dumps([l.strip() for l in sys.stdin if l.strip()]))')" >> $GITHUB_OUTPUT
+        run: |
+          git diff --name-only --diff-filter=AM HEAD~1 HEAD -- sdgen | grep '\.json$' > files.txt || true
+          python3 - <<'PY' >> $GITHUB_OUTPUT
+          import json
+          fs = [l.strip() for l in open('files.txt') if l.strip()]
+          items = [{'file': f, 'k': k} for f in fs for k in range(len(json.load(open(f))['prompts']))]
+          print('items=' + json.dumps(items)); print('files=' + json.dumps(fs))
+          PY
   gen:
     needs: list
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 40
     strategy:
       fail-fast: false
-      matrix: { file: "${{ fromJson(needs.list.outputs.files) }}" }
+      matrix: { item: "${{ fromJson(needs.list.outputs.items) }}" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -34,7 +42,19 @@ jobs:
           pip install -q torch --index-url https://download.pytorch.org/whl/cpu
           pip install -q diffusers transformers accelerate peft safetensors pillow
       - run: |
-          f=${{ matrix.file }}; n=sd-$(basename "$f" .json); rm -rf out; mkdir -p out
-          python -u sdgen.py "$f" 2>&1 | tee out/run.log; ls out | grep -q jpg && ok=ready || ok=failed
-          gh release delete "$n" --yes --cleanup-tag 2>/dev/null || true
-          gh release create "$n" out/* --title "$n: $ok" --notes "$ok" --target "$GITHUB_SHA"
+          f=${{ matrix.item.file }}; n=$(basename "$f" .json); mkdir -p out
+          ONLY=${{ matrix.item.k }} python -u sdgen.py "$f" 2>&1 | grep -v -i warn | tail -3
+          mkdir -p up/$n && mv out/img*.jpg up/$n/
+      - uses: actions/upload-artifact@v4
+        with: { name: "img-${{ strategy.job-index }}", path: up/ }
+  publish:
+    needs: [list, gen]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: up/, merge-multiple: true }
+      - run: |
+          for d in up/*/; do n=sd-$(basename $d); c=$(ls $d | wc -l)
+            gh release delete "$n" --yes --cleanup-tag -R $GITHUB_REPOSITORY 2>/dev/null || true
+            gh release create "$n" $d* --title "$n: $c pictures" --notes "$c" -R $GITHUB_REPOSITORY --target "$GITHUB_SHA"; done
