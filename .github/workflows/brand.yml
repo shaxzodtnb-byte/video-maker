@@ -1,0 +1,19 @@
+name: brand
+on:
+  push:
+    paths: ["brand/images-*.json"]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - run: |
+          f=$(git diff --name-only HEAD~1 HEAD -- brand | grep 'images-.*json' | head -1); n=brand-$(basename "$f" .json); mkdir -p out
+          python -u brand/fetch.py "$f" | tee out/run.log || true
+          gh release delete "$n" --yes --cleanup-tag 2>/dev/null || true
+          gh release create "$n" out/* --title "$n" --notes "images" --target "$GITHUB_SHA"
