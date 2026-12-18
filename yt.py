@@ -7,7 +7,22 @@ def ydl(*a,timeout=600):
     return r.stdout
 R={}
 # "searches": {"label": "query"} -> most viewed long videos uploaded this month (or "period": week/year) for each query
-SP={'week':'CAMSBAgDEAE%3D','month':'CAMSBAgEEAE%3D','year':'CAMSBAgFEAE%3D'}
+SP={'week':'CAMSBAgDEAE%3D','month':'CAMSBAgEEAE%3D','year':'CAMSBAgFEAE%3D',
+    # same, but only videos under 4 minutes (Shorts)
+    'short_week':'CAMSBggDEAEYAQ%3D%3D','short_month':'CAMSBggEEAEYAQ%3D%3D','short_year':'CAMSBggFEAEYAQ%3D%3D'}
+def num(t):
+    m=re.match(r'([\d.,]+)\s*([KMB]?)',t.replace(',',''));
+    return int(float(m.group(1))*{'':1,'K':1e3,'M':1e6,'B':1e9}[m.group(2)]) if m else None
+def shorts_page(h):
+    """The Shorts tab page lists view counts that yt-dlp's flat list leaves out (about the newest 48 Shorts)."""
+    import urllib.request
+    q=urllib.request.Request(f'https://www.youtube.com/{h}/shorts',headers={'User-Agent':'Mozilla/5.0','Accept-Language':'en-US,en;q=0.9','Cookie':'CONSENT=YES+1'})
+    try:html=urllib.request.urlopen(q,timeout=60).read().decode('utf-8','ignore')
+    except Exception as e:print('shortspage',h,e);return {}
+    out={}
+    for m in re.finditer(r'"shortsLockupViewModel":\{"entityId":"shorts-shelf-item-([\w-]{11})".{0,4000}?"secondaryText":\{"content":"([^"]+)"',html):
+        out[m.group(1)]=num(m.group(2))
+    print('shortspage',h,len(out),flush=True);return out
 if J.get('searches'):
     S={}
     for k,q in J['searches'].items():
@@ -28,9 +43,14 @@ for h in J.get('channels',[]):
         if not d:print('no',h,tab);continue
         C['title']=d.get('channel') or d.get('title');C['followers']=d.get('channel_follower_count');C['channel_id']=d.get('channel_id')
         C['tabs'][tab]=[dict(id=e.get('id'),title=e.get('title'),views=e.get('view_count'),dur=e.get('duration')) for e in d.get('entries',[]) if e]
+        if tab=='shorts':
+            P=shorts_page(h)
+            for x in C['tabs'][tab]:
+                if x['views'] is None:x['views']=P.get(x['id'])
         print(h,tab,len(C['tabs'][tab]),flush=True)
     # full details for the newest N and the most viewed N long videos
     v=C['tabs'].get('videos',[]);n=J.get('detail',8)
+    if not n:R[h]=C;continue
     pick=list(dict.fromkeys([x['id'] for x in v[:n]]+[x['id'] for x in sorted(v,key=lambda x:-(x['views'] or 0))[:n]]))
     C['detail']=[]
     for vid in pick:
