@@ -1,12 +1,12 @@
 {
+ "model": "lightning",
  "width": 768,
  "height": 1344,
- "steps": 6,
  "seed": 11,
  "prompts": [
-  "A nuclear power plant with two huge concrete cooling towers releasing white steam at dusk over German farmland, calm river. painterly 2D animated documentary illustration, cinematic animated film still, rich textured brushwork, dramatic lighting, deep navy blue and warm gold palette, atmospheric depth, vertical composition, no text, no letters, no watermark",
-  "A massive dark ocean wave rushing toward a coastal industrial plant at night, storm clouds, dramatic and ominous, no people. painterly 2D animated documentary illustration, cinematic animated film still, rich textured brushwork, dramatic lighting, deep navy blue and warm gold palette, atmospheric depth, vertical composition, no text, no letters, no watermark",
-  "Inside a nuclear control room, an engineer reaching for a big switch on a panel with many dials, lights going dark, solemn. painterly 2D animated documentary illustration, cinematic animated film still, rich textured brushwork, dramatic lighting, deep navy blue and warm gold palette, atmospheric depth, vertical composition, no text, no letters, no watermark",
-  "Split scene: wind turbines on a green hill on the left and a smoking coal power station on the right under a hazy sky. painterly 2D animated documentary illustration, cinematic animated film still, rich textured brushwork, dramatic lighting, deep navy blue and warm gold palette, atmospheric depth, vertical composition, no text, no letters, no watermark"
+  "Cinematic painterly animated film still, highly detailed, dramatic lighting, vertical: A nuclear power plant with two huge concrete cooling towers releasing white steam at dusk over German farmland, calm river",
+  "Cinematic painterly animated film still, highly detailed, dramatic lighting, vertical: A massive dark ocean wave rushing toward a coastal industrial plant at night, storm clouds, dramatic and ominous, no people",
+  "Cinematic painterly animated film still, highly detailed, dramatic lighting, vertical: Inside a nuclear control room, an engineer reaching for a big switch on a panel with many dials, lights going dark, solemn",
+  "Cinematic painterly animated film still, highly detailed, dramatic lighting, vertical: Split scene: wind turbines on a green hill on the left and a smoking coal power station on the right under a hazy sky"
  ]
 }

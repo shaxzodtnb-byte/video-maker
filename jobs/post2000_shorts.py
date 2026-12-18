@@ -3,6 +3,7 @@ Facts checked Dec 18 2026 (sources listed in the review doc)."""
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 os.chdir(os.path.dirname(os.path.abspath(__file__)) + '/..')
+PRE = 'Cinematic painterly animated film still, highly detailed, dramatic lighting, vertical: '
 STYLE = ('. painterly 2D animated documentary illustration, cinematic animated film still, rich textured brushwork, dramatic lighting, '
          'deep navy blue and warm gold palette, atmospheric depth, vertical composition, no text, no letters, no watermark')
 EU = ['AUT', 'BEL', 'HRV', 'CYP', 'EST', 'FIN', 'FRA', 'DEU', 'GRC', 'IRL', 'ITA', 'LVA', 'LTU', 'LUX', 'MLT', 'NLD', 'PRT', 'SVK', 'SVN', 'ESP',
@@ -169,9 +170,9 @@ S['notre-dame-rebuilt'] = dict(category='history', title='HOW NOTRE-DAME CAME BA
        art=dict(img='05.jpg', fx='rays', move='in')),
   dict(id='end', say='It took nearly two centuries to build, and five years to bring back. Would you visit?', cam=[2.35, 47.5, 1100], hi=dict(FRA='gold'),
        ring=[[2.35, 48.853]], label=[['Paris', 2.35, 48.6]])],
-  art=['A huge Gothic cathedral in Paris at dusk with flames and orange smoke rising from its roof, crowds watching from a bridge over the Seine',
-       'Close view of a tall burning wooden Gothic spire breaking apart, glowing embers falling, dark smoky sky',
-       'Firefighters with hoses on scaffolding at night, two massive stone towers of a Gothic cathedral standing in smoke, blue light',
+  art=['Notre-Dame de Paris cathedral, two square bell towers on the west front, at dusk with flames and orange smoke rising from its roof behind the towers, crowds watching from a bridge over the Seine',
+       'The slender Gothic spire of Notre-Dame de Paris on fire and breaking apart above the burning roof, glowing embers falling, dark smoky sky',
+       'Firefighters spraying water at night, the two square stone towers of Notre-Dame de Paris standing in smoke, blue light',
        'Medieval-style carpenters shaping huge oak beams with axes in a sunny workshop, wood chips flying, a Gothic cathedral visible behind',
        'A restored bright Gothic cathedral interior in pale golden stone, sunlight through stained glass rose window, crowds entering in awe'],
   cover=dict(kind='art', img='01.jpg', top='BURNED IN 2019', big='BACK IN 5 YEARS', big_col='#FFD60A', emoji='1f525'))
@@ -224,6 +225,6 @@ for n, s in S.items():
     job = dict(category=s['category'], title=s['title'], voice='am_michael', speed=1.0, mood=s['mood'], beats=s['beats'],
                show=dict(NUMS, **s.get('show', {})), art_dir=f'art/{n}', cover=f'covers/short/{n}.jpg')
     json.dump(job, open(f'mapshort/{n}.json', 'w'), indent=1, ensure_ascii=False)
-    json.dump(dict(width=768, height=1344, seed=11, pause=2, prompts=[p + STYLE for p in s['art']]), open(f't2i/{n}-art.json', 'w'), indent=1)
+    json.dump(dict(model='lightning', width=768, height=1344, seed=11, prompts=[PRE + p for p in s['art']]), open(f'sdgen/{n}-art.json', 'w'), indent=1)
     json.dump(dict(s['cover'], name=n), open(f'covers/specs/{n}.json', 'w'), indent=1)
     print(n, sum(len(b['say'].split()) for b in s['beats']), 'words')

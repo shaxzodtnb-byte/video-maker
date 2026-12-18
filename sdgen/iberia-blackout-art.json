@@ -1,12 +1,12 @@
 {
+ "model": "lightning",
  "width": 768,
  "height": 1344,
- "steps": 6,
  "seed": 11,
  "prompts": [
-  "A sunny Spanish city street at midday suddenly without power, dead traffic lights, people stepping out of shops looking up, confused. painterly 2D animated documentary illustration, cinematic animated film still, rich textured brushwork, dramatic lighting, deep navy blue and warm gold palette, atmospheric depth, vertical composition, no text, no letters, no watermark",
-  "An electrical substation with tall transmission towers and sparks, power lines going dark against a bright blue sky. painterly 2D animated documentary illustration, cinematic animated film still, rich textured brushwork, dramatic lighting, deep navy blue and warm gold palette, atmospheric depth, vertical composition, no text, no letters, no watermark",
-  "A modern train stopped in a dim tunnel, passengers walking along the tracks with phone flashlights, calm but tense. painterly 2D animated documentary illustration, cinematic animated film still, rich textured brushwork, dramatic lighting, deep navy blue and warm gold palette, atmospheric depth, vertical composition, no text, no letters, no watermark",
-  "Night over a Mediterranean city as neighbourhoods light up again one after another, view from a hill, warm windows returning. painterly 2D animated documentary illustration, cinematic animated film still, rich textured brushwork, dramatic lighting, deep navy blue and warm gold palette, atmospheric depth, vertical composition, no text, no letters, no watermark"
+  "Cinematic painterly animated film still, highly detailed, dramatic lighting, vertical: A sunny Spanish city street at midday suddenly without power, dead traffic lights, people stepping out of shops looking up, confused",
+  "Cinematic painterly animated film still, highly detailed, dramatic lighting, vertical: An electrical substation with tall transmission towers and sparks, power lines going dark against a bright blue sky",
+  "Cinematic painterly animated film still, highly detailed, dramatic lighting, vertical: A modern train stopped in a dim tunnel, passengers walking along the tracks with phone flashlights, calm but tense",
+  "Cinematic painterly animated film still, highly detailed, dramatic lighting, vertical: Night over a Mediterranean city as neighbourhoods light up again one after another, view from a hill, warm windows returning"
  ]
 }

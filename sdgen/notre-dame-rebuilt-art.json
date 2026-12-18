@@ -1,13 +1,13 @@
 {
+ "model": "lightning",
  "width": 768,
  "height": 1344,
- "steps": 6,
  "seed": 11,
  "prompts": [
-  "A huge Gothic cathedral in Paris at dusk with flames and orange smoke rising from its roof, crowds watching from a bridge over the Seine. painterly 2D animated documentary illustration, cinematic animated film still, rich textured brushwork, dramatic lighting, deep navy blue and warm gold palette, atmospheric depth, vertical composition, no text, no letters, no watermark",
-  "Close view of a tall burning wooden Gothic spire breaking apart, glowing embers falling, dark smoky sky. painterly 2D animated documentary illustration, cinematic animated film still, rich textured brushwork, dramatic lighting, deep navy blue and warm gold palette, atmospheric depth, vertical composition, no text, no letters, no watermark",
-  "Firefighters with hoses on scaffolding at night, two massive stone towers of a Gothic cathedral standing in smoke, blue light. painterly 2D animated documentary illustration, cinematic animated film still, rich textured brushwork, dramatic lighting, deep navy blue and warm gold palette, atmospheric depth, vertical composition, no text, no letters, no watermark",
-  "Medieval-style carpenters shaping huge oak beams with axes in a sunny workshop, wood chips flying, a Gothic cathedral visible behind. painterly 2D animated documentary illustration, cinematic animated film still, rich textured brushwork, dramatic lighting, deep navy blue and warm gold palette, atmospheric depth, vertical composition, no text, no letters, no watermark",
-  "A restored bright Gothic cathedral interior in pale golden stone, sunlight through stained glass rose window, crowds entering in awe. painterly 2D animated documentary illustration, cinematic animated film still, rich textured brushwork, dramatic lighting, deep navy blue and warm gold palette, atmospheric depth, vertical composition, no text, no letters, no watermark"
+  "Cinematic painterly animated film still, highly detailed, dramatic lighting, vertical: Notre-Dame de Paris cathedral, two square bell towers on the west front, at dusk with flames and orange smoke rising from its roof behind the towers, crowds watching from a bridge over the Seine",
+  "Cinematic painterly animated film still, highly detailed, dramatic lighting, vertical: The slender Gothic spire of Notre-Dame de Paris on fire and breaking apart above the burning roof, glowing embers falling, dark smoky sky",
+  "Cinematic painterly animated film still, highly detailed, dramatic lighting, vertical: Firefighters spraying water at night, the two square stone towers of Notre-Dame de Paris standing in smoke, blue light",
+  "Cinematic painterly animated film still, highly detailed, dramatic lighting, vertical: Medieval-style carpenters shaping huge oak beams with axes in a sunny workshop, wood chips flying, a Gothic cathedral visible behind",
+  "Cinematic painterly animated film still, highly detailed, dramatic lighting, vertical: A restored bright Gothic cathedral interior in pale golden stone, sunlight through stained glass rose window, crowds entering in awe"
  ]
 }

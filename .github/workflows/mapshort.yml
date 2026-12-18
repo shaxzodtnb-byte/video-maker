@@ -36,7 +36,7 @@ jobs:
       - uses: actions/cache@v4
         with: { path: voice, key: voice-1 }
       - uses: actions/cache@v4
-        with: { path: geo, key: geo-1 }
+        with: { path: geo, key: geo-2 }
       - name: Install
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2-dev pkg-config
@@ -50,6 +50,7 @@ jobs:
           cd .. && mkdir -p geo && cd geo
           R=https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson
           for f in ne_50m_admin_0_countries ne_10m_admin_0_countries ne_10m_lakes; do [ -s $f.geojson ] || curl -fsSL $R/$f.geojson -o $f.geojson; done
+          [ -s relief.json ] || (curl -fsSL https://naturalearth.s3.amazonaws.com/10m_raster/NE1_HR_LC_SR_W.zip -o ne1.zip && unzip -q ne1.zip NE1_HR_LC_SR_W.tif && python3 ../geo_relief.py NE1_HR_LC_SR_W.tif . && rm -f ne1.zip NE1_HR_LC_SR_W.tif)
       - name: Make
         run: |
           f="${{ matrix.file }}"

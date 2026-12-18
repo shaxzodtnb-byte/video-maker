@@ -1,12 +1,12 @@
 {
+ "model": "lightning",
  "width": 768,
  "height": 1344,
- "steps": 6,
  "seed": 11,
  "prompts": [
-  "Cutaway view of a snowy Alpine mountain showing a tiny glowing train deep inside a tunnel at its base, huge rock mass above. painterly 2D animated documentary illustration, cinematic animated film still, rich textured brushwork, dramatic lighting, deep navy blue and warm gold palette, atmospheric depth, vertical composition, no text, no letters, no watermark",
-  "A gigantic tunnel boring machine with a rotating cutting head inside a rock tunnel, workers in orange helmets, dust and lights. painterly 2D animated documentary illustration, cinematic animated film still, rich textured brushwork, dramatic lighting, deep navy blue and warm gold palette, atmospheric depth, vertical composition, no text, no letters, no watermark",
-  "Miners in helmets cheering as a drill breaks through the last wall of rock in a tunnel, dust cloud, flags, flash of light. painterly 2D animated documentary illustration, cinematic animated film still, rich textured brushwork, dramatic lighting, deep navy blue and warm gold palette, atmospheric depth, vertical composition, no text, no letters, no watermark",
-  "A sleek red passenger train exiting a tunnel portal at the foot of snowy Alps, green valley, morning sun. painterly 2D animated documentary illustration, cinematic animated film still, rich textured brushwork, dramatic lighting, deep navy blue and warm gold palette, atmospheric depth, vertical composition, no text, no letters, no watermark"
+  "Cinematic painterly animated film still, highly detailed, dramatic lighting, vertical: Cutaway view of a snowy Alpine mountain showing a tiny glowing train deep inside a tunnel at its base, huge rock mass above",
+  "Cinematic painterly animated film still, highly detailed, dramatic lighting, vertical: A gigantic tunnel boring machine with a rotating cutting head inside a rock tunnel, workers in orange helmets, dust and lights",
+  "Cinematic painterly animated film still, highly detailed, dramatic lighting, vertical: Miners in helmets cheering as a drill breaks through the last wall of rock in a tunnel, dust cloud, flags, flash of light",
+  "Cinematic painterly animated film still, highly detailed, dramatic lighting, vertical: A sleek red passenger train exiting a tunnel portal at the foot of snowy Alps, green valley, morning sun"
  ]
 }

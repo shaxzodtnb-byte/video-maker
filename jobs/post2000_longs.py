@@ -2,6 +2,7 @@
 import json, os, sys
 os.chdir(os.path.dirname(os.path.abspath(__file__)) + '/..')
 sys.path.insert(0, 'jobs'); from nums import NUMS
+PRE = 'Cinematic painterly animated film still, highly detailed, dramatic lighting, wide shot: '
 STYLE = ('. painterly 2D animated documentary illustration, cinematic animated film still, rich textured brushwork, dramatic lighting, '
          'deep navy blue and warm gold palette, atmospheric depth, wide cinematic composition, no text, no letters, no watermark')
 EU27 = ['AUT', 'BEL', 'HRV', 'CYP', 'EST', 'FIN', 'FRA', 'DEU', 'GRC', 'IRL', 'ITA', 'LVA', 'LTU', 'LUX', 'MLT', 'NLD', 'PRT', 'SVK', 'SVN', 'ESP',
@@ -78,12 +79,12 @@ L['volcano-europe-sky'] = dict(category='world', title='THE VOLCANO THAT SHUT DO
       'A violent eruption bursting through thick glacier ice, steam and dark ash exploding upward, lightning in the plume',
       'Huge dark grey ash plume rising kilometres into the sky over a glacier, dramatic sunlight through the ash',
       'Cutaway illustration of a jet engine glowing red hot inside, particles of volcanic glass melting on turbine blades',
-      'A Boeing 747 jumbo jet at night flying through a strange glowing cloud, engines sparking with St Elmo fire, eerie blue light',
+      'A large four-engine Boeing 747 airliner at night flying through a dark volcanic ash cloud, engines glowing, eerie blue light',
       'Busy air traffic control room with controllers watching large radar screens full of red warning zones, tense atmosphere',
       'Hundreds of stranded travellers sleeping on camp beds and the floor of a vast airport terminal at night',
       'A crowded European railway station, people with suitcases running for a packed train, a ferry port visible behind',
       'A Kenyan flower farm with workers sadly throwing away bundles of roses into a pile, greenhouse rows, sunny day',
-      'A single passenger jet taking off into a clearing sky at sunrise, ash haze breaking apart, hopeful mood'])
+      'A twin-engine passenger airliner taking off from a runway into a clearing sky at sunrise, haze breaking apart, hopeful mood'])
 # ====================================================================== EURO
 L['euro-story'] = dict(category='world', title='HOW 21 COUNTRIES ENDED UP SHARING ONE MONEY', mood='curious', beats=[
  dict(id='h1', say='Imagine waking up one morning, and every price you know is gone. Your salary, your rent, a cup of coffee, all in a brand new money.',
@@ -234,5 +235,5 @@ for n, s in L.items():
     job = dict(category=s['category'], title=s['title'], voice='am_michael', speed=1.0, mood=s['mood'], beats=s['beats'], wide=True, fps=24, title_until=4.0, rev=3,
                show=dict(NUMS, **s.get('show', {})), art_dir=f'art/{n}')
     json.dump(job, open(f'longvid/{n}.json', 'w'), indent=1, ensure_ascii=False)
-    json.dump(dict(width=1344, height=768, steps=6, seed=21, prompts=[p + STYLE for p in s['art']]), open(f'sdgen/{n}-art.json', 'w'), indent=1)
+    json.dump(dict(model='lightning', width=1344, height=768, seed=21, prompts=[PRE + p for p in s['art']]), open(f'sdgen/{n}-art.json', 'w'), indent=1)
     print(n, sum(len(b['say'].split()) for b in s['beats']), 'words', len(s['art']), 'pictures')

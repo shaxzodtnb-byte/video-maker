@@ -29,6 +29,7 @@ SEG = os.environ.get('SEG')    # "i/n": render only that slice of frames (video 
 PREP = os.environ.get('PREP')  # voice, timing and sound only
 TEST = os.environ.get('TEST')  # "t1,t2,..": only render those stills, with made-up timing
 hexrgb = lambda h: tuple(int(h[i:i + 2], 16) / 255 for i in (1, 3, 5))
+DAY = J.get('map_style', 'day') == 'day' and os.path.exists(f"{os.environ.get('GEO_DIR', 'geo')}/relief.json")
 PAL = {'gold': C['gold_bright'], 'gold2': C['gold'], 'blue': C['blue'], 'red': C['red'], 'violet': C['violet'], 'gray': '#3A4C72', 'white': '#FFFFFF'}
 F = lambda role, s: ImageFont.truetype(f"{BR}/fonts/{B['fonts'][role]}", s)
 
@@ -121,6 +122,8 @@ def cam_at(t):
         far = math.hypot(c[0] - prev[0], c[1] - prev[1])
         if far > 25: z *= 1 + (far / 40) * math.sin(math.pi * u)
         c0 = (lon, lat, z * (1 - .03 * max(0, t - tc - dur) / 6))  # slow push-in
+        if DAY: c0 = (c0[0], c0[1], max(c0[2], 800 if WIDE else 480))  # the relief picture gets soft closer than this
+    if DAY: c0 = (c0[0], c0[1], max(c0[2], 800 if WIDE else 480))
     return c0
 def beat_at(t):
     cur = state[0]
@@ -164,15 +167,38 @@ d.text((W / 2, y + 2), cat['label'], font=F('label_bold', 30), fill=ACC, anchor=
 for i, l in enumerate(lines): d.text((W / 2, y + 44 + 76 * i), l, font=FONT_T, fill='white', anchor='mt')
 WM = Image.new('RGBA', (W, H)); ImageDraw.Draw(WM).text((W - 70, H - (300 if not WIDE else 40)), 'EVERYTHING FOR SCIENCE', font=F('heading', 26), fill=(255, 255, 255, 110), anchor='rs')
 
+# ---------- day map: Natural Earth shaded relief under the vector borders
+if DAY:
+    Image.MAX_IMAGE_PIXELS = None
+    RB = json.load(open(f'{GEO}/relief.json')); RIM = {k: Image.open(f'{GEO}/relief_{k}.jpg') for k in RB}
+    for v in RIM.values(): v.load()
+    DPAL = {'gold': '#FFB300', 'gold2': '#F7C948', 'blue': '#3446C8', 'red': '#F4312A', 'violet': '#7E57C2', 'gray': '#5B6470', 'white': '#FFFFFF'}
+def relief(cam, k, cl):
+    lon0, lat0, _ = cam; l = lon0 - CX / (k * cl); r = lon0 + (W - CX) / (k * cl); tp = lat0 + CY / k; bt = lat0 - (H - CY) / k
+    L, T, R_, B_, ppd = RB['eu']; key = 'eu' if (l >= L and r <= R_ and tp <= T and bt >= B_ and (r - l) * ppd > W * .35) else 'world'
+    L, T, R_, B_, ppd = RB[key]
+    src = RIM[key]; x0, y0, x1, y1 = (l - L) * ppd, (T - tp) * ppd, (r - L) * ppd, (T - bt) * ppd
+    cx0, cy0, cx1, cy1 = max(0, x0), max(0, y0), min(src.width, x1), min(src.height, y1)
+    if (cx0, cy0, cx1, cy1) == (x0, y0, x1, y1): im = src.resize((W, H), Image.BICUBIC, box=(x0, y0, x1, y1))
+    else:  # view runs past the edge of the picture: fill with sea colour
+        sx, sy = W / (x1 - x0), H / (y1 - y0); im = Image.new('RGB', (W, H), (86, 128, 172))
+        if cx1 > cx0 and cy1 > cy0:
+            ow, oh = max(1, round((cx1 - cx0) * sx)), max(1, round((cy1 - cy0) * sy))
+            im.paste(src.resize((ow, oh), Image.BICUBIC, box=(cx0, cy0, cx1, cy1)), (round((cx0 - x0) * sx), round((cy0 - y0) * sy)))
+    a = np.asarray(im.convert('RGBA'))[..., [2, 1, 0, 3]].copy()
+    return cairo.ImageSurface.create_for_data(memoryview(a), cairo.FORMAT_ARGB32, W, H, W * 4), a
 def mapimg(t):
     cam = cam_at(t); P, k, cl = proj(cam); vb = view_bb(cam, k, cl)
     tb, b, hcol = beat_at(t)
     G = G10 if cam[2] < 3500 else G50
-    s = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H); ctx = cairo.Context(s)
-    ctx.set_source_rgb(*hexrgb(B['map']['water'])); ctx.paint()
-    # soft vignette of the sea
-    g = cairo.RadialGradient(CX, CY, 200, CX, CY, 1300); g.add_color_stop_rgba(0, .08, .16, .32, .55); g.add_color_stop_rgba(1, 0, 0, 0, 0)
-    ctx.set_source(g); ctx.paint()
+    if DAY:
+        bs, keep_ = relief(cam, k, cl); s = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H); ctx = cairo.Context(s); ctx.set_source_surface(bs, 0, 0); ctx.paint()
+    else:
+        s = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H); ctx = cairo.Context(s)
+        ctx.set_source_rgb(*hexrgb(B['map']['water'])); ctx.paint()
+        # soft vignette of the sea
+        g = cairo.RadialGradient(CX, CY, 200, CX, CY, 1300); g.add_color_stop_rgba(0, .08, .16, .32, .55); g.add_color_stop_rgba(1, 0, 0, 0, 0)
+        ctx.set_source(g); ctx.paint()
     # which countries light up now
     lit = dict(hcol)
     bt = T[b['id']]
@@ -182,12 +208,13 @@ def mapimg(t):
             if i + sf < len(bt['s']) and t >= bt['s'][i + sf][0] - .1: lit[iso] = b.get('seq_color', 'blue')
     since = t - (tb - .25); prev = beat_prev(t)
     land = hexrgb(B['map']['land'])
+    TG_ = {}
     for iso, c in G.items():
         bb = c['bb']
         if bb[2] < vb[0] or bb[0] > vb[2] or bb[3] < vb[1] or bb[1] > vb[3]: continue
         col = land
         if iso in lit:
-            tgt = hexrgb(PAL[lit[iso]])
+            tgt = hexrgb((DPAL if DAY else PAL)[lit[iso]]); TG_[iso] = tgt
             # a colour that is new in this beat fades in over .5 s (a sequence country from its own sentence)
             if b.get('seq') and iso in b['seq'] and iso not in hcol:
                 j = b['seq'].index(iso) + b.get('seq_from', 0); u = ease((t - bt['s'][j][0] + .1) / .4)
@@ -203,15 +230,23 @@ def mapimg(t):
             mx, my = r[:, 0].mean(), r[:, 1].mean(); rc = col
             for bx, pc in PT:
                 if bx[0] <= mx <= bx[2] and bx[1] <= my <= bx[3]:
-                    tg = hexrgb(PAL[pc]); u2 = ease(since / .5); rc = tuple(col[i] + (tg[i] - col[i]) * .92 * u2 for i in range(3))
+                    tg = hexrgb((DPAL if DAY else PAL)[pc]); TG_[iso] = tg; u2 = ease(since / .5); rc = tuple(col[i] + (tg[i] - col[i]) * .92 * u2 for i in range(3))
             groups.setdefault(rc, []).append(Q)
         for rc, qs in groups.items():
             for Q in qs: path(ctx, Q)
-            ctx.set_source_rgb(*rc); ctx.fill_preserve()
-            ctx.set_source_rgba(*hexrgb(B['map']['border']), B['map']['border_alpha']); ctx.set_line_width(1.6 if cam[2] < 3500 else 1.1); ctx.stroke()
+            if DAY:
+                if rc != land:  # lit: translucent colour over the relief, strong white edge
+                    a_ = max(abs(rc[i] - land[i]) for i in range(3)) / max(1e-6, max(abs(TG_[iso][i] - land[i]) for i in range(3))) if iso in TG_ else 1
+                    ctx.set_source_rgba(*TG_.get(iso, rc), .74 * min(1, a_)); ctx.fill_preserve(); ctx.set_source_rgba(1, 1, 1, .95); ctx.set_line_width(3.2 if cam[2] < 3500 else 2.2)
+                else: ctx.set_source_rgba(1, 1, 1, .5); ctx.set_line_width(1.5 if cam[2] < 3500 else 1.0)
+                ctx.stroke()
+            else:
+                ctx.set_source_rgb(*rc); ctx.fill_preserve()
+                ctx.set_source_rgba(*hexrgb(B['map']['border']), B['map']['border_alpha']); ctx.set_line_width(1.6 if cam[2] < 3500 else 1.1); ctx.stroke()
     # lakes (in sea colour; one may glow)
     for nm, rings in LAKES.items():
         glow = b.get('lake') == nm
+        if DAY and not glow: continue
         for r in rings:
             if r[:, 0].max() < vb[0] or r[:, 0].min() > vb[2] or r[:, 1].max() < vb[1] or r[:, 1].min() > vb[3]: continue
             path(ctx, P(r))
@@ -228,6 +263,7 @@ def mapimg(t):
             if seg[i] <= L: ctx.line_to(*Q[i]); last = Q[i]
             else:
                 f = (L - seg[i - 1]) / (seg[i] - seg[i - 1]); last = Q[i - 1] + (Q[i] - Q[i - 1]) * max(0, f); ctx.line_to(*last); break
+        if DAY: ctx.set_source_rgba(.04, .08, .2, .6); ctx.set_line_width(15); ctx.stroke_preserve(); ctx.set_source_rgb(1, 1, 1); ctx.set_line_width(9)
         ctx.stroke(); ctx.set_dash([])
         if L > 0: ctx.arc(*last, 15, 0, 2 * math.pi); ctx.set_source_rgb(*hexrgb(C['gold_bright'])); ctx.fill()
     for lon, lat in b.get('ring', []):
@@ -235,7 +271,9 @@ def mapimg(t):
         for ph in (0, .5):
             u = ((since * .8 + ph) % 1); ctx.arc(q[0], q[1], 30 + 110 * u, 0, 2 * math.pi)
             ctx.set_source_rgba(*hexrgb(C['gold_bright']), .9 * (1 - u)); ctx.set_line_width(7); ctx.stroke()
-        ctx.arc(q[0], q[1], 14, 0, 2 * math.pi); ctx.set_source_rgb(*hexrgb(C['gold_bright'])); ctx.fill()
+        ctx.arc(q[0], q[1], 14, 0, 2 * math.pi); ctx.set_source_rgb(*hexrgb(C['gold_bright'])); ctx.fill_preserve()
+        if DAY: ctx.set_source_rgba(.04, .08, .2, .8); ctx.set_line_width(3); ctx.stroke()
+        else: ctx.new_path()
     im = Image.frombuffer('RGBA', (W, H), bytes(s.get_data()), 'raw', 'BGRA', 0, 1).convert('RGB')
     # labels: fixed ones and the lit sequence names
     labs = list(b.get('label', []))
