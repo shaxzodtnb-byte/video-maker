@@ -1,0 +1,12 @@
+{
+ "model": "lightning",
+ "width": 768,
+ "height": 1344,
+ "seed": 61,
+ "prompts": [
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: A Swiss farmer in a cosy wooden chalet taking a rifle and a green army uniform out of a wardrobe, his family watching, cows outside the window",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: A Swiss farmer in a cosy wooden chalet taking a rifle and a green army uniform out of a wardrobe, his family watching, cows outside the window",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: A hidden cannon fortress built inside a steep snowy alpine cliff, camouflaged gun ports in the rock, a stone bridge over a deep gorge below",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: A hidden cannon fortress built inside a steep snowy alpine cliff, camouflaged gun ports in the rock, a stone bridge over a deep gorge below"
+ ]
+}

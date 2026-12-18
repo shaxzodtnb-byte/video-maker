@@ -1,0 +1,14 @@
+{
+ "model": "lightning",
+ "width": 768,
+ "height": 1344,
+ "seed": 61,
+ "prompts": [
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: Families carrying suitcases and a dog walking away from a white village on a volcanic island, huge dark ash cloud behind, worried faces",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: Families carrying suitcases and a dog walking away from a white village on a volcanic island, huge dark ash cloud behind, worried faces",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: A glowing orange lava river pouring off a black cliff into the blue ocean, huge white steam clouds, burning banana plants beside it",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: A glowing orange lava river pouring off a black cliff into the blue ocean, huge white steam clouds, burning banana plants beside it",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: Scientists in helmets with measuring tools standing on a new black lava rock shore sticking out into the ocean, steam rising, green island behind",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: Scientists in helmets with measuring tools standing on a new black lava rock shore sticking out into the ocean, steam rising, green island behind"
+ ]
+}

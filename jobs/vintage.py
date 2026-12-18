@@ -88,10 +88,10 @@ S['swiss-neutral'] = dict(category='history', title='WHY SWITZERLAND STAYS OUT O
        cam=[12, 47.6, 1300], hi={'CHE': 'red'}, ring=[[16.37, 48.21]], label=[['Vienna', 16.37, 47.85]],
        actors=[act('king', [15.4, 48.7], size=130), act('doctor', [16.4, 48.75], size=130, say='1f91d'), act('king', [17.4, 48.6], size=130, flip=True)]),
   dict(id='army', say='Neutral does not mean unarmed. Switzerland has a citizen army, and for a long time soldiers even kept their rifles at home.',
-       cam=CH, hi={'CHE': 'red'}, actors=[act('swiss', [8.2, 46.85], n=8, cols=4, gap=62, size=110)]),
+       art=A(3, fx='dust', move='in')),
   dict(id='ww2', say='In the Second World War it was completely surrounded. Its plan was to retreat into the Alps, into forts built deep inside the mountains.', art=A(1, fx='snow', move='in')),
   dict(id='cost', say='Mountains, bunkers and a tough army made any invasion look far too costly.',
-       cam=CH, hi={'CHE': 'red'}, label=[['Alps', 9.6, 46.35, 'w']], actors=[em('26f0', [7.4, 46.4], size=120), em('26f0', [9.4, 46.6], size=130, t0=.4), act('swiss', [8.3, 46.95], n=3, cols=3, size=110)]),
+       art=A(4, fx='snow', move='out')),
   dict(id='un', say='It stayed so careful that it only joined the United Nations in two thousand two. It is still not in the EU or NATO.',
        cam=CH, hi={'CHE': 'red'}, card='2002', actors=[act('swiss', [8.2, 46.85], size=160, think='1f914', mouth='o')]),
   dict(id='guard', say='But there is one place where Swiss soldiers still stand guard abroad. The Swiss Guard has protected the Pope in the Vatican since fifteen oh six.',
@@ -99,7 +99,10 @@ S['swiss-neutral'] = dict(category='history', title='WHY SWITZERLAND STAYS OUT O
   dict(id='end', say='Should more countries stay neutral? Tell me what you think in the comments.', cam=[8.5, 47, 1500], hi={'CHE': 'red'},
        actors=[act('swiss', [8.2, 46.8], size=150, think='1f54a')])],
   art=['Swiss soldiers in green uniforms inside a huge secret fortress tunnel carved into a snowy alpine mountain, big steel doors, lamps',
-       'Swiss Guards in striped blue, red and yellow uniforms with tall halberds standing in front of a grand Renaissance church, morning sun'],
+       'Swiss Guards in striped blue, red and yellow uniforms with tall halberds standing in front of a grand Renaissance church, morning sun',
+       'A Swiss farmer in a cosy wooden chalet taking a rifle and a green army uniform out of a wardrobe, his family watching, cows outside the window',
+       'A hidden cannon fortress built inside a steep snowy alpine cliff, camouflaged gun ports in the rock, a stone bridge over a deep gorge below'],
+  art2=[2, 3], rev=2,
   cover=dict(kind='art', img='01.jpg', top='NO WAR SINCE', big='1815', big_col='#FF3B30', emoji='1f1e8-1f1ed'))
 
 LONG = {}
@@ -170,10 +173,12 @@ LONG['venice-richest'] = dict(category='history', title='HOW VENICE BECAME THE R
 
 for n, s in S.items():
     job = dict(category=s['category'], title=s['title'], voice='am_michael', speed=1.0, mood=s['mood'], beats=s['beats'], map_style='vintage', title_until=3.0,
-               show=dict(NUMS, **EXTRA), art_dir=f'art/{n}', cover=f'covers/short/{n}.jpg', rev=1)
+               show=dict(NUMS, **EXTRA), art_dir=f'art/{n}', cover=f'covers/short/{n}.jpg', rev=s.get('rev', 1))
     json.dump(job, open(f'mapshort/{n}.json', 'w'), indent=1, ensure_ascii=False)
     json.dump(dict(model='lightning', width=768, height=1344, seed=31, prompts=[PV + p for p in s['art'] for _ in range(2)]), open(f'sdgen/{n}-art.json', 'w'), indent=1)
     json.dump(dict(s['cover'], name=n), open(f'covers/specs/{n}.json', 'w'), indent=1)
+    if 'art2' in s and '--art2' in sys.argv:
+        json.dump(dict(model='lightning', width=768, height=1344, seed=61, prompts=[PV + s['art'][i] for i in s['art2'] for _ in range(2)]), open(f'sdgen/{n}-art2.json', 'w'), indent=1)
     print(n, sum(len(b['say'].split()) for b in s['beats']), 'words')
 for n, s in LONG.items():
     job = dict(category=s['category'], title=s['title'], voice='am_michael', speed=1.0, mood=s['mood'], beats=s['beats'], map_style='vintage', wide=True, fps=24,

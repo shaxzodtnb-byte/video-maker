@@ -54,21 +54,26 @@ S['svalbard-seed-vault'] = dict(category='technology', title='THE DOOMSDAY VAULT
   dict(id='open', say='It opened in twenty oh eight. A tunnel goes more than one hundred metres into a mountain on the island of Spitsbergen.',
        card='2008', art=A(1, fx='snow', move='in')),
   dict(id='cold', say='Inside, seeds are kept at minus eighteen degrees. Even if the power fails, the frozen rock keeps them cold for years.',
-       cam=[15, 77.5, 1300], card='-18°C', mapfx='snow', ring=[SV], actors=[em('1f9ca', [14.8, 78.5], size=100), act('scientist', [16.2, 77.9], size=140, mouth='o')]),
+       card='-18°C', art=A(3, fx='snow', move='in')),
   dict(id='world', say='Countries from almost every corner of the planet send copies of their seeds. Today the vault holds about one point three million samples.',
        cam=[20, 40, 16000], card='1.3 MILLION',
        actors=[em('1f4e6', [100, 30], path=[[60, 60], SV], size=80, walk=4), em('1f4e6', [-95, 40], path=[[-40, 70], SV], size=80, walk=4, t0=.4),
                em('1f4e6', [20, 5], path=[[15, 50], SV], size=80, walk=4, t0=.8), em('1f4e6', [-60, -15], path=[[-25, 45], SV], size=80, walk=4.4, t0=1.2),
                em('1f33e', SV, size=100, t0=2.8)]),
-  dict(id='syria', say='In twenty fifteen it was used for the first time. War in Syria cut scientists off from their seed bank in Aleppo, so they asked for their copies back.',
+  dict(id='syria', say='In twenty fifteen it was used for the first time. War in Syria cut scientists off from their seed bank in Aleppo.',
        cam=[30, 52, 6500], card='2015', ring=[[37.16, 36.2]], label=[['Aleppo', 37.16, 35.4]],
-       actors=[em('1f4e6', SV, path=[[25, 60], [36, 34]], size=90, walk=3.5), act('scientist', [35.8, 33.6], size=130, pose='cheer', t0=2.5)]),
+       actors=[act('scientist', [35.8, 33.6], size=130, mouth='sad', think='1f331')]),
+  dict(id='back', say='So they asked for their copies back, and boxes of seeds were flown out of the Arctic.',
+       art=A(4, fx='snow', move='out')),
   dict(id='grow', say='They grew the seeds again in Lebanon and Morocco, and later sent fresh copies back to the Arctic.',
        art=A(2, fx='rays', move='in')),
   dict(id='end', say='If you could save just one seed for the future, which plant would you choose? Tell me in the comments.',
        cam=[15, 73, 3200], ring=[SV], actors=[act('farmer', [16.5, 77.2], size=150, think='1f914')])],
-  art=['A small concrete entrance of a seed vault sticking out of a snowy Arctic mountain at night, northern lights, a tiny scientist walking up',
-       'Scientists planting rows of seedlings in sunny green fields, a small greenhouse, boxes of seed packets, hopeful mood'],
+  art=['A narrow grey concrete wedge-shaped portal sticking out of a snowy mountain slope, glowing light panel above a steel door, Arctic twilight, a tiny scientist walking up',
+       'Scientists planting rows of seedlings in sunny green fields, a small greenhouse, boxes of seed packets, hopeful mood',
+       'Inside a frozen rock tunnel, long metal shelves full of black boxes, frost on the walls, a scientist in a thick parka holding a clipboard',
+       'Scientists in parkas loading black boxes into a small cargo plane on a snowy Arctic airstrip, mountains behind'],
+  art2=[0, 2, 3], rev=2,
   cover=dict(kind='art', img='01.jpg', top='DOOMSDAY VAULT', big='IN THE ARCTIC', big_col='#4FC9FF', emoji='1f331'))
 
 LP = [-17.87, 28.6]
@@ -79,18 +84,20 @@ S['la-palma-new-land'] = dict(category='world', title='THE VOLCANO THAT MADE NEW
   dict(id='start', say='It began on September nineteenth on the ridge called Cumbre Vieja. Lava fountains shot hundreds of metres into the air.',
        card='SEPT 19', art=A(1, fx='embers', move='in')),
   dict(id='flow', say='Rivers of lava rolled down toward the sea, straight through villages and banana farms.',
-       cam=[-17.6, 28.6, 620], ring=[LP], arrows=[arrow([-17.84, 28.62], [-18.05, 28.64], bend=.3, col='#E07B2A', width=12)],
-       actors=[em('1f525', [-18.3, 28.75], size=95, t0=.6), em('1f3e0', [-18.4, 28.45], size=85, t0=.2), em('1f34c', [-17.35, 28.45], size=85, t0=.4), act('farmer', [-17.2, 28.85], size=130, mouth='sad', pose='sad', t0=.8)]),
+       art=A(3, fx='embers', move='in')),
   dict(id='evac', say='About seven thousand people had to leave their homes. Nearly three thousand buildings were destroyed.',
        art=A(2, fx='smoke', move='out')),
   dict(id='sea', say='When the lava hit the Atlantic, it cooled into black rock and built new land, called lava deltas, out into the ocean.',
        cam=[-17.6, 28.6, 620], ring=[[-17.99, 28.62]], label=[['New land', -18.3, 28.35]], actors=[em('1f30a', [-18.25, 28.7], size=80), em('1f30b', LP, size=100)]),
   dict(id='end1', say='On Christmas Day the eruption was officially declared over. It had added around forty-eight hectares of brand new land to Europe.',
-       cam=[-16, 28.5, 700], card='48 HECTARES', ring=[LP], actors=[act('scientist', [-17.2, 28.2], size=140, pose='point', say='1f5fa')]),
+       card='48 HECTARES', art=A(4, fx='smoke', move='out')),
   dict(id='end', say='Would you live next to a volcano for land this beautiful? Tell me in the comments.',
        cam=[-16, 28.5, 700], ring=[LP], actors=[act('citizen2', [-16.9, 28.9], size=140, think='1f914')])],
   art=['A volcano erupting at night on a small green island, fountains of orange lava from a ridge, houses and palm trees below',
-       'Families with suitcases and pets leaving a village on a volcanic island, dark ash cloud and glowing lava behind, police car, sad mood'],
+       'Families carrying suitcases and a dog walking away from a white village on a volcanic island, huge dark ash cloud behind, worried faces',
+       'A glowing orange lava river pouring off a black cliff into the blue ocean, huge white steam clouds, burning banana plants beside it',
+       'Scientists in helmets with measuring tools standing on a new black lava rock shore sticking out into the ocean, steam rising, green island behind'],
+  art2=[1, 2, 3], rev=2,
   cover=dict(kind='art', img='01.jpg', top='THIS VOLCANO', big='MADE NEW LAND', big_col='#FF7A1A', emoji='1f30b'))
 
 EQ = [95.85, 3.3]
@@ -116,12 +123,15 @@ S['tsunami-2004'] = dict(category='history', title='THE WAVE THAT CROSSED AN OCE
        cam=[98.3, 8, 900], hi={}, actors=[act('girl', [98.2, 8.2], size=150, pose='wave')])],
   art=['A calm tropical beach where the sea has suddenly pulled far back, exposed wet sand and stranded fish, tourists looking curious, a dark wave line on the horizon',
        'A tsunami warning siren tower on a tropical coast, a yellow ocean sensor buoy floating at sea, calm sunset, hopeful mood'],
+  rev=2,
   cover=dict(kind='art', img='01.jpg', top='IF THE SEA PULLS BACK', big='RUN', big_col='#FF3B30', emoji='1f30a'))
 
 for n, s in S.items():
     job = dict(**({'min_km': s['min_km']} if 'min_km' in s else {}), category=s['category'], title=s['title'], voice='am_michael', speed=1.0, mood=s['mood'], beats=s['beats'], map_style='vintage', title_until=3.0,
-               show=dict(NUMS, **EXTRA), art_dir=f'art/{n}', cover=f'covers/short/{n}.jpg', rev=1)
+               show=dict(NUMS, **EXTRA), art_dir=f'art/{n}', cover=f'covers/short/{n}.jpg', rev=s.get('rev', 1))
     json.dump(job, open(f'mapshort/{n}.json', 'w'), indent=1, ensure_ascii=False)
     json.dump(dict(model='lightning', width=768, height=1344, seed=51, prompts=[PV + p for p in s['art'] for _ in range(2)]), open(f'sdgen/{n}-art.json', 'w'), indent=1)
     json.dump(dict(s['cover'], name=n), open(f'covers/specs/{n}.json', 'w'), indent=1)
+    if 'art2' in s and '--art2' in sys.argv:
+        json.dump(dict(model='lightning', width=768, height=1344, seed=61, prompts=[PV + s['art'][i] for i in s['art2'] for _ in range(2)]), open(f'sdgen/{n}-art2.json', 'w'), indent=1)
     print(n, sum(len(b['say'].split()) for b in s['beats']), 'words')
