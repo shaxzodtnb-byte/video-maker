@@ -76,6 +76,7 @@ for b in beats:
         for w in ws: d = (e - a) * (len(w) + 2) / L; WORDS.append((x, x + d, w)); x += d
 # captions: chunks of up to 3 words, cut at sentence ends
 CH = []; cur = []
+if os.environ.get('NOCAP'): WORDS = []
 for w in WORDS:
     cur.append(w)
     if len(cur) == 3 or w[2][-1] in '.?!,':
