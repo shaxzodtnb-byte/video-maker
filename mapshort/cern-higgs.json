@@ -299,5 +299,6 @@
   "April twenty-third": "April 23"
  },
  "art_dir": "art/cern-higgs",
- "cover": "covers/short/cern-higgs.jpg"
+ "cover": "covers/short/cern-higgs.jpg",
+ "rev": 2
 }
