@@ -1,13 +1,13 @@
 {
  "category": "world",
- "title": "WHY RUSSIA OWNS A PIECE OF THE EU",
+ "title": "WHY IS THIS PART OF RUSSIA?",
  "voice": "am_michael",
  "speed": 1.0,
  "mood": "curious",
  "beats": [
   {
    "id": "hook",
-   "say": "There is a piece of Russia sitting right in the middle of the European Union.",
+   "say": "There is a part of Russia that doesn't touch the rest of Russia at all.",
    "cam": [
     19,
     53.5,
@@ -40,7 +40,7 @@
   },
   {
    "id": "where",
-   "say": "It is called Kaliningrad, and it is cut off from the rest of Russia by Poland and Lithuania.",
+   "say": "It is called Kaliningrad. It sits on the Baltic Sea, between Poland and Lithuania.",
    "cam": [
     21.5,
     54.6,
@@ -82,7 +82,7 @@
   },
   {
    "id": "german",
-   "say": "For almost seven hundred years, this city was German. Its name was Koenigsberg.",
+   "say": "For almost seven hundred years, this was a German-speaking city. Its name was Koenigsberg.",
    "cam": [
     17.5,
     53.5,
@@ -173,7 +173,7 @@
   },
   {
    "id": "y1945",
-   "say": "Then came 1945. The Soviet army took the city, and the winners split East Prussia in two.",
+   "say": "Then came 1945. The Soviet army took the city, and after the war the Allies split East Prussia in two.",
    "cam": [
     21,
     54.2,
@@ -227,7 +227,7 @@
   },
   {
    "id": "rename",
-   "say": "The Germans were forced out, and the city got a new Soviet name. Kaliningrad.",
+   "say": "Its German population was forced out, and the city got a new Soviet name. Kaliningrad.",
    "cam": [
     20.5,
     54.7,
@@ -260,7 +260,7 @@
   },
   {
    "id": "y1991",
-   "say": "In 1991, the Soviet Union collapsed. Lithuania became independent, and suddenly this piece of Russia had no land link home.",
+   "say": "In 1991, the Soviet Union broke apart. Lithuania became independent, and this region was left with no land border with the rest of Russia.",
    "cam": [
     27,
     55.2,
@@ -313,7 +313,7 @@
   },
   {
    "id": "why",
-   "say": "Moscow kept it anyway. Its ports stay free of ice all winter, and Russia's Baltic Fleet is based here.",
+   "say": "It stayed part of Russia. Its ports stay mostly free of ice in winter, and Russia's Baltic Fleet is based here.",
    "cam": [
     20.2,
     54.75,
@@ -353,7 +353,7 @@
   },
   {
    "id": "end",
-   "say": "A German city, with a Russian name, inside the European Union. Did you know it existed?",
+   "say": "A city founded by German knights, now part of Russia, wedged between two EU countries. Did you know it existed?",
    "cam": [
     19,
     53.5,
@@ -362,7 +362,7 @@
    "hi": {
     "POL": "blue",
     "LTU": "blue",
-    "DEU": "gold"
+    "DEU": "blue"
    },
    "parts": [
     [
