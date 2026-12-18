@@ -6,7 +6,7 @@ import json, math, os, sys, urllib.request, io
 import numpy as np, cairo, cairosvg
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
 N = sys.argv[1]; GEO = sys.argv[2] if len(sys.argv) > 2 else 'geo'; S = json.load(open(f'covers/specs/{N}.json'))
-W, H = 1080, 1920; FD = 'brand/fonts/'; CA = 'covers/assets'; os.makedirs(CA, exist_ok=True); os.makedirs('covers/out', exist_ok=True)
+W, H = (1280, 720) if S.get('wide') else (1080, 1920); FD = 'brand/fonts/'; CA = 'covers/assets'; os.makedirs(CA, exist_ok=True); os.makedirs('covers/out', exist_ok=True)
 hx = lambda h: tuple(int(h[i:i + 2], 16) / 255 for i in (1, 3, 5))
 def fetch(url, fn):
     p = f'{CA}/{fn}'
@@ -80,12 +80,14 @@ else:
     a = ImageEnhance.Color(ImageEnhance.Contrast(ImageEnhance.Brightness(a).enhance(1.12)).enhance(1.15)).enhance(1.3)
     im = a.convert('RGBA')
     sh = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(sh)
-    for y in range(0, 700): d.line((0, y, W, y), fill=(5, 10, 30, int(170 * (1 - y / 700) ** 1.5)))
+    gh = 330 if S.get('wide') else 700
+    for y in range(0, gh): d.line((0, y, W, y), fill=(5, 10, 30, int(170 * (1 - y / gh) ** 1.5)))
     im.alpha_composite(sh); tgt = None
 d = ImageDraw.Draw(im)
 def txt(t, y, s, fill, st=12):
     s = fit(t, W - 90, s); d.text((W / 2, y), t, font=F('Montserrat-ExtraBold.ttf', s), fill=fill, anchor='ma', stroke_width=st, stroke_fill=(8, 18, 45)); return s
-txt(S['top'], 190, 116, 'white'); bs = txt(S['big'], 330, 190, S.get('big_col', '#FFD60A'))
+if S.get('wide'): txt(S['top'], 30, 92, 'white', 10); bs = txt(S['big'], 140, 150, S.get('big_col', '#FFD60A'), 12)
+else: txt(S['top'], 190, 116, 'white'); bs = txt(S['big'], 330, 190, S.get('big_col', '#FFD60A'))
 if tgt is not None:
     kx, ky = tgt; ar = Image.new('RGBA', (W, H)); ad = ImageDraw.Draw(ar); sx, sy = (260, 560) if kx > W / 2 else (W - 260, 560)
     bend = -140 if kx > W / 2 else 140
@@ -95,6 +97,8 @@ if tgt is not None:
     tip = (ex + 60 * math.cos(an), ey + 60 * math.sin(an)); ad.polygon([tip, (ex + 45 * math.cos(an + 2.3), ey + 45 * math.sin(an + 2.3)), (ex + 45 * math.cos(an - 2.3), ey + 45 * math.sin(an - 2.3))], fill=(255, 214, 10, 255))
     blk = Image.new('RGBA', (W, H), (0, 0, 0, 0)); blk.putalpha(ar.getchannel('A').point(lambda v: v // 2))
     im.alpha_composite(blk.filter(ImageFilter.GaussianBlur(10)), (6, 8)); im.alpha_composite(ar)
-em = emoji(S['emoji'], 220); im.alpha_composite(em, (50, 560) if (tgt is not None and tgt[0] < W / 2) else (W - 270, 560))
-d.text((W - 60, H - 520), 'EVERYTHING FOR SCIENCE', font=F('Montserrat-SemiBold.ttf', 28), fill=(255, 255, 255, 200), anchor='rs')
+em = emoji(S['emoji'], 220)
+if S.get('wide'): im.alpha_composite(em, (W - 260, H - 250))
+else: im.alpha_composite(em, (50, 560) if (tgt is not None and tgt[0] < W / 2) else (W - 270, 560))
+d.text((60 if S.get('wide') else W - 60, H - (40 if S.get('wide') else 520)), 'EVERYTHING FOR SCIENCE', font=F('Montserrat-SemiBold.ttf', 28), fill=(255, 255, 255, 200), anchor='ls' if S.get('wide') else 'rs')
 im.convert('RGB').save(f'covers/out/{N}.jpg', quality=93); print('cover', N)
