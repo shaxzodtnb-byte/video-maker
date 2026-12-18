@@ -36,11 +36,14 @@ for m in pick[:4]:
     try:
         body={'contents':[{'parts':parts}]}
         if J.get('search'):body['tools']=[{'google_search':{}}]
+        body['generationConfig']={'maxOutputTokens':J.get('max_tokens',32000)}
         r=call(B+m+':generateContent',body)
+        json.dump(r,open('out/raw.json','w'),indent=1)
         t=''.join(p.get('text','') for p in r['candidates'][0]['content']['parts'])
         g=r['candidates'][0].get('groundingMetadata',{})
         if g:t+='\n\nSOURCES:\n'+'\n'.join(c.get('web',{}).get('title','')+' '+c.get('web',{}).get('uri','') for c in g.get('groundingChunks',[]))+'\nQUERIES: '+'; '.join(g.get('webSearchQueries',[]))
-        open('out/answer.txt','w').write(m+'\n\n'+t);print('OK',m,len(t));break
+        open('out/answer.txt','w').write(m+'\n\n'+t);print('OK',m,len(t))
+        if t.strip():break
     except urllib.error.HTTPError as e:
         last=e.read().decode()[:300];print('ERR',m,e.code,last)
 else:sys.exit(1)
