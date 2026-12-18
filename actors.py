@@ -31,6 +31,10 @@ LOOKS = {
     'citizen2': dict(coat='#3F8F7A', front='#EDE6D6', trim='#D9A93A', hat='bun', hat_col='#B07A3A', hair='#B07A3A'),
     'king': dict(coat='#6B2A7A', front='#F2EEE4', trim='#D9A93A', hat='crown', hat_col='#E8B931', hair='#6B4426', beard='#6B4426'),
     'monk': dict(coat='#6B4A2E', front='#6B4A2E', trim='#3A2A1C', hat='hood', hat_col='#5E4128', hair='#3A2A1C'),
+    'captain': dict(coat='#F2F2F2', front='#F2F2F2', trim='#D9A93A', hat='cap', hat_col='#1F2F5C', hair='#8A8A8A', beard='#BDBDBD'),
+    'scientist': dict(coat='#F2F2F2', front='#5C8AC9', trim='#5C8AC9', hat='hair', hat_col='#3A2A1C', hair='#3A2A1C'),
+    'tourist': dict(coat='#E76F51', front='#F4A261', trim='#2A9D8F', hat='hair', hat_col='#D9A15A', hair='#D9A15A'),
+    'girl': dict(coat='#E56B9F', front='#F7D6E0', trim='#F2C230', hat='bun', hat_col='#D9A15A', hair='#D9A15A'),
     'doctor': dict(coat='#1F1F24', front='#1F1F24', trim='#D9D2C0', hat='tophat', hat_col='#1F1F24', hair='#3A2A1C'),
 }
 

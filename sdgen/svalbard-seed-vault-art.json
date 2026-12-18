@@ -1,0 +1,12 @@
+{
+ "model": "lightning",
+ "width": 768,
+ "height": 1344,
+ "seed": 51,
+ "prompts": [
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: A small concrete entrance of a seed vault sticking out of a snowy Arctic mountain at night, northern lights, a tiny scientist walking up",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: A small concrete entrance of a seed vault sticking out of a snowy Arctic mountain at night, northern lights, a tiny scientist walking up",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: Scientists planting rows of seedlings in sunny green fields, a small greenhouse, boxes of seed packets, hopeful mood",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: Scientists planting rows of seedlings in sunny green fields, a small greenhouse, boxes of seed packets, hopeful mood"
+ ]
+}
