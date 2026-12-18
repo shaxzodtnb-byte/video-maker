@@ -15,7 +15,7 @@ EUR = [10, 50, 5200]
 def A(i, **k): return dict(img=f'{i:02d}.jpg', **k)
 L = {}
 # ====================================================================== VOLCANO
-L['volcano-europe-sky'] = dict(category='world', title='THE VOLCANO THAT SHUT DOWN EUROPE\'S SKY', mood='tense',
+L['volcano-europe-sky'] = dict(category='world', title='THE VOLCANO THAT SHUT DOWN EUROPE\'S SKY', mood='tick',
  show={'Ay-yah-fyat-lah-yo-kutl': 'Eyjafjallajökull', 'Grimsvotn': 'Grímsvötn'}, beats=[
  dict(id='h1', say='On April fifteenth, twenty ten, the busiest sky in the world went silent.', art=A(1, fx='dust', move='in')),
  dict(id='h2', say='Over most of northern Europe, not a single passenger plane was allowed to take off. Not because of war. Not because of a strike. Because of a volcano in Iceland that most people still cannot pronounce.',
@@ -157,7 +157,7 @@ L['euro-story'] = dict(category='world', title='HOW 21 COUNTRIES ENDED UP SHARIN
       'Busy modern European shopping street with people paying with cards and cash at cafe tables, sunny day',
       'A balance scale with coins on one side and a map of Europe on the other, symbolic still life, dramatic light'])
 # ====================================================================== BREXIT
-L['brexit-explained'] = dict(category='world', title='BREXIT EXPLAINED: HOW THE UK LEFT THE EU', mood='tense', beats=[
+L['brexit-explained'] = dict(category='world', title='BREXIT EXPLAINED: HOW THE UK LEFT THE EU', mood='tick', beats=[
  dict(id='h1', say='For forty-seven years, the United Kingdom was part of the European project. Then, in one vote, it decided to leave.',
       cam=[-1, 53, 2600], hi=dict(hi(EU27, 'blue'), GBR='gold'), art=A(1, from_=.5, fx='dust', move='in')),
  dict(id='h2', say='It took almost four years, two general elections, three prime ministers and a fight over one small border to make it happen. This is how Brexit really happened, step by step, from both sides.',

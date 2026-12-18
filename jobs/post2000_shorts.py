@@ -60,7 +60,7 @@ S['schengen-no-borders'] = dict(category='world', title='29 COUNTRIES. ZERO BORD
   cover=dict(kind='map', cam=[14, 50, 3600], blue=SCH_OLD + SCH07 + ['CHE', 'LIE', 'HRV'], red=['ROU', 'BGR'], top='NO PASSPORT', big='29 COUNTRIES', big_col='#FFD60A',
              flags=[['PT', -8, 39.6], ['FI', 26, 62.5], ['RO', 25, 45.8]], emoji='1f6c2', arrow=[25, 44.5], route=[[-9.1, 38.7], [2.3, 48.9], [13.4, 52.5], [24.9, 60.2]]))
 # 3 ---------------------------------------------------------------- brexit
-S['brexit-four-years'] = dict(category='world', title='HOW THE UK LEFT THE EU', mood='tense', beats=[
+S['brexit-four-years'] = dict(category='world', title='HOW THE UK LEFT THE EU', mood='tick', beats=[
   dict(id='hook', say='In twenty sixteen, one vote split a country almost exactly in half.', cam=[-3, 54.5, 1500], hi=dict(GBR='blue'),
        art=dict(img='01.jpg', to=.5, fx='dust', move='in')),
   dict(id='vote', say='On June twenty-third, the United Kingdom voted on its place in the European Union. Leave won, fifty-two to forty-eight.', card='52%',
@@ -80,7 +80,7 @@ S['brexit-four-years'] = dict(category='world', title='HOW THE UK LEFT THE EU', 
   cover=dict(kind='map', cam=[-1, 53.5, 1900], gold=['GBR'], blue=['IRL', 'FRA', 'BEL', 'NLD', 'DEU', 'DNK', 'ESP', 'PRT', 'LUX'], red=[], top='52% vs 48%', big='SPLIT IN HALF', big_col='#FFD60A',
              flags=[['GB', -1.5, 52.5], ['IE', -8, 53.2], ['FR', 2.3, 47.5]], emoji='1f631', arrow=[-1.5, 52.5]))
 # 4 ---------------------------------------------------------------- volcano
-S['volcano-grounded-europe'] = dict(category='world', title='THE VOLCANO THAT STOPPED EUROPE', mood='tense', show={'Ay-yah-fyat-lah-yo-kutl': 'Eyjafjallajökull'}, beats=[
+S['volcano-grounded-europe'] = dict(category='world', title='THE VOLCANO THAT STOPPED EUROPE', mood='tick', show={'Ay-yah-fyat-lah-yo-kutl': 'Eyjafjallajökull'}, beats=[
   dict(id='hook', say='In April twenty ten, a volcano most people cannot pronounce shut down the sky over Europe.', cam=[-19.6, 63.6, 700],
        hi=dict(ISL='gold'), ring=[[-19.6, 63.63]], art=dict(img='01.jpg', to=.6, fx='embers', move='in', shake=1)),
   dict(id='name', say='Its name is Ay-yah-fyat-lah-yo-kutl. It sits under a glacier in southern Iceland.', cam=[-19.6, 63.8, 500],
@@ -99,7 +99,7 @@ S['volcano-grounded-europe'] = dict(category='world', title='THE VOLCANO THAT ST
        'Hundreds of stranded travellers sleeping on camp beds in a giant airport terminal at night, suitcases, quiet blue light'],
   cover=dict(kind='art', img='01.jpg', top='THIS VOLCANO', big='STOPPED EUROPE', big_col='#FF3B30', emoji='1f30b'))
 # 5 ---------------------------------------------------------------- montenegro
-S['montenegro-55-percent'] = dict(category='world', title='A COUNTRY BORN BY 0.5%', mood='tense', beats=[
+S['montenegro-55-percent'] = dict(category='world', title='A COUNTRY BORN BY 0.5%', mood='tick', beats=[
   dict(id='hook', say='One of Europe\'s newest countries was born by a tiny margin of votes.', cam=[19.3, 42.8, 420], hi=dict(MNE='gold'),
        art=dict(img='01.jpg', to=.5, fx='dust', move='in')),
   dict(id='union', say='In two thousand and six, Montenegro was still in a union with Serbia. It was called Serbia and Montenegro.', card='2006',
@@ -118,7 +118,7 @@ S['montenegro-55-percent'] = dict(category='world', title='A COUNTRY BORN BY 0.5
   cover=dict(kind='map', cam=[19.5, 43.2, 700], pale=['SRB', 'KOS', 'BIH', 'HRV', 'ALB'], red=['MNE'], top='BORN BY', big='0.5%', big_col='#FFD60A',
              flags=[['ME', 19.3, 42.8]], emoji='1f92f', arrow=[19.3, 42.7]))
 # 6 ---------------------------------------------------------------- germany nuclear
-S['germany-nuclear-off'] = dict(category='tech', title='WHY GERMANY TURNED OFF ALL ITS NUCLEAR POWER', mood='tense', beats=[
+S['germany-nuclear-off'] = dict(category='technology', title='WHY GERMANY TURNED OFF ALL ITS NUCLEAR POWER', mood='tick', beats=[
   dict(id='hook', say='Germany had seventeen working nuclear reactors. Then it switched every single one off.', cam=[10.4, 51.2, 1000], hi=dict(DEU='blue'),
        art=dict(img='01.jpg', to=.5, fx='smoke', move='in')),
   dict(id='fuku', say='It started far away. In March twenty eleven, a tsunami hit the Fukushima plant in Japan.', card='2011',
@@ -137,7 +137,7 @@ S['germany-nuclear-off'] = dict(category='tech', title='WHY GERMANY TURNED OFF A
        'Split scene: wind turbines on a green hill on the left and a smoking coal power station on the right under a hazy sky'],
   cover=dict(kind='art', img='01.jpg', top='GERMANY TURNED', big='IT ALL OFF', big_col='#FF3B30', emoji='1f50c'))
 # 7 ---------------------------------------------------------------- iberian blackout
-S['iberia-blackout'] = dict(category='tech', title='THE DAY SPAIN AND PORTUGAL WENT DARK', mood='tense', beats=[
+S['iberia-blackout'] = dict(category='technology', title='THE DAY SPAIN AND PORTUGAL WENT DARK', mood='tick', beats=[
   dict(id='hook', say='On April twenty-eighth, twenty twenty-five, two whole countries lost power in seconds.', cam=[-4, 40, 1500],
        hi=dict(ESP='red', PRT='red'), art=dict(img='01.jpg', to=.5, fx='dust', move='in')),
   dict(id='time', say='At twelve thirty-three in the afternoon, the grid of Spain and Portugal collapsed. More than fifty million people were cut off.', card='12:33',
@@ -156,7 +156,7 @@ S['iberia-blackout'] = dict(category='tech', title='THE DAY SPAIN AND PORTUGAL W
   cover=dict(kind='map', cam=[-4, 40.5, 1500], red=['ESP', 'PRT'], pale=['FRA', 'AND', 'MAR'], dark=True, top='50 MILLION', big='NO POWER', big_col='#FFD60A',
              flags=[['ES', -3.7, 40.4], ['PT', -8.2, 39.6]], emoji='1f50c', arrow=[-3.7, 40.0]))
 # 8 ---------------------------------------------------------------- notre-dame
-S['notre-dame-rebuilt'] = dict(category='history', title='HOW NOTRE-DAME CAME BACK', mood='tense', beats=[
+S['notre-dame-rebuilt'] = dict(category='history', title='HOW NOTRE-DAME CAME BACK', mood='tick', beats=[
   dict(id='hook', say='In April twenty nineteen, the whole world watched the most famous church in Paris burn.', cam=[2.35, 48.85, 90],
        hi=dict(FRA='gold'), ring=[[2.35, 48.853]], art=dict(img='01.jpg', to=.55, fx='embers', move='in', shake=1)),
   dict(id='fire', say='The fire started in the roof on the evening of April fifteenth. Its spire fell into the flames.', card='2019',
@@ -176,7 +176,7 @@ S['notre-dame-rebuilt'] = dict(category='history', title='HOW NOTRE-DAME CAME BA
        'A restored bright Gothic cathedral interior in pale golden stone, sunlight through stained glass rose window, crowds entering in awe'],
   cover=dict(kind='art', img='01.jpg', top='BURNED IN 2019', big='BACK IN 5 YEARS', big_col='#FFD60A', emoji='1f525'))
 # 9 ---------------------------------------------------------------- higgs
-S['cern-higgs'] = dict(category='tech', title='THE 27 KM MACHINE UNDER TWO COUNTRIES', mood='curious', beats=[
+S['cern-higgs'] = dict(category='technology', title='THE 27 KM MACHINE UNDER TWO COUNTRIES', mood='curious', beats=[
   dict(id='hook', say='Under the border of France and Switzerland, there is a ring of tunnel twenty-seven kilometres long.', cam=[6.05, 46.24, 60],
        hi=dict(FRA='blue', CHE='gold'), ring=[[6.05, 46.24]], label=[['Geneva', 6.14, 46.2]], art=dict(img='01.jpg', from_=.5, fx='dust', move='in')),
   dict(id='what', say='It is the Large Hadron Collider at CERN. It smashes tiny particles together at nearly the speed of light.',
@@ -195,7 +195,7 @@ S['cern-higgs'] = dict(category='tech', title='THE 27 KM MACHINE UNDER TWO COUNT
        'A packed lecture hall of cheering scientists giving a standing ovation, a big screen glowing with colourful particle collision tracks'],
   cover=dict(kind='art', img='02.jpg', top='27 KM MACHINE', big='FOUND IT', big_col='#FFD60A', emoji='1f92f'))
 # 10 --------------------------------------------------------------- gotthard
-S['gotthard-tunnel'] = dict(category='tech', title='THE LONGEST RAIL TUNNEL ON EARTH', mood='curious', beats=[
+S['gotthard-tunnel'] = dict(category='technology', title='THE LONGEST RAIL TUNNEL ON EARTH', mood='curious', beats=[
   dict(id='hook', say='Two thousand three hundred metres of mountain sit on top of this train.', cam=[8.8, 46.6, 160], hi=dict(CHE='gold'),
        art=dict(img='01.jpg', to=.6, fx='dust', move='down')),
   dict(id='where', say='It is the Gotthard Base Tunnel, straight through the Swiss Alps. It is fifty-seven kilometres long.', cam=[8.8, 46.6, 220],
