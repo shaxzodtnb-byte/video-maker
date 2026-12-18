@@ -593,6 +593,7 @@
  "wide": true,
  "fps": 24,
  "title_until": 4.0,
+ "rev": 2,
  "show": {
   "two thousand and two": "2002",
   "two thousand and six": "2006",
