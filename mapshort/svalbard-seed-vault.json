@@ -57,38 +57,12 @@
   {
    "id": "cold",
    "say": "Inside, seeds are kept at minus eighteen degrees. Even if the power fails, the frozen rock keeps them cold for years.",
-   "cam": [
-    15,
-    77.5,
-    1300
-   ],
    "card": "-18°C",
-   "mapfx": "snow",
-   "ring": [
-    [
-     15.5,
-     78.2
-    ]
-   ],
-   "actors": [
-    {
-     "emoji": "1f9ca",
-     "at": [
-      14.8,
-      78.5
-     ],
-     "size": 100
-    },
-    {
-     "who": "scientist",
-     "at": [
-      16.2,
-      77.9
-     ],
-     "size": 140,
-     "mouth": "o"
-    }
-   ]
+   "art": {
+    "img": "03.jpg",
+    "fx": "snow",
+    "move": "in"
+   }
   },
   {
    "id": "world",
@@ -192,7 +166,7 @@
   },
   {
    "id": "syria",
-   "say": "In twenty fifteen it was used for the first time. War in Syria cut scientists off from their seed bank in Aleppo, so they asked for their copies back.",
+   "say": "In twenty fifteen it was used for the first time. War in Syria cut scientists off from their seed bank in Aleppo.",
    "cam": [
     30,
     52,
@@ -214,35 +188,25 @@
    ],
    "actors": [
     {
-     "emoji": "1f4e6",
-     "at": [
-      15.5,
-      78.2
-     ],
-     "path": [
-      [
-       25,
-       60
-      ],
-      [
-       36,
-       34
-      ]
-     ],
-     "size": 90,
-     "walk": 3.5
-    },
-    {
      "who": "scientist",
      "at": [
       35.8,
       33.6
      ],
      "size": 130,
-     "pose": "cheer",
-     "t0": 2.5
+     "mouth": "sad",
+     "think": "1f331"
     }
    ]
+  },
+  {
+   "id": "back",
+   "say": "So they asked for their copies back, and boxes of seeds were flown out of the Arctic.",
+   "art": {
+    "img": "04.jpg",
+    "fx": "snow",
+    "move": "out"
+   }
   },
   {
    "id": "grow",
@@ -512,5 +476,5 @@
  },
  "art_dir": "art/svalbard-seed-vault",
  "cover": "covers/short/svalbard-seed-vault.jpg",
- "rev": 1
+ "rev": 2
 }

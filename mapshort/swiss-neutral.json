@@ -112,27 +112,11 @@
   {
    "id": "army",
    "say": "Neutral does not mean unarmed. Switzerland has a citizen army, and for a long time soldiers even kept their rifles at home.",
-   "cam": [
-    8.2,
-    46.8,
-    520
-   ],
-   "hi": {
-    "CHE": "red"
-   },
-   "actors": [
-    {
-     "who": "swiss",
-     "at": [
-      8.2,
-      46.85
-     ],
-     "n": 8,
-     "cols": 4,
-     "gap": 62,
-     "size": 110
-    }
-   ]
+   "art": {
+    "img": "03.jpg",
+    "fx": "dust",
+    "move": "in"
+   }
   },
   {
    "id": "ww2",
@@ -146,51 +130,11 @@
   {
    "id": "cost",
    "say": "Mountains, bunkers and a tough army made any invasion look far too costly.",
-   "cam": [
-    8.2,
-    46.8,
-    520
-   ],
-   "hi": {
-    "CHE": "red"
-   },
-   "label": [
-    [
-     "Alps",
-     9.6,
-     46.35,
-     "w"
-    ]
-   ],
-   "actors": [
-    {
-     "emoji": "26f0",
-     "at": [
-      7.4,
-      46.4
-     ],
-     "size": 120
-    },
-    {
-     "emoji": "26f0",
-     "at": [
-      9.4,
-      46.6
-     ],
-     "size": 130,
-     "t0": 0.4
-    },
-    {
-     "who": "swiss",
-     "at": [
-      8.3,
-      46.95
-     ],
-     "n": 3,
-     "cols": 3,
-     "size": 110
-    }
-   ]
+   "art": {
+    "img": "04.jpg",
+    "fx": "snow",
+    "move": "out"
+   }
   },
   {
    "id": "un",
@@ -502,5 +446,5 @@
  },
  "art_dir": "art/swiss-neutral",
  "cover": "covers/short/swiss-neutral.jpg",
- "rev": 1
+ "rev": 2
 }

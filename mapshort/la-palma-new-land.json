@@ -71,72 +71,11 @@
   {
    "id": "flow",
    "say": "Rivers of lava rolled down toward the sea, straight through villages and banana farms.",
-   "cam": [
-    -17.6,
-    28.6,
-    620
-   ],
-   "ring": [
-    [
-     -17.87,
-     28.6
-    ]
-   ],
-   "arrows": [
-    {
-     "from": [
-      -17.84,
-      28.62
-     ],
-     "to": [
-      -18.05,
-      28.64
-     ],
-     "bend": 0.3,
-     "col": "#E07B2A",
-     "width": 12
-    }
-   ],
-   "actors": [
-    {
-     "emoji": "1f525",
-     "at": [
-      -18.3,
-      28.75
-     ],
-     "size": 95,
-     "t0": 0.6
-    },
-    {
-     "emoji": "1f3e0",
-     "at": [
-      -18.4,
-      28.45
-     ],
-     "size": 85,
-     "t0": 0.2
-    },
-    {
-     "emoji": "1f34c",
-     "at": [
-      -17.35,
-      28.45
-     ],
-     "size": 85,
-     "t0": 0.4
-    },
-    {
-     "who": "farmer",
-     "at": [
-      -17.2,
-      28.85
-     ],
-     "size": 130,
-     "mouth": "sad",
-     "pose": "sad",
-     "t0": 0.8
-    }
-   ]
+   "art": {
+    "img": "03.jpg",
+    "fx": "embers",
+    "move": "in"
+   }
   },
   {
    "id": "evac",
@@ -190,30 +129,12 @@
   {
    "id": "end1",
    "say": "On Christmas Day the eruption was officially declared over. It had added around forty-eight hectares of brand new land to Europe.",
-   "cam": [
-    -16,
-    28.5,
-    700
-   ],
    "card": "48 HECTARES",
-   "ring": [
-    [
-     -17.87,
-     28.6
-    ]
-   ],
-   "actors": [
-    {
-     "who": "scientist",
-     "at": [
-      -17.2,
-      28.2
-     ],
-     "size": 140,
-     "pose": "point",
-     "say": "1f5fa"
-    }
-   ]
+   "art": {
+    "img": "04.jpg",
+    "fx": "smoke",
+    "move": "out"
+   }
   },
   {
    "id": "end",
@@ -474,5 +395,5 @@
  },
  "art_dir": "art/la-palma-new-land",
  "cover": "covers/short/la-palma-new-land.jpg",
- "rev": 1
+ "rev": 2
 }
