@@ -80,11 +80,11 @@ S['la-palma-new-land'] = dict(category='world', title='THE VOLCANO THAT MADE NEW
        card='SEPT 19', art=A(1, fx='embers', move='in')),
   dict(id='flow', say='Rivers of lava rolled down toward the sea, straight through villages and banana farms.',
        cam=[-17.6, 28.6, 620], ring=[LP], arrows=[arrow([-17.84, 28.62], [-18.05, 28.64], bend=.3, col='#E07B2A', width=12)],
-       actors=[em('1f525', [-17.95, 28.63], size=80, t0=.6), em('1f3e0', [-17.98, 28.66], size=70, t0=.2), em('1f34c', [-17.93, 28.57], size=70, t0=.4)]),
+       actors=[em('1f525', [-18.3, 28.75], size=95, t0=.6), em('1f3e0', [-18.4, 28.45], size=85, t0=.2), em('1f34c', [-17.35, 28.45], size=85, t0=.4), act('farmer', [-17.2, 28.85], size=130, mouth='sad', pose='sad', t0=.8)]),
   dict(id='evac', say='About seven thousand people had to leave their homes. Nearly three thousand buildings were destroyed.',
        art=A(2, fx='smoke', move='out')),
   dict(id='sea', say='When the lava hit the Atlantic, it cooled into black rock and built new land, called lava deltas, out into the ocean.',
-       cam=[-17.6, 28.6, 620], ring=[[-17.99, 28.62]], label=[['New land', -18.2, 28.45, 'w']], actors=[em('1f30a', [-18.25, 28.7], size=80), em('1f30b', LP, size=100)]),
+       cam=[-17.6, 28.6, 620], ring=[[-17.99, 28.62]], label=[['New land', -18.3, 28.35]], actors=[em('1f30a', [-18.25, 28.7], size=80), em('1f30b', LP, size=100)]),
   dict(id='end1', say='On Christmas Day the eruption was officially declared over. It had added around forty-eight hectares of brand new land to Europe.',
        cam=[-16, 28.5, 700], card='48 HECTARES', ring=[LP], actors=[act('scientist', [-17.2, 28.2], size=140, pose='point', say='1f5fa')]),
   dict(id='end', say='Would you live next to a volcano for land this beautiful? Tell me in the comments.',
@@ -119,7 +119,7 @@ S['tsunami-2004'] = dict(category='history', title='THE WAVE THAT CROSSED AN OCE
   cover=dict(kind='art', img='01.jpg', top='IF THE SEA PULLS BACK', big='RUN', big_col='#FF3B30', emoji='1f30a'))
 
 for n, s in S.items():
-    job = dict(category=s['category'], title=s['title'], voice='am_michael', speed=1.0, mood=s['mood'], beats=s['beats'], map_style='vintage', title_until=3.0,
+    job = dict(**({'min_km': s['min_km']} if 'min_km' in s else {}), category=s['category'], title=s['title'], voice='am_michael', speed=1.0, mood=s['mood'], beats=s['beats'], map_style='vintage', title_until=3.0,
                show=dict(NUMS, **EXTRA), art_dir=f'art/{n}', cover=f'covers/short/{n}.jpg', rev=1)
     json.dump(job, open(f'mapshort/{n}.json', 'w'), indent=1, ensure_ascii=False)
     json.dump(dict(model='lightning', width=768, height=1344, seed=51, prompts=[PV + p for p in s['art'] for _ in range(2)]), open(f'sdgen/{n}-art.json', 'w'), indent=1)

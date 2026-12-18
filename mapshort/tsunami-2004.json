@@ -1,0 +1,523 @@
+{
+ "category": "history",
+ "title": "THE WAVE THAT CROSSED AN OCEAN",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "mood": "tick",
+ "beats": [
+  {
+   "id": "hook",
+   "say": "On December twenty-sixth, twenty oh four, the ground under the Indian Ocean moved, and within hours, waves hit fourteen countries.",
+   "cam": [
+    85,
+    5,
+    9000
+   ],
+   "card": "DEC 26, 2004",
+   "ring": [
+    [
+     95.85,
+     3.3
+    ]
+   ],
+   "label": [
+    [
+     "Indian Ocean",
+     80,
+     -8
+    ],
+    [
+     "Sumatra",
+     101,
+     -1.5
+    ]
+   ]
+  },
+  {
+   "id": "quake",
+   "say": "A magnitude nine point one earthquake tore open about one thousand three hundred kilometres of the sea floor.",
+   "cam": [
+    95,
+    5,
+    3500
+   ],
+   "card": "9.1",
+   "ring": [
+    [
+     95.85,
+     3.3
+    ]
+   ],
+   "arrows": [
+    {
+     "from": [
+      94.2,
+      2.2
+     ],
+     "to": [
+      92.8,
+      12.5
+     ],
+     "bend": 0.05,
+     "col": "#C0392B",
+     "width": 12
+    }
+   ],
+   "actors": [
+    {
+     "emoji": "1f4a5",
+     "at": [
+      95.85,
+      3.3
+     ],
+     "size": 110,
+     "t0": 0.3
+    }
+   ]
+  },
+  {
+   "id": "speed",
+   "say": "The water above it was lifted up. Waves raced across the open ocean as fast as a jet plane, at about eight hundred kilometres an hour.",
+   "cam": [
+    85,
+    5,
+    9000
+   ],
+   "ring": [
+    [
+     95.85,
+     3.3
+    ]
+   ],
+   "actors": [
+    {
+     "emoji": "1f30a",
+     "at": [
+      95.85,
+      3.3
+     ],
+     "path": [
+      [
+       81.5,
+       7.5
+      ]
+     ],
+     "size": 90,
+     "walk": 4
+    },
+    {
+     "emoji": "1f30a",
+     "at": [
+      95.85,
+      3.3
+     ],
+     "path": [
+      [
+       98.2,
+       7.8
+      ]
+     ],
+     "size": 90,
+     "walk": 2.5
+    },
+    {
+     "emoji": "1f30a",
+     "at": [
+      95.85,
+      3.3
+     ],
+     "path": [
+      [
+       73.5,
+       3
+      ]
+     ],
+     "size": 90,
+     "walk": 5
+    },
+    {
+     "emoji": "2708",
+     "at": [
+      70,
+      12
+     ],
+     "size": 80,
+     "t0": 0.8
+    }
+   ]
+  },
+  {
+   "id": "hit",
+   "say": "Aceh in Indonesia was hit first, by waves up to thirty metres high. Then Thailand, Sri Lanka, India, the Maldives, and hours later, Somalia in Africa.",
+   "cam": [
+    80,
+    5,
+    11000
+   ],
+   "hi": {
+    "IDN": "red",
+    "THA": "red",
+    "LKA": "red",
+    "IND": "red",
+    "MDV": "red",
+    "SOM": "red"
+   },
+   "label": [
+    [
+     "Aceh",
+     95.3,
+     6.6
+    ],
+    [
+     "Thailand",
+     101,
+     15
+    ],
+    [
+     "Sri Lanka",
+     80.7,
+     6.0
+    ],
+    [
+     "Somalia",
+     46,
+     6
+    ]
+   ]
+  },
+  {
+   "id": "warn",
+   "say": "There was no warning system in the Indian Ocean. Most people on the beaches had no idea what was coming.",
+   "art": {
+    "img": "01.jpg",
+    "fx": "none",
+    "move": "in"
+   }
+  },
+  {
+   "id": "girl",
+   "say": "On one beach in Thailand, a ten-year-old British girl saw the sea pull back and remembered a geography lesson. She warned her parents, and the beach was cleared.",
+   "cam": [
+    98.3,
+    8,
+    700
+   ],
+   "ring": [
+    [
+     98.3,
+     8.1
+    ]
+   ],
+   "label": [
+    [
+     "Phuket",
+     98.6,
+     7.7
+    ]
+   ],
+   "actors": [
+    {
+     "who": "girl",
+     "at": [
+      98.0,
+      8.3
+     ],
+     "size": 150,
+     "pose": "point",
+     "say": "1f6a8"
+    },
+    {
+     "who": "tourist",
+     "at": [
+      98.6,
+      8.5
+     ],
+     "n": 3,
+     "cols": 3,
+     "size": 110,
+     "mouth": "o"
+    }
+   ]
+  },
+  {
+   "id": "toll",
+   "say": "About two hundred and twenty-seven thousand people lost their lives. It was one of the deadliest natural disasters in history.",
+   "cam": [
+    85,
+    5,
+    9000
+   ],
+   "hi": {
+    "IDN": "red",
+    "THA": "red",
+    "LKA": "red",
+    "IND": "red",
+    "MDV": "red",
+    "SOM": "red"
+   },
+   "card": "227,000"
+  },
+  {
+   "id": "system",
+   "say": "Afterwards, countries built a tsunami warning system for the Indian Ocean, with sensors on the sea floor and sirens on the coast.",
+   "art": {
+    "img": "02.jpg",
+    "fx": "rays",
+    "move": "in"
+   }
+  },
+  {
+   "id": "end",
+   "say": "Do you know what to do if the sea suddenly pulls back? Share it in the comments. It could save a life.",
+   "cam": [
+    98.3,
+    8,
+    900
+   ],
+   "actors": [
+    {
+     "who": "girl",
+     "at": [
+      98.2,
+      8.2
+     ],
+     "size": 150,
+     "pose": "wave"
+    }
+   ]
+  }
+ ],
+ "map_style": "vintage",
+ "title_until": 3.0,
+ "show": {
+  "two thousand and two": "2002",
+  "two thousand and six": "2006",
+  "two thousand and seven": "2007",
+  "twenty ten": "2010",
+  "twenty eleven": "2011",
+  "twenty twelve": "2012",
+  "twenty sixteen": "2016",
+  "twenty nineteen": "2019",
+  "twenty twenty": "2020",
+  "twenty twenty-three": "2023",
+  "twenty twenty-four": "2024",
+  "twenty twenty-five": "2025",
+  "twenty twenty-six": "2026",
+  "nineteen eighty-five": "1985",
+  "nineteen sixty-four": "1964",
+  "fifteen billion": "15 billion",
+  "fifty-two billion": "52 billion",
+  "three hundred and fifty million": "350 million",
+  "twenty-one": "21",
+  "twenty-nine": "29",
+  "fifty-two": "52",
+  "forty-eight": "48",
+  "fifty-five point five percent": "55.5%",
+  "fifty-five percent": "55%",
+  "two thousand three hundred": "2,300",
+  "six hundred thousand": "600,000",
+  "twelve thirty-three": "12:33",
+  "fifty million": "50 million",
+  "one hundred thousand": "100,000",
+  "ten million": "10 million",
+  "eight hundred million": "800 million",
+  "twenty-seven kilometres": "27 km",
+  "fifty-seven kilometres": "57 km",
+  "twenty-eight million": "28 million",
+  "forty-five degrees Celsius": "45°C",
+  "twelve": "12",
+  "seventeen": "17",
+  "fifteen": "15",
+  "Eight": "8",
+  "Nine": "9",
+  "half a percent": "0.5%",
+  "January first": "January 1",
+  "June twenty-third": "June 23",
+  "January thirty-first": "January 31",
+  "May twenty-first": "May 21",
+  "June third": "June 3",
+  "April fifteenth": "April 15",
+  "April twenty-eighth": "April 28",
+  "December seventh": "December 7",
+  "July fourth": "July 4",
+  "June first": "June 1",
+  "eleven at night": "11 PM",
+  "nineteen hundred": "1900",
+  "nineteen oh one": "1901",
+  "nineteen oh two": "1902",
+  "nineteen oh three": "1903",
+  "nineteen oh four": "1904",
+  "nineteen oh five": "1905",
+  "nineteen oh six": "1906",
+  "nineteen oh seven": "1907",
+  "nineteen oh eight": "1908",
+  "nineteen oh nine": "1909",
+  "nineteen ten": "1910",
+  "nineteen eleven": "1911",
+  "nineteen twelve": "1912",
+  "nineteen thirteen": "1913",
+  "nineteen fourteen": "1914",
+  "nineteen fifteen": "1915",
+  "nineteen sixteen": "1916",
+  "nineteen seventeen": "1917",
+  "nineteen eighteen": "1918",
+  "nineteen nineteen": "1919",
+  "nineteen twenty": "1920",
+  "nineteen twenty-one": "1921",
+  "nineteen twenty-two": "1922",
+  "nineteen twenty-three": "1923",
+  "nineteen twenty-four": "1924",
+  "nineteen twenty-five": "1925",
+  "nineteen twenty-six": "1926",
+  "nineteen twenty-seven": "1927",
+  "nineteen twenty-eight": "1928",
+  "nineteen twenty-nine": "1929",
+  "nineteen thirty": "1930",
+  "nineteen thirty-one": "1931",
+  "nineteen thirty-two": "1932",
+  "nineteen thirty-three": "1933",
+  "nineteen thirty-four": "1934",
+  "nineteen thirty-five": "1935",
+  "nineteen thirty-six": "1936",
+  "nineteen thirty-seven": "1937",
+  "nineteen thirty-eight": "1938",
+  "nineteen thirty-nine": "1939",
+  "nineteen forty": "1940",
+  "nineteen forty-one": "1941",
+  "nineteen forty-two": "1942",
+  "nineteen forty-three": "1943",
+  "nineteen forty-four": "1944",
+  "nineteen forty-five": "1945",
+  "nineteen forty-six": "1946",
+  "nineteen forty-seven": "1947",
+  "nineteen forty-eight": "1948",
+  "nineteen forty-nine": "1949",
+  "nineteen fifty": "1950",
+  "nineteen fifty-one": "1951",
+  "nineteen fifty-two": "1952",
+  "nineteen fifty-three": "1953",
+  "nineteen fifty-four": "1954",
+  "nineteen fifty-five": "1955",
+  "nineteen fifty-six": "1956",
+  "nineteen fifty-seven": "1957",
+  "nineteen fifty-eight": "1958",
+  "nineteen fifty-nine": "1959",
+  "nineteen sixty": "1960",
+  "nineteen sixty-one": "1961",
+  "nineteen sixty-two": "1962",
+  "nineteen sixty-three": "1963",
+  "nineteen sixty-five": "1965",
+  "nineteen sixty-six": "1966",
+  "nineteen sixty-seven": "1967",
+  "nineteen sixty-eight": "1968",
+  "nineteen sixty-nine": "1969",
+  "nineteen seventy": "1970",
+  "nineteen seventy-one": "1971",
+  "nineteen seventy-two": "1972",
+  "nineteen seventy-three": "1973",
+  "nineteen seventy-four": "1974",
+  "nineteen seventy-five": "1975",
+  "nineteen seventy-six": "1976",
+  "nineteen seventy-seven": "1977",
+  "nineteen seventy-eight": "1978",
+  "nineteen seventy-nine": "1979",
+  "nineteen eighty": "1980",
+  "nineteen eighty-one": "1981",
+  "nineteen eighty-two": "1982",
+  "nineteen eighty-three": "1983",
+  "nineteen eighty-four": "1984",
+  "nineteen eighty-six": "1986",
+  "nineteen eighty-seven": "1987",
+  "nineteen eighty-eight": "1988",
+  "nineteen eighty-nine": "1989",
+  "nineteen ninety": "1990",
+  "nineteen ninety-one": "1991",
+  "nineteen ninety-two": "1992",
+  "nineteen ninety-three": "1993",
+  "nineteen ninety-four": "1994",
+  "nineteen ninety-five": "1995",
+  "nineteen ninety-six": "1996",
+  "nineteen ninety-seven": "1997",
+  "nineteen ninety-eight": "1998",
+  "nineteen ninety-nine": "1999",
+  "two thousand and one": "2001",
+  "twenty oh one": "2001",
+  "twenty oh two": "2002",
+  "two thousand and three": "2003",
+  "twenty oh three": "2003",
+  "two thousand and four": "2004",
+  "twenty oh four": "2004",
+  "two thousand and five": "2005",
+  "twenty oh five": "2005",
+  "twenty oh six": "2006",
+  "twenty oh seven": "2007",
+  "two thousand and eight": "2008",
+  "twenty oh eight": "2008",
+  "two thousand and nine": "2009",
+  "twenty oh nine": "2009",
+  "twenty thirteen": "2013",
+  "twenty fourteen": "2014",
+  "twenty fifteen": "2015",
+  "twenty seventeen": "2017",
+  "twenty eighteen": "2018",
+  "twenty twenty-one": "2021",
+  "twenty twenty-two": "2022",
+  "twenty twenty-seven": "2027",
+  "twenty twenty-eight": "2028",
+  "twenty twenty-nine": "2029",
+  "twenty thirty": "2030",
+  "nine hundred and twenty": "920",
+  "sixteen twelve": "1612",
+  "eighteen twenty-one": "1821",
+  "eighteen twenty-three": "1823",
+  "sixteen thousand": "16,000",
+  "twenty-eight thousand": "28,000",
+  "eight hundred": "800",
+  "five million": "5 million",
+  "one point three billion": "1.3 billion",
+  "nine hundred": "900",
+  "three percent": "3%",
+  "sixty percent": "60%",
+  "fifty-one point nine percent": "51.9%",
+  "seventeen point four million": "17.4 million",
+  "sixteen point one million": "16.1 million",
+  "five hundred euro": "€500",
+  "five cents": "5 cents",
+  "twenty-first": "21st",
+  "forty-seven": "47",
+  "one thousand degrees": "1,000 degrees",
+  "three hundred million": "300 million",
+  "two thousand": "2000",
+  "April fourteenth": "April 14",
+  "April sixteenth": "April 16",
+  "April eighteenth": "April 18",
+  "April twenty-third": "April 23",
+  "four hundred metres": "400 m",
+  "three hundred and sixty-nine": "369",
+  "nine point six billion dollars": "$9.6 billion",
+  "twelve percent": "12%",
+  "thirty thousand cubic metres": "30,000 m³",
+  "one point three million": "1.3 million",
+  "minus eighteen degrees": "-18°C",
+  "eighty-five days": "85 days",
+  "seven thousand": "7,000",
+  "three thousand": "3,000",
+  "forty-eight hectares": "48 hectares",
+  "nine point one": "9.1",
+  "one thousand three hundred kilometres": "1,300 km",
+  "two hundred and twenty-seven thousand": "227,000",
+  "fourteen countries": "14 countries",
+  "eight hundred kilometres an hour": "800 km/h",
+  "thirty metres": "30 m",
+  "ten-year-old": "10-year-old",
+  "December twenty-sixth": "December 26",
+  "March twenty-third": "March 23",
+  "September nineteenth": "September 19",
+  "Christmas Day": "Christmas Day",
+  "one hundred": "100",
+  "six days": "6 days"
+ },
+ "art_dir": "art/tsunami-2004",
+ "cover": "covers/short/tsunami-2004.jpg",
+ "rev": 1
+}

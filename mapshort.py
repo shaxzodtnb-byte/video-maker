@@ -123,8 +123,8 @@ def cam_at(t):
         far = math.hypot(c[0] - prev[0], c[1] - prev[1])
         if far > 25: z *= 1 + (far / 40) * math.sin(math.pi * u)
         c0 = (lon, lat, z * (1 - .03 * max(0, t - tc - dur) / 6))  # slow push-in
-        if DAY: c0 = (c0[0], c0[1], max(c0[2], (1100 if WIDE else 620) if VIN else (800 if WIDE else 480)))  # the relief picture gets soft closer than this
-    if DAY: c0 = (c0[0], c0[1], max(c0[2], (1100 if WIDE else 620) if VIN else (800 if WIDE else 480)))
+        if DAY: c0 = (c0[0], c0[1], max(c0[2], J.get('min_km') or ((1100 if WIDE else 620) if VIN else (800 if WIDE else 480))))  # the relief picture gets soft closer than this
+    if DAY: c0 = (c0[0], c0[1], max(c0[2], J.get('min_km') or ((1100 if WIDE else 620) if VIN else (800 if WIDE else 480))))
     return c0
 def beat_at(t):
     cur = state[0]
@@ -183,7 +183,7 @@ def relief(cam, k, cl):
     cx0, cy0, cx1, cy1 = max(0, x0), max(0, y0), min(src.width, x1), min(src.height, y1)
     if (cx0, cy0, cx1, cy1) == (x0, y0, x1, y1): im = src.resize((W, H), Image.BICUBIC, box=(x0, y0, x1, y1))
     else:  # view runs past the edge of the picture: fill with sea colour
-        sx, sy = W / (x1 - x0), H / (y1 - y0); im = Image.new('RGB', (W, H), (86, 128, 172))
+        sx, sy = W / (x1 - x0), H / (y1 - y0); im = Image.new('RGB', (W, H), (88, 142, 150) if VIN else (86, 128, 172))
         if cx1 > cx0 and cy1 > cy0:
             ow, oh = max(1, round((cx1 - cx0) * sx)), max(1, round((cy1 - cy0) * sy))
             im.paste(src.resize((ow, oh), Image.BICUBIC, box=(cx0, cy0, cx1, cy1)), (round((cx0 - x0) * sx), round((cy0 - y0) * sy)))
