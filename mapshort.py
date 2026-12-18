@@ -279,6 +279,15 @@ def mapimg(t):
         ctx.arc(q[0], q[1], 14, 0, 2 * math.pi); ctx.set_source_rgb(*hexrgb(C['gold_bright'])); ctx.fill_preserve()
         if DAY: ctx.set_source_rgba(.04, .08, .2, .8); ctx.set_line_width(3); ctx.stroke()
         else: ctx.new_path()
+    for wv in b.get('waves', []):  # expanding shock/tsunami rings: at, km_s (km per second of video), n, gap_s, t0, col, max_km
+        q = P(np.array([wv['at']]))[0]; kpx = k / 111.32
+        for i in range(wv.get('n', 3)):
+            u = since - wv.get('t0', 0) - i * wv.get('gap_s', .7)
+            if u <= 0: continue
+            rk = min(u * wv.get('km_s', 1500), wv.get('max_km', 1e9)); r = rk * kpx
+            a = max(0, 1 - rk / wv.get('max_km', 1e9)) if 'max_km' in wv else .9
+            if r < 2 or a <= 0: continue
+            ctx.arc(q[0], q[1], r, 0, 2 * math.pi); ctx.set_source_rgba(*hexrgb(wv.get('col', '#FFFFFF')), .85 * a); ctx.set_line_width(wv.get('width', 8)); ctx.stroke()
     for ar in b.get('arrows', []): draw_arrow(ctx, P, ar, since)
     im = Image.frombuffer('RGBA', (W, H), bytes(s.get_data()), 'raw', 'BGRA', 0, 1).convert('RGB')
     # labels: fixed ones and the lit sequence names
