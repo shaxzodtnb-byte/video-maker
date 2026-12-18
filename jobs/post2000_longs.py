@@ -230,7 +230,7 @@ for n, s in L.items():
     for b in s['beats']:
         a = b.get('art')
         if isinstance(a, dict) and 'from_' in a: a['from'] = a.pop('from_')
-    job = dict(category=s['category'], title=s['title'], voice='am_michael', speed=1.0, mood=s['mood'], beats=s['beats'], wide=True, fps=24, title_until=4.0,
+    job = dict(category=s['category'], title=s['title'], voice='am_michael', speed=1.0, mood=s['mood'], beats=s['beats'], wide=True, fps=24, title_until=4.0, rev=2,
                show=dict(NUMS, **s.get('show', {})), art_dir=f'art/{n}')
     json.dump(job, open(f'longvid/{n}.json', 'w'), indent=1, ensure_ascii=False)
     json.dump(dict(width=1344, height=768, steps=6, seed=21, prompts=[p + STYLE for p in s['art']]), open(f'sdgen/{n}-art.json', 'w'), indent=1)
