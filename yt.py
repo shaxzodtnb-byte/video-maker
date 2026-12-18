@@ -20,8 +20,8 @@ def shorts_page(h):
     try:html=urllib.request.urlopen(q,timeout=60).read().decode('utf-8','ignore')
     except Exception as e:print('shortspage',h,e);return {}
     out={}
-    for m in re.finditer(r'"shortsLockupViewModel":\{"entityId":"shorts-shelf-item-([\w-]{11})".{0,4000}?"secondaryText":\{"content":"([^"]+)"',html):
-        out[m.group(1)]=num(m.group(2))
+    for m in re.finditer(r'"shortsLockupViewModel":\{"entityId":"shorts-shelf-item-([\w-]{11})","accessibilityText":"(?:[^"\\]|\\.)*?, ([\d.,]+)\s*(thousand|million|billion)? views? - play Short"',html):
+        out[m.group(1)]=int(float(m.group(2).replace(',',''))*{None:1,'thousand':1e3,'million':1e6,'billion':1e9}[m.group(3)])
     if not out:open(f'out/page_{h[1:]}.html','w').write(html)
     print('shortspage',h,len(out),len(html),flush=True);return out
 if J.get('searches'):
