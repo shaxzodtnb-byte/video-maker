@@ -1,0 +1,30 @@
+{
+ "prompt": "You are a strict YouTube retention and packaging reviewer. Channel: 'Everything for Science', faceless English narration, US adults.\nBenchmark = the map-history competitors that win (Genius History, GeoGlobeTales, Beginning To Now, Yarnhub, Epic History): vintage relief map, little cartoon figures, ships and armies moving on the map, a shocking first line, a fast story with a turn, a question answered by the end.\nBelow are 3 Shorts that were REDONE after your earlier review (you scored them 6.0, 6.0 and 5.8 because too many beats were static maps; weak map beats were replaced with 3D diorama scenes). For each you get the narration, a contact sheet of frames (one per beat), and the cover.\nScore each 1-10 on: hook (first 3 seconds), story and pacing, visuals vs competitors, cover/title click appeal, expected retention. Give an overall score, the 3 most important concrete fixes (what to change in which beat), and verdict \"REDO\" if overall <= 6, else \"KEEP\". Be honest; do not inflate scores. Then rank all 3 by overall.\nAnswer as JSON: {\"videos\":[{\"name\":...,\"hook\":..,\"story\":..,\"visuals\":..,\"cover\":..,\"retention\":..,\"overall\":..,\"fixes\":[...],\"verdict\":...}],\"ranking\":[...]}\n\n### swiss-neutral (SHORT 9:16)\nTitle: Why Switzerland Stays Out Of Wars\nNarration:\n[hook] (map) Switzerland sits in the middle of Europe. Around it, two world wars were fought. Yet it has not fought a war against another country since eighteen fifteen.\n[vienna] (map) That year, after the Napoleonic Wars, the great powers at the Congress of Vienna agreed to recognise Swiss neutrality.\n[army] (3D scene) Neutral does not mean unarmed. Switzerland has a citizen army, and for a long time soldiers even kept their rifles at home.\n[ww2] (3D scene) In the Second World War it was completely surrounded. Its plan was to retreat into the Alps, into forts built deep inside the mountains.\n[cost] (3D scene) Mountains, bunkers and a tough army made any invasion look far too costly.\n[un] (map) It stayed so careful that it only joined the United Nations in two thousand two. It is still not in the EU or NATO.\n[guard] (3D scene) But there is one place where Swiss soldiers still stand guard abroad. The Swiss Guard has protected the Pope in the Vatican since fifteen oh six.\n[end] (map) Should more countries stay neutral? Tell me what you think in the comments.\n\n### svalbard-seed-vault (SHORT 9:16)\nTitle: The Doomsday Vault In The Arctic\nNarration:\n[hook] (map) On a frozen island near the North Pole, there is a vault built to restart farming if the world loses its crops.\n[open] (3D scene) It opened in twenty oh eight. A tunnel goes more than one hundred metres into a mountain on the island of Spitsbergen.\n[cold] (3D scene) Inside, seeds are kept at minus eighteen degrees. Even if the power fails, the frozen rock keeps them cold for years.\n[world] (map) Countries from almost every corner of the planet send copies of their seeds. Today the vault holds about one point three million samples.\n[syria] (map) In twenty fifteen it was used for the first time. War in Syria cut scientists off from their seed bank in Aleppo.\n[back] (3D scene) So they asked for their copies back, and boxes of seeds were flown out of the Arctic.\n[grow] (3D scene) They grew the seeds again in Lebanon and Morocco, and later sent fresh copies back to the Arctic.\n[end] (map) If you could save just one seed for the future, which plant would you choose? Tell me in the comments.\n\n### la-palma-new-land (SHORT 9:16)\nTitle: The Volcano That Made New Land\nNarration:\n[hook] (map) In twenty twenty-one, a volcano on a small Spanish island erupted for eighty-five days, and when it stopped, the island was bigger than before.\n[start] (3D scene) It began on September nineteenth on the ridge called Cumbre Vieja. Lava fountains shot hundreds of metres into the air.\n[flow] (3D scene) Rivers of lava rolled down toward the sea, straight through villages and banana farms.\n[evac] (3D scene) About seven thousand people had to leave their homes. Nearly three thousand buildings were destroyed.\n[sea] (map) When the lava hit the Atlantic, it cooled into black rock and built new land, called lava deltas, out into the ocean.\n[end1] (3D scene) On Christmas Day the eruption was officially declared over. It had added around forty-eight hectares of brand new land to Europe.\n[end] (map) Would you live next to a volcano for land this beautiful? Tell me in the comments.\n\n",
+ "model": "gemini-3.5-flash",
+ "images": [
+  {
+   "label": "swiss-neutral: frames from the video (one per beat, in order)",
+   "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/ms-swiss-neutral/swiss-neutral_check.jpg"
+  },
+  {
+   "label": "swiss-neutral: cover / thumbnail",
+   "url": "https://raw.githubusercontent.com/shaxzodtnb-byte/video-maker/claude/project-thread-lnh5rr/covers/short/swiss-neutral.jpg"
+  },
+  {
+   "label": "svalbard-seed-vault: frames from the video (one per beat, in order)",
+   "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/ms-svalbard-seed-vault/svalbard-seed-vault_check.jpg"
+  },
+  {
+   "label": "svalbard-seed-vault: cover / thumbnail",
+   "url": "https://raw.githubusercontent.com/shaxzodtnb-byte/video-maker/claude/project-thread-lnh5rr/covers/short/svalbard-seed-vault.jpg"
+  },
+  {
+   "label": "la-palma-new-land: frames from the video (one per beat, in order)",
+   "url": "https://github.com/shaxzodtnb-byte/video-maker/releases/download/ms-la-palma-new-land/la-palma-new-land_check.jpg"
+  },
+  {
+   "label": "la-palma-new-land: cover / thumbnail",
+   "url": "https://raw.githubusercontent.com/shaxzodtnb-byte/video-maker/claude/project-thread-lnh5rr/covers/short/la-palma-new-land.jpg"
+  }
+ ]
+}
