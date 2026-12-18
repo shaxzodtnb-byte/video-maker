@@ -1,0 +1,12 @@
+{
+ "model": "lightning",
+ "width": 1344,
+ "height": 768,
+ "seed": 401,
+ "prompts": [
+  "Cinematic painterly animated film still, highly detailed, dramatic lighting, wide shot: Economists studying charts and papers around a table in a 1990s office, an overhead projector, coffee cups, grey walls, serious mood",
+  "Cinematic painterly animated film still, highly detailed, dramatic lighting, wide shot: Economists studying charts and papers around a table in a 1990s office, an overhead projector, coffee cups, grey walls, serious mood",
+  "Cinematic painterly animated film still, highly detailed, dramatic lighting, wide shot: Election night counting hall in a British town, volunteers counting paper ballots on long tables, plain walls, big screen glowing",
+  "Cinematic painterly animated film still, highly detailed, dramatic lighting, wide shot: Election night counting hall in a British town, volunteers counting paper ballots on long tables, plain walls, big screen glowing"
+ ]
+}
