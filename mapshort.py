@@ -147,7 +147,7 @@ d.text((W / 2, y + 2), cat['label'], font=F('label_bold', 30), fill=ACC, anchor=
 for i, l in enumerate(lines): d.text((W / 2, y + 44 + 76 * i), l, font=FONT_T, fill='white', anchor='mt')
 wm = F('heading', 26); d.text((W - 70, H - 300), 'EVERYTHING FOR SCIENCE', font=wm, fill=(255, 255, 255, 110), anchor='rs')
 
-def frame(t):
+def mapimg(t):
     cam = cam_at(t); P, k, cl = proj(cam); vb = view_bb(cam, k, cl)
     tb, b, hcol = beat_at(t)
     G = G10 if cam[2] < 3500 else G50
@@ -228,7 +228,89 @@ def frame(t):
     for nm, lon, lat in labs:
         q = P(np.array([[lon, lat]]))[0]; ti = timg(nm, FONT_L, 'white', 5)
         im.paste(ti, (int(q[0] - ti.width / 2), int(q[1] - ti.height / 2)), ti)
-    im = im.convert('RGBA'); im.alpha_composite(TOP)
+    return im
+
+# ---------- illustrated scenes ("art": {"img": "03.png", "from": 0, "to": 1, "fx": "snow|smoke|embers|dust|rays", "move": "in|out|left|right|up|down", "shake": 0})
+ART = os.environ.get('ART_DIR', J.get('art_dir', f'art/{NAME}'))
+if J.get('art_release') and not os.path.isdir(ART) and not TEST:
+    subprocess.run(['gh', 'release', 'download', J['art_release'], '-D', ART, '-p', '*.png'], check=True)
+ARTC = {}
+def art_src(n):
+    if n not in ARTC:
+        a = Image.open(f'{ART}/{n}').convert('RGB'); sc = max(W * 1.18 / a.width, H * 1.18 / a.height)
+        a = a.resize((int(a.width * sc), int(a.height * sc)), Image.LANCZOS)
+        # grade towards the brand: a touch of navy in the shadows, soft vignette
+        arr = np.asarray(a).astype(np.float32); nv = np.array([11, 23, 51], np.float32)
+        lum = arr.mean(2, keepdims=True) / 255; arr = arr * (.88 + .12 * lum) + nv * (1 - lum) * .12
+        yy, xx = np.mgrid[0:a.height, 0:a.width]; r = np.hypot((xx - a.width / 2) / (a.width / 2), (yy - a.height / 2) / (a.height / 2))
+        arr *= (1 - .38 * np.clip(r - .55, 0, 1) ** 1.4)[..., None]
+        ARTC[n] = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
+    return ARTC[n]
+rng = np.random.RandomState(7)
+PART = {k: rng.rand(160, 4) for k in ('snow', 'embers', 'dust', 'smoke')}
+def particles(im, kind, u, tt):
+    if kind in (None, 'none'): return im
+    ov = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(ov); P_ = PART.get(kind if kind != 'rays' else 'dust')
+    if kind == 'rays':
+        for i in range(5):
+            x = W * (.15 + .18 * i) + 60 * math.sin(tt * .3 + i); a = int(26 + 14 * math.sin(tt * .7 + i * 1.7))
+            d.polygon([(x - 30, -10), (x + 30, -10), (x + 260, H), (x + 80, H)], fill=(255, 226, 160, a))
+        ov = ov.filter(__import__('PIL.ImageFilter', fromlist=['x']).GaussianBlur(30)); im.alpha_composite(ov); P_ = PART['dust']; kind = 'dust'; ov = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(ov)
+    for x0, y0, sp, sz in P_:
+        if kind == 'snow':
+            y = (y0 * H + tt * (90 + 140 * sp)) % H; x = (x0 * W + 40 * math.sin(tt * (.6 + sp) + y0 * 9)) % W; r = 2 + 5 * sz; c = (255, 255, 255, int(150 + 90 * sz))
+        elif kind == 'embers':
+            y = (y0 * H - tt * (120 + 220 * sp)) % H; x = (x0 * W + 50 * math.sin(tt * (1 + sp) + y0 * 7)) % W; r = 1.5 + 4 * sz; c = (255, int(120 + 100 * sz), 40, int(140 + 110 * math.sin(tt * 5 + x0 * 30) ** 2))
+        elif kind == 'smoke':
+            y = (y0 * H - tt * (25 + 40 * sp)) % H; x = (x0 * W + tt * 20 * (sp - .5)) % W; r = 60 + 140 * sz; c = (40, 40, 48, 22)
+        else:
+            y = (y0 * H + tt * (12 + 20 * sp)) % H; x = (x0 * W + 25 * math.sin(tt * .4 + y0 * 5)) % W; r = 1 + 2.5 * sz; c = (255, 236, 190, int(70 + 100 * sz))
+        d.ellipse((x - r, y - r, x + r, y + r), fill=c)
+    if kind == 'smoke': ov = ov.filter(__import__('PIL.ImageFilter', fromlist=['x']).GaussianBlur(22))
+    im.alpha_composite(ov); return im
+def artimg(a, u, tt):
+    src = art_src(a['img']); mv = a.get('move', 'in'); u = ease(u * .9 + .05) * .6 + u * .4
+    z = {'in': 1 + .14 * u, 'out': 1.14 - .14 * u}.get(mv, 1.08)
+    vw = src.width / 1.18 / z * 1.0; vh = vw * H / W
+    cx, cy = src.width / 2, src.height / 2; dx = (src.width - vw) / 2; dy = (src.height - vh) / 2
+    if mv == 'left': cx += dx * (.8 - 1.6 * u)
+    if mv == 'right': cx += dx * (-.8 + 1.6 * u)
+    if mv == 'up': cy += dy * (.8 - 1.6 * u)
+    if mv == 'down': cy += dy * (-.8 + 1.6 * u)
+    sh = a.get('shake', 0)
+    if sh: cx += sh * 14 * math.sin(tt * 23) * math.sin(tt * 3.1); cy += sh * 10 * math.sin(tt * 19 + 1)
+    box = (cx - vw / 2, cy - vh / 2, cx + vw / 2, cy + vh / 2)
+    im = src.resize((W, H), Image.BICUBIC, box=box).convert('RGBA')
+    if a.get('fx') == 'embers':  # fire flicker
+        f = 1 + .06 * math.sin(tt * 11) * math.sin(tt * 4.3); im = Image.eval(im.convert('RGB'), lambda v: min(255, int(v * f))).convert('RGBA')
+    return particles(im, a.get('fx'), u, tt)
+
+def art_at(t):
+    """(art, progress, opacity) for the beat playing at t, or None. "art" may be one scene or a list of them."""
+    tb, b, _ = beat_at(t); A = b.get('art')
+    if not A: return None
+    A = A if isinstance(A, list) else [A]
+    i = state.index(beat_at(t)); t0 = tb - .25; t1 = (state[i + 1][0] - .25) if i + 1 < len(state) else total
+    pa = state[i - 1][1].get('art') if i else None; pa = pa if isinstance(pa, list) else [pa] if pa else []
+    for k, a in enumerate(A):
+        s0 = t0 + (t1 - t0) * a.get('from', 0); s1 = t0 + (t1 - t0) * a.get('to', 1)
+        if not (s0 <= t < s1): continue
+        joined = (k and A[k - 1].get('to', 1) >= a.get('from', 0)) or (a.get('from', 0) == 0 and pa and pa[-1].get('to', 1) >= 1)
+        op = 1 if joined else min(1, (t - s0) / .3)
+        nxt = A[k + 1] if k + 1 < len(A) else None
+        if a.get('to', 1) < 1 and not (nxt and nxt.get('from', 0) <= a.get('to', 1)): op = min(op, (s1 - t) / .3)
+        return a, (t - s0) / max(.1, s1 - s0), max(0, op)
+    return None
+
+def frame(t):
+    ar = art_at(t)
+    if ar and ar[2] >= 1:
+        im = artimg(ar[0], ar[1], t)
+    else:
+        im = mapimg(t).convert('RGBA')
+        if ar: im = Image.blend(im, artimg(ar[0], ar[1], t), ar[2])
+    tb, b, hcol = beat_at(t); since = t - (tb - .25)
+    im.alpha_composite(TOP)
     # year card
     if b.get('card') and since > .2:
         u = ease((since - .2) / .35); ti = timg(b['card'], FONT_CARD, ACC, 10)
@@ -237,7 +319,7 @@ def frame(t):
     # caption
     for ch in CH:
         if ch[0][0] - .05 <= t < (ch[-1][1] + .25):
-            parts = [(w.upper().strip(',.'), a <= t) for a, e, w in ch]
+            parts = [(J.get('show', {}).get(w.strip(',.?!'), w).upper().strip(',.'), a <= t) for a, e, w in ch]
             # active word = the last one already spoken
             act = max([i for i, (_, on) in enumerate(parts) if on] or [0])
             xs = [timg(w, FONT_C, C['gold_bright'] if i == act else 'white', 7) for i, (w, _) in enumerate(parts)]
