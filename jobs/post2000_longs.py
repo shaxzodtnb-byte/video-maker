@@ -123,7 +123,8 @@ L['euro-story'] = dict(category='world', title='HOW 21 COUNTRIES ENDED UP SHARIN
  dict(id='bg', say='And on January first, twenty twenty-six, Bulgaria became the twenty-first member.', card='2026',
       cam=[24, 44, 1800], hi=dict(hi(E21, 'gold2'), BGR='red'), ring=[[23.32, 42.7]], label=[['Sofia', 23.32, 42.45]]),
  dict(id='small', say='A few tiny states, like Monaco, San Marino and the Vatican, use it by agreement. Montenegro and Kosovo use it too, without being members.',
-      cam=[14, 44, 2200], hi=dict(MCO='gold', SMR='gold', VAT='gold', MNE='blue', KOS='blue')),
+      cam=[14, 43.5, 2400], hi={}, ring=[[7.42, 43.74], [12.45, 43.94], [12.45, 41.9], [19.26, 42.44], [21.17, 42.67]],
+      label=[['Monaco', 7.42, 44.15], ['San Marino', 12.45, 44.35], ['Vatican City', 12.45, 41.5], ['Montenegro', 19.0, 42.0], ['Kosovo', 21.3, 43.1]]),
  dict(id='c4', say='Part four. The crisis.', card='PART 4', art=A(10, fx='smoke', move='in')),
  dict(id='crisis', say='Then came the great financial crisis of twenty oh eight. And in late twenty oh nine, Greece revealed that its budget deficit was far bigger than it had reported.',
       cam=[22, 39, 1600], hi=dict(GRC='red'), card='2009'),
@@ -230,7 +231,7 @@ for n, s in L.items():
     for b in s['beats']:
         a = b.get('art')
         if isinstance(a, dict) and 'from_' in a: a['from'] = a.pop('from_')
-    job = dict(category=s['category'], title=s['title'], voice='am_michael', speed=1.0, mood=s['mood'], beats=s['beats'], wide=True, fps=24, title_until=4.0, rev=2,
+    job = dict(category=s['category'], title=s['title'], voice='am_michael', speed=1.0, mood=s['mood'], beats=s['beats'], wide=True, fps=24, title_until=4.0, rev=3,
                show=dict(NUMS, **s.get('show', {})), art_dir=f'art/{n}')
     json.dump(job, open(f'longvid/{n}.json', 'w'), indent=1, ensure_ascii=False)
     json.dump(dict(width=1344, height=768, steps=6, seed=21, prompts=[p + STYLE for p in s['art']]), open(f'sdgen/{n}-art.json', 'w'), indent=1)

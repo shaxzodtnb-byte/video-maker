@@ -385,16 +385,59 @@
    "say": "A few tiny states, like Monaco, San Marino and the Vatican, use it by agreement. Montenegro and Kosovo use it too, without being members.",
    "cam": [
     14,
-    44,
-    2200
+    43.5,
+    2400
    ],
-   "hi": {
-    "MCO": "gold",
-    "SMR": "gold",
-    "VAT": "gold",
-    "MNE": "blue",
-    "KOS": "blue"
-   }
+   "hi": {},
+   "ring": [
+    [
+     7.42,
+     43.74
+    ],
+    [
+     12.45,
+     43.94
+    ],
+    [
+     12.45,
+     41.9
+    ],
+    [
+     19.26,
+     42.44
+    ],
+    [
+     21.17,
+     42.67
+    ]
+   ],
+   "label": [
+    [
+     "Monaco",
+     7.42,
+     44.15
+    ],
+    [
+     "San Marino",
+     12.45,
+     44.35
+    ],
+    [
+     "Vatican City",
+     12.45,
+     41.5
+    ],
+    [
+     "Montenegro",
+     19.0,
+     42.0
+    ],
+    [
+     "Kosovo",
+     21.3,
+     43.1
+    ]
+   ]
   },
   {
    "id": "c4",
@@ -584,7 +627,7 @@
  "wide": true,
  "fps": 24,
  "title_until": 4.0,
- "rev": 2,
+ "rev": 3,
  "show": {
   "two thousand and two": "2002",
   "two thousand and six": "2006",
