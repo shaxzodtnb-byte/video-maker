@@ -42,14 +42,14 @@ def flag(f,lon,lat,w):
     sh=Image.new('RGBA',(W,H));ImageDraw.Draw(sh).rectangle((x+6,y-pole+6,x+w+12,y-pole+h+12),fill=(0,0,0,90));im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(8)))
     d.line((x,y,x,y-pole),fill=(60,60,60),width=7);d.ellipse((x-9,y-9,x+9,y+9),fill=(40,40,40))
     bd=Image.new('RGBA',(w+12,h+12),(255,255,255,255));bd.alpha_composite(fl,(6,6));im.alpha_composite(bd,(int(x),int(y-pole)))
-flag('eu.png',19.6,52.6,170);flag('eu.png',25.0,54.75,150);flag('ru.png',20.15,54.95,170)
+flag('pl.png',19.6,52.6,170);flag('lt.png',25.0,54.75,150);flag('ru.png',20.15,54.95,170)
 d=ImageDraw.Draw(im)
 # headline
 F=lambda n,s:ImageFont.truetype(FD+n,s)
 def txt(t,xy,s,fill,anc='ma',st=12):
     d.text(xy,t,font=F('Montserrat-ExtraBold.ttf',s),fill=fill,anchor=anc,stroke_width=st,stroke_fill=(8,18,45))
-txt('RUSSIA',(W/2,170),190,'#FF3B30')
-txt('INSIDE THE EU?!',(W/2,385),118,'white')
+txt('WHY IS THIS',(W/2,190),120,'white')
+txt('RUSSIA?',(W/2,340),190,'#FF3B30')
 # arrow from text to Kaliningrad
 ar=Image.new('RGBA',(W,H));ad=ImageDraw.Draw(ar)
 pts=[(300+(kx+40-300)*u-140*math.sin(math.pi*u),540+(ky-20-540)*u) for u in np.linspace(0,1,40)]
