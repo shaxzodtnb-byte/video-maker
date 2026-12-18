@@ -22,7 +22,8 @@ def shorts_page(h):
     out={}
     for m in re.finditer(r'"shortsLockupViewModel":\{"entityId":"shorts-shelf-item-([\w-]{11})".{0,4000}?"secondaryText":\{"content":"([^"]+)"',html):
         out[m.group(1)]=num(m.group(2))
-    print('shortspage',h,len(out),flush=True);return out
+    if not out:open(f'out/page_{h[1:]}.html','w').write(html)
+    print('shortspage',h,len(out),len(html),flush=True);return out
 if J.get('searches'):
     S={}
     for k,q in J['searches'].items():
