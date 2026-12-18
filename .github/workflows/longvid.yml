@@ -29,7 +29,7 @@ jobs:
       - uses: actions/cache@v4
         with: { path: voice, key: voice-1 }
       - uses: actions/cache@v4
-        with: { path: geo, key: geo-2 }
+        with: { path: geo, key: geo-3 }
       - name: Install
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2-dev pkg-config
@@ -62,7 +62,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - uses: actions/cache@v4
-        with: { path: geo, key: geo-2 }
+        with: { path: geo, key: geo-3 }
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2-dev pkg-config
           pip install -q numpy scipy pillow pycairo

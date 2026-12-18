@@ -36,7 +36,7 @@ jobs:
       - uses: actions/cache@v4
         with: { path: voice, key: voice-1 }
       - uses: actions/cache@v4
-        with: { path: geo, key: geo-2 }
+        with: { path: geo, key: geo-3 }
       - name: Install
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2-dev pkg-config
