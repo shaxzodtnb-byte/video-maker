@@ -223,7 +223,7 @@ for n, s in S.items():
         a = b.get('art')
         if isinstance(a, dict) and 'from_' in a: a['from'] = a.pop('from_')
     job = dict(category=s['category'], title=s['title'], voice='am_michael', speed=1.0, mood=s['mood'], beats=s['beats'],
-               show=dict(NUMS, **s.get('show', {})), art_dir=f'art/{n}', cover=f'covers/short/{n}.jpg')
+               show=dict(NUMS, **s.get('show', {})), art_dir=f'art/{n}', cover=f'covers/short/{n}.jpg', rev=3)
     json.dump(job, open(f'mapshort/{n}.json', 'w'), indent=1, ensure_ascii=False)
     json.dump(dict(model='lightning', width=768, height=1344, seed=11, prompts=[PRE + p for p in s['art']]), open(f'sdgen/{n}-art.json', 'w'), indent=1)
     json.dump(dict(s['cover'], name=n), open(f'covers/specs/{n}.json', 'w'), indent=1)
