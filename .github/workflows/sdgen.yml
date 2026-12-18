@@ -37,13 +37,14 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - uses: actions/cache@v4
-        with: { path: ~/.cache/huggingface, key: hf-ssd1b-1 }
+        with: { path: ~/.cache/huggingface, key: "hf-${{ hashFiles('sdgen2.py') }}-1" }
       - run: |
           pip install -q torch --index-url https://download.pytorch.org/whl/cpu
           pip install -q diffusers transformers accelerate peft safetensors pillow
       - run: |
           f=${{ matrix.item.file }}; n=$(basename "$f" .json); mkdir -p out
-          ONLY=${{ matrix.item.k }} python -u sdgen.py "$f" 2>&1 | grep -v -i warn | tail -3
+          S=sdgen.py; grep -q '"model": "lightning"' "$f" && S=sdgen2.py
+          free -g; ONLY=${{ matrix.item.k }} python -u $S "$f" 2>&1 | grep -v -i warn | tail -5
           mkdir -p up/$n && mv out/img*.jpg up/$n/
       - uses: actions/upload-artifact@v4
         with: { name: "img-${{ strategy.job-index }}", path: up/ }
