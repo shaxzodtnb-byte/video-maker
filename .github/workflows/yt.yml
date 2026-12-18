@@ -1,5 +1,7 @@
 name: yt
 on:
+  push:
+    paths: ["yt/*.json"]
   workflow_dispatch:
     inputs:
       file:
@@ -15,11 +17,13 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
       - run: pip install -q -U yt-dlp
       - name: Collect
         run: |
-          n=yt-$(basename "${{ inputs.file }}" .json); mkdir -p out
-          python -u yt.py "${{ inputs.file }}" 2>&1 | tee out/run.log || true
+          f="${{ inputs.file }}"; [ -n "$f" ] || f=$(git diff --name-only HEAD~1 HEAD -- yt | grep json | head -1)
+          n=yt-$(basename "$f" .json); mkdir -p out
+          python -u yt.py "$f" 2>&1 | tee out/run.log || true
           rm -f out/*.vtt
           gh release delete "$n" --yes --cleanup-tag 2>/dev/null || true
           gh release create "$n" out/* --title "$n" --notes "channel stats" --target "$GITHUB_SHA"
