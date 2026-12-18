@@ -1,0 +1,295 @@
+"""Map-animated vertical Short (1080x1920): narrated beats, a moving map camera, highlighted countries, word captions.
+
+mapshort/<name>.json:
+{"category": "world", "title": "WHY UZBEKISTAN IS DOUBLE-LANDLOCKED", "voice": "am_michael", "speed": 1.0, "mood": "curious",
+ "beats": [{"id": "b1", "say": "Sentence one. Sentence two.",
+            "cam": [lon, lat, width_km],           # where the camera flies at the start of the beat
+            "hi": {"UZB": "gold", "LIE": "gold"},  # countries coloured from this beat on (replaces the last set unless "keep": true)
+            "seq": ["KAZ", "KGZ"], "seq_from": 1,  # one country lit (and named) per sentence, from sentence seq_from
+            "seq_color": "blue",
+            "label": [["Uzbekistan", lon, lat]],   # names on the map
+            "ring": [[lon, lat]],                  # pulsing circles
+            "line": [[lon, lat], ...],             # a route that draws itself
+            "lake": "Caspian Sea",                 # a lake to light up
+            "card": "1918",                        # a big year/number card
+            "parts": [["RUS", [19.5, 54.2, 23, 55.4], "gold"]]}]}  # colour only the pieces of a country inside a box
+
+Needs GEO_DIR with ne_50m/ne_10m admin-0 countries and ne_10m lakes (geojson). Result: out/<name>.mp4, out/<name>_check.jpg, out/<name>_timing.json.
+"""
+import json, os, re, sys, math, subprocess
+import numpy as np, cairo
+from PIL import Image, ImageDraw, ImageFont
+from scipy.io import wavfile
+
+J = json.load(open(sys.argv[1])); NAME = os.path.splitext(os.path.basename(sys.argv[1]))[0]
+GEO = os.environ.get('GEO_DIR', 'geo'); BR = 'brand'; OUT = 'out'; os.makedirs(OUT, exist_ok=True); os.makedirs('tmp', exist_ok=True)
+B = json.load(open(f'{BR}/brand.json')); C = B['colors']; W, H = 1080, 1920; FPS = 30
+TEST = os.environ.get('TEST')  # "t1,t2,..": only render those stills, with made-up timing
+hexrgb = lambda h: tuple(int(h[i:i + 2], 16) / 255 for i in (1, 3, 5))
+PAL = {'gold': C['gold_bright'], 'gold2': C['gold'], 'blue': C['blue'], 'red': C['red'], 'violet': C['violet'], 'gray': '#3A4C72', 'white': '#FFFFFF'}
+F = lambda role, s: ImageFont.truetype(f"{BR}/fonts/{B['fonts'][role]}", s)
+
+# ---------- geography
+def load(path):
+    out = {}
+    for f in json.load(open(path))['features']:
+        p = f['properties']; iso = p.get('ADM0_A3') or p.get('ISO_A3')
+        g = f['geometry']; polys = g['coordinates'] if g['type'] == 'MultiPolygon' else [g['coordinates']]
+        rings = [np.array(r, dtype=np.float64) for poly in polys for r in poly[:1]]  # outer rings only
+        bb = np.array([min(r[:, 0].min() for r in rings), min(r[:, 1].min() for r in rings), max(r[:, 0].max() for r in rings), max(r[:, 1].max() for r in rings)])
+        out[iso] = dict(rings=rings, bb=bb, name=p.get('NAME'), lx=p.get('LABEL_X'), ly=p.get('LABEL_Y'))
+    # Crimea is drawn as part of Ukraine (internationally recognised borders)
+    if 'RUS' in out and 'UKR' in out:
+        cr = [r for r in out['RUS']['rings'] if 32.3 <= r[:, 0].mean() <= 36.8 and 44.2 <= r[:, 1].mean() <= 46.3]
+        if cr:
+            out['RUS']['rings'] = [r for r in out['RUS']['rings'] if not any(r is c for c in cr)]; out['UKR']['rings'] += cr
+    return out
+G50 = load(f'{GEO}/ne_50m_admin_0_countries.geojson'); G10 = load(f'{GEO}/ne_10m_admin_0_countries.geojson')
+LAKES = {}
+for f in json.load(open(f'{GEO}/ne_10m_lakes.geojson'))['features']:
+    if (f['properties'].get('scalerank') or 9) <= 2:
+        g = f['geometry']; polys = g['coordinates'] if g['type'] == 'MultiPolygon' else [g['coordinates']]
+        LAKES.setdefault(f['properties'].get('name') or '?', []).extend(np.array(p[0]) for p in polys)
+
+# ---------- narration
+beats = J['beats']
+def sents(t): return [s.strip() for s in re.findall(r'[^.?!]+[.?!]', t)]
+if TEST:
+    t = .7; T = {}
+    for b in beats:
+        ss = [];st = t
+        for s in sents(b['say']): d = len(s) * .062; ss.append((round(t, 2), round(t + d, 2))); t += d + .3
+        t += .3; T[b['id']] = dict(at=st, end=t, s=ss)
+    total = t + .8
+else:
+    import voice_track
+    V, T, total = voice_track.track(beats, J.get('voice', 'am_michael'), J.get('speed', 1.0), lead=.35, inner=.22)
+    total = math.ceil((total + .6) * FPS) / FPS
+    wavfile.write('tmp/voice.wav', voice_track.SR, V.astype(np.float32))
+json.dump(T, open(f'{OUT}/{NAME}_timing.json', 'w'), indent=1)
+
+# words with times (each sentence's words spread by their letters)
+WORDS = []
+for b in beats:
+    for s, (a, e) in zip(sents(b['say']), T[b['id']]['s']):
+        ws = s.split(); L = sum(len(w) + 2 for w in ws); x = a
+        for w in ws: d = (e - a) * (len(w) + 2) / L; WORDS.append((x, x + d, w)); x += d
+# captions: chunks of up to 3 words, cut at sentence ends
+CH = []; cur = []
+for w in WORDS:
+    cur.append(w)
+    if len(cur) == 3 or w[2][-1] in '.?!,':
+        CH.append(cur); cur = []
+if cur: CH.append(cur)
+
+# ---------- timeline of map state
+def ease(x): x = min(1, max(0, x)); return x * x * (3 - 2 * x)
+cams = []; state = []; hi = {}
+for b in beats:
+    tb = T[b['id']]
+    if 'cam' in b: cams.append((tb['at'] - .25, b['cam']))
+    if 'hi' in b:
+        hi = dict(hi, **b['hi']) if b.get('keep') else dict(b['hi'])
+    state.append((tb['at'], b, dict(hi)))
+def cam_at(t):
+    c0 = cams[0][1]; t0 = -9
+    for k, (tc, c) in enumerate(cams):
+        if t < tc: break
+        prev = cams[k - 1][1] if k else c; t0 = tc; c0 = c
+        dur = 1.1 if abs(math.log(c[2] / prev[2])) < 1.2 and abs(c[0] - prev[0]) < 30 else 1.6
+        u = ease((t - tc) / dur)
+        # zoom out in the middle of long flights
+        lon = prev[0] + (c[0] - prev[0]) * u; lat = prev[1] + (c[1] - prev[1]) * u
+        z = math.exp(math.log(prev[2]) + (math.log(c[2]) - math.log(prev[2])) * u)
+        far = math.hypot(c[0] - prev[0], c[1] - prev[1])
+        if far > 25: z *= 1 + (far / 40) * math.sin(math.pi * u)
+        c0 = (lon, lat, z * (1 - .03 * max(0, t - tc - dur) / 6))  # slow push-in
+    return c0
+def beat_at(t):
+    cur = state[0]
+    for s in state:
+        if t >= s[0] - .25: cur = s
+    return cur
+
+# ---------- drawing
+CX, CY = W / 2, 860
+def proj(cam):
+    lon0, lat0, km = cam; k = W / (km / 111.32); cl = math.cos(math.radians(lat0))
+    return (lambda a: np.c_[CX + (a[:, 0] - lon0) * cl * k, CY - (a[:, 1] - lat0) * k]), k, cl
+def view_bb(cam, k, cl):
+    lon0, lat0, _ = cam; dx = W / 2 / (k * cl) * 1.3; dy = H / 2 / k * 1.3
+    return lon0 - dx, lat0 - dy, lon0 + dx, lat0 + dy
+def path(ctx, P):
+    ctx.move_to(*P[0])
+    for x, y in P[1:]: ctx.line_to(x, y)
+    ctx.close_path()
+
+FONT_L = F('label_bold', 46); FONT_T = F('headline', 62); FONT_C = F('headline', 84); FONT_CARD = F('headline', 230)
+def text_img(txt, font, fill, stroke=6):
+    d = ImageDraw.Draw(Image.new('RGBA', (1, 1))); x0, y0, x1, y1 = d.textbbox((0, 0), txt, font=font, stroke_width=stroke)
+    im = Image.new('RGBA', (x1 - x0 + 4, y1 - y0 + 4)); ImageDraw.Draw(im).text((2 - x0, 2 - y0), txt, font=font, fill=fill, stroke_width=stroke, stroke_fill=(5, 10, 25, 255)); return im
+CACHE = {}
+def timg(*a):
+    if a not in CACHE: CACHE[a] = text_img(*a)
+    return CACHE[a]
+
+# top title plate (static)
+cat = B['categories'][J.get('category', 'world')]; ACC = C[cat['accent']]
+TOP = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(TOP)
+words = J['title'].split(); lines = []; cur = ''
+for w in words:
+    t = (cur + ' ' + w).strip()
+    if d.textlength(t, font=FONT_T) > W - 2 * 90 and cur: lines.append(cur); cur = w
+    else: cur = t
+lines.append(cur); y = 200; TOPBOT = y + 40 + 76 * len(lines) + 8
+d.rounded_rectangle((60, y - 30, W - 60, y + 40 + 76 * len(lines) + 8), 28, fill=(11, 23, 51, 225), outline=ACC, width=3)
+d.text((W / 2, y + 2), cat['label'], font=F('label_bold', 30), fill=ACC, anchor='mt')
+for i, l in enumerate(lines): d.text((W / 2, y + 44 + 76 * i), l, font=FONT_T, fill='white', anchor='mt')
+wm = F('heading', 26); d.text((W - 70, H - 300), 'EVERYTHING FOR SCIENCE', font=wm, fill=(255, 255, 255, 110), anchor='rs')
+
+def frame(t):
+    cam = cam_at(t); P, k, cl = proj(cam); vb = view_bb(cam, k, cl)
+    tb, b, hcol = beat_at(t)
+    G = G10 if cam[2] < 3500 else G50
+    s = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H); ctx = cairo.Context(s)
+    ctx.set_source_rgb(*hexrgb(B['map']['water'])); ctx.paint()
+    # soft vignette of the sea
+    g = cairo.RadialGradient(CX, CY, 200, CX, CY, 1300); g.add_color_stop_rgba(0, .08, .16, .32, .55); g.add_color_stop_rgba(1, 0, 0, 0, 0)
+    ctx.set_source(g); ctx.paint()
+    # which countries light up now
+    lit = dict(hcol)
+    bt = T[b['id']]
+    if b.get('seq'):
+        sf = b.get('seq_from', 0)
+        for i, iso in enumerate(b['seq']):
+            if i + sf < len(bt['s']) and t >= bt['s'][i + sf][0] - .1: lit[iso] = b.get('seq_color', 'blue')
+    since = t - (tb - .25); prev = beat_prev(t)
+    land = hexrgb(B['map']['land'])
+    for iso, c in G.items():
+        bb = c['bb']
+        if bb[2] < vb[0] or bb[0] > vb[2] or bb[3] < vb[1] or bb[1] > vb[3]: continue
+        col = land
+        if iso in lit:
+            tgt = hexrgb(PAL[lit[iso]])
+            # a colour that is new in this beat fades in over .5 s (a sequence country from its own sentence)
+            if b.get('seq') and iso in b['seq'] and iso not in hcol:
+                j = b['seq'].index(iso) + b.get('seq_from', 0); u = ease((t - bt['s'][j][0] + .1) / .4)
+            else:
+                u = 1 if prev.get(iso) == lit[iso] else ease(since / .5)
+            col = tuple(land[i] + (tgt[i] - land[i]) * (.92 * u) for i in range(3))
+        PT = [(bx, pc) for pi, bx, pc in b.get('parts', []) if pi == iso]
+        groups = {}
+        for r in c['rings']:
+            if r[:, 0].max() < vb[0] or r[:, 0].min() > vb[2]: continue
+            Q = P(r)
+            if np.ptp(Q[:, 0]) < .6 and np.ptp(Q[:, 1]) < .6: continue
+            mx, my = r[:, 0].mean(), r[:, 1].mean(); rc = col
+            for bx, pc in PT:
+                if bx[0] <= mx <= bx[2] and bx[1] <= my <= bx[3]:
+                    tg = hexrgb(PAL[pc]); u2 = ease(since / .5); rc = tuple(col[i] + (tg[i] - col[i]) * .92 * u2 for i in range(3))
+            groups.setdefault(rc, []).append(Q)
+        for rc, qs in groups.items():
+            for Q in qs: path(ctx, Q)
+            ctx.set_source_rgb(*rc); ctx.fill_preserve()
+            ctx.set_source_rgba(*hexrgb(B['map']['border']), B['map']['border_alpha']); ctx.set_line_width(1.6 if cam[2] < 3500 else 1.1); ctx.stroke()
+    # lakes (in sea colour; one may glow)
+    for nm, rings in LAKES.items():
+        glow = b.get('lake') == nm
+        for r in rings:
+            if r[:, 0].max() < vb[0] or r[:, 0].min() > vb[2] or r[:, 1].max() < vb[1] or r[:, 1].min() > vb[3]: continue
+            path(ctx, P(r))
+        wcol = hexrgb(B['map']['water'])
+        if glow:
+            u = .5 + .5 * math.sin(since * 4); bl = hexrgb(C['blue']); wcol = tuple(wcol[i] + (bl[i] - wcol[i]) * (.35 + .25 * u) for i in range(3))
+        ctx.set_source_rgb(*wcol); ctx.fill()
+    # route that draws itself
+    if b.get('line'):
+        Q = P(np.array(b['line'], float)); seg = np.r_[0, np.cumsum(np.hypot(*np.diff(Q, axis=0).T))]; L = seg[-1] * ease((since - .6) / 2.2)
+        ctx.set_source_rgb(*hexrgb(C['white'])); ctx.set_line_width(9); ctx.set_dash([26, 16]); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        ctx.move_to(*Q[0]); last = Q[0]
+        for i in range(1, len(Q)):
+            if seg[i] <= L: ctx.line_to(*Q[i]); last = Q[i]
+            else:
+                f = (L - seg[i - 1]) / (seg[i] - seg[i - 1]); last = Q[i - 1] + (Q[i] - Q[i - 1]) * max(0, f); ctx.line_to(*last); break
+        ctx.stroke(); ctx.set_dash([])
+        if L > 0: ctx.arc(*last, 15, 0, 2 * math.pi); ctx.set_source_rgb(*hexrgb(C['gold_bright'])); ctx.fill()
+    for lon, lat in b.get('ring', []):
+        q = P(np.array([[lon, lat]]))[0]
+        for ph in (0, .5):
+            u = ((since * .8 + ph) % 1); ctx.arc(q[0], q[1], 30 + 110 * u, 0, 2 * math.pi)
+            ctx.set_source_rgba(*hexrgb(C['gold_bright']), .9 * (1 - u)); ctx.set_line_width(7); ctx.stroke()
+        ctx.arc(q[0], q[1], 14, 0, 2 * math.pi); ctx.set_source_rgb(*hexrgb(C['gold_bright'])); ctx.fill()
+    im = Image.frombuffer('RGBA', (W, H), bytes(s.get_data()), 'raw', 'BGRA', 0, 1).convert('RGB')
+    # labels: fixed ones and the lit sequence names
+    labs = list(b.get('label', []))
+    if b.get('seq'):
+        for iso in b['seq']:
+            if lit.get(iso) and iso in G: labs.append([G[iso]['name'], G[iso]['lx'], G[iso]['ly']])
+    for nm, lon, lat in labs:
+        q = P(np.array([[lon, lat]]))[0]; ti = timg(nm, FONT_L, 'white', 5)
+        im.paste(ti, (int(q[0] - ti.width / 2), int(q[1] - ti.height / 2)), ti)
+    im = im.convert('RGBA'); im.alpha_composite(TOP)
+    # year card
+    if b.get('card') and since > .2:
+        u = ease((since - .2) / .35); ti = timg(b['card'], FONT_CARD, ACC, 10)
+        sc = .7 + .3 * u; tj = ti.resize((int(ti.width * sc), int(ti.height * sc))); tj.putalpha(Image.eval(tj.getchannel('A'), lambda a: int(a * u)))
+        im.alpha_composite(tj, (int(W / 2 - tj.width / 2), int(TOPBOT + 40 + (ti.height - tj.height) / 2)))
+    # caption
+    for ch in CH:
+        if ch[0][0] - .05 <= t < (ch[-1][1] + .25):
+            parts = [(w.upper().strip(',.'), a <= t) for a, e, w in ch]
+            # active word = the last one already spoken
+            act = max([i for i, (_, on) in enumerate(parts) if on] or [0])
+            xs = [timg(w, FONT_C, C['gold_bright'] if i == act else 'white', 7) for i, (w, _) in enumerate(parts)]
+            sp = 22; tw = sum(x.width for x in xs) + sp * (len(xs) - 1); x = W / 2 - tw / 2; cy = B['safe']['short']['subtitle_center_y']
+            if tw > W - 140:  # two lines
+                rows = [xs[:2], xs[2:]] if len(xs) == 3 else [xs[:1], xs[1:]]
+            else: rows = [xs]
+            for ri, row in enumerate(rows):
+                tw = sum(x.width for x in row) + sp * (len(row) - 1); x = W / 2 - tw / 2; yy = cy - 55 * len(rows) + 110 * ri
+                for xi in row: im.alpha_composite(xi, (int(x), int(yy - xi.height / 2 + 55))); x += xi.width + sp
+            break
+    return im.convert('RGB')
+
+PREV = {}
+def beat_prev(t):
+    """Colours of the beat before the current one."""
+    cur = beat_at(t); i = state.index(cur)
+    return state[i - 1][2] if i else {}
+
+if TEST:
+    ims = [frame(float(x)) for x in TEST.split(',')]
+    sh = Image.new('RGB', (360 * len(ims), 640))
+    for i, m in enumerate(ims): sh.paste(m.resize((360, 640)), (360 * i, 0))
+    sh.save(f'{OUT}/{NAME}_test.jpg', quality=88); ims[0].save(f'{OUT}/{NAME}_still.jpg', quality=92); print('test', total); sys.exit()
+
+# ---------- sound
+import score
+ev = []
+for k, (tc, c) in enumerate(cams[1:], 1): ev.append([max(0, tc - .1), 'whoosh', .7])
+for b in beats:
+    bt = T[b['id']]
+    for i, iso in enumerate(b.get('seq', [])):
+        j = i + b.get('seq_from', 0)
+        if j < len(bt['s']): ev.append([bt['s'][j][0], 'pop', .8])
+    if b.get('card'): ev.append([bt['at'] + .2, 'thud', .9])
+M = score.music([(0, J.get('mood', 'curious'))], total); E = score.effects(ev, total)
+wavfile.write('tmp/music.wav', score.sr, M.astype(np.float32)); wavfile.write('tmp/fx.wav', score.sr, E.astype(np.float32))
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'tmp/music.wav', '-i', 'tmp/voice.wav', '-i', 'tmp/fx.wav', '-filter_complex',
+    '[1:a]aresample=48000,highpass=f=70,equalizer=f=3500:t=q:w=1:g=1.5,loudnorm=I=-15:TP=-2:LRA=7,aresample=48000,aformat=channel_layouts=stereo,asplit[v][k];'
+    '[0:a]volume=-4dB,aresample=48000[m];[m][k]sidechaincompress=threshold=0.03:ratio=3:attack=80:release=700[d];[2:a]volume=-6dB,aformat=channel_layouts=stereo[f];'
+    '[v][d][f]amix=inputs=3:normalize=0:duration=longest,volume=1.6dB,alimiter=limit=0.84:level=false,aresample=48000[a]', '-map', '[a]', '-t', str(total), 'tmp/mix.wav'], check=True)
+
+# ---------- video
+N = int(round(total * FPS))
+p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', 'tmp/mix.wav',
+                      '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', f'{OUT}/{NAME}.mp4'], stdin=subprocess.PIPE)
+checks = []; want = set(int(N * f) for f in (.04, .2, .35, .5, .65, .8, .95))
+for i in range(N):
+    im = frame(i / FPS); p.stdin.write(im.tobytes())
+    if i in want: checks.append(im.resize((360, 640)))
+    if i % 150 == 0: print('frame', i, '/', N, flush=True)
+p.stdin.close(); p.wait()
+sh = Image.new('RGB', (360 * len(checks), 640))
+for i, m in enumerate(checks): sh.paste(m, (360 * i, 0))
+sh.save(f'{OUT}/{NAME}_check.jpg', quality=88); print('READY', NAME, round(total, 1), 's')
