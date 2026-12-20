@@ -76,7 +76,7 @@ for n in range(N):
 pipe.stdin.close();pipe.wait();print('video done',flush=True)
 plan=[[0,J.get('music','warm')]]+[[starts[k],m] for k,m in J.get('music_at',[])]
 M=score.music(plan,total);wavfile.write('tmp/music.wav',score.sr,M.astype(np.float32))
-run('ffmpeg','-v','error','-y','-i','tmp/music.wav','-i','tmp/voice.wav','-filter_complex','[1:a]aresample=48000,highpass=f=70,loudnorm=I=-16:TP=-2:LRA=7,aresample=48000,aformat=channel_layouts=stereo,asplit[v][k];[0:a]volume=-2dB,aresample=48000[m];[m][k]sidechaincompress=threshold=0.03:ratio=3:attack=80:release=600[d];[v][d]amix=inputs=2:normalize=0:duration=longest,loudnorm=I=-15:TP=-1.5:LRA=9,aresample=48000[a]','-map','[a]','-t',total,'tmp/mix.wav')
+run('ffmpeg','-v','error','-y','-i','tmp/music.wav','-i','tmp/voice.wav','-filter_complex','[1:a]aresample=48000,highpass=f=70,loudnorm=I=-16:TP=-2:LRA=7,aresample=48000,aformat=channel_layouts=stereo,asplit[v][k];[0:a]volume=-2dB,aresample=48000[m];[m][k]sidechaincompress=threshold=0.03:ratio=3:attack=80:release=600[d];[v][d]amix=inputs=2:normalize=0:duration=longest,loudnorm=I=-15:TP=-1.5:LRA=9,aresample=48000,apad[a]','-map','[a]','-t',total,'tmp/mix.wav')
 run('ffmpeg','-v','error','-y','-i','tmp/v.mp4','-i','tmp/mix.wav','-c:v','copy','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',f'out/{name}.mp4')
 run('ffmpeg','-v','error','-y','-i',f'out/{name}.mp4','-vf','fps=1/2,scale=270:-1,tile=8x3','-frames:v',1,'-q:v',4,f'out/{name}_check.jpg')
 m=run('ffmpeg','-hide_banner','-i',f'out/{name}.mp4','-af','ebur128','-f','null','-');print('LOUDNESS',[l for l in m.splitlines() if 'I:' in l][-1:])
