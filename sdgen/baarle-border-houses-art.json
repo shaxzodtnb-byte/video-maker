@@ -1,0 +1,16 @@
+{
+ "model": "lightning",
+ "width": 768,
+ "height": 1344,
+ "seed": 71,
+ "prompts": [
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: A tiny European village seen from above like a patchwork quilt, small houses and fields painted in yellow and orange patches, toy cars on the roads",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: A tiny European village seen from above like a patchwork quilt, small houses and fields painted in yellow and orange patches, toy cars on the roads",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: A cosy cafe with tables on a cobblestone street, a white painted line with crosses running across the pavement and through the cafe door, people sitting on both sides",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: A cosy cafe with tables on a cobblestone street, a white painted line with crosses running across the pavement and through the cafe door, people sitting on both sides",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: A man carrying a heavy wooden front door on his back, moving it to the other side of his brick house, his wife pointing, a white line on the ground",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: A man carrying a heavy wooden front door on his back, moving it to the other side of his brick house, his wife pointing, a white line on the ground",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: A small town hall square with a festive crowd celebrating, a long white line across the square, colourful bunting, sunny day",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: A small town hall square with a festive crowd celebrating, a long white line across the square, colourful bunting, sunny day"
+ ]
+}

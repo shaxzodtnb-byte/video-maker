@@ -1,0 +1,16 @@
+{
+ "model": "lightning",
+ "width": 768,
+ "height": 1344,
+ "seed": 71,
+ "prompts": [
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: Planet Earth at night seen from space, a long thin glowing golden line of city lights running through a pitch black desert, widening into a fan by the sea",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: Planet Earth at night seen from space, a long thin glowing golden line of city lights running through a pitch black desert, widening into a fan by the sea",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: A gigantic concrete dam across a wide blue river in the desert, a huge lake behind it, tiny workers and trucks on top of the dam",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: A gigantic concrete dam across a wide blue river in the desert, a huge lake behind it, tiny workers and trucks on top of the dam",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: A narrow strip of bright green farm fields and palm trees along a blue river, golden sand desert on both sides, farmers with a donkey",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: A narrow strip of bright green farm fields and palm trees along a blue river, golden sand desert on both sides, farmers with a donkey",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: A crowded busy city street with many tiny people, cars and buses, tall apartment blocks and pyramids in the hazy distance",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: A crowded busy city street with many tiny people, cars and buses, tall apartment blocks and pyramids in the hazy distance"
+ ]
+}
