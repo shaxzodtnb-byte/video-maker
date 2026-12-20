@@ -1,0 +1,53 @@
+{
+ "name": "bubble-silent-20261220",
+ "voice": "af_heart",
+ "speed": 1.0,
+ "slow": 0.9,
+ "xf": 0.2,
+ "min_scene": 2.5,
+ "snow": true,
+ "music": "tick",
+ "hook": "Can a bubble\nturn into ice?",
+ "hook_dur": 2.4,
+ "tail": 1.0,
+ "clips": [
+  "https://github.com/shaxzodtnb-byte/video-maker/releases/download/i2v-bub0-cartoon-20261220/bub0-cartoon-20261220.mp4",
+  "https://github.com/shaxzodtnb-byte/video-maker/releases/download/i2v-bub3-20261217/bub3-20261217.mp4",
+  "https://github.com/shaxzodtnb-byte/video-maker/releases/download/i2v-bub4-20261216/bub4-20261216.mp4",
+  "https://github.com/shaxzodtnb-byte/video-maker/releases/download/i2v-bub5-20261217/bub5-20261217.mp4",
+  "https://github.com/shaxzodtnb-byte/video-maker/releases/download/i2v-bub6-20261217/bub6-20261217.mp4",
+  "https://github.com/shaxzodtnb-byte/video-maker/releases/download/i2v-bub7-20261220/bub7-20261220.mp4"
+ ],
+ "scenes": [
+  {
+   "clip": 0,
+   "say": "",
+   "gap": 3.2
+  },
+  {
+   "clip": 1,
+   "say": "",
+   "gap": 3.2
+  },
+  {
+   "clip": 2,
+   "say": "",
+   "gap": 3.2
+  },
+  {
+   "clip": 3,
+   "say": "",
+   "gap": 3.2
+  },
+  {
+   "clip": 4,
+   "say": "",
+   "gap": 3.2
+  },
+  {
+   "clip": 5,
+   "say": "",
+   "gap": 3.2
+  }
+ ]
+}
