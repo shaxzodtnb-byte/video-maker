@@ -1,0 +1,863 @@
+{
+ "min_km": null,
+ "category": "world",
+ "title": "WHY THESE 2 ISLANDS ARE 21 HOURS APART",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "mood": "curious",
+ "beats": [
+  {
+   "id": "hook",
+   "say": "These two islands are less than four kilometres apart.",
+   "cam": [
+    -169.0,
+    65.78,
+    620
+   ],
+   "hi": {
+    "USA": "blue",
+    "RUS": "red"
+   },
+   "ring": [
+    [
+     -168.93,
+     65.755
+    ],
+    [
+     -169.06,
+     65.79
+    ]
+   ],
+   "card": "4 KM",
+   "label": [
+    [
+     "Big Diomede",
+     -170.3,
+     65.98,
+     "w"
+    ],
+    [
+     "Little Diomede",
+     -167.6,
+     65.55,
+     "w"
+    ]
+   ],
+   "actors": [
+    {
+     "who": "citizen",
+     "at": [
+      -167.4,
+      65.95
+     ],
+     "size": 150,
+     "mouth": "o",
+     "think": "1f631",
+     "t0": 0.6
+    }
+   ],
+   "gap": 0.12,
+   "inner": 0.1
+  },
+  {
+   "id": "hook_1",
+   "say": "But one of them is already living in tomorrow.",
+   "cam": [
+    -169.0,
+    65.78,
+    930.0
+   ],
+   "hi": {
+    "USA": "blue",
+    "RUS": "red"
+   },
+   "ring": [
+    [
+     -168.93,
+     65.755
+    ],
+    [
+     -169.06,
+     65.79
+    ]
+   ],
+   "label": [
+    [
+     "Big Diomede",
+     -170.3,
+     65.98,
+     "w"
+    ],
+    [
+     "Little Diomede",
+     -167.6,
+     65.55,
+     "w"
+    ]
+   ],
+   "gap": 0.35,
+   "inner": 0.1
+  },
+  {
+   "id": "where",
+   "say": "They sit in the Bering Strait.",
+   "cam": [
+    -169.0,
+    65.9,
+    1400
+   ],
+   "hi": {
+    "USA": "blue",
+    "RUS": "red"
+   },
+   "ring": [
+    [
+     -168.93,
+     65.755
+    ],
+    [
+     -169.06,
+     65.79
+    ]
+   ],
+   "label": [
+    [
+     "Russia",
+     -174.6,
+     67.2,
+     "w"
+    ],
+    [
+     "Alaska",
+     -163.6,
+     66.1,
+     "w"
+    ],
+    [
+     "Bering Strait",
+     -169.6,
+     64.6
+    ]
+   ],
+   "actors": [
+    {
+     "emoji": "1f1f7-1f1fa",
+     "at": [
+      -173.6,
+      65.6
+     ],
+     "size": 95,
+     "t0": 0.5
+    },
+    {
+     "emoji": "1f1fa-1f1f8",
+     "at": [
+      -164.6,
+      65.0
+     ],
+     "size": 95,
+     "t0": 1.2
+    }
+   ],
+   "gap": 0.12,
+   "inner": 0.1
+  },
+  {
+   "id": "where_1",
+   "say": "Right between Russia and Alaska.",
+   "cam": [
+    -169.0,
+    65.9,
+    2100.0
+   ],
+   "hi": {
+    "USA": "blue",
+    "RUS": "red"
+   },
+   "ring": [
+    [
+     -168.93,
+     65.755
+    ],
+    [
+     -169.06,
+     65.79
+    ]
+   ],
+   "label": [
+    [
+     "Russia",
+     -174.6,
+     67.2,
+     "w"
+    ],
+    [
+     "Alaska",
+     -163.6,
+     66.1,
+     "w"
+    ],
+    [
+     "Bering Strait",
+     -169.6,
+     64.6
+    ]
+   ],
+   "gap": 0.12,
+   "inner": 0.1
+  },
+  {
+   "id": "where_2",
+   "say": "Big Diomede is Russian.",
+   "cam": [
+    -166.76,
+    66.88000000000001,
+    1190.0
+   ],
+   "hi": {
+    "USA": "blue",
+    "RUS": "red"
+   },
+   "ring": [
+    [
+     -168.93,
+     65.755
+    ],
+    [
+     -169.06,
+     65.79
+    ]
+   ],
+   "label": [
+    [
+     "Russia",
+     -174.6,
+     67.2,
+     "w"
+    ],
+    [
+     "Alaska",
+     -163.6,
+     66.1,
+     "w"
+    ],
+    [
+     "Bering Strait",
+     -169.6,
+     64.6
+    ]
+   ],
+   "gap": 0.12,
+   "inner": 0.1
+  },
+  {
+   "id": "where_3",
+   "say": "Little Diomede is American.",
+   "cam": [
+    -170.68,
+    65.2,
+    1609.9999999999998
+   ],
+   "hi": {
+    "USA": "blue",
+    "RUS": "red"
+   },
+   "ring": [
+    [
+     -168.93,
+     65.755
+    ],
+    [
+     -169.06,
+     65.79
+    ]
+   ],
+   "label": [
+    [
+     "Russia",
+     -174.6,
+     67.2,
+     "w"
+    ],
+    [
+     "Alaska",
+     -163.6,
+     66.1,
+     "w"
+    ],
+    [
+     "Bering Strait",
+     -169.6,
+     64.6
+    ]
+   ],
+   "gap": 0.35,
+   "inner": 0.1
+  },
+  {
+   "id": "line",
+   "say": "And right between them runs the border.",
+   "cam": [
+    -169.0,
+    65.78,
+    620
+   ],
+   "hi": {
+    "USA": "blue",
+    "RUS": "red"
+   },
+   "line": [
+    [
+     -168.977,
+     66.6
+    ],
+    [
+     -168.977,
+     65.0
+    ]
+   ],
+   "card": "DATE LINE",
+   "actors": [
+    {
+     "who": "scientist",
+     "at": [
+      -167.5,
+      66.0
+     ],
+     "size": 140,
+     "pose": "point"
+    }
+   ],
+   "gap": 0.12,
+   "inner": 0.1
+  },
+  {
+   "id": "line_1",
+   "say": "Which is also the International Date Line.",
+   "cam": [
+    -169.0,
+    65.78,
+    930.0
+   ],
+   "hi": {
+    "USA": "blue",
+    "RUS": "red"
+   },
+   "gap": 0.35,
+   "inner": 0.1
+  },
+  {
+   "id": "time",
+   "say": "Little Diomede runs on Alaska time.",
+   "cam": [
+    -169.0,
+    65.78,
+    620
+   ],
+   "hi": {
+    "USA": "blue",
+    "RUS": "red"
+   },
+   "card": "21 HOURS",
+   "line": [
+    [
+     -168.977,
+     66.6
+    ],
+    [
+     -168.977,
+     65.0
+    ]
+   ],
+   "actors": [
+    {
+     "emoji": "1f319",
+     "at": [
+      -170.4,
+      66.15
+     ],
+     "size": 100
+    },
+    {
+     "emoji": "2600",
+     "at": [
+      -167.6,
+      65.4
+     ],
+     "size": 100,
+     "t0": 0.4
+    },
+    {
+     "who": "citizen2",
+     "at": [
+      -167.5,
+      65.95
+     ],
+     "size": 130,
+     "think": "23f0",
+     "t0": 1.0
+    }
+   ],
+   "gap": 0.12,
+   "inner": 0.1
+  },
+  {
+   "id": "time_1",
+   "say": "Big Diomede runs on Russian Far East time.",
+   "cam": [
+    -169.0,
+    65.78,
+    930.0
+   ],
+   "hi": {
+    "USA": "blue",
+    "RUS": "red"
+   },
+   "gap": 0.12,
+   "inner": 0.1
+  },
+  {
+   "id": "time_2",
+   "say": "So in winter, the big island is twenty-one hours ahead.",
+   "cam": [
+    -168.008,
+    66.214,
+    527.0
+   ],
+   "hi": {
+    "USA": "blue",
+    "RUS": "red"
+   },
+   "gap": 0.35,
+   "inner": 0.1
+  },
+  {
+   "id": "names",
+   "say": "People call them Tomorrow Island and Yesterday Island.",
+   "art": {
+    "img": "01.jpg",
+    "fx": "snow",
+    "move": "in"
+   },
+   "gap": 0.12,
+   "inner": 0.1
+  },
+  {
+   "id": "names_1",
+   "say": "From one shore, you can look straight into tomorrow.",
+   "art": {
+    "img": "01b.jpg",
+    "fx": "snow",
+    "move": "out"
+   },
+   "gap": 0.35,
+   "inner": 0.1
+  },
+  {
+   "id": "ice",
+   "say": "In cold winters the sea between them can freeze.",
+   "art": {
+    "img": "02.jpg",
+    "fx": "snow",
+    "move": "out"
+   },
+   "gap": 0.12,
+   "inner": 0.1
+  },
+  {
+   "id": "ice_1",
+   "say": "And an ice bridge forms.",
+   "art": {
+    "img": "02b.jpg",
+    "fx": "snow",
+    "move": "in"
+   },
+   "gap": 0.12,
+   "inner": 0.1
+  },
+  {
+   "id": "ice_2",
+   "say": "In theory, you could walk into tomorrow in about an hour.",
+   "art": {
+    "img": "02.jpg",
+    "fx": "snow",
+    "move": "out"
+   },
+   "gap": 0.35,
+   "inner": 0.1
+  },
+  {
+   "id": "curtain",
+   "say": "But you cannot.",
+   "art": {
+    "img": "03.jpg",
+    "fx": "snow",
+    "move": "in"
+   },
+   "gap": 0.12,
+   "inner": 0.1
+  },
+  {
+   "id": "curtain_1",
+   "say": "During the Cold War.",
+   "art": {
+    "img": "03b.jpg",
+    "fx": "snow",
+    "move": "out"
+   },
+   "gap": 0.12,
+   "inner": 0.1
+  },
+  {
+   "id": "curtain_2",
+   "say": "Big Diomede's people were moved to the mainland.",
+   "art": {
+    "img": "03.jpg",
+    "fx": "snow",
+    "move": "in"
+   },
+   "gap": 0.12,
+   "inner": 0.1
+  },
+  {
+   "id": "curtain_3",
+   "say": "And this gap became known as the Ice Curtain.",
+   "art": {
+    "img": "03b.jpg",
+    "fx": "snow",
+    "move": "out"
+   },
+   "gap": 0.12,
+   "inner": 0.1
+  },
+  {
+   "id": "curtain_4",
+   "say": "Crossing is still forbidden.",
+   "art": {
+    "img": "03.jpg",
+    "fx": "snow",
+    "move": "in"
+   },
+   "gap": 0.35,
+   "inner": 0.1
+  },
+  {
+   "id": "village",
+   "say": "Little Diomede still has a tiny village of about eighty people.",
+   "card": "80",
+   "art": {
+    "img": "04.jpg",
+    "fx": "snow",
+    "move": "in"
+   },
+   "gap": 0.12,
+   "inner": 0.1
+  },
+  {
+   "id": "village_1",
+   "say": "Mail and supplies often arrive by helicopter.",
+   "art": {
+    "img": "04b.jpg",
+    "fx": "snow",
+    "move": "out"
+   },
+   "gap": 0.35,
+   "inner": 0.1
+  },
+  {
+   "id": "end",
+   "say": "Would you walk across the ice into tomorrow?",
+   "cam": [
+    -169.0,
+    65.78,
+    620
+   ],
+   "hi": {
+    "USA": "blue",
+    "RUS": "red"
+   },
+   "ring": [
+    [
+     -168.93,
+     65.755
+    ],
+    [
+     -169.06,
+     65.79
+    ]
+   ],
+   "actors": [
+    {
+     "who": "citizen",
+     "at": [
+      -167.5,
+      65.95
+     ],
+     "size": 150,
+     "think": "1f914"
+    }
+   ],
+   "gap": 0.12,
+   "inner": 0.1
+  },
+  {
+   "id": "end_1",
+   "say": "Tell me in the comments.",
+   "cam": [
+    -169.0,
+    65.78,
+    930.0
+   ],
+   "hi": {
+    "USA": "blue",
+    "RUS": "red"
+   },
+   "ring": [
+    [
+     -168.93,
+     65.755
+    ],
+    [
+     -169.06,
+     65.79
+    ]
+   ],
+   "gap": 0.35,
+   "inner": 0.1
+  }
+ ],
+ "map_style": "sat",
+ "title_until": 3.0,
+ "show": {
+  "two thousand and two": "2002",
+  "two thousand and six": "2006",
+  "two thousand and seven": "2007",
+  "twenty ten": "2010",
+  "twenty eleven": "2011",
+  "twenty twelve": "2012",
+  "twenty sixteen": "2016",
+  "twenty nineteen": "2019",
+  "twenty twenty": "2020",
+  "twenty twenty-three": "2023",
+  "twenty twenty-four": "2024",
+  "twenty twenty-five": "2025",
+  "twenty twenty-six": "2026",
+  "nineteen eighty-five": "1985",
+  "nineteen sixty-four": "1964",
+  "fifteen billion": "15 billion",
+  "fifty-two billion": "52 billion",
+  "three hundred and fifty million": "350 million",
+  "twenty-one": "21",
+  "twenty-nine": "29",
+  "fifty-two": "52",
+  "forty-eight": "48",
+  "fifty-five point five percent": "55.5%",
+  "fifty-five percent": "55%",
+  "two thousand three hundred": "2,300",
+  "six hundred thousand": "600,000",
+  "twelve thirty-three": "12:33",
+  "fifty million": "50 million",
+  "one hundred thousand": "100,000",
+  "ten million": "10 million",
+  "eight hundred million": "800 million",
+  "twenty-seven kilometres": "27 km",
+  "fifty-seven kilometres": "57 km",
+  "twenty-eight million": "28 million",
+  "forty-five degrees Celsius": "45°C",
+  "twelve": "12",
+  "seventeen": "17",
+  "fifteen": "15",
+  "Eight": "8",
+  "Nine": "9",
+  "half a percent": "0.5%",
+  "January first": "January 1",
+  "June twenty-third": "June 23",
+  "January thirty-first": "January 31",
+  "May twenty-first": "May 21",
+  "June third": "June 3",
+  "April fifteenth": "April 15",
+  "April twenty-eighth": "April 28",
+  "December seventh": "December 7",
+  "July fourth": "July 4",
+  "June first": "June 1",
+  "eleven at night": "11 PM",
+  "nineteen hundred": "1900",
+  "nineteen oh one": "1901",
+  "nineteen oh two": "1902",
+  "nineteen oh three": "1903",
+  "nineteen oh four": "1904",
+  "nineteen oh five": "1905",
+  "nineteen oh six": "1906",
+  "nineteen oh seven": "1907",
+  "nineteen oh eight": "1908",
+  "nineteen oh nine": "1909",
+  "nineteen ten": "1910",
+  "nineteen eleven": "1911",
+  "nineteen twelve": "1912",
+  "nineteen thirteen": "1913",
+  "nineteen fourteen": "1914",
+  "nineteen fifteen": "1915",
+  "nineteen sixteen": "1916",
+  "nineteen seventeen": "1917",
+  "nineteen eighteen": "1918",
+  "nineteen nineteen": "1919",
+  "nineteen twenty": "1920",
+  "nineteen twenty-one": "1921",
+  "nineteen twenty-two": "1922",
+  "nineteen twenty-three": "1923",
+  "nineteen twenty-four": "1924",
+  "nineteen twenty-five": "1925",
+  "nineteen twenty-six": "1926",
+  "nineteen twenty-seven": "1927",
+  "nineteen twenty-eight": "1928",
+  "nineteen twenty-nine": "1929",
+  "nineteen thirty": "1930",
+  "nineteen thirty-one": "1931",
+  "nineteen thirty-two": "1932",
+  "nineteen thirty-three": "1933",
+  "nineteen thirty-four": "1934",
+  "nineteen thirty-five": "1935",
+  "nineteen thirty-six": "1936",
+  "nineteen thirty-seven": "1937",
+  "nineteen thirty-eight": "1938",
+  "nineteen thirty-nine": "1939",
+  "nineteen forty": "1940",
+  "nineteen forty-one": "1941",
+  "nineteen forty-two": "1942",
+  "nineteen forty-three": "1943",
+  "nineteen forty-four": "1944",
+  "nineteen forty-five": "1945",
+  "nineteen forty-six": "1946",
+  "nineteen forty-seven": "1947",
+  "nineteen forty-eight": "1948",
+  "nineteen forty-nine": "1949",
+  "nineteen fifty": "1950",
+  "nineteen fifty-one": "1951",
+  "nineteen fifty-two": "1952",
+  "nineteen fifty-three": "1953",
+  "nineteen fifty-four": "1954",
+  "nineteen fifty-five": "1955",
+  "nineteen fifty-six": "1956",
+  "nineteen fifty-seven": "1957",
+  "nineteen fifty-eight": "1958",
+  "nineteen fifty-nine": "1959",
+  "nineteen sixty": "1960",
+  "nineteen sixty-one": "1961",
+  "nineteen sixty-two": "1962",
+  "nineteen sixty-three": "1963",
+  "nineteen sixty-five": "1965",
+  "nineteen sixty-six": "1966",
+  "nineteen sixty-seven": "1967",
+  "nineteen sixty-eight": "1968",
+  "nineteen sixty-nine": "1969",
+  "nineteen seventy": "1970",
+  "nineteen seventy-one": "1971",
+  "nineteen seventy-two": "1972",
+  "nineteen seventy-three": "1973",
+  "nineteen seventy-four": "1974",
+  "nineteen seventy-five": "1975",
+  "nineteen seventy-six": "1976",
+  "nineteen seventy-seven": "1977",
+  "nineteen seventy-eight": "1978",
+  "nineteen seventy-nine": "1979",
+  "nineteen eighty": "1980",
+  "nineteen eighty-one": "1981",
+  "nineteen eighty-two": "1982",
+  "nineteen eighty-three": "1983",
+  "nineteen eighty-four": "1984",
+  "nineteen eighty-six": "1986",
+  "nineteen eighty-seven": "1987",
+  "nineteen eighty-eight": "1988",
+  "nineteen eighty-nine": "1989",
+  "nineteen ninety": "1990",
+  "nineteen ninety-one": "1991",
+  "nineteen ninety-two": "1992",
+  "nineteen ninety-three": "1993",
+  "nineteen ninety-four": "1994",
+  "nineteen ninety-five": "1995",
+  "nineteen ninety-six": "1996",
+  "nineteen ninety-seven": "1997",
+  "nineteen ninety-eight": "1998",
+  "nineteen ninety-nine": "1999",
+  "two thousand and one": "2001",
+  "twenty oh one": "2001",
+  "twenty oh two": "2002",
+  "two thousand and three": "2003",
+  "twenty oh three": "2003",
+  "two thousand and four": "2004",
+  "twenty oh four": "2004",
+  "two thousand and five": "2005",
+  "twenty oh five": "2005",
+  "twenty oh six": "2006",
+  "twenty oh seven": "2007",
+  "two thousand and eight": "2008",
+  "twenty oh eight": "2008",
+  "two thousand and nine": "2009",
+  "twenty oh nine": "2009",
+  "twenty thirteen": "2013",
+  "twenty fourteen": "2014",
+  "twenty fifteen": "2015",
+  "twenty seventeen": "2017",
+  "twenty eighteen": "2018",
+  "twenty twenty-one": "2021",
+  "twenty twenty-two": "2022",
+  "twenty twenty-seven": "2027",
+  "twenty twenty-eight": "2028",
+  "twenty twenty-nine": "2029",
+  "twenty thirty": "2030",
+  "nine hundred and twenty": "920",
+  "sixteen twelve": "1612",
+  "eighteen twenty-one": "1821",
+  "eighteen twenty-three": "1823",
+  "sixteen thousand": "16,000",
+  "twenty-eight thousand": "28,000",
+  "eight hundred": "800",
+  "five million": "5 million",
+  "one point three billion": "1.3 billion",
+  "nine hundred": "900",
+  "three percent": "3%",
+  "sixty percent": "60%",
+  "fifty-one point nine percent": "51.9%",
+  "seventeen point four million": "17.4 million",
+  "sixteen point one million": "16.1 million",
+  "five hundred euro": "€500",
+  "five cents": "5 cents",
+  "twenty-first": "21st",
+  "forty-seven": "47",
+  "one thousand degrees": "1,000 degrees",
+  "three hundred million": "300 million",
+  "two thousand": "2,000",
+  "April fourteenth": "April 14",
+  "April sixteenth": "April 16",
+  "April eighteenth": "April 18",
+  "April twenty-third": "April 23",
+  "four kilometres": "4 km",
+  "twenty-one hours": "21 hours",
+  "eighty": "80",
+  "ninety-five percent": "95%",
+  "five percent": "5%",
+  "twenty million": "20 million",
+  "eighteen ninety-nine": "1899",
+  "twenty-second": "22nd",
+  "ten times": "10 times",
+  "eighteen forty-six": "1846",
+  "forty-ninth": "49th",
+  "thirteen square kilometres": "13 km²",
+  "forty kilometres": "40 km",
+  "twenty-two": "22",
+  "seven": "7",
+  "eleven ninety-eight": "1198",
+  "eighteen forty-three": "1843",
+  "five thousand": "5,000",
+  "fourteen ninety-seven": "1497",
+  "fourteen fifteen": "1415",
+  "thirty-one square kilometres": "31 km²",
+  "one hundred and seventy thousand": "170,000",
+  "one and a half times": "1.5 times",
+  "four times": "4 times",
+  "two": "2"
+ },
+ "art_dir": "art/diomede-tomorrow-island",
+ "cover": "covers/short/diomede-tomorrow-island.jpg",
+ "rev": 1
+}

@@ -16,6 +16,36 @@ EXTRA = {'four kilometres': '4 km', 'twenty-one hours': '21 hours', 'eighty': '8
          'forty kilometres': '40 km', 'twenty twenty': '2020', 'twenty-two': '22', 'seven': '7', 'eleven ninety-eight': '1198', 'eighteen forty-three': '1843',
          'five thousand': '5,000', 'nineteen ninety-five': '1995', 'fourteen ninety-seven': '1497', 'fourteen fifteen': '1415', 'thirty-one square kilometres': '31 km²',
          'one hundred and seventy thousand': '170,000', 'one and a half times': '1.5 times', 'four times': '4 times', 'two': '2'}
+
+import re, copy
+def split_sentence(t, mx=10):
+    w = t.split()
+    if len(w) <= mx: return [t]
+    end = t[-1]; body = t[:-1]; cands = []
+    for m in re.finditer(r', | but | so | then | while | because | which | until ', body):
+        a = body[:m.start()].strip(); b = body[m.start():].lstrip(', ').strip()
+        if len(a.split()) >= 4 and len(b.split()) >= 4: cands.append((abs(len(a.split()) - len(b.split())), a, b))
+    if not cands: return [t]
+    _, a, b = min(cands); b = b[0].upper() + b[1:]
+    return split_sentence(a + '.', mx) + split_sentence(b + end, mx)
+def chunk_beats(beats):
+    """one picture per short sentence (about 3 s): long sentences are cut at commas / conjunctions; map beats change the view, art beats alternate two pictures"""
+    out = []
+    for b in beats:
+        ss = []
+        for sen in re.findall(r'[^.?!]+[.?!]', b['say']): ss += split_sentence(sen.strip())
+        for k, t in enumerate(ss):
+            c = copy.deepcopy(b); c['say'] = t; c['id'] = b['id'] if k == 0 else f"{b['id']}_{k}"; c['gap'] = .12 if k < len(ss) - 1 else .35; c['inner'] = .1
+            if k:
+                for key in ('card', 'line', 'arrows', 'waves', 'actors', 'seq'): c.pop(key, None)
+                if 'cam' in c:
+                    lon, lat, km = c['cam']; v = k % 3
+                    c['cam'] = [lon, lat, km * 1.5] if v == 1 else [lon + km * .0016, lat + km * .0007, km * .85] if v == 2 else [lon - km * .0012, lat - km * .0005, km * 1.15]
+                if isinstance(c.get('art'), dict):
+                    a = c['art']; img = a['img']
+                    c['art'] = dict(a, img=img.replace('.jpg', 'b.jpg') if k % 2 else img, move=('out' if a.get('move') == 'in' else 'in') if k % 2 else a.get('move'))
+            out.append(c)
+    return out
 S = {}
 MAPSTYLE = 'sat' if '--sat' in sys.argv else 'vintage'
 
@@ -49,9 +79,9 @@ S['diomede-tomorrow-island'] = dict(category='world', title='WHY THESE 2 ISLANDS
 
 NILE = [[31.0, 31.45], [31.24, 30.04], [31.1, 29.1], [30.8, 28.1], [31.2, 27.2], [32.1, 26.2], [32.65, 25.7], [32.9, 24.1], [31.4, 22.2]]
 S['egypt-nile-strip'] = dict(category='world', title='WHY 95% OF EGYPTIANS LIVE ON 5% OF THE LAND', mood='curious', beats=[
-  dict(id='hook', say='Ninety-five percent of Egyptians live on about five percent of their country.',
+  dict(id='hook', say='Ninety-five percent of Egyptians live on five percent of the land.',
        cam=[30.0, 26.8, 1500], hi={'EGY': 'gold'}, card='95%', actors=[act('citizen', [28.0, 24.6], size=150, mouth='o', think='1f631', t0=.6)]),
-  dict(id='desert', say='Egypt is about one and a half times the size of Texas, but almost all of it is the Sahara, where some places go years without rain.',
+  dict(id='desert', say='Egypt is one and a half times the size of Texas. But almost all of it is the Sahara, where some places go years without rain.',
        cam=[30.0, 26.8, 1500], hi={'EGY': 'gold'}, label=[['Sahara', 27.5, 25.6]], actors=[em('1f3dc', [27.0, 27.5], size=120), em('1f42a', [28.8, 23.8], path=[[26.8, 24.6]], size=90, walk=4)]),
   dict(id='nile', say='All the water comes from one river, the Nile, flowing north from deep inside Africa.',
        cam=[31.5, 26.5, 1500], hi={'EGY': 'gold'}, line=NILE, label=[['Nile', 33.0, 27.0, 'w'], ['Mediterranean Sea', 30.0, 32.4]],
@@ -60,9 +90,9 @@ S['egypt-nile-strip'] = dict(category='world', title='WHY 95% OF EGYPTIANS LIVE 
   dict(id='cairo', say='Almost everyone lives along that line. Greater Cairo alone is home to more than twenty million people.',
        cam=[31.2, 30.0, 620], hi={'EGY': 'gold'}, ring=[[31.24, 30.04]], card='20 MILLION', label=[['Cairo', 31.24, 29.65, 'w']],
        actors=[act('citizen', [30.5, 30.4], n=4, cols=4, gap=55, size=100, t0=.4), act('citizen2', [31.9, 29.7], n=3, cols=3, gap=55, size=100, t0=.8)]),
-  dict(id='dam', say='In nineteen seventy, the Aswan High Dam stopped the river\'s floods and created Lake Nasser, one of the largest man-made lakes on Earth.',
+  dict(id='dam', say='In nineteen seventy, the Aswan High Dam stopped the river\'s floods. It created Lake Nasser, one of the largest man-made lakes on Earth.',
        art=A(2, fx='rays', move='out')),
-  dict(id='capital', say='Now Egypt is building a brand new capital in the desert east of Cairo, to give the crowded river valley room to breathe.',
+  dict(id='capital', say='Now Egypt is building a new capital in the desert, east of Cairo. It will give the crowded valley room to breathe.',
        cam=[31.5, 30.0, 620], hi={'EGY': 'gold'}, ring=[[31.75, 30.02]], label=[['New Capital', 31.6, 30.55, 'w']],
        arrows=[arrow([31.24, 30.04], [31.72, 30.02], bend=-.25, col='#E07B2A')], actors=[act('engineer', [32.2, 29.6], size=140, pose='hold', hold='1f3d7')]),
   dict(id='turn', say='But the desert still wins. Without the Nile\'s thin green ribbon, there would be almost no Egypt at all.', art=A(3, fx='dust', move='in')),
@@ -94,7 +124,7 @@ S['bir-tawil-no-country'] = dict(category='world', title='WHY NO COUNTRY WANTS T
        cam=[34.5, 22.3, 1200], hi={'EGY': 'gold', 'SDN': 'blue'}, ring=[HAL], card='10x BIGGER',
        actors=[act('citizen', [34.6, 24.0], size=130, pose='point', say='1f1ea-1f1ec'), act('citizen2', [36.0, 20.6], size=130, pose='point', say='1f1f8-1f1e9', t0=1.5)]),
   dict(id='empty', say='So Bir Tawil is left blank. No roads, no towns, no government. Just rock, sand and wind.', art=A(2, fx='dust', move='out')),
-  dict(id='king', say='In twenty fourteen, an American dad travelled there and declared his own kingdom, so his daughter could be a real princess. No country recognised it.',
+  dict(id='king', say='In twenty fourteen, an American dad travelled there. He declared his own kingdom, so his daughter could be a real princess. No country recognised it.',
        art=A(3, fx='rays', move='in')),
   dict(id='end', say='If you could claim Bir Tawil, what would you name your country? Tell me in the comments.',
        cam=[33.6, 22.4, 1200], hi={'EGY': 'gold', 'SDN': 'blue'}, ring=[BT], actors=[act('girl', [32.2, 21.0], size=150, think='1f451')])],
@@ -107,23 +137,23 @@ S['bir-tawil-no-country'] = dict(category='world', title='WHY NO COUNTRY WANTS T
 
 PR = [-123.05, 48.98]; BL = [-122.75, 48.995]; ROUTE = [[-123.06, 48.985], [-123.07, 49.03], [-123.02, 49.07], [-122.9, 49.1], [-122.78, 49.05], [-122.75, 48.995]]
 S['point-roberts-via-canada'] = dict(min_km=200, category='world', title='WHY THIS US TOWN CAN ONLY BE REACHED THROUGH CANADA', mood='curious', beats=[
-  dict(id='hook', say='To go to school, kids in this American town cross an international border four times a day.',
+  dict(id='hook', say='To go to school, kids in this American town cross a border. Four times a day.',
        cam=[-122.93, 49.03, 200], hi={'USA': 'blue', 'CAN': 'red'}, ring=[PR], card='4 TIMES A DAY',
        actors=[em('1f68c', [-123.0, 49.06], size=95, t0=.3), act('girl', [-122.75, 48.93], size=150, mouth='o', think='1f631', t0=.6)]),
-  dict(id='where', say='This is Point Roberts, Washington. It is the tip of a peninsula that hangs down from Canada, just south of Vancouver.',
+  dict(id='where', say='This is Point Roberts, Washington. It is the tip of a peninsula. It hangs down from Canada, just south of Vancouver.',
        cam=[-122.98, 49.08, 220], hi={'USA': 'blue', 'CAN': 'red'}, ring=[PR], label=[['Vancouver', -123.12, 49.27, 'w'], ['Point Roberts', -123.05, 48.955, 'w'], ['Canada', -122.75, 49.17, 'w'], ['USA', -122.45, 48.82, 'w']]),
-  dict(id='p49', say='In eighteen forty-six, Britain and the United States agreed to split the land along the forty-ninth parallel.',
+  dict(id='p49', say='In eighteen forty-six, Britain and the United States split the land. The border followed the forty-ninth parallel.',
        cam=[-122.93, 49.03, 200], hi={'USA': 'blue', 'CAN': 'red'}, line=[[-123.4, 49.0], [-122.5, 49.0]], card='1846',
        actors=[act('king', [-122.75, 49.15], size=130, pose='point'), act('captain', [-122.7, 48.92], size=130, pose='point', t0=.5)]),
   dict(id='cut', say='That straight line sliced off the bottom of the peninsula, about thirteen square kilometres, and left it American.',
        cam=[-123.03, 49.0, 200], hi={'USA': 'blue', 'CAN': 'red'}, ring=[PR], card='13 KM²', line=[[-123.3, 49.0], [-122.9, 49.0]]),
-  dict(id='route', say='To reach the rest of the US by road, you drive about forty kilometres through Canada and cross two borders.',
+  dict(id='route', say='To reach the rest of the US by road, you must drive through Canada. About forty kilometres, with two border crossings.',
        cam=[-122.92, 49.04, 200], hi={'USA': 'blue', 'CAN': 'red'}, line=ROUTE, card='2 BORDERS',
        actors=[em('1f697', ROUTE[0], path=ROUTE[1:], size=80, walk=4), em('1f6c2', [-123.07, 49.0], size=75, t0=.5), em('1f6c2', [-122.75, 49.0], size=75, t0=2.5)]),
-  dict(id='school', say='There is only a tiny primary school. Older children ride a bus through Canada to Blaine and back every school day.', art=A(1, fx='none', move='in')),
+  dict(id='school', say='There is only a tiny primary school. Older children ride a bus through Canada to Blaine. And back, every school day.', art=A(1, fx='none', move='in')),
   dict(id='covid', say='In twenty twenty, when the border closed during the pandemic, the town lost almost all of its visitors overnight.', art=A(2, fx='rays', move='out')),
   dict(id='water', say='Even its tap water comes from Canada, piped in from the Vancouver region.', art=A(3, fx='none', move='in')),
-  dict(id='end', say='Would you live in a town you can only drive to through another country? Tell me in the comments.',
+  dict(id='end', say='Would you live in a town only reachable through another country? Tell me in the comments.',
        cam=[-122.93, 49.03, 200], hi={'USA': 'blue', 'CAN': 'red'}, ring=[PR], actors=[act('citizen', [-122.75, 48.93], size=150, think='1f914')])],
   art=['A yellow school bus full of kids waiting in a short line at a small border checkpoint booth, an officer checking papers, pine trees around',
        'A quiet small town main street with empty shops and closed signs, a lonely shop owner sweeping, a barrier gate across the road',
@@ -134,19 +164,19 @@ S['point-roberts-via-canada'] = dict(min_km=200, category='world', title='WHY TH
 
 BA = [4.93, 51.44]
 S['baarle-border-houses'] = dict(min_km=400, category='world', title='WHY THIS TOWN\'S BORDER RUNS THROUGH HOUSES', mood='curious', beats=[
-  dict(id='hook', say='In this town, you can cook dinner in the Netherlands and eat it in Belgium, in the same house.',
+  dict(id='hook', say='In this town, you can cook dinner in the Netherlands. Then you eat it in Belgium, in the same house.',
        cam=[4.95, 51.45, 400], hi={'NLD': 'blue', 'BEL': 'gold'}, ring=[BA], card='2 COUNTRIES',
        actors=[act('citizen', [5.6, 51.15], size=150, mouth='o', think='1f37d', t0=.6)]),
-  dict(id='where', say='This is Baarle, a village near the border of Belgium and the Netherlands. But the border does not go around the village. It goes through it.',
+  dict(id='where', say='This is Baarle. It is a village on the border of Belgium and the Netherlands. But the border does not go around the village. It goes through it.',
        cam=[4.95, 51.45, 400], hi={'NLD': 'blue', 'BEL': 'gold'}, ring=[BA], label=[['Netherlands', 5.6, 52.05, 'w'], ['Belgium', 4.5, 50.85, 'w'], ['Baarle', 4.93, 51.33, 'w']],
        actors=[em('1f1f3-1f1f1', [6.0, 51.8], size=90, t0=.4), em('1f1e7-1f1ea', [4.0, 51.05], size=90, t0=1.0)]),
   dict(id='puzzle', say='There are twenty-two pieces of Belgium here, each one surrounded by the Netherlands. And inside some of them sit seven pieces of the Netherlands.',
        card='22 + 7', art=A(1, fx='none', move='in')),
-  dict(id='lines', say='White crosses on the pavement show where one country ends and the other begins. Some lines run through shops, cafes and living rooms.', art=A(2, fx='none', move='out')),
+  dict(id='lines', say='White crosses on the pavement show where one country ends. And where the other begins. Some lines run through shops, cafes and living rooms.', art=A(2, fx='none', move='out')),
   dict(id='why', say='It started in eleven ninety-eight, when medieval lords split the land between them, field by field and farm by farm.',
        cam=[4.95, 51.45, 400], hi={'NLD': 'blue', 'BEL': 'gold'}, ring=[BA], card='1198',
        actors=[act('king', [4.55, 51.2], size=135, pose='point'), act('king', [5.3, 51.7], size=135, pose='point', t0=.6), act('farmer', [4.95, 51.3], size=110, t0=1.2)]),
-  dict(id='treaty', say='In eighteen forty-three, Belgium and the Netherlands could not untangle it. So they gave every one of more than five thousand plots its own country.',
+  dict(id='treaty', say='In eighteen forty-three, the two countries could not untangle it. So they gave every plot its own country. There were more than five thousand.',
        cam=[4.95, 51.45, 400], hi={'NLD': 'blue', 'BEL': 'gold'}, ring=[BA], card='5,732 PLOTS',
        actors=[act('merchant', [4.5, 51.2], size=125, pose='hold', hold='1f4dc'), act('merchant2', [5.35, 51.7], size=125, pose='hold', hold='1f4dc', t0=.5)]),
   dict(id='door', say='So which country is your house in? The one where your front door is. Some families have even moved their door to switch countries.', art=A(3, fx='none', move='in')),
@@ -173,7 +203,7 @@ S['ceuta-melilla-spain-africa'] = dict(category='world', title='WHY SPAIN HAS TW
   dict(id='small', say='Together they cover only about thirty-one square kilometres, smaller than Manhattan, but around one hundred and seventy thousand people live there.',
        cam=[-5.32, 35.89, 620], hi={'ESP': 'gold', 'MAR': 'blue'}, ring=[CE], card='31 KM²',
        actors=[act('citizen', [-5.9, 35.6], n=3, cols=3, gap=55, size=100, t0=.3), act('citizen2', [-4.9, 35.55], n=3, cols=3, gap=55, size=100, t0=.7)]),
-  dict(id='only', say='They are the only land borders between the European Union and the African continent.',
+  dict(id='only', say='They are the only land borders between the European Union and Africa.',
        cam=[-4.2, 35.7, 620], hi={'ESP': 'gold', 'MAR': 'blue'}, ring=[CE, ME], card='ONLY 2'),
   dict(id='fence', say='So both cities are wrapped in tall double fences, watched by cameras day and night.', art=A(2, fx='none', move='out')),
   dict(id='mix', say='Every day, thousands of people cross for work and trade, and the streets mix Spanish, Arab, Jewish and Hindu cultures.', art=A(3, fx='none', move='in')),
@@ -190,7 +220,7 @@ S['ceuta-melilla-spain-africa'] = dict(category='world', title='WHY SPAIN HAS TW
              flags=[['ES', -4.0, 37.0], ['MA', -5.0, 34.6]], arrow=CE, emoji='1f3f0'))
 
 for n, s in S.items():
-    job = dict(min_km=s.get('min_km'), category=s['category'], title=s['title'], voice='am_michael', speed=1.0, mood=s['mood'], beats=s['beats'], map_style=MAPSTYLE, title_until=3.0,
+    job = dict(min_km=s.get('min_km'), category=s['category'], title=s['title'], voice='am_michael', speed=1.0, mood=s['mood'], beats=chunk_beats(s['beats']) if '--nocut' not in sys.argv else s['beats'], map_style=MAPSTYLE, title_until=3.0,
                show=dict(NUMS, **EXTRA), art_dir=f'art/{n}', cover=f'covers/short/{n}.jpg', rev=s.get('rev', 1))
     json.dump(job, open(f'mapshort/{n}.json', 'w'), indent=1, ensure_ascii=False)
     if '--art' in sys.argv:
