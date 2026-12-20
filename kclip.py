@@ -31,14 +31,14 @@ for _ in range(2):
 total=round((total+J.get('tail',1.2))*FPS)/FPS
 assert 20<total<59.5,f'length {total}'
 wavfile.write('tmp/voice.wav',voice_track.SR,V.astype(np.float32))
-XF=.35
+XF=J.get('xf',.35);SLOW=J.get('slow',1.25)
 starts=[0]+[T[str(i)]['at']-.15 for i in range(1,len(beats))]+[total]
 print('voice',total,[round(x,2) for x in starts],flush=True)
 # prepare each scene's footage: 1.25x slower, motion-interpolated to 30 fps, upscaled; slowed more or held if still short
 for i,s in enumerate(J['scenes']):
-    need=starts[i+1]-starts[i]+XF+.2;p=src[s['clip']];L=dur(p)*1.25;extra=max(1.,min(1.5,need/L));
+    need=starts[i+1]-starts[i]+XF+.2;p=src[s['clip']];L=dur(p)*SLOW;extra=max(1.,min(1.5,need/L));
     ss=s.get('start',0);rev=',reverse' if s.get('reverse') else ''
-    run('ffmpeg','-v','error','-y','-ss',ss,'-i',p,'-an','-vf',f"setpts={1.25*extra}*PTS{rev},minterpolate=fps={FPS}:mi_mode=mci:mc_mode=aobmc:vsbmc=1,scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},unsharp=5:5:0.6,tpad=stop_mode=clone:stop_duration=8",'-t',need,'-c:v','libx264','-crf','14','-preset','fast','-pix_fmt','yuv420p',f'tmp/s{i}.mp4')
+    run('ffmpeg','-v','error','-y','-ss',ss,'-i',p,'-an','-vf',f"setpts={SLOW*extra}*PTS{rev},minterpolate=fps={FPS}:mi_mode=mci:mc_mode=aobmc:vsbmc=1,scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},unsharp=5:5:0.6,tpad=stop_mode=clone:stop_duration=8",'-t',need,'-c:v','libx264','-crf','14','-preset','fast','-pix_fmt','yuv420p',f'tmp/s{i}.mp4')
     print('scene',i,'need',round(need,2),'clip',round(L,2),'slow',round(extra,2),flush=True)
 def cap_png(text,size,y,box=None):
     o=Image.new('RGBA',(W,H),(0,0,0,0));d=ImageDraw.Draw(o);f=F(size);lines=text.split('\n');hs=[];ws=[]
