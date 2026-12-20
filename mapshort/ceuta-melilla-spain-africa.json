@@ -298,36 +298,155 @@
    "inner": 0.1
   },
   {
+   "hi": {
+    "ESP": "gold",
+    "MAR": "blue"
+   },
+   "ring": [
+    [
+     -5.32,
+     35.89
+    ],
+    [
+     -2.94,
+     35.29
+    ]
+   ],
+   "label": [
+    [
+     "Ceuta",
+     -5.32,
+     35.68,
+     "w"
+    ],
+    [
+     "Melilla",
+     -2.94,
+     35.08,
+     "w"
+    ],
+    [
+     "Spain",
+     -4.6,
+     36.9,
+     "w"
+    ],
+    [
+     "Morocco",
+     -4.4,
+     34.6,
+     "w"
+    ]
+   ],
    "id": "old",
    "say": "Melilla has been Spanish since fourteen ninety-seven.",
-   "card": "1497",
-   "art": {
-    "img": "01.jpg",
-    "fx": "rays",
-    "move": "in"
-   },
+   "cam": [
+    -3.3134,
+    36.134,
+    527.0
+   ],
    "gap": 0.12,
    "inner": 0.1
   },
   {
+   "hi": {
+    "ESP": "gold",
+    "MAR": "blue"
+   },
+   "ring": [
+    [
+     -5.32,
+     35.89
+    ],
+    [
+     -2.94,
+     35.29
+    ]
+   ],
+   "label": [
+    [
+     "Ceuta",
+     -5.32,
+     35.68,
+     "w"
+    ],
+    [
+     "Melilla",
+     -2.94,
+     35.08,
+     "w"
+    ],
+    [
+     "Spain",
+     -4.6,
+     36.9,
+     "w"
+    ],
+    [
+     "Morocco",
+     -4.4,
+     34.6,
+     "w"
+    ]
+   ],
    "id": "old_1",
    "say": "Ceuta was taken by Portugal in fourteen fifteen.",
-   "art": {
-    "img": "01b.jpg",
-    "fx": "rays",
-    "move": "out"
-   },
+   "cam": [
+    -3.162326666666667,
+    36.134,
+    342.55
+   ],
    "gap": 0.12,
    "inner": 0.1
   },
   {
+   "hi": {
+    "ESP": "gold",
+    "MAR": "blue"
+   },
+   "ring": [
+    [
+     -5.32,
+     35.89
+    ],
+    [
+     -2.94,
+     35.29
+    ]
+   ],
+   "label": [
+    [
+     "Ceuta",
+     -5.32,
+     35.68,
+     "w"
+    ],
+    [
+     "Melilla",
+     -2.94,
+     35.08,
+     "w"
+    ],
+    [
+     "Spain",
+     -4.6,
+     36.9,
+     "w"
+    ],
+    [
+     "Morocco",
+     -4.4,
+     34.6,
+     "w"
+    ]
+   ],
    "id": "old_2",
    "say": "And became Spanish in the sixteen hundreds.",
-   "art": {
-    "img": "01.jpg",
-    "fx": "rays",
-    "move": "in"
-   },
+   "cam": [
+    -3.0955733333333333,
+    36.134,
+    421.6
+   ],
    "gap": 0.35,
    "inner": 0.1
   },
@@ -453,46 +572,102 @@
    "inner": 0.1
   },
   {
+   "hi": {
+    "ESP": "gold",
+    "MAR": "blue"
+   },
+   "ring": [
+    [
+     -5.32,
+     35.89
+    ],
+    [
+     -2.94,
+     35.29
+    ]
+   ],
    "id": "fence",
    "say": "So both cities are wrapped in tall double fences.",
-   "art": {
-    "img": "02.jpg",
-    "fx": "none",
-    "move": "out"
-   },
+   "cam": [
+    -4.324,
+    35.7,
+    620.0
+   ],
    "gap": 0.12,
    "inner": 0.1
   },
   {
+   "hi": {
+    "ESP": "gold",
+    "MAR": "blue"
+   },
+   "ring": [
+    [
+     -5.32,
+     35.89
+    ],
+    [
+     -2.94,
+     35.29
+    ]
+   ],
    "id": "fence_1",
    "say": "Watched by cameras day and night.",
-   "art": {
-    "img": "02b.jpg",
-    "fx": "none",
-    "move": "in"
-   },
+   "cam": [
+    -4.1462666666666665,
+    35.7,
+    403.0
+   ],
    "gap": 0.35,
    "inner": 0.1
   },
   {
+   "hi": {
+    "ESP": "gold",
+    "MAR": "blue"
+   },
+   "ring": [
+    [
+     -5.32,
+     35.89
+    ],
+    [
+     -2.94,
+     35.29
+    ]
+   ],
    "id": "mix",
    "say": "Every day, thousands of people cross for work and trade.",
-   "art": {
-    "img": "03.jpg",
-    "fx": "none",
-    "move": "in"
-   },
+   "cam": [
+    -4.067733333333334,
+    35.7,
+    496.0
+   ],
    "gap": 0.12,
    "inner": 0.1
   },
   {
+   "hi": {
+    "ESP": "gold",
+    "MAR": "blue"
+   },
+   "ring": [
+    [
+     -5.32,
+     35.89
+    ],
+    [
+     -2.94,
+     35.29
+    ]
+   ],
    "id": "mix_1",
    "say": "And the streets mix Spanish, Arab, Jewish and Hindu cultures.",
-   "art": {
-    "img": "03b.jpg",
-    "fx": "none",
-    "move": "out"
-   },
+   "cam": [
+    -4.324,
+    35.7,
+    620.0
+   ],
    "gap": 0.35,
    "inner": 0.1
   },
@@ -896,7 +1071,7 @@
   "four times": "4 times",
   "two": "2"
  },
- "art_dir": "art/ceuta-melilla-spain-africa",
  "cover": "covers/short/ceuta-melilla-spain-africa.jpg",
- "rev": 1
+ "rev": 1,
+ "art_none": true
 }

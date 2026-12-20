@@ -719,79 +719,107 @@
    "line_prop": "270f"
   },
   {
+   "hi": {
+    "USA": "blue",
+    "CAN": "red"
+   },
    "id": "school",
    "say": "There is only a tiny primary school.",
-   "art": {
-    "img": "01.jpg",
-    "fx": "none",
-    "move": "in"
-   },
+   "cam": [
+    -122.63400000000001,
+    49.18,
+    170.0
+   ],
    "gap": 0.12,
    "inner": 0.1
   },
   {
+   "hi": {
+    "USA": "blue",
+    "CAN": "red"
+   },
    "id": "school_1",
    "say": "Older children ride a bus through Canada to Blaine.",
-   "art": {
-    "img": "01b.jpg",
-    "fx": "none",
-    "move": "out"
-   },
+   "cam": [
+    -122.58526666666667,
+    49.18,
+    110.5
+   ],
    "gap": 0.12,
    "inner": 0.1
   },
   {
+   "hi": {
+    "USA": "blue",
+    "CAN": "red"
+   },
    "id": "school_2",
    "say": "And back, every school day.",
-   "art": {
-    "img": "01.jpg",
-    "fx": "none",
-    "move": "in"
-   },
+   "cam": [
+    -122.56373333333335,
+    49.18,
+    136.0
+   ],
    "gap": 0.35,
    "inner": 0.1
   },
   {
+   "hi": {
+    "USA": "blue",
+    "CAN": "red"
+   },
    "id": "covid",
    "say": "In twenty twenty, when the border closed during the pandemic.",
-   "art": {
-    "img": "02.jpg",
-    "fx": "rays",
-    "move": "out"
-   },
+   "cam": [
+    -122.63400000000001,
+    49.18,
+    170.0
+   ],
    "gap": 0.12,
    "inner": 0.1
   },
   {
+   "hi": {
+    "USA": "blue",
+    "CAN": "red"
+   },
    "id": "covid_1",
    "say": "The town lost almost all of its visitors overnight.",
-   "art": {
-    "img": "02b.jpg",
-    "fx": "rays",
-    "move": "in"
-   },
+   "cam": [
+    -122.58526666666667,
+    49.18,
+    110.5
+   ],
    "gap": 0.35,
    "inner": 0.1
   },
   {
+   "hi": {
+    "USA": "blue",
+    "CAN": "red"
+   },
    "id": "water",
    "say": "Even its tap water comes from Canada.",
-   "art": {
-    "img": "03.jpg",
-    "fx": "none",
-    "move": "in"
-   },
+   "cam": [
+    -122.56373333333335,
+    49.18,
+    136.0
+   ],
    "gap": 0.12,
    "inner": 0.1
   },
   {
+   "hi": {
+    "USA": "blue",
+    "CAN": "red"
+   },
    "id": "water_1",
    "say": "Piped in from the Vancouver region.",
-   "art": {
-    "img": "03b.jpg",
-    "fx": "none",
-    "move": "out"
-   },
+   "cam": [
+    -122.63400000000001,
+    49.18,
+    170.0
+   ],
    "gap": 0.35,
    "inner": 0.1
   },
@@ -1091,7 +1119,7 @@
   "four times": "4 times",
   "two": "2"
  },
- "art_dir": "art/point-roberts-via-canada",
  "cover": "covers/short/point-roberts-via-canada.jpg",
- "rev": 1
+ "rev": 1,
+ "art_none": true
 }

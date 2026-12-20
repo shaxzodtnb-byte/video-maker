@@ -328,35 +328,83 @@
    "line_prop": "270f"
   },
   {
+   "hi": {
+    "EGY": "gold"
+   },
+   "label": [
+    [
+     "Nile",
+     33.0,
+     27.0,
+     "w"
+    ],
+    [
+     "Mediterranean Sea",
+     30.0,
+     32.4
+    ]
+   ],
    "id": "night",
    "say": "From space at night.",
-   "art": {
-    "img": "01.jpg",
-    "fx": "none",
-    "move": "in"
-   },
+   "cam": [
+    31.05,
+    26.5,
+    2250.0
+   ],
    "gap": 0.12,
    "inner": 0.1
   },
   {
+   "hi": {
+    "EGY": "gold"
+   },
+   "label": [
+    [
+     "Nile",
+     33.0,
+     27.0,
+     "w"
+    ],
+    [
+     "Mediterranean Sea",
+     30.0,
+     32.4
+    ]
+   ],
    "id": "night_1",
    "say": "Egypt is a thin glowing line in the dark.",
-   "art": {
-    "img": "01b.jpg",
-    "fx": "none",
-    "move": "out"
-   },
+   "cam": [
+    31.695,
+    26.5,
+    1462.5
+   ],
    "gap": 0.12,
    "inner": 0.1
   },
   {
+   "hi": {
+    "EGY": "gold"
+   },
+   "label": [
+    [
+     "Nile",
+     33.0,
+     27.0,
+     "w"
+    ],
+    [
+     "Mediterranean Sea",
+     30.0,
+     32.4
+    ]
+   ],
    "id": "night_2",
    "say": "With a bright fan where the river meets the sea.",
-   "art": {
-    "img": "01.jpg",
-    "fx": "none",
-    "move": "in"
-   },
+   "cam": [
+    31.98,
+    26.5,
+    1800.0
+   ],
    "gap": 0.35,
    "inner": 0.1
   },
@@ -470,35 +518,86 @@
    "inner": 0.1
   },
   {
+   "hi": {
+    "EGY": "gold"
+   },
+   "ring": [
+    [
+     31.24,
+     30.04
+    ]
+   ],
+   "label": [
+    [
+     "Cairo",
+     31.24,
+     29.65,
+     "w"
+    ]
+   ],
    "id": "dam",
    "say": "In nineteen seventy, the Aswan High Dam stopped the river's floods.",
-   "art": {
-    "img": "02.jpg",
-    "fx": "rays",
-    "move": "out"
-   },
+   "cam": [
+    31.014,
+    30.0,
+    930.0
+   ],
    "gap": 0.12,
    "inner": 0.1
   },
   {
+   "hi": {
+    "EGY": "gold"
+   },
+   "ring": [
+    [
+     31.24,
+     30.04
+    ]
+   ],
+   "label": [
+    [
+     "Cairo",
+     31.24,
+     29.65,
+     "w"
+    ]
+   ],
    "id": "dam_1",
    "say": "It created Lake Nasser.",
-   "art": {
-    "img": "02b.jpg",
-    "fx": "rays",
-    "move": "in"
-   },
+   "cam": [
+    31.2806,
+    30.0,
+    604.5
+   ],
    "gap": 0.12,
    "inner": 0.1
   },
   {
+   "hi": {
+    "EGY": "gold"
+   },
+   "ring": [
+    [
+     31.24,
+     30.04
+    ]
+   ],
+   "label": [
+    [
+     "Cairo",
+     31.24,
+     29.65,
+     "w"
+    ]
+   ],
    "id": "dam_2",
    "say": "One of the largest man-made lakes on Earth.",
-   "art": {
-    "img": "02.jpg",
-    "fx": "rays",
-    "move": "out"
-   },
+   "cam": [
+    31.3984,
+    30.0,
+    744.0
+   ],
    "gap": 0.35,
    "inner": 0.1
   },
@@ -611,35 +710,86 @@
    "inner": 0.1
   },
   {
+   "hi": {
+    "EGY": "gold"
+   },
+   "ring": [
+    [
+     31.75,
+     30.02
+    ]
+   ],
+   "label": [
+    [
+     "New Capital",
+     31.6,
+     30.55,
+     "w"
+    ]
+   ],
    "id": "turn",
    "say": "But the desert still wins.",
-   "art": {
-    "img": "03.jpg",
-    "fx": "dust",
-    "move": "in"
-   },
+   "cam": [
+    31.314,
+    30.0,
+    930.0
+   ],
    "gap": 0.12,
    "inner": 0.1
   },
   {
+   "hi": {
+    "EGY": "gold"
+   },
+   "ring": [
+    [
+     31.75,
+     30.02
+    ]
+   ],
+   "label": [
+    [
+     "New Capital",
+     31.6,
+     30.55,
+     "w"
+    ]
+   ],
    "id": "turn_1",
    "say": "Without the Nile's thin green ribbon.",
-   "art": {
-    "img": "03b.jpg",
-    "fx": "dust",
-    "move": "out"
-   },
+   "cam": [
+    31.5806,
+    30.0,
+    604.5
+   ],
    "gap": 0.12,
    "inner": 0.1
   },
   {
+   "hi": {
+    "EGY": "gold"
+   },
+   "ring": [
+    [
+     31.75,
+     30.02
+    ]
+   ],
+   "label": [
+    [
+     "New Capital",
+     31.6,
+     30.55,
+     "w"
+    ]
+   ],
    "id": "turn_2",
    "say": "There would be almost no Egypt at all.",
-   "art": {
-    "img": "03.jpg",
-    "fx": "dust",
-    "move": "in"
-   },
+   "cam": [
+    31.6984,
+    30.0,
+    744.0
+   ],
    "gap": 0.35,
    "inner": 0.1
   },
@@ -1003,7 +1153,7 @@
   "four times": "4 times",
   "two": "2"
  },
- "art_dir": "art/egypt-nile-strip",
  "cover": "covers/short/egypt-nile-strip.jpg",
- "rev": 1
+ "rev": 1,
+ "art_none": true
 }

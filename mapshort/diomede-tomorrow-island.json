@@ -610,135 +610,182 @@
    "line_prop": "270f"
   },
   {
+   "hi": {
+    "USA": "blue",
+    "RUS": "red"
+   },
    "id": "names",
    "say": "People call them Tomorrow Island and Yesterday Island.",
-   "art": {
-    "img": "01.jpg",
-    "fx": "snow",
-    "move": "in"
-   },
+   "cam": [
+    -168.1134,
+    66.214,
+    527.0
+   ],
    "gap": 0.12,
    "inner": 0.1
   },
   {
+   "hi": {
+    "USA": "blue",
+    "RUS": "red"
+   },
    "id": "names_1",
    "say": "From one shore, you can look straight into tomorrow.",
-   "art": {
-    "img": "01b.jpg",
-    "fx": "snow",
-    "move": "out"
-   },
+   "cam": [
+    -167.96232666666668,
+    66.214,
+    342.55
+   ],
    "gap": 0.35,
    "inner": 0.1
   },
   {
+   "hi": {
+    "USA": "blue",
+    "RUS": "red"
+   },
    "id": "ice",
    "say": "In cold winters the sea between them can freeze.",
-   "art": {
-    "img": "02.jpg",
-    "fx": "snow",
-    "move": "out"
-   },
+   "cam": [
+    -167.89557333333335,
+    66.214,
+    421.6
+   ],
    "gap": 0.12,
    "inner": 0.1
   },
   {
+   "hi": {
+    "USA": "blue",
+    "RUS": "red"
+   },
    "id": "ice_1",
    "say": "And an ice bridge forms.",
-   "art": {
-    "img": "02b.jpg",
-    "fx": "snow",
-    "move": "in"
-   },
+   "cam": [
+    -168.1134,
+    66.214,
+    527.0
+   ],
    "gap": 0.12,
    "inner": 0.1
   },
   {
+   "hi": {
+    "USA": "blue",
+    "RUS": "red"
+   },
    "id": "ice_2",
    "say": "In theory, you could walk into tomorrow in about an hour.",
-   "art": {
-    "img": "02.jpg",
-    "fx": "snow",
-    "move": "out"
-   },
+   "cam": [
+    -167.96232666666668,
+    66.214,
+    342.55
+   ],
    "gap": 0.35,
    "inner": 0.1
   },
   {
+   "hi": {
+    "USA": "blue",
+    "RUS": "red"
+   },
    "id": "curtain",
    "say": "But you cannot.",
-   "art": {
-    "img": "03.jpg",
-    "fx": "snow",
-    "move": "in"
-   },
+   "cam": [
+    -167.89557333333335,
+    66.214,
+    421.6
+   ],
    "gap": 0.12,
    "inner": 0.1
   },
   {
+   "hi": {
+    "USA": "blue",
+    "RUS": "red"
+   },
    "id": "curtain_1",
    "say": "During the Cold War.",
-   "art": {
-    "img": "03b.jpg",
-    "fx": "snow",
-    "move": "out"
-   },
+   "cam": [
+    -168.1134,
+    66.214,
+    527.0
+   ],
    "gap": 0.12,
    "inner": 0.1
   },
   {
+   "hi": {
+    "USA": "blue",
+    "RUS": "red"
+   },
    "id": "curtain_2",
    "say": "Big Diomede's people were moved to the mainland.",
-   "art": {
-    "img": "03.jpg",
-    "fx": "snow",
-    "move": "in"
-   },
+   "cam": [
+    -167.96232666666668,
+    66.214,
+    342.55
+   ],
    "gap": 0.12,
    "inner": 0.1
   },
   {
+   "hi": {
+    "USA": "blue",
+    "RUS": "red"
+   },
    "id": "curtain_3",
    "say": "And this gap became known as the Ice Curtain.",
-   "art": {
-    "img": "03b.jpg",
-    "fx": "snow",
-    "move": "out"
-   },
+   "cam": [
+    -167.89557333333335,
+    66.214,
+    421.6
+   ],
    "gap": 0.12,
    "inner": 0.1
   },
   {
+   "hi": {
+    "USA": "blue",
+    "RUS": "red"
+   },
    "id": "curtain_4",
    "say": "Crossing is still forbidden.",
-   "art": {
-    "img": "03.jpg",
-    "fx": "snow",
-    "move": "in"
-   },
+   "cam": [
+    -168.1134,
+    66.214,
+    527.0
+   ],
    "gap": 0.35,
    "inner": 0.1
   },
   {
+   "hi": {
+    "USA": "blue",
+    "RUS": "red"
+   },
    "id": "village",
    "say": "Little Diomede still has a tiny village of about eighty people.",
-   "card": "80",
-   "art": {
-    "img": "04.jpg",
-    "fx": "snow",
-    "move": "in"
-   },
+   "cam": [
+    -167.96232666666668,
+    66.214,
+    342.55
+   ],
    "gap": 0.12,
    "inner": 0.1
   },
   {
+   "hi": {
+    "USA": "blue",
+    "RUS": "red"
+   },
    "id": "village_1",
    "say": "Mail and supplies often arrive by helicopter.",
-   "art": {
-    "img": "04b.jpg",
-    "fx": "snow",
-    "move": "out"
-   },
+   "cam": [
+    -167.89557333333335,
+    66.214,
+    421.6
+   ],
    "gap": 0.35,
    "inner": 0.1
   },
@@ -1046,7 +1093,7 @@
   "four times": "4 times",
   "two": "2"
  },
- "art_dir": "art/diomede-tomorrow-island",
  "cover": "covers/short/diomede-tomorrow-island.jpg",
- "rev": 1
+ "rev": 1,
+ "art_none": true
 }

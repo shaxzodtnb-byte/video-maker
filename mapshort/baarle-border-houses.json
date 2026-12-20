@@ -321,69 +321,248 @@
    "inner": 0.1
   },
   {
+   "hi": {
+    "NLD": "blue",
+    "BEL": "gold"
+   },
+   "ring": [
+    [
+     4.93,
+     51.44
+    ]
+   ],
+   "label": [
+    [
+     "Netherlands",
+     5.6,
+     52.05,
+     "w"
+    ],
+    [
+     "Belgium",
+     4.5,
+     50.85,
+     "w"
+    ],
+    [
+     "Baarle",
+     4.93,
+     51.33,
+     "w"
+    ]
+   ],
    "id": "puzzle",
    "say": "There are twenty-two pieces of Belgium here.",
-   "card": "22 + 7",
-   "art": {
-    "img": "01.jpg",
-    "fx": "none",
-    "move": "in"
-   },
+   "cam": [
+    4.378000000000001,
+    51.25,
+    459.99999999999994
+   ],
    "gap": 0.12,
    "inner": 0.1
   },
   {
+   "hi": {
+    "NLD": "blue",
+    "BEL": "gold"
+   },
+   "ring": [
+    [
+     4.93,
+     51.44
+    ]
+   ],
+   "label": [
+    [
+     "Netherlands",
+     5.6,
+     52.05,
+     "w"
+    ],
+    [
+     "Belgium",
+     4.5,
+     50.85,
+     "w"
+    ],
+    [
+     "Baarle",
+     4.93,
+     51.33,
+     "w"
+    ]
+   ],
    "id": "puzzle_1",
    "say": "Each one surrounded by the Netherlands.",
-   "art": {
-    "img": "01b.jpg",
-    "fx": "none",
-    "move": "out"
-   },
+   "cam": [
+    4.509866666666667,
+    51.25,
+    299.0
+   ],
    "gap": 0.12,
    "inner": 0.1
   },
   {
+   "hi": {
+    "NLD": "blue",
+    "BEL": "gold"
+   },
+   "ring": [
+    [
+     4.93,
+     51.44
+    ]
+   ],
+   "label": [
+    [
+     "Netherlands",
+     5.6,
+     52.05,
+     "w"
+    ],
+    [
+     "Belgium",
+     4.5,
+     50.85,
+     "w"
+    ],
+    [
+     "Baarle",
+     4.93,
+     51.33,
+     "w"
+    ]
+   ],
    "id": "puzzle_2",
    "say": "And inside some of them sit seven pieces of the Netherlands.",
-   "art": {
-    "img": "01.jpg",
-    "fx": "none",
-    "move": "in"
-   },
+   "cam": [
+    4.568133333333334,
+    51.25,
+    368.0
+   ],
    "gap": 0.35,
    "inner": 0.1
   },
   {
+   "hi": {
+    "NLD": "blue",
+    "BEL": "gold"
+   },
+   "ring": [
+    [
+     4.93,
+     51.44
+    ]
+   ],
+   "label": [
+    [
+     "Netherlands",
+     5.6,
+     52.05,
+     "w"
+    ],
+    [
+     "Belgium",
+     4.5,
+     50.85,
+     "w"
+    ],
+    [
+     "Baarle",
+     4.93,
+     51.33,
+     "w"
+    ]
+   ],
    "id": "lines",
    "say": "White crosses on the pavement show where one country ends.",
-   "art": {
-    "img": "02.jpg",
-    "fx": "none",
-    "move": "out"
-   },
+   "cam": [
+    4.378000000000001,
+    51.25,
+    459.99999999999994
+   ],
    "gap": 0.12,
    "inner": 0.1
   },
   {
+   "hi": {
+    "NLD": "blue",
+    "BEL": "gold"
+   },
+   "ring": [
+    [
+     4.93,
+     51.44
+    ]
+   ],
+   "label": [
+    [
+     "Netherlands",
+     5.6,
+     52.05,
+     "w"
+    ],
+    [
+     "Belgium",
+     4.5,
+     50.85,
+     "w"
+    ],
+    [
+     "Baarle",
+     4.93,
+     51.33,
+     "w"
+    ]
+   ],
    "id": "lines_1",
    "say": "And where the other begins.",
-   "art": {
-    "img": "02b.jpg",
-    "fx": "none",
-    "move": "in"
-   },
+   "cam": [
+    4.509866666666667,
+    51.25,
+    299.0
+   ],
    "gap": 0.12,
    "inner": 0.1
   },
   {
+   "hi": {
+    "NLD": "blue",
+    "BEL": "gold"
+   },
+   "ring": [
+    [
+     4.93,
+     51.44
+    ]
+   ],
+   "label": [
+    [
+     "Netherlands",
+     5.6,
+     52.05,
+     "w"
+    ],
+    [
+     "Belgium",
+     4.5,
+     50.85,
+     "w"
+    ],
+    [
+     "Baarle",
+     4.93,
+     51.33,
+     "w"
+    ]
+   ],
    "id": "lines_2",
    "say": "Some lines run through shops, cafes and living rooms.",
-   "art": {
-    "img": "02.jpg",
-    "fx": "none",
-    "move": "out"
-   },
+   "cam": [
+    4.568133333333334,
+    51.25,
+    368.0
+   ],
    "gap": 0.35,
    "inner": 0.1
   },
@@ -675,47 +854,86 @@
    "inner": 0.1
   },
   {
+   "hi": {
+    "NLD": "blue",
+    "BEL": "gold"
+   },
+   "ring": [
+    [
+     4.93,
+     51.44
+    ]
+   ],
    "id": "door",
    "say": "So which country is your house in?",
-   "art": {
-    "img": "03.jpg",
-    "fx": "none",
-    "move": "in"
-   },
+   "cam": [
+    5.522,
+    51.730000000000004,
+    340.0
+   ],
    "gap": 0.12,
    "inner": 0.1
   },
   {
+   "hi": {
+    "NLD": "blue",
+    "BEL": "gold"
+   },
+   "ring": [
+    [
+     4.93,
+     51.44
+    ]
+   ],
    "id": "door_1",
    "say": "The one where your front door is.",
-   "art": {
-    "img": "03b.jpg",
-    "fx": "none",
-    "move": "out"
-   },
+   "cam": [
+    5.619466666666667,
+    51.730000000000004,
+    221.0
+   ],
    "gap": 0.12,
    "inner": 0.1
   },
   {
+   "hi": {
+    "NLD": "blue",
+    "BEL": "gold"
+   },
+   "ring": [
+    [
+     4.93,
+     51.44
+    ]
+   ],
    "id": "door_2",
    "say": "Some families have even moved their door to switch countries.",
-   "art": {
-    "img": "03.jpg",
-    "fx": "none",
-    "move": "in"
-   },
+   "cam": [
+    5.662533333333333,
+    51.730000000000004,
+    272.0
+   ],
    "gap": 0.35,
    "inner": 0.1
   },
   {
+   "hi": {
+    "NLD": "blue",
+    "BEL": "gold"
+   },
+   "ring": [
+    [
+     4.93,
+     51.44
+    ]
+   ],
    "id": "final",
    "say": "The last borders here were only settled in nineteen ninety-five.",
-   "card": "1995",
-   "art": {
-    "img": "04.jpg",
-    "fx": "rays",
-    "move": "out"
-   },
+   "cam": [
+    5.522,
+    51.730000000000004,
+    340.0
+   ],
    "gap": 0.35,
    "inner": 0.1
   },
@@ -1015,7 +1233,7 @@
   "four times": "4 times",
   "two": "2"
  },
- "art_dir": "art/baarle-border-houses",
  "cover": "covers/short/baarle-border-houses.jpg",
- "rev": 1
+ "rev": 1,
+ "art_none": true
 }
