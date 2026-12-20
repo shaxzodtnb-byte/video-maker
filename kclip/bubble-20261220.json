@@ -1,0 +1,26 @@
+{
+ "name": "bubble-20261220",
+ "voice": "af_heart",
+ "speed": 0.95,
+ "snow": true,
+ "music": "warm",
+ "hook": "Can a bubble\nturn into ice?",
+ "clips": [
+  "kclip/in/bub1-crop-20261220.mp4",
+  "https://github.com/shaxzodtnb-byte/video-maker/releases/download/i2v-bub2-20261217/bub2-20261217.mp4",
+  "https://github.com/shaxzodtnb-byte/video-maker/releases/download/i2v-bub3-20261217/bub3-20261217.mp4",
+  "https://github.com/shaxzodtnb-byte/video-maker/releases/download/i2v-bub4-20261216/bub4-20261216.mp4",
+  "https://github.com/shaxzodtnb-byte/video-maker/releases/download/i2v-bub5-20261217/bub5-20261217.mp4",
+  "https://github.com/shaxzodtnb-byte/video-maker/releases/download/i2v-bub6-20261217/bub6-20261217.mp4",
+  "https://github.com/shaxzodtnb-byte/video-maker/releases/download/i2v-bub7-20261220/bub7-20261220.mp4"
+ ],
+ "scenes": [
+  {"clip": 0, "say": "Can a bubble turn into ice?"},
+  {"clip": 1, "say": "It was the coldest morning of the whole winter. Juni and Grandpa had a plan."},
+  {"clip": 2, "say": "Juni blew one slow, wobbly bubble. And it floated down onto the snow."},
+  {"clip": 3, "say": "Then something magic began. Tiny ice feathers grew across it, until the whole bubble sparkled."},
+  {"clip": 4, "say": "Pebble wanted a closer look. Closer. Closer."},
+  {"clip": 5, "say": "Tink! The ice bubble burst into a hundred sparkles!"},
+  {"clip": 6, "say": "Grandpa smiled. When it is very, very cold, even a bubble can freeze. Next freezing morning, try it with a grown-up!"}
+ ]
+}
