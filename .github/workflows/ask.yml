@@ -14,7 +14,7 @@ concurrency: ask
 jobs:
   ask:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -23,6 +23,7 @@ jobs:
       - name: Ask
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           ASK_FILE: ${{ inputs.file }}
         run: |
           if [ -n "$ASK_FILE" ]; then files="$ASK_FILE"; else files=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- ask | grep '\.json$'); fi
