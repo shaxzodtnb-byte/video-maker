@@ -1,0 +1,35 @@
+{
+ "kind": "map",
+ "cam": [
+  -4.2,
+  35.8,
+  600
+ ],
+ "gold": [
+  "ESP"
+ ],
+ "pale": [
+  "MAR"
+ ],
+ "top": "SPAIN IN",
+ "big": "AFRICA?!",
+ "big_col": "#FFD60A",
+ "flags": [
+  [
+   "ES",
+   -4.0,
+   37.0
+  ],
+  [
+   "MA",
+   -5.0,
+   34.6
+  ]
+ ],
+ "arrow": [
+  -5.32,
+  35.89
+ ],
+ "emoji": "1f3f0",
+ "name": "ceuta-melilla-spain-africa"
+}
