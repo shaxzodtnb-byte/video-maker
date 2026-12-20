@@ -302,7 +302,11 @@ def mapimg(t):
         else: ti = timg(nm, FONT_L, 'white', 5)
         im.paste(ti, (int(q[0] - ti.width / 2), int(q[1] - ti.height / 2)), ti)
     im = im.convert('RGBA')
-    if SAT: return tilt(im, J.get('tilt', .26))
+    if SAT:
+        im, Hf = tilt(im, J.get('tilt', .26))
+        def Pt(a):
+            q = P(a); v = np.c_[q, np.ones(len(q))] @ Hf.T; return v[:, :2] / v[:, 2:3]
+        draw_actors(im, b, since, Pt, t); return im
     draw_actors(im, b, since, P, t)
     return im
 
@@ -513,7 +517,8 @@ def tilt(im, k):
     for (x, y), (u, v) in zip(out, src):
         A += [[x, y, 1, 0, 0, 0, -u * x, -u * y], [0, 0, 0, x, y, 1, -v * x, -v * y]]; B += [u, v]
     c = np.linalg.solve(np.array(A), np.array(B))
-    return im.transform((W, H), Image.PERSPECTIVE, tuple(c), Image.BICUBIC)
+    Hf = np.linalg.inv(np.array([[c[0], c[1], c[2]], [c[3], c[4], c[5]], [c[6], c[7], 1]]))
+    return im.transform((W, H), Image.PERSPECTIVE, tuple(c), Image.BICUBIC), Hf
 def beat_prev(t):
     """Colours of the beat before the current one."""
     cur = beat_at(t); i = state.index(cur)

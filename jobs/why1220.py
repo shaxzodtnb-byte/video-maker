@@ -37,7 +37,7 @@ def chunk_beats(beats):
         for k, t in enumerate(ss):
             c = copy.deepcopy(b); c['say'] = t; c['id'] = b['id'] if k == 0 else f"{b['id']}_{k}"; c['gap'] = .12 if k < len(ss) - 1 else .35; c['inner'] = .1
             if k:
-                for key in ('card', 'line', 'arrows', 'waves', 'actors', 'seq'): c.pop(key, None)
+                for key in ('card',): c.pop(key, None)
                 if 'cam' in c:
                     lon, lat, km = c['cam']; v = k % 3
                     c['cam'] = [lon, lat, km * 1.5] if v == 1 else [lon + km * .0016, lat + km * .0007, km * .85] if v == 2 else [lon - km * .0012, lat - km * .0005, km * 1.15]
