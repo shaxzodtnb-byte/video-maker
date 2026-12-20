@@ -352,7 +352,19 @@ def particles(im, kind, u, tt):
         d.ellipse((x - r, y - r, x + r, y + r), fill=c)
     if kind == 'smoke': ov = ov.filter(__import__('PIL.ImageFilter', fromlist=['x']).GaussianBlur(22))
     im.alpha_composite(ov); return im
+VF = {}
+def vidframe(a, el):
+    """art beat with a real animated clip (image-to-video): {"vid": "01.mp4"}; plays at natural speed from the start of the beat, holds the last frame"""
+    d = f"tmp/vid_{NAME}_{os.path.splitext(a['vid'])[0]}"
+    if not os.path.isdir(d):
+        os.makedirs(d); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f"{ART}/{a['vid']}", '-vf', f'fps=24,scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}', '-q:v', '3', f'{d}/%04d.jpg'], check=True)
+    n = len(os.listdir(d)); k = min(n, max(1, int(el * 24) + 1)); p = f'{d}/{k:04d}.jpg'
+    if p not in VF:
+        if len(VF) > 40: VF.clear()
+        VF[p] = Image.open(p).convert('RGBA')
+    return VF[p].copy()
 def artimg(a, u, tt):
+    if a.get('vid'): return particles(vidframe(a, a.get('_el', 0)), a.get('fx'), u, tt)
     src = art_src(a['img']); mv = a.get('move', 'in'); u = ease(u * .9 + .05) * .6 + u * .4
     z = {'in': 1 + .14 * u, 'out': 1.14 - .14 * u}.get(mv, 1.08)
     vw = src.width / 1.18 / z * 1.0; vh = vw * H / W
@@ -383,7 +395,7 @@ def art_at(t):
         op = 1 if joined else min(1, (t - s0) / .3)
         nxt = A[k + 1] if k + 1 < len(A) else None
         if a.get('to', 1) < 1 and not (nxt and nxt.get('from', 0) <= a.get('to', 1)): op = min(op, (s1 - t) / .3)
-        return a, (t - s0) / max(.1, s1 - s0), max(0, op)
+        return dict(a, _el=t - s0), (t - s0) / max(.1, s1 - s0), max(0, op)
     return None
 
 if VIN:  # fine paper grain at screen resolution hides the softness of the zoomed relief picture
