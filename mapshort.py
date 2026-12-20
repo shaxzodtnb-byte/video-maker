@@ -18,7 +18,7 @@ Needs GEO_DIR with ne_50m/ne_10m admin-0 countries and ne_10m lakes (geojson). R
 """
 import json, os, re, sys, math, subprocess
 import numpy as np, cairo
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
 from scipy.io import wavfile
 
 J = json.load(open(sys.argv[1])); NAME = os.path.splitext(os.path.basename(sys.argv[1]))[0]
@@ -190,6 +190,7 @@ def relief(cam, k, cl):
             im.paste(src.resize((ow, oh), Image.BICUBIC, box=(cx0, cy0, cx1, cy1)), (round((cx0 - x0) * sx), round((cy0 - y0) * sy)))
     a = np.asarray(im.convert('RGBA'))[..., [2, 1, 0, 3]].copy()
     return cairo.ImageSurface.create_for_data(memoryview(a), cairo.FORMAT_ARGB32, W, H, W * 4), a
+LP = [None]
 def mapimg(t):
     cam = cam_at(t); P, k, cl = proj(cam); vb = view_bb(cam, k, cl)
     tb, b, hcol = beat_at(t)
@@ -263,15 +264,16 @@ def mapimg(t):
     # route that draws itself
     if b.get('line'):
         Q = P(np.array(b['line'], float)); seg = np.r_[0, np.cumsum(np.hypot(*np.diff(Q, axis=0).T))]; L = seg[-1] * ease((since - .6) / 2.2)
-        ctx.set_source_rgb(*hexrgb(C['white'])); ctx.set_line_width(9); ctx.set_dash([26, 16]); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        ctx.set_source_rgb(*hexrgb('#FFD60A' if SAT else C['white'])); ctx.set_line_width(12 if SAT else 9); ctx.set_dash([] if SAT else [26, 16]); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
         ctx.move_to(*Q[0]); last = Q[0]
         for i in range(1, len(Q)):
             if seg[i] <= L: ctx.line_to(*Q[i]); last = Q[i]
             else:
                 f = (L - seg[i - 1]) / (seg[i] - seg[i - 1]); last = Q[i - 1] + (Q[i] - Q[i - 1]) * max(0, f); ctx.line_to(*last); break
-        if DAY: ctx.set_source_rgba(.04, .08, .2, .6); ctx.set_line_width(15); ctx.stroke_preserve(); ctx.set_source_rgb(1, 1, 1); ctx.set_line_width(9)
+        if DAY: ctx.set_source_rgba(.04, .08, .2, .6); ctx.set_line_width(19 if SAT else 15); ctx.stroke_preserve(); ctx.set_source_rgb(*((1, .84, .04) if SAT else (1, 1, 1))); ctx.set_line_width(12 if SAT else 9)
         ctx.stroke(); ctx.set_dash([])
-        if L > 0: ctx.arc(*last, 15, 0, 2 * math.pi); ctx.set_source_rgb(*hexrgb(C['gold_bright'])); ctx.fill()
+        if L > 0 and not SAT: ctx.arc(*last, 15, 0, 2 * math.pi); ctx.set_source_rgb(*hexrgb(C['gold_bright'])); ctx.fill()
+        if L > 0 and SAT and b.get('line_prop'): LP[0] = (last, b['line_prop'])
     for lon, lat in b.get('ring', []):
         q = P(np.array([[lon, lat]]))[0]
         for ph in (0, .5):
@@ -302,6 +304,8 @@ def mapimg(t):
         else: ti = timg(nm, FONT_L, 'white', 5)
         im.paste(ti, (int(q[0] - ti.width / 2), int(q[1] - ti.height / 2)), ti)
     im = im.convert('RGBA')
+    if SAT and LP[0]:
+        (lx, ly), code = LP[0]; LP[0] = None; e = ACT.emoji(code, 150); im.alpha_composite(e, (int(lx - e.width * .15), int(ly - e.height * .85)))
     if SAT:
         im, Hf = tilt(im, J.get('tilt', .26))
         def Pt(a):
@@ -416,6 +420,7 @@ def draw_actors(im, b, since, P, t):
     """beat "actors": [{who|emoji, at:[lon,lat], path:[[lon,lat],..], t0, walk, size, pose, mouth, say, think, n, cols, gap, flip, hold}]"""
     items = []
     for ai, a in enumerate(b.get('actors', [])):
+        if SAT and 'who' in a: continue
         pts = [a['at']] + a.get('path', []); Q = P(np.array(pts, float)); t0 = a.get('t0', .15); walk = a.get('walk', 2.6)
         if len(Q) > 1: u = ease((since - t0 - .35) / walk); pos, dx = along(Q, u); moving = 0 < (since - t0 - .35) < walk
         else: pos, dx, moving = Q[0], 0, False
@@ -433,6 +438,7 @@ def draw_actors(im, b, since, P, t):
         if size < 8: continue
         if 'emoji' in a:
             sp = ACT.emoji(a['emoji'], size); hr = None
+            if SAT and re.fullmatch(r'1f1[ef][0-9a-f]-1f1[ef][0-9a-f]', a['emoji']): sp = badge(sp, t)
             if flip and a.get('mirror', True): sp = sp.transpose(Image.FLIP_LEFT_RIGHT)
         else:
             talk = a.get('say') and not a.get('think') and (since - t0) > .4 and int(t * 6 + i) % 2 == 0
@@ -468,6 +474,33 @@ def b_fx(t): return beat_at(t)[1].get('mapfx')
 COVER = J.get('cover') if J.get('cover') and os.path.exists(J.get('cover', '')) else None
 COVER_T = J.get('cover_secs', .2)
 if COVER: COVER = Image.open(COVER).convert('RGB').resize((W, H), Image.LANCZOS)
+BT = None
+def bigtitle(t, tu):
+    """reference-video look: one giant white word block that flies in at an angle, then fades"""
+    global BT
+    if BT is None:
+        txt = J.get('big', J['title']).split('|'); fs = 190; f = F('headline', fs)
+        w = max(int(ImageDraw.Draw(Image.new('RGB', (1, 1))).textlength(x, font=f)) for x in txt)
+        while w > W - 120 and fs > 80:
+            fs -= 8; f = F('headline', fs); w = max(int(ImageDraw.Draw(Image.new('RGB', (1, 1))).textlength(x, font=f)) for x in txt)
+        im0 = Image.new('RGBA', (W, 120 + int(fs * 1.15) * len(txt)), (0, 0, 0, 0)); d = ImageDraw.Draw(im0)
+        for i, x in enumerate(txt):
+            y = 60 + int(fs * 1.15) * i
+            for o in range(18, 0, -2): d.text((W / 2 + o * .7, y + o), x, font=f, fill=(8, 18, 40, 255), anchor='mt')
+            d.text((W / 2, y), x, font=f, fill=(255, 255, 255, 255), anchor='mt', stroke_width=2, stroke_fill=(8, 18, 40, 255))
+        BT = im0
+    u = ease(t / .5); k = 1.5 - .5 * u; a = u if t < tu else max(0, 1 - (t - tu) / .4)
+    g = BT.resize((int(BT.width * k), int(BT.height * k))).rotate(-5 + 5 * (1 - u), expand=True, resample=Image.BICUBIC)
+    g.putalpha(g.getchannel('A').point(lambda v: int(v * a)))
+    out = Image.new('RGBA', (W, H), (0, 0, 0, 0)); out.alpha_composite(g, (int(W / 2 - g.width / 2), int(330 - g.height / 2) if not WIDE else 90)); return out
+def badge(sp, t):
+    """round flag badge with a pulsing glow (reference video)"""
+    n = min(sp.size); m = Image.new('L', sp.size, 0); ImageDraw.Draw(m).ellipse((n * .08, n * .08, n * .92, n * .92), fill=255)
+    out = Image.new('RGBA', sp.size, (0, 0, 0, 0)); fl = sp.resize((int(n * 1.5), int(n * 1.5))); fl = fl.crop(((fl.width - n) // 2, (fl.height - n) // 2, (fl.width + n) // 2, (fl.height + n) // 2))
+    out.paste(fl, (0, 0), m); d = ImageDraw.Draw(out); pu = .5 + .5 * math.sin(t * 5)
+    d.ellipse((n * .08, n * .08, n * .92, n * .92), outline=(255, 255, 255, 255), width=max(3, int(n * .045)))
+    gl = Image.new('RGBA', sp.size, (0, 0, 0, 0)); ImageDraw.Draw(gl).ellipse((n * .02, n * .02, n * .98, n * .98), outline=(120, 200, 255, int(120 + 100 * pu)), width=max(4, int(n * .06)))
+    return Image.alpha_composite(gl.filter(ImageFilter.GaussianBlur(n * .04)), out)
 def frame(t):
     if COVER and t < COVER_T: return COVER
     ar = art_at(t)
@@ -480,7 +513,9 @@ def frame(t):
         if ar: im = Image.blend(im, artimg(ar[0], ar[1], t), ar[2])
     tb, b, hcol = beat_at(t); since = t - (tb - .25)
     tu = J.get('title_until', 3.0)  # the title plate shows only at the start, then fades
-    if t < tu + .4:
+    if SAT and t < tu + .4:
+        im.alpha_composite(bigtitle(t, tu))
+    elif t < tu + .4:
         tp = TOP if t < tu else Image.eval(TOP, lambda v: v)
         if t >= tu: tp = TOP.copy(); tp.putalpha(Image.eval(TOP.getchannel('A'), lambda a, k=1 - (t - tu) / .4: int(a * k)))
         im.alpha_composite(tp)

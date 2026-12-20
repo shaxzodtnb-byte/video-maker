@@ -1,4 +1,5 @@
 {
+ "big": "2 ISLANDS|21 HOURS APART",
  "min_km": null,
  "category": "world",
  "title": "WHY THESE 2 ISLANDS ARE 21 HOURS APART",
@@ -402,7 +403,8 @@
     }
    ],
    "gap": 0.12,
-   "inner": 0.1
+   "inner": 0.1,
+   "line_prop": "270f"
   },
   {
    "id": "line_1",
@@ -438,7 +440,8 @@
     }
    ],
    "gap": 0.35,
-   "inner": 0.1
+   "inner": 0.1,
+   "line_prop": "270f"
   },
   {
    "id": "time",
@@ -493,7 +496,8 @@
     }
    ],
    "gap": 0.12,
-   "inner": 0.1
+   "inner": 0.1,
+   "line_prop": "270f"
   },
   {
    "id": "time_1",
@@ -547,7 +551,8 @@
     }
    ],
    "gap": 0.12,
-   "inner": 0.1
+   "inner": 0.1,
+   "line_prop": "270f"
   },
   {
    "id": "time_2",
@@ -601,7 +606,8 @@
     }
    ],
    "gap": 0.35,
-   "inner": 0.1
+   "inner": 0.1,
+   "line_prop": "270f"
   },
   {
    "id": "names",

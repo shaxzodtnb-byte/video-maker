@@ -1,4 +1,5 @@
 {
+ "big": "ONLY VIA|CANADA",
  "min_km": 200,
  "category": "world",
  "title": "WHY THIS US TOWN CAN ONLY BE REACHED THROUGH CANADA",
@@ -322,7 +323,8 @@
     }
    ],
    "gap": 0.12,
-   "inner": 0.1
+   "inner": 0.1,
+   "line_prop": "270f"
   },
   {
    "id": "p49_1",
@@ -368,7 +370,8 @@
     }
    ],
    "gap": 0.35,
-   "inner": 0.1
+   "inner": 0.1,
+   "line_prop": "270f"
   },
   {
    "id": "cut",
@@ -400,7 +403,8 @@
     ]
    ],
    "gap": 0.12,
-   "inner": 0.1
+   "inner": 0.1,
+   "line_prop": "270f"
   },
   {
    "id": "cut_1",
@@ -431,7 +435,8 @@
     ]
    ],
    "gap": 0.35,
-   "inner": 0.1
+   "inner": 0.1,
+   "line_prop": "270f"
   },
   {
    "id": "route",
@@ -524,7 +529,8 @@
     }
    ],
    "gap": 0.12,
-   "inner": 0.1
+   "inner": 0.1,
+   "line_prop": "270f"
   },
   {
    "id": "route_1",
@@ -616,7 +622,8 @@
     }
    ],
    "gap": 0.12,
-   "inner": 0.1
+   "inner": 0.1,
+   "line_prop": "270f"
   },
   {
    "id": "route_2",
@@ -708,7 +715,8 @@
     }
    ],
    "gap": 0.35,
-   "inner": 0.1
+   "inner": 0.1,
+   "line_prop": "270f"
   },
   {
    "id": "school",

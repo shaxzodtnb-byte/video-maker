@@ -1,4 +1,5 @@
 {
+ "big": "NO COUNTRY|WANTS THIS",
  "min_km": null,
  "category": "world",
  "title": "WHY NO COUNTRY WANTS THIS LAND",
@@ -232,7 +233,8 @@
     }
    ],
    "gap": 0.12,
-   "inner": 0.1
+   "inner": 0.1,
+   "line_prop": "270f"
   },
   {
    "id": "l1899_1",
@@ -268,7 +270,8 @@
     }
    ],
    "gap": 0.35,
-   "inner": 0.1
+   "inner": 0.1,
+   "line_prop": "270f"
   },
   {
    "id": "l1902",

@@ -44,13 +44,14 @@ def chunk_beats(beats):
                 if isinstance(c.get('art'), dict):
                     a = c['art']; img = a['img']
                     c['art'] = dict(a, img=img.replace('.jpg', 'b.jpg') if k % 2 else img, move=('out' if a.get('move') == 'in' else 'in') if k % 2 else a.get('move'))
+            if c.get('line'): c['line_prop'] = '270f'
             out.append(c)
     return out
 S = {}
 MAPSTYLE = 'sat' if '--sat' in sys.argv else 'vintage'
 
 LD = [-168.93, 65.755]; BD = [-169.06, 65.79]; DL = -168.977
-S['diomede-tomorrow-island'] = dict(category='world', title='WHY THESE 2 ISLANDS ARE 21 HOURS APART', mood='curious', beats=[
+S['diomede-tomorrow-island'] = dict(big='2 ISLANDS|21 HOURS APART', category='world', title='WHY THESE 2 ISLANDS ARE 21 HOURS APART', mood='curious', beats=[
   dict(id='hook', say='These two islands are less than four kilometres apart, but one of them is already living in tomorrow.',
        cam=[-169.0, 65.78, 620], hi={'USA': 'blue', 'RUS': 'red'}, ring=[LD, BD], card='4 KM', label=[['Big Diomede', -170.3, 65.98, 'w'], ['Little Diomede', -167.6, 65.55, 'w']],
        actors=[act('citizen', [-167.4, 65.95], size=150, mouth='o', think='1f631', t0=.6)]),
@@ -78,7 +79,7 @@ S['diomede-tomorrow-island'] = dict(category='world', title='WHY THESE 2 ISLANDS
              flags=[['RU', -170.8, 66.2], ['US', -167.3, 65.45]], arrow=[-169.0, 65.78], emoji='23f0'))
 
 NILE = [[31.0, 31.45], [31.24, 30.04], [31.1, 29.1], [30.8, 28.1], [31.2, 27.2], [32.1, 26.2], [32.65, 25.7], [32.9, 24.1], [31.4, 22.2]]
-S['egypt-nile-strip'] = dict(category='world', title='WHY 95% OF EGYPTIANS LIVE ON 5% OF THE LAND', mood='curious', beats=[
+S['egypt-nile-strip'] = dict(big='95% LIVE|ON 5%', category='world', title='WHY 95% OF EGYPTIANS LIVE ON 5% OF THE LAND', mood='curious', beats=[
   dict(id='hook', say='Ninety-five percent of Egyptians live on five percent of the land.',
        cam=[30.0, 26.8, 1500], hi={'EGY': 'gold'}, card='95%', actors=[act('citizen', [28.0, 24.6], size=150, mouth='o', think='1f631', t0=.6)]),
   dict(id='desert', say='Egypt is one and a half times the size of Texas. But almost all of it is the Sahara, where some places go years without rain.',
@@ -106,7 +107,7 @@ S['egypt-nile-strip'] = dict(category='world', title='WHY 95% OF EGYPTIANS LIVE 
              flags=[['EG', 28.2, 26.2]], arrow=[31.24, 30.04], emoji='1f3dc'))
 
 BT = [33.7, 21.85]; HAL = [35.6, 22.55]
-S['bir-tawil-no-country'] = dict(category='world', title='WHY NO COUNTRY WANTS THIS LAND', mood='tick', beats=[
+S['bir-tawil-no-country'] = dict(big='NO COUNTRY|WANTS THIS', category='world', title='WHY NO COUNTRY WANTS THIS LAND', mood='tick', beats=[
   dict(id='hook', say='This piece of Africa is bigger than London, and no country on Earth wants it.',
        cam=[33.6, 22.4, 1200], hi={'EGY': 'gold', 'SDN': 'blue'}, ring=[BT], card='NO COUNTRY',
        actors=[act('tourist', [32.0, 21.0], size=150, mouth='o', think='1f914', t0=.6)]),
@@ -136,7 +137,7 @@ S['bir-tawil-no-country'] = dict(category='world', title='WHY NO COUNTRY WANTS T
              flags=[['EG', 31.0, 24.4], ['SD', 31.0, 19.9]], arrow=BT, emoji='1f3dc'))
 
 PR = [-123.05, 48.98]; BL = [-122.75, 48.995]; ROUTE = [[-123.06, 48.985], [-123.07, 49.03], [-123.02, 49.07], [-122.9, 49.1], [-122.78, 49.05], [-122.75, 48.995]]
-S['point-roberts-via-canada'] = dict(min_km=200, category='world', title='WHY THIS US TOWN CAN ONLY BE REACHED THROUGH CANADA', mood='curious', beats=[
+S['point-roberts-via-canada'] = dict(big='ONLY VIA|CANADA', min_km=200, category='world', title='WHY THIS US TOWN CAN ONLY BE REACHED THROUGH CANADA', mood='curious', beats=[
   dict(id='hook', say='To go to school, kids in this American town cross a border. Four times a day.',
        cam=[-122.93, 49.03, 200], hi={'USA': 'blue', 'CAN': 'red'}, ring=[PR], card='4 TIMES A DAY',
        actors=[em('1f68c', [-123.0, 49.06], size=95, t0=.3), act('girl', [-122.75, 48.93], size=150, mouth='o', think='1f631', t0=.6)]),
@@ -163,7 +164,7 @@ S['point-roberts-via-canada'] = dict(min_km=200, category='world', title='WHY TH
              flags=[['US', -122.8, 48.93], ['CA', -123.12, 49.12]], arrow=PR, emoji='1f68c'))
 
 BA = [4.93, 51.44]
-S['baarle-border-houses'] = dict(min_km=400, category='world', title='WHY THIS TOWN\'S BORDER RUNS THROUGH HOUSES', mood='curious', beats=[
+S['baarle-border-houses'] = dict(big='BORDER THROUGH|HOUSES', min_km=400, category='world', title='WHY THIS TOWN\'S BORDER RUNS THROUGH HOUSES', mood='curious', beats=[
   dict(id='hook', say='In this town, you can cook dinner in the Netherlands. Then you eat it in Belgium, in the same house.',
        cam=[4.95, 51.45, 400], hi={'NLD': 'blue', 'BEL': 'gold'}, ring=[BA], card='2 COUNTRIES',
        actors=[act('citizen', [5.6, 51.15], size=150, mouth='o', think='1f37d', t0=.6)]),
@@ -191,7 +192,7 @@ S['baarle-border-houses'] = dict(min_km=400, category='world', title='WHY THIS T
              flags=[['NL', 5.35, 51.75], ['BE', 4.5, 51.05]], arrow=BA, emoji='1f3e0'))
 
 CE = [-5.32, 35.89]; ME = [-2.94, 35.29]
-S['ceuta-melilla-spain-africa'] = dict(category='world', title='WHY SPAIN HAS TWO CITIES IN AFRICA', mood='curious', beats=[
+S['ceuta-melilla-spain-africa'] = dict(big='SPAIN IN|AFRICA', category='world', title='WHY SPAIN HAS TWO CITIES IN AFRICA', mood='curious', beats=[
   dict(id='hook', say='Spain has two cities on the African mainland, and they are part of the European Union.',
        cam=[-4.2, 35.7, 620], hi={'ESP': 'gold', 'MAR': 'blue'}, ring=[CE, ME], card='2 CITIES',
        actors=[act('tourist', [-4.3, 34.9], size=150, mouth='o', think='1f631', t0=.6)]),
@@ -220,7 +221,7 @@ S['ceuta-melilla-spain-africa'] = dict(category='world', title='WHY SPAIN HAS TW
              flags=[['ES', -4.0, 37.0], ['MA', -5.0, 34.6]], arrow=CE, emoji='1f3f0'))
 
 for n, s in S.items():
-    job = dict(min_km=s.get('min_km'), category=s['category'], title=s['title'], voice='am_michael', speed=1.0, mood=s['mood'], beats=chunk_beats(s['beats']) if '--nocut' not in sys.argv else s['beats'], map_style=MAPSTYLE, title_until=3.0,
+    job = dict(big=s.get('big'), min_km=s.get('min_km'), category=s['category'], title=s['title'], voice='am_michael', speed=1.0, mood=s['mood'], beats=chunk_beats(s['beats']) if '--nocut' not in sys.argv else s['beats'], map_style=MAPSTYLE, title_until=3.0,
                show=dict(NUMS, **EXTRA), art_dir=f'art/{n}', cover=f'covers/short/{n}.jpg', rev=s.get('rev', 1))
     json.dump(job, open(f'mapshort/{n}.json', 'w'), indent=1, ensure_ascii=False)
     if '--art' in sys.argv:
