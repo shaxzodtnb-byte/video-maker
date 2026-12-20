@@ -17,6 +17,7 @@ EXTRA = {'four kilometres': '4 km', 'twenty-one hours': '21 hours', 'eighty': '8
          'five thousand': '5,000', 'nineteen ninety-five': '1995', 'fourteen ninety-seven': '1497', 'fourteen fifteen': '1415', 'thirty-one square kilometres': '31 km²',
          'one hundred and seventy thousand': '170,000', 'one and a half times': '1.5 times', 'four times': '4 times', 'two': '2'}
 S = {}
+MAPSTYLE = 'sat' if '--sat' in sys.argv else 'vintage'
 
 LD = [-168.93, 65.755]; BD = [-169.06, 65.79]; DL = -168.977
 S['diomede-tomorrow-island'] = dict(category='world', title='WHY THESE 2 ISLANDS ARE 21 HOURS APART', mood='curious', beats=[
@@ -189,7 +190,7 @@ S['ceuta-melilla-spain-africa'] = dict(category='world', title='WHY SPAIN HAS TW
              flags=[['ES', -4.0, 37.0], ['MA', -5.0, 34.6]], arrow=CE, emoji='1f3f0'))
 
 for n, s in S.items():
-    job = dict(min_km=s.get('min_km'), category=s['category'], title=s['title'], voice='am_michael', speed=1.0, mood=s['mood'], beats=s['beats'], map_style='vintage', title_until=3.0,
+    job = dict(min_km=s.get('min_km'), category=s['category'], title=s['title'], voice='am_michael', speed=1.0, mood=s['mood'], beats=s['beats'], map_style=MAPSTYLE, title_until=3.0,
                show=dict(NUMS, **EXTRA), art_dir=f'art/{n}', cover=f'covers/short/{n}.jpg', rev=s.get('rev', 1))
     json.dump(job, open(f'mapshort/{n}.json', 'w'), indent=1, ensure_ascii=False)
     if '--art' in sys.argv:

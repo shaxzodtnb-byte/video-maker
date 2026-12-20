@@ -29,8 +29,9 @@ SEG = os.environ.get('SEG')    # "i/n": render only that slice of frames (video 
 PREP = os.environ.get('PREP')  # voice, timing and sound only
 TEST = os.environ.get('TEST')  # "t1,t2,..": only render those stills, with made-up timing
 hexrgb = lambda h: tuple(int(h[i:i + 2], 16) / 255 for i in (1, 3, 5))
-VIN = J.get('map_style') == 'vintage'  # parchment land + teal sea (competitor look), flat strong fills, serif labels
-DAY = J.get('map_style', 'day') in ('day', 'vintage') and os.path.exists(f"{os.environ.get('GEO_DIR', 'geo')}/relief.json")
+VIN = J.get('map_style') == 'vintage'
+SAT = J.get('map_style') == 'sat'  # satellite relief, saturated country fills, bold white labels, tilted camera, no figures (reference video the user liked, Dec 20)  # parchment land + teal sea (competitor look), flat strong fills, serif labels
+DAY = J.get('map_style', 'day') in ('day', 'vintage', 'sat') and os.path.exists(f"{os.environ.get('GEO_DIR', 'geo')}/relief.json")
 PAL = {'gold': C['gold_bright'], 'gold2': C['gold'], 'blue': C['blue'], 'red': C['red'], 'violet': C['violet'], 'gray': '#3A4C72', 'white': '#FFFFFF'}
 F = lambda role, s: ImageFont.truetype(f"{BR}/fonts/{B['fonts'][role]}", s)
 
@@ -133,7 +134,7 @@ def beat_at(t):
     return cur
 
 # ---------- drawing
-CX, CY = W / 2, (H / 2 if WIDE else 860)
+CX, CY = W / 2, (H / 2 if WIDE else (1150 if SAT else 860))
 def proj(cam):
     lon0, lat0, km = cam; k = W / (km / 111.32); cl = math.cos(math.radians(lat0))
     return (lambda a: np.c_[CX + (a[:, 0] - lon0) * cl * k, CY - (a[:, 1] - lat0) * k]), k, cl
@@ -145,7 +146,7 @@ def path(ctx, P):
     for x, y in P[1:]: ctx.line_to(x, y)
     ctx.close_path()
 
-FONT_L = F('label_bold', 46 if not WIDE else 40); FONT_T = F('headline', 62 if not WIDE else 58); FONT_C = F('headline', 84 if not WIDE else 66); FONT_CARD = F('headline', 230 if not WIDE else 190)
+FONT_L = F('label_bold', (64 if SAT else 46) if not WIDE else 40); FONT_T = F('headline', 62 if not WIDE else 58); FONT_C = F('headline', 84 if not WIDE else 66); FONT_CARD = F('headline', 230 if not WIDE else 190)
 def text_img(txt, font, fill, stroke=6, sfill=(5, 10, 25, 255)):
     d = ImageDraw.Draw(Image.new('RGBA', (1, 1))); x0, y0, x1, y1 = d.textbbox((0, 0), txt, font=font, stroke_width=stroke)
     im = Image.new('RGBA', (x1 - x0 + 4, y1 - y0 + 4)); ImageDraw.Draw(im).text((2 - x0, 2 - y0), txt, font=font, fill=fill, stroke_width=stroke, stroke_fill=sfill); return im
@@ -300,7 +301,9 @@ def mapimg(t):
         if VIN: ti = timg(nm, FONT_V, (255, 250, 238) if (len(lb) > 3 and lb[3] == 'w') else (62, 44, 30), 3, (40, 28, 20, 170) if (len(lb) > 3 and lb[3] == 'w') else (240, 230, 204, 170))
         else: ti = timg(nm, FONT_L, 'white', 5)
         im.paste(ti, (int(q[0] - ti.width / 2), int(q[1] - ti.height / 2)), ti)
-    im = im.convert('RGBA'); draw_actors(im, b, since, P, t)
+    im = im.convert('RGBA')
+    if SAT: return tilt(im, J.get('tilt', .26))
+    draw_actors(im, b, since, P, t)
     return im
 
 # ---------- illustrated scenes ("art": {"img": "03.png", "from": 0, "to": 1, "fx": "snow|smoke|embers|dust|rays", "move": "in|out|left|right|up|down", "shake": 0})
@@ -502,6 +505,15 @@ def frame(t):
     return im.convert('RGB')
 
 PREV = {}
+def tilt(im, k):
+    """perspective tilt: the top of the picture shows farther ground (a wider strip), the bottom is nearer (magnified)"""
+    out = np.array([(0, 0), (W, 0), (W, H), (0, H)], float)
+    src = np.array([(0, 0), (W, 0), (W * (1 - k), H), (W * k, H)], float)
+    A = []; B = []
+    for (x, y), (u, v) in zip(out, src):
+        A += [[x, y, 1, 0, 0, 0, -u * x, -u * y], [0, 0, 0, x, y, 1, -v * x, -v * y]]; B += [u, v]
+    c = np.linalg.solve(np.array(A), np.array(B))
+    return im.transform((W, H), Image.PERSPECTIVE, tuple(c), Image.BICUBIC)
 def beat_prev(t):
     """Colours of the beat before the current one."""
     cur = beat_at(t); i = state.index(cur)
