@@ -97,3 +97,34 @@ Dropped from Gemini on Dec 17: "US Navy stole the sky" title and "a 2-second bur
 Italian Hall "doors opened the wrong way" and "how sound travels in stairwells" (doors opened outward; sound claim invented); "Christmas Eve mine catastrophe" (it was a union hall party, not a mine);
 Iroquois "burned in 15 minutes" (timing not confirmed: fire ~3:15 p.m., fireball ~3:50 p.m.); yellow fever "doctors swallowed black vomit" (that was Stubbins Ffirth, ~1804, not the Army) and "let mosquitoes bite his own face";
 "Quadrantids this Saturday" (Jan 3, 2027 is a Sunday); "NASA kept this data secret 20 years" hook example (invented).
+
+## Update Dec 21 (growth review ask-growth-261221, checked by Claude)
+Reality check (API, Dec 21): 8 subs (365d +11 / -3). Long-form 1.65 watch hours in 365 days (77 views). Shorts 8,705 views in 365 days, avg view 30 s,
+~0.9-1.3 subs per 1,000 Shorts views. Daily views 4,930 (Dec 12) -> 81 (Dec 18). Shorts feed = 94% of views.
+Plan execution: Dec 17 plan (Apollo 8, supermoon, Italian Hall, Iroquois, yellow fever, January guide) not produced. Long videos this week: Christmas Seals 9:48 (0 views), Netherlands 3:37 (3 views). Off-plan Shorts (Netherlands, Napoleon, Kaliningrad, kids) got 2-58 views.
+Winners remain dated sky events (Geminids Short 2,188 views, 98% viewed, +5 subs; sungrazer 1,321) and the Christmas radio mystery (1,363 / 1,272).
+Forecast at current pace: ~8 net subs/month -> 1,000 subs is years away; 8,000 hours not reachable. Base scenario (1,000 subs Aug-Sep 2027) needs ~125 net subs/month = ~4,000 Shorts views/day at today's conversion, or ~1,400/day at 3 per 1,000.
+
+Next six long videos (need owner approval; Gemini suggests 7-9 min instead of 15 until retention is proven - owner's call):
+| Release | Working title | Event / date | Checked facts (source) |
+|---|---|---|---|
+| Tue Dec 22 | The Blizzard That Trapped Buffalo for Christmas | Buffalo blizzard Dec 23-27, 2022 (4th anniversary) | 37 consecutive hours of blizzard; gusts to 72 mph; ~4 ft of snow; blizzard began 8:39 a.m. Dec 23 at the airport; airport closed 6 days; 47 deaths (46 Erie, 1 Niagara); deadliest storm in Buffalo history (NWS Buffalo winter summary, NWS assessment, AMS, WGRZ) |
+| Thu Dec 24 | Apollo 8: Christmas Eve Behind the Moon | Lunar orbit Dec 24-25, 1968 | 10 orbits in 20 hours; Christmas Eve broadcast seen or heard by an estimated 1 billion people in 64 countries (NASA); Earthrise unplanned; Borman vomited after a Seconal sleeping pill and the crew sent the report by tape (NASA, Wikipedia) |
+| Sun Dec 27 | 344 Ways to Fail: Webb's Week of Terror | Launched Dec 25, 2021 (5 years); sunshield Dec 28 - Jan 4, 2022 | 344 single-point failures, 295 in deployments (JATIS 2024); sunshield fully tensioned Jan 4, 2022, 11:59 a.m. EST; each layer about as thin as a human hair; hot side ~185 F, cold side ~-388 F (NASA) |
+| Tue Dec 29 | Must-See Sky Events in January 2027 (USA) | Perihelion Jan 3 03:00 UTC (= Jan 2 evening US); Quadrantids peak Jan 4 ~03:30 UTC (= 10:30 p.m. EST Jan 3), thin waning crescent; Venus = MORNING star, greatest western elongation ~Jan 3 (verify); Wolf supermoon Jan 22 | EarthSky perihelion 91,406,556 mi; Star Walk Quadrantids ZHR 120 |
+| Thu Dec 31 | Earth Is Closest to the Sun This Week. So Why Is It Freezing? | Perihelion Jan 2-3 | ~3 million miles closer than in July; ~7% more sunlight; seasons come from tilt |
+| Sun Jan 3 | What a Polar Vortex Really Is (and What It Isn't) | January cold season (verify against the live forecast before scripting) | facts to be sourced from NOAA/NWS before scripting |
+
+Shorts (5 per long video, Related video = that long video):
+- Buffalo: 37 HOURS OF WHITEOUT / 72 MPH SNOW / AIRPORT CLOSED 6 DAYS / RAIN TO BLIZZARD IN MINUTES (flash freeze Dec 23) / WHY LAKES MAKE SNOW
+- Apollo 8: EARTHRISE WASN'T PLANNED / SILENCE BEHIND THE MOON / 1 BILLION LISTENED / THE COMMANDER GOT SICK / ONE BURN TO COME HOME
+- Webb: 344 WAYS TO FAIL / THIN AS A HAIR / 185 F vs -388 F / NO REPAIR CREW / A MILLION MILES AWAY
+- January guide: 6-HOUR METEOR PEAK / A DELETED CONSTELLATION / VENUS BEFORE SUNRISE / CLOSEST TO THE SUN / WOLF SUPERMOON JAN 22
+- Perihelion: CLOSEST TO THE SUN, STILL FREEZING / 7% MORE SUNLIGHT / IT'S THE TILT / EARTH IS FASTEST NOW / THE SEASONS WILL FLIP
+- Polar vortex: written after the NOAA check.
+
+Dropped from Gemini on Dec 21: Ursids long video on Dec 22 (peak is the night of Dec 21-22, ~90% moon, 5-10/hr: too late and too weak);
+"Ursids twice as fast as Geminids" (no source; both are moderate-speed showers); "NASA nearly scrubbed the lunar orbit burn over Borman's illness" (doctors did not suggest an abort);
+"Lake-Effect Snow Tsunamis" (invented term) and "6 feet in 12 hours" (no source); "Tug Hill 300 inches" (not checked);
+"tears in the sunshield" (none in flight); "hot side boils water" (NASA: ~185 F); "perihelion Jan 4" (it is Jan 3 03:00 UTC = Jan 2 evening in the US);
+"find Venus at dusk" (Venus is a morning star in January 2027); Video 6 duplicate of the January guide; Gemini forecast "1,000 subs by May 2027" (not supported by current numbers).
