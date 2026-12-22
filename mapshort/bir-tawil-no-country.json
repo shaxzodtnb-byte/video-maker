@@ -274,32 +274,25 @@
    "line_prop": "270f"
   },
   {
-   "hi": {
-    "EGY": "gold",
-    "SDN": "blue"
-   },
    "id": "l1902",
    "say": "Then they drew a second line.",
-   "cam": [
-    32.55,
-    22.2,
-    2250.0
-   ],
+   "card": "1902",
+   "art": {
+    "img": "01.jpg",
+    "fx": "dust",
+    "move": "in"
+   },
    "gap": 0.12,
    "inner": 0.1
   },
   {
-   "hi": {
-    "EGY": "gold",
-    "SDN": "blue"
-   },
    "id": "l1902_1",
    "say": "To match where local tribes really lived and grazed their camels.",
-   "cam": [
-    33.195,
-    22.2,
-    1462.5
-   ],
+   "art": {
+    "img": "01b.jpg",
+    "fx": "dust",
+    "move": "out"
+   },
    "gap": 0.35,
    "inner": 0.1
   },
@@ -735,149 +728,79 @@
    "inner": 0.1
   },
   {
-   "hi": {
-    "EGY": "gold",
-    "SDN": "blue"
-   },
-   "ring": [
-    [
-     35.6,
-     22.55
-    ]
-   ],
    "id": "empty",
    "say": "So Bir Tawil is left blank.",
-   "cam": [
-    34.884,
-    22.3,
-    1440.0
-   ],
+   "art": {
+    "img": "02.jpg",
+    "fx": "dust",
+    "move": "out"
+   },
    "gap": 0.12,
    "inner": 0.1
   },
   {
-   "hi": {
-    "EGY": "gold",
-    "SDN": "blue"
-   },
-   "ring": [
-    [
-     35.6,
-     22.55
-    ]
-   ],
    "id": "empty_1",
    "say": "No roads, no towns, no government.",
-   "cam": [
-    34.14,
-    22.3,
-    1800.0
-   ],
+   "art": {
+    "img": "02b.jpg",
+    "fx": "dust",
+    "move": "in"
+   },
    "gap": 0.12,
    "inner": 0.1
   },
   {
-   "hi": {
-    "EGY": "gold",
-    "SDN": "blue"
-   },
-   "ring": [
-    [
-     35.6,
-     22.55
-    ]
-   ],
    "id": "empty_2",
    "say": "Just rock, sand and wind.",
-   "cam": [
-    34.656,
-    22.3,
-    1170.0
-   ],
+   "art": {
+    "img": "02.jpg",
+    "fx": "dust",
+    "move": "out"
+   },
    "gap": 0.35,
    "inner": 0.1
   },
   {
-   "hi": {
-    "EGY": "gold",
-    "SDN": "blue"
-   },
-   "ring": [
-    [
-     35.6,
-     22.55
-    ]
-   ],
    "id": "king",
    "say": "In twenty fourteen, an American dad travelled there.",
-   "cam": [
-    34.884,
-    22.3,
-    1440.0
-   ],
+   "art": {
+    "img": "03.jpg",
+    "fx": "rays",
+    "move": "in"
+   },
    "gap": 0.12,
    "inner": 0.1
   },
   {
-   "hi": {
-    "EGY": "gold",
-    "SDN": "blue"
-   },
-   "ring": [
-    [
-     35.6,
-     22.55
-    ]
-   ],
    "id": "king_1",
    "say": "He declared his own kingdom.",
-   "cam": [
-    34.14,
-    22.3,
-    1800.0
-   ],
+   "art": {
+    "img": "03b.jpg",
+    "fx": "rays",
+    "move": "out"
+   },
    "gap": 0.12,
    "inner": 0.1
   },
   {
-   "hi": {
-    "EGY": "gold",
-    "SDN": "blue"
-   },
-   "ring": [
-    [
-     35.6,
-     22.55
-    ]
-   ],
    "id": "king_2",
    "say": "So his daughter could be a real princess.",
-   "cam": [
-    34.656,
-    22.3,
-    1170.0
-   ],
+   "art": {
+    "img": "03.jpg",
+    "fx": "rays",
+    "move": "in"
+   },
    "gap": 0.12,
    "inner": 0.1
   },
   {
-   "hi": {
-    "EGY": "gold",
-    "SDN": "blue"
-   },
-   "ring": [
-    [
-     35.6,
-     22.55
-    ]
-   ],
    "id": "king_3",
    "say": "No country recognised it.",
-   "cam": [
-    34.884,
-    22.3,
-    1440.0
-   ],
+   "art": {
+    "img": "03b.jpg",
+    "fx": "rays",
+    "move": "out"
+   },
    "gap": 0.35,
    "inner": 0.1
   },
@@ -1209,7 +1132,7 @@
   "four times": "4 times",
   "two": "2"
  },
+ "art_dir": "art/bir-tawil-no-country",
  "cover": "covers/short/bir-tawil-no-country.jpg",
- "rev": 1,
- "art_none": true
+ "rev": 1
 }
