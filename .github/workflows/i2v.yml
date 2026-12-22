@@ -1,7 +1,7 @@
 name: i2v
 on:
   push:
-    branches: [main]
+    branches: [main, "claude/project-thread-wej80n"]
     paths: ["i2v/*.json"]
 permissions:
   contents: write
