@@ -775,7 +775,7 @@
    "id": "king_1",
    "say": "He declared his own kingdom.",
    "art": {
-    "img": "03b.jpg",
+    "img": "03.jpg",
     "fx": "rays",
     "move": "out"
    },
@@ -797,7 +797,7 @@
    "id": "king_3",
    "say": "No country recognised it.",
    "art": {
-    "img": "03b.jpg",
+    "img": "04.jpg",
     "fx": "rays",
     "move": "out"
    },
