@@ -4,6 +4,7 @@ import json,os,sys,math,pickle,re,subprocess,numpy as np,cv2
 from PIL import Image,ImageDraw,ImageFont
 from pyproj import Transformer
 cv2.setNumThreads(1)
+sys.path.insert(0,'flow');import scenes as PS
 W,H,FPS=1080,1920,30;f_=1750.;CX,CY=540.,880.
 TM=json.load(open('flow/timing.json'));TOT=TM['_total'];SC=json.load(open('flow/ussr_script.json'))['beats'];at=lambda k:TM[k]['at']
 G,PC=pickle.load(open('geo/tex.pkl','rb'));T=Transformer.from_crs(4326,'+proj=laea +lat_0=56 +lon_0=60 +R=6371000 +units=km',always_xy=True)
@@ -160,7 +161,8 @@ def caption(im,t):
                 tw=sum(x.shape[1]-4 for x in row);x=W/2-tw/2
                 for q in row:put(im,q,x+q.shape[1]/2,1330+104*r,pop);x+=q.shape[1]-4
             return
-# ---------- Flow clip
+# ---------- Flow clip (only used when flow/clip.mp4 is there; otherwise our own cloth flag)
+CLIP=os.path.exists('flow/clip.mp4')
 def clip(t0,t,src0,z=0.):
     d='tmp/flag'
     if not os.path.exists('flow/clip.mp4'):
@@ -190,18 +192,36 @@ def world(c,t,S,clouds=.5,draw=None):
     cloud(im,c,t,clouds);finish(im,ha,sk);return im
 def base(h=150,**o):return P_('SU',RED,0,h,**o)
 S0=at('flag1')+3.0
-SCN=[(0,'flagA'),(S0,'rise'),(at('size'),'size'),(at('zones'),'zones'),(at('ltu'),'ltuA'),(at('ltu')+2.35,'ltuB'),(at('coup'),'coupA'),(at('coup')+2.3,'coupB'),(at('ukr'),'ukrA'),(at('ukr')+2.4,'ukrB'),(at('forest'),'forest'),(at('split')-.1,'split'),(at('flag2')-.05,'flagB'),(at('end')-.1,'end')]
+# archive photos: camera path + small credit line (author and licence, also needed in the description)
+PHOTO=dict(
+ train=dict(k='train',cr='Trans-Siberian train, 1982. Photo: Smiley.toerist, CC BY-SA 3.0'),
+ chain=dict(k='green',cr='Vilnius, August 1989. Photo: J. Kernagis, Lithuanian Central State Archives, CC BY 4.0'),
+ tanks=dict(k='t4',cr='Moscow, August 1991. Photo: Almog'),
+ dzer=dict(k='dzer',cr='Moscow, 22 August 1991. Photo: Dmitry Borko, CC BY-SA 4.0'),
+ kyiv=dict(k='maidan',cr='Kyiv, September 1991. Photo: M. Yakovenko, V. Biletskyi'),
+ sign=dict(k='sign',cr='Viskuli, 8 December 1991. Photo: U. Ivanov, RIA Novosti archive, CC BY-SA 3.0',x=(.2,.72),y=(.34,.38),z=(1.34,1.48)))
+def credit(im,s):
+    f=FN('Montserrat-SemiBold.ttf',24);q=txt(s,24 if f.getlength(s)<980 else int(24*980/f.getlength(s)),(235,238,245),3,'Montserrat-SemiBold.ttf');put(im,q,W/2,1590,1,.85)
+SCN=[(0,'flagA'),(S0,'rise'),(at('size'),'size'),(at('size')+2.05,'train'),(at('zones'),'zones'),(at('ltu'),'ltuA'),(at('ltu')+1.9,'chain'),(at('ltu')+3.45,'ltuB'),(at('coup'),'tanks'),(at('coup')+1.65,'coupA'),(at('coup')+2.85,'dzer'),(at('ukr'),'ballot'),(at('ukr')+2.4,'ukrB'),(at('ukr')+3.75,'kyiv'),(at('forest'),'forest'),(at('forest')+1.95,'sign'),(at('split')-.1,'split'),(at('flag2')-.05,'flagB'),(at('end')-.1,'end')]
 def scene(t):
     i=max(j for j,(a,_) in enumerate(SCN) if t>=a or j==0);a,n=SCN[i];b=SCN[i+1][0] if i+1<len(SCN) else TOT;return n,a,(t-a)/(b-a),t-a,b
 def frame(t):
     n,t0,u,s,t1=scene(t);V=lambda a,b:Cam(*view(a,b,u))
-    if n=='flagA':
-        im=clip(t0,t,.15,.03);card(im,'35 YEARS','AGO THIS WEEK',.35,t)
+    if n in PHOTO:
+        p=dict(PHOTO[n]);k,cr=p.pop('k'),p.pop('cr');im=PS.photo(k,u,**p);im=PS.flakes(im,t,'dust',90);im=PS.shade(im,.75*ease(s/.4) if n in('tanks','dzer','sign','kyiv') else 0);credit(im,cr)
+        if n=='tanks':card(im,'AUG 1991','A COUP IN MOSCOW',t0+.15,t)
+        elif n=='dzer':card(im,'3 DAYS','AND IT WAS OVER',t0+.1,t)
+        elif n=='sign':card(im,'SIGNED','DECEMBER 8, 1991',t0+.5,t)
+        elif n=='kyiv':card(im,'YES','TO INDEPENDENCE',t0+.05,t)
+    elif n=='ballot':
+        im=PS.shade(PS.ballot(t,s,u),ease((s-.3)/.3));card(im,'DEC 1, 1991','THE REAL BALLOT',t0+.4,t)
+    elif n=='flagA':
+        im=clip(t0,t,.15,.03) if CLIP else PS.flag(t,s,'down');card(im,'35 YEARS','AGO THIS WEEK',.35,t)
     elif n=='rise':
         c=V((300,300,17500,50,14),(500,500,11500,44,26));h=260*back((s-.15)/.7);im=world(c,t,{'SU':base(max(0,h),sheen=-300+s*1100)},.55)
         card(im,'THE USSR','1922 - 1991',t0+.2,t)
     elif n=='size':
-        c=V((-1500,-300,7200,31,62),(300,200,8200,36,74));im=world(c,t,{'SU':base(230,sheen=-400+s*620)},.5);card(im,'1/6','OF ALL LAND ON EARTH',t0+1.5,t)
+        c=V((-1500,-300,7200,31,62),(300,200,8200,36,74));im=world(c,t,{'SU':base(230,sheen=-400+s*620)},.5);card(im,'1/6','OF ALL LAND ON EARTH',t0+.5,t)
     elif n=='zones':
         c=V((-1200,200,9000,52,18),(2300,1500,9000,46,42));S={'SU':base(200)}
         def d(im):
@@ -220,7 +240,7 @@ def frame(t):
         im=world(c,t,S,.35,d);card(im,str(min(11,max(1,int((s-.1)/.12)+1))),'TIME ZONES',t0+.1,t)
     elif n in('ltuA','ltuB'):
         L=PC['LTU']['c'];S={'SU':base(60)}
-        if n=='ltuA':c=V((L[0]+250,L[1]-150,4600,40,40),(L[0]+60,L[1]-40,2300,46,28));S['LTU']=P_('LTU',tuple(int(lerp(a,b,ease((s-1.3)/.5))) for a,b in zip(RED,COL['LTU'])),0,62);im=world(c,t,S,.4);card(im,'MARCH 1990',None,t0+.7,t)
+        if n=='ltuA':c=V((L[0]+250,L[1]-150,4600,40,40),(L[0]+60,L[1]-40,2300,46,28));S['LTU']=P_('LTU',tuple(int(lerp(a,b,ease((s-.7)/.5))) for a,b in zip(RED,COL['LTU'])),0,62);im=world(c,t,S,.4);card(im,'MARCH 1990',None,t0+.7,t)
         else:c=V((L[0],L[1]+20,1900,34,-30),(L[0],L[1]+20,1650,40,12));h=62+100*back((s-.05)/.55);S['LTU']=P_('LTU',None,60,h-60,sheen=-300+s*900);im=world(c,t,S,.3);label(im,c,'LTU',S['LTU'],t0+.25,t,84,-120);card(im,'FIRST TO LEAVE',None,t0+.7,t)
     elif n in('coupA','coupB'):
         S={'SU':base(70)}
@@ -233,7 +253,7 @@ def frame(t):
                 q=((t*.75+j/4)%1);r=60+820*q;p,_=c.pr(np.stack([MOS[0]+r*np.cos(A),MOS[1]+r*np.sin(A),A*0+75],1));v=(1-q)*k;cv2.polylines(L,[p.astype(np.int32)],True,(int(255*v),int(170*v),int(60*v)),6,cv2.LINE_AA)
             a_,_=c.pr([[*MOS,75]]);b_,_=c.pr([[*MOS,75+520*(k if n=='coupB' else ease(s/.4))]]);cv2.line(L,tuple(map(int,a_[0])),tuple(map(int,b_[0])),(255,190,90),9,cv2.LINE_AA);cv2.circle(L,tuple(map(int,a_[0])),13,(255,240,200),-1,cv2.LINE_AA);glowadd(im,L,20)
             put(im,txt('MOSCOW',66,(255,255,255),6),a_[0,0],a_[0,1]+62)
-        im=world(c,t,S,.4,d);card(im,'AUG 1991','THE COUP',t0+.2,t) if n=='coupA' else card(im,'3 DAYS','AND IT WAS OVER',t0+.35,t)
+        im=world(c,t,S,.4,d);0 if n=='coupA' else card(im,'3 DAYS','AND IT WAS OVER',t0+.35,t)
     elif n in('ukrA','ukrB'):
         U=PC['UKR']['c'];S={'SU':base(60)}
         for k in BALT:S[k]=P_(k,None,60,80)
@@ -243,19 +263,19 @@ def frame(t):
         im=world(c,t,S,.35);label(im,c,'UKR',S['UKR'],t0+(1.2 if n=='ukrA' else 0),t,92)
         card(im,'DEC 1, 1991','THE VOTE',t0+.15,t) if n=='ukrA' else card(im,f'{int(90*ease((s-.1)/.8))}%','VOTED YES',t0+.1,t)
     elif n=='forest':
-        S={'SU':base(50)};g=ease((s-.5)/.5)
+        S={'SU':base(50)};g=ease((s-.2)/.4)
         for k in BALT:S[k]=P_(k,None,50,70)
         S['RUS']=P_('RUS',tuple(int(lerp(a,b,g)) for a,b in zip(RED,(214,60,66))),0,52+50*g)
         for k in('BLR','UKR'):S[k]=P_(k,tuple(int(lerp(a,b,g)) for a,b in zip(RED,COL[k])),0,52+60*g)
         c=V((VIS[0]+700,VIS[1]-100,5200,50,14),(VIS[0]+260,VIS[1]-40,2700,40,34))
         def d(im):
-            if s<1.3:return
-            r=ease((s-1.3)/.35);L=np.zeros_like(im);a_,_=c.pr([[*VIS,115]]);b_,_=c.pr([[*VIS,115+170*r]]);cv2.line(L,tuple(map(int,a_[0])),tuple(map(int,b_[0])),(150,255,170),8,cv2.LINE_AA);cv2.circle(L,tuple(map(int,b_[0])),15,(230,255,235),-1,cv2.LINE_AA);glowadd(im,L,18);put(im,txt('VISKULI FOREST',50,(255,255,255),5),min(W-250,max(250,b_[0,0])),b_[0,1]-48,1,r)
+            if s<.8:return
+            r=ease((s-.8)/.35);L=np.zeros_like(im);a_,_=c.pr([[*VIS,115]]);b_,_=c.pr([[*VIS,115+170*r]]);cv2.line(L,tuple(map(int,a_[0])),tuple(map(int,b_[0])),(150,255,170),8,cv2.LINE_AA);cv2.circle(L,tuple(map(int,b_[0])),15,(230,255,235),-1,cv2.LINE_AA);glowadd(im,L,18);put(im,txt('VISKULI FOREST',50,(255,255,255),5),min(W-250,max(250,b_[0,0])),b_[0,1]-48,1,r)
         im=world(c,t,S,.35,d)
-        label(im,c,'BLR',S['BLR'],t0+.9,t,54,14,70);label(im,c,'UKR',S['UKR'],t0+.9,t,60)
-        p,_=c.pr([[*(MOS+[60,60]),110]]);put(im,txt('RUSSIA',60,(255,255,255),6),p[0,0],p[0,1],1,ease((s-.9)/.3));card(im,'DEC 8, 1991',None,t0+.2,t)
+        label(im,c,'BLR',S['BLR'],t0+.4,t,54,14,70);label(im,c,'UKR',S['UKR'],t0+.4,t,60)
+        p,_=c.pr([[*(MOS+[60,60]),110]]);put(im,txt('RUSSIA',60,(255,255,255),6),p[0,0],p[0,1],1,ease((s-.4)/.3));card(im,'DEC 8, 1991',None,t0+.2,t)
     elif n=='flagB':
-        im=clip(t0,t,3.4,.025);card(im,'DEC 25, 1991','MOSCOW',t0+.3,t)
+        im=clip(t0,t,3.4,.025) if CLIP else PS.flag(t,s,'swap');card(im,'DEC 25, 1991','MOSCOW',t0+.3,t)
     else:
         sp=n=='split';e=back((s-.35)/.9)*.55 if sp else .55+.06*ease(u);g=ease((s-.2)/.35) if sp else 1
         c=V((500,150,13000,58,2),(420,-60,12200,48,10)) if sp else V((20,-560,11900,45,-10),(120,-500,11300,50,8))
