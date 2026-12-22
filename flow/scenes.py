@@ -26,7 +26,11 @@ def tex_rus(w=900,h=450):
     im=np.zeros((h,w,3),np.uint8);im[:h//3]=(244,244,246);im[h//3:2*h//3]=(18,58,170);im[2*h//3:]=(206,24,36);return im
 def tex_fabric(im):
     n=cv2.resize(rs.rand(im.shape[0]//2,im.shape[1]//2).astype(np.float32),(im.shape[1],im.shape[0]));return np.clip(im*(.94+.10*n[...,None]),0,255).astype(np.uint8)
-FT=dict(ussr=tex_fabric(tex_ussr()),rus=tex_fabric(tex_rus()))
+def bands(cols,w=900,h=450):
+    im=np.zeros((h,w,3),np.uint8);n=len(cols)
+    for i,c in enumerate(cols):im[h*i//n:h*(i+1)//n]=c
+    return im
+FT=dict(ussr=tex_fabric(tex_ussr()),rus=tex_fabric(tex_rus()),ltu=tex_fabric(bands([(253,185,19),(0,106,68),(193,39,45)])),ukr=tex_fabric(bands([(0,87,183),(255,215,0)])))
 def cloth(im,which,x0,y0,L,Hh,t,k=1.):
     """flag with its hoist at x0, top y0, length L, height Hh; k = wind"""
     T=FT[which];th,tw=T.shape[:2];q=4;yy,xx=np.mgrid[0:H//q,0:W//q].astype(np.float32);xx=xx*q+q/2;yy=yy*q+q/2
@@ -133,3 +137,41 @@ _G=np.repeat((np.clip(1-np.abs(np.arange(H)-370)/330.,0,1)**.8*150).astype(np.ui
 def shade(im,k=1.):
     """soft dark band behind the title card"""
     return mix(im,(8,12,26),cv2.multiply(_G,k))
+
+# ---------- a flag going up in daylight
+DAY=None
+def raising(t,s,which):
+    global DAY
+    if DAY is None:
+        g=np.linspace(0,1,H)[:,None,None];c=np.array([38,104,196])*(1-g)+np.array([196,222,244])*g;n=np.zeros((H//4,W//4),np.float32)
+        for o,k in enumerate((3,6,12,24,48)):n+=cv2.resize(rs.rand(k*2,k).astype(np.float32),(W//4,H//4),interpolation=cv2.INTER_CUBIC)*.55**o
+        n=cv2.resize((n-n.min())/np.ptp(n),(W,H),interpolation=cv2.INTER_CUBIC);a=np.clip((n-.48)*3,0,.92)[...,None];DAY=np.clip(np.repeat(c,W,1)*(1-a)+a*(205+50*np.clip(n[...,None]*1.3-.3,0,1)),0,255).astype(np.uint8)
+    M=cv2.getRotationMatrix2D((W/2,H/2),0,1.10+.03*s);M[0,2]-=18*s;im=cv2.warpAffine(DAY,M,(W,H),borderMode=cv2.BORDER_REFLECT);px=120
+    cv2.line(im,(px+5,130),(px+5,1930),(70,84,110),18,cv2.LINE_AA);cv2.line(im,(px,130),(px,1930),(206,212,222),13,cv2.LINE_AA);cv2.line(im,(px-4,130),(px-4,1930),(255,255,255),3,cv2.LINE_AA);cv2.circle(im,(px,122),20,(244,196,80),-1,cv2.LINE_AA)
+    return cloth(im,which,px+7,lerp(1150,560,ease(s/1.15)),920,520,t,1.1)
+# ---------- wall calendar: 19, 20, 21 August
+def _f(n,s):return ImageFont.truetype('brand/fonts/'+n,s)
+PG={}
+def _page(d):
+    if d in PG:return PG[d]
+    w,h=760,820;im=Image.new('RGB',(w,h),(250,248,242));q=ImageDraw.Draw(im);q.rectangle((0,0,w,190),fill=(200,24,32));q.text((w/2,98),'AUGUST 1991',font=_f('Montserrat-ExtraBold.ttf',78),fill=(255,255,255),anchor='mm')
+    q.text((w/2,470),str(d),font=_f('Montserrat-ExtraBold.ttf',430),fill=(24,30,48),anchor='mm');q.text((w/2,745),{19:'MONDAY',20:'TUESDAY',21:'WEDNESDAY'}[d],font=_f('Montserrat-ExtraBold.ttf',62),fill=(120,126,140),anchor='mm')
+    PG[d]=np.asarray(im).copy();return PG[d]
+def calendar(t,s,T):
+    im=np.zeros((H,W,3),np.uint8);yy=np.linspace(0,1,H)[:,None,None];im[:]=(np.array([44,54,82])*(1-yy)+np.array([20,24,40])*yy).astype(np.uint8);k=.87+.04*s;w,h=int(760*k),int(820*k);x=(W-w)//2;y=525
+    sh=np.zeros((H//4,W//4),np.uint8);cv2.rectangle(sh,((x+16)//4,(y+40)//4),((x+w+16)//4,(y+h+50)//4),255,-1);im=mix(im,(4,6,14),cv2.multiply(cv2.resize(cv2.GaussianBlur(sh,(0,0),9),(W,H)),.7))
+    st=T/3.;i=min(2,int(s/st));v=(s-i*st)/.30;im[y:y+h,x:x+w]=cv2.resize(_page(19+i),(w,h),interpolation=cv2.INTER_AREA)
+    if i and v<1:   # the torn page swings away
+        e=v*v;P=cv2.resize(_page(18+i),(w,h));src=np.float32([[0,0],[w,0],[w,h],[0,h]]);an=e*.9;c_,s_=math.cos(an),math.sin(an);dst=np.float32([[px*c_-py*s_*(1-.5*e)+x+420*e,px*s_+py*c_*(1-.75*e)+y+900*e*e] for px,py in src])
+        M=cv2.getPerspectiveTransform(src,dst);a=cv2.warpPerspective(np.full((h,w),255,np.uint8),M,(W,H));im=mix(im,cv2.multiply(cv2.warpPerspective(P,M,(W,H)),1-.25*e),a)
+    for q in(-1,1):cv2.circle(im,(W//2+q*250,y+4),20,(30,34,50),-1,cv2.LINE_AA);cv2.line(im,(W//2+q*250,y-42),(W//2+q*250,y+4),(208,214,226),13,cv2.LINE_AA)
+    return im
+# ---------- land area compared, million km2
+AR=[('SOVIET UNION',22.4,(214,30,36)),('CANADA',9.98,(74,120,190)),('CHINA',9.6,(74,120,190)),('UNITED STATES',9.5,(74,120,190))]
+def bars(t,s,put,txt):
+    yy=np.linspace(0,1,H)[:,None,None];im=np.zeros((H,W,3),np.uint8);im[:]=(np.array([16,38,78])*(1-yy)+np.array([9,17,40])*yy).astype(np.uint8)
+    for i,(n,v,c) in enumerate(AR):
+        e=ease((s-.08-.13*i)/.65);x=70;y=590+178*i;w=int(max(1,(940 if i==0 else 940*v/22.4)*e));cv2.rectangle(im,(x,y),(x+940,y+92),(26,46,88),-1)
+        g=np.linspace(.78,1.18,w)[None,:,None];im[y:y+92,x:x+w]=np.clip(np.array(c)*g,0,255).astype(np.uint8);cv2.rectangle(im,(x,y+84),(x+w,y+92),tuple(int(q*.5) for q in c),-1)
+        a=txt(n,40,(255,255,255),4);put(im,a,x+a.shape[1]/2,y-30,1,min(1,e*2));b=txt(f'{v*e:.1f}M',50,(255,206,60) if i==0 else (255,255,255),5);put(im,b,x+w-b.shape[1]/2-10 if w>260 else x+w+b.shape[1]/2+10,y+44,1,min(1,e*2))
+    return flakes(im,t,'dust',70)

@@ -194,25 +194,23 @@ def base(h=150,**o):return P_('SU',RED,0,h,**o)
 S0=at('flag1')+3.0
 # archive photos: camera path + small credit line (author and licence, also needed in the description)
 PHOTO=dict(
- train=dict(k='train',cr='Trans-Siberian train, 1982. Photo: Smiley.toerist, CC BY-SA 3.0'),
- chain=dict(k='green',cr='Vilnius, August 1989. Photo: J. Kernagis, Lithuanian Central State Archives, CC BY 4.0'),
  tanks=dict(k='t4',cr='Moscow, August 1991. Photo: Almog'),
- dzer=dict(k='dzer',cr='Moscow, 22 August 1991. Photo: Dmitry Borko, CC BY-SA 4.0'),
- kyiv=dict(k='maidan',cr='Kyiv, September 1991. Photo: M. Yakovenko, V. Biletskyi'),
  sign=dict(k='sign',cr='Viskuli, 8 December 1991. Photo: U. Ivanov, RIA Novosti archive, CC BY-SA 3.0',x=(.2,.72),y=(.34,.38),z=(1.34,1.48)))
 def credit(im,s):
     f=FN('Montserrat-SemiBold.ttf',24);q=txt(s,24 if f.getlength(s)<980 else int(24*980/f.getlength(s)),(235,238,245),3,'Montserrat-SemiBold.ttf');put(im,q,W/2,1590,1,.85)
-SCN=[(0,'flagA'),(S0,'rise'),(at('size'),'size'),(at('size')+2.05,'train'),(at('zones'),'zones'),(at('ltu'),'ltuA'),(at('ltu')+1.9,'chain'),(at('ltu')+3.45,'ltuB'),(at('coup'),'tanks'),(at('coup')+1.65,'coupA'),(at('coup')+2.85,'dzer'),(at('ukr'),'ballot'),(at('ukr')+2.4,'ukrB'),(at('ukr')+3.75,'kyiv'),(at('forest'),'forest'),(at('forest')+1.95,'sign'),(at('split')-.1,'split'),(at('flag2')-.05,'flagB'),(at('end')-.1,'end')]
+SCN=[(0,'flagA'),(S0,'rise'),(at('size'),'size'),(at('size')+2.05,'bars'),(at('zones'),'zones'),(at('ltu'),'ltuA'),(at('ltu')+1.9,'ltuF'),(at('ltu')+3.45,'ltuB'),(at('coup'),'tanks'),(at('coup')+1.65,'coupA'),(at('coup')+2.85,'cal'),(at('ukr'),'ballot'),(at('ukr')+2.4,'ukrB'),(at('ukr')+3.75,'ukrF'),(at('forest'),'forest'),(at('forest')+1.95,'sign'),(at('split')-.1,'split'),(at('flag2')-.05,'flagB'),(at('end')-.1,'end')]
 def scene(t):
     i=max(j for j,(a,_) in enumerate(SCN) if t>=a or j==0);a,n=SCN[i];b=SCN[i+1][0] if i+1<len(SCN) else TOT;return n,a,(t-a)/(b-a),t-a,b
 def frame(t):
     n,t0,u,s,t1=scene(t);V=lambda a,b:Cam(*view(a,b,u))
     if n in PHOTO:
-        p=dict(PHOTO[n]);k,cr=p.pop('k'),p.pop('cr');im=PS.photo(k,u,**p);im=PS.flakes(im,t,'dust',90);im=PS.shade(im,.75*ease(s/.4) if n in('tanks','dzer','sign','kyiv') else 0);credit(im,cr)
+        p=dict(PHOTO[n]);k,cr=p.pop('k'),p.pop('cr');im=PS.photo(k,u,**p);im=PS.flakes(im,t,'dust',90);im=PS.shade(im,.75*ease(s/.4) if n in('tanks','dzer','sign','ukrF') else 0);credit(im,cr)
         if n=='tanks':card(im,'AUG 1991','A COUP IN MOSCOW',t0+.15,t)
-        elif n=='dzer':card(im,'3 DAYS','AND IT WAS OVER',t0+.1,t)
         elif n=='sign':card(im,'SIGNED','DECEMBER 8, 1991',t0+.5,t)
-        elif n=='kyiv':card(im,'YES','TO INDEPENDENCE',t0+.05,t)
+    elif n=='bars':im=PS.bars(t,s,put,txt);card(im,'22.4 MILLION','SQUARE KILOMETERS',t0+.1,t)
+    elif n=='ltuF':im=PS.raising(t,s,'ltu');card(im,'LITHUANIA',None,t0+.1,t)
+    elif n=='cal':im=PS.calendar(t,s,t1-t0);card(im,'3 DAYS','AND IT WAS OVER',t0+.1,t)
+    elif n=='ukrF':im=PS.raising(t,s+.3,'ukr');card(im,'YES','TO INDEPENDENCE',t0+.05,t)
     elif n=='ballot':
         im=PS.shade(PS.ballot(t,s,u),ease((s-.3)/.3));card(im,'DEC 1, 1991','THE REAL BALLOT',t0+.4,t)
     elif n=='flagA':
