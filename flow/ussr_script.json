@@ -1,0 +1,11 @@
+{"name":"ussr-last-days","voice":"am_michael","speed":1.06,"beats":[
+{"id":"flag1","say":"Thirty-five years ago, this flag came down, and the biggest country on Earth vanished.","gap":0.2},
+{"id":"size","say":"The Soviet Union covered about one sixth of all the land on Earth.","gap":0.15},
+{"id":"zones","say":"It crossed eleven time zones.","gap":0.25},
+{"id":"ltu","say":"Then, in March nineteen ninety, Lithuania was first to declare independence.","gap":0.2},
+{"id":"coup","say":"In August ninety-one, a coup in Moscow collapsed in just three days.","gap":0.2},
+{"id":"ukr","say":"On December first, ninety percent of Ukraine's voters said yes to independence.","gap":0.2},
+{"id":"forest","say":"One week later, three leaders met in a forest, and signed the Union away.","gap":0.2},
+{"id":"split","say":"One country became fifteen.","gap":0.45},
+{"id":"flag2","say":"And on December twenty-fifth, the red flag was lowered for the last time.","gap":0.25},
+{"id":"end","say":"Can you name all fifteen countries?","gap":0.9}]}
