@@ -1,0 +1,21 @@
+{
+ "model": "lightning",
+ "width": 1344,
+ "height": 768,
+ "seed": 21,
+ "prompts": [
+  "Cinematic painterly animated film still, highly detailed, dramatic lighting, wide shot: Empty European airport runway at golden hour, rows of parked passenger jets with no movement, a huge dark ash cloud on the horizon",
+  "Cinematic painterly animated film still, highly detailed, dramatic lighting, wide shot: A giant airport departure board full of red cancelled flights above a dense crowd of stranded travellers",
+  "Cinematic painterly animated film still, highly detailed, dramatic lighting, wide shot: Icelandic glacier-covered volcano under a grey sky, black sand plains, tiny farmhouse in the foreground",
+  "Cinematic painterly animated film still, highly detailed, dramatic lighting, wide shot: Night lava fountains erupting from a fissure between two glaciers, small groups of tourists in jackets watching from a ridge",
+  "Cinematic painterly animated film still, highly detailed, dramatic lighting, wide shot: A violent eruption bursting through thick glacier ice, steam and dark ash exploding upward, lightning in the plume",
+  "Cinematic painterly animated film still, highly detailed, dramatic lighting, wide shot: Huge dark grey ash plume rising kilometres into the sky over a glacier, dramatic sunlight through the ash",
+  "Cinematic painterly animated film still, highly detailed, dramatic lighting, wide shot: Cutaway illustration of a jet engine glowing red hot inside, particles of volcanic glass melting on turbine blades",
+  "Cinematic painterly animated film still, highly detailed, dramatic lighting, wide shot: A large four-engine Boeing 747 airliner at night flying through a dark volcanic ash cloud, engines glowing, eerie blue light",
+  "Cinematic painterly animated film still, highly detailed, dramatic lighting, wide shot: Busy air traffic control room with controllers watching large radar screens full of red warning zones, tense atmosphere",
+  "Cinematic painterly animated film still, highly detailed, dramatic lighting, wide shot: Hundreds of stranded travellers sleeping on camp beds and the floor of a vast airport terminal at night",
+  "Cinematic painterly animated film still, highly detailed, dramatic lighting, wide shot: A crowded European railway station, people with suitcases running for a packed train, a ferry port visible behind",
+  "Cinematic painterly animated film still, highly detailed, dramatic lighting, wide shot: A Kenyan flower farm with workers sadly throwing away bundles of roses into a pile, greenhouse rows, sunny day",
+  "Cinematic painterly animated film still, highly detailed, dramatic lighting, wide shot: A twin-engine passenger airliner taking off from a runway into a clearing sky at sunrise, haze breaking apart, hopeful mood"
+ ]
+}

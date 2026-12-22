@@ -1,0 +1,12 @@
+{
+ "model": "lightning",
+ "width": 768,
+ "height": 1344,
+ "seed": 11,
+ "prompts": [
+  "Cinematic painterly animated film still, highly detailed, dramatic lighting, vertical: Dramatic Bay of Kotor at sunrise, steep mountains plunging into a calm fjord-like bay, a small old stone town with red roofs",
+  "Cinematic painterly animated film still, highly detailed, dramatic lighting, vertical: People in a small mountain town queuing to vote at a school polling station, ballot box with a seal, 2006, sunny morning",
+  "Cinematic painterly animated film still, highly detailed, dramatic lighting, vertical: Night celebration in a city square, crowds waving red flags with a golden double-headed eagle emblem, car horns, fireworks",
+  "Cinematic painterly animated film still, highly detailed, dramatic lighting, vertical: Mountains of Montenegro at dawn, a lone figure on a rocky peak looking over the misty Durmitor range, golden light"
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "kind": "map",
+ "cam": [
+  -4,
+  40.5,
+  1500
+ ],
+ "red": [
+  "ESP",
+  "PRT"
+ ],
+ "pale": [
+  "FRA",
+  "AND",
+  "MAR"
+ ],
+ "dark": true,
+ "top": "50 MILLION",
+ "big": "NO POWER",
+ "big_col": "#FFD60A",
+ "flags": [
+  [
+   "ES",
+   -3.7,
+   40.4
+  ],
+  [
+   "PT",
+   -8.2,
+   39.6
+  ]
+ ],
+ "emoji": "1f50c",
+ "arrow": [
+  -3.7,
+  40.0
+ ],
+ "name": "iberia-blackout"
+}

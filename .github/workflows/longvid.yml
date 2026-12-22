@@ -1,0 +1,99 @@
+name: longvid
+# Long 16:9 map + art video, rendered in 8 parallel slices: push longvid/<name>.json (or dispatch) -> release lv-<name>
+on:
+  push:
+    paths: ["longvid/*.json"]
+  workflow_dispatch:
+    inputs:
+      file: {description: "e.g. longvid/euro-story.json", required: true}
+permissions:
+  contents: write
+env:
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    outputs:
+      file: ${{ steps.f.outputs.file }}
+      name: ${{ steps.f.outputs.name }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - id: f
+        run: |
+          f="${{ inputs.file }}"; [ -n "$f" ] || f=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- longvid | grep json | head -1)
+          echo "file=$f" >> $GITHUB_OUTPUT; echo "name=$(basename $f .json)" >> $GITHUB_OUTPUT
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/cache@v4
+        with: { path: voice, key: voice-1 }
+      - uses: actions/cache@v4
+        with: { path: geo, key: geo-4 }
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2-dev pkg-config
+          pip install -q numpy scipy pillow onnxruntime kokoro-onnx pycairo cairosvg piper-tts==1.3.0
+          mkdir -p voice && cd voice
+          B=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
+          [ -s kokoro-v1.0.onnx ] || curl -fsSL $B/kokoro-v1.0.onnx -o kokoro-v1.0.onnx
+          [ -s voices-v1.0.bin ] || curl -fsSL $B/voices-v1.0.bin -o voices-v1.0.bin
+          [ -d misaki ] || git clone -q --depth 1 https://github.com/hexgrad/misaki
+          [ -d ko ] || git clone -q --depth 1 https://github.com/thewh1teagle/kokoro-onnx ko
+          cd .. && mkdir -p geo && cd geo
+          R=https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson
+          for f in ne_50m_admin_0_countries ne_10m_admin_0_countries ne_10m_lakes; do [ -s $f.geojson ] || curl -fsSL $R/$f.geojson -o $f.geojson; done
+          [ -s relief.json ] || (curl -fsSL https://naturalearth.s3.amazonaws.com/10m_raster/NE1_HR_LC_SR_W.zip -o ne1.zip && unzip -q ne1.zip NE1_HR_LC_SR_W.tif && python3 ../geo_relief.py NE1_HR_LC_SR_W.tif . && rm -f ne1.zip NE1_HR_LC_SR_W.tif)
+      - name: Voice and sound
+        run: |
+          rm -rf out tmp; mkdir -p out
+          PREP=1 python -u mapshort.py "${{ steps.f.outputs.file }}" 2>&1 | tee out/prep.log
+          grep -q "READY prep" out/prep.log
+      - uses: actions/upload-artifact@v4
+        with: { name: prep, path: out/ }
+  render:
+    needs: prep
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      matrix: { seg: [0, 1, 2, 3, 4, 5, 6, 7] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/cache@v4
+        with: { path: geo, key: geo-4 }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2-dev pkg-config
+          pip install -q numpy scipy pillow pycairo cairosvg
+          mkdir -p geo && cd geo
+          R=https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson
+          for f in ne_50m_admin_0_countries ne_10m_admin_0_countries ne_10m_lakes; do [ -s $f.geojson ] || curl -fsSL $R/$f.geojson -o $f.geojson; done
+          [ -s relief.json ] || (curl -fsSL https://naturalearth.s3.amazonaws.com/10m_raster/NE1_HR_LC_SR_W.zip -o ne1.zip && unzip -q ne1.zip NE1_HR_LC_SR_W.tif && python3 ../geo_relief.py NE1_HR_LC_SR_W.tif . && rm -f ne1.zip NE1_HR_LC_SR_W.tif)
+      - uses: actions/download-artifact@v4
+        with: { name: prep, path: out/ }
+      - run: SEG=${{ matrix.seg }}/8 python -u mapshort.py "${{ needs.prep.outputs.file }}"
+      - uses: actions/upload-artifact@v4
+        with: { name: "seg${{ matrix.seg }}", path: "out/seg*" }
+  join:
+    needs: [prep, render]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg python3-pil
+      - uses: actions/download-artifact@v4
+        with: { path: parts/, merge-multiple: true }
+      - name: Join and publish
+        run: |
+          n=${{ needs.prep.outputs.name }}; mkdir -p rel
+          ls parts; for f in parts/seg0?.mp4; do echo "file '$PWD/$f'"; done > list.txt
+          ffmpeg -v error -y -f concat -safe 0 -i list.txt -i parts/${n}_mix.wav -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart rel/$n.mp4
+          cp parts/${n}_timing.json rel/; python3 -c "
+          from PIL import Image; import glob
+          fs=sorted(glob.glob('parts/seg*_*.jpg')); ims=[Image.open(f) for f in fs]; w,h=ims[0].size
+          sh=Image.new('RGB',(w*4,h*((len(ims)+3)//4)))
+          for i,m in enumerate(ims): sh.paste(m,(w*(i%4),h*(i//4)))
+          sh.save('rel/${n}_check.jpg',quality=85)"
+          ffprobe -v error -show_entries format=duration -of csv=p=0 rel/$n.mp4
+          gh release delete "lv-$n" --yes --cleanup-tag 2>/dev/null || true
+          gh release create "lv-$n" rel/* --title "lv-$n: ready" --notes ready --target "$GITHUB_SHA" || gh release create "lv-$n" rel/* --title "lv-$n: ready" --notes ready

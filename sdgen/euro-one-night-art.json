@@ -1,0 +1,12 @@
+{
+ "model": "lightning",
+ "width": 768,
+ "height": 1344,
+ "seed": 11,
+ "prompts": [
+  "Cinematic painterly animated film still, highly detailed, dramatic lighting, vertical: A busy European bank vault at night, workers in 2001 stacking crates and shrink-wrapped bricks of new blue and orange banknotes, armored trucks waiting, warm lamps",
+  "Cinematic painterly animated film still, highly detailed, dramatic lighting, vertical: New Year morning in a snowy European town square, 2002, people in winter coats queuing happily at a cash machine, fireworks smoke in the sky, festive lights",
+  "Cinematic painterly animated film still, highly detailed, dramatic lighting, vertical: An enormous mountain of shiny gold and silver coins pouring from a minting machine in a coin factory, sparks of light, workers in overalls for scale",
+  "Cinematic painterly animated film still, highly detailed, dramatic lighting, vertical: Extreme close-up of a single shiny bimetallic coin standing on its edge on a wooden table, a map of Europe faintly engraved, soft golden backlight"
+ ]
+}

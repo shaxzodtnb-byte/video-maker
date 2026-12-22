@@ -1,0 +1,12 @@
+{
+ "model": "lightning",
+ "width": 768,
+ "height": 1344,
+ "seed": 11,
+ "prompts": [
+  "Cinematic painterly animated film still, highly detailed, dramatic lighting, vertical: A volcano erupting under a glacier at dusk, a towering dark grey ash plume lit by orange lava and lightning, ice and steam",
+  "Cinematic painterly animated film still, highly detailed, dramatic lighting, vertical: Huge grey ash cloud drifting over the North Atlantic ocean towards a coastline, view from high altitude, sunbeams through ash",
+  "Cinematic painterly animated film still, highly detailed, dramatic lighting, vertical: A huge airport departure board showing rows of red cancelled flights, crowds of tired travellers below, dim light",
+  "Cinematic painterly animated film still, highly detailed, dramatic lighting, vertical: Hundreds of stranded travellers sleeping on camp beds in a giant airport terminal at night, suitcases, quiet blue light"
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "kind": "map",
+ "cam": [
+  -123.0,
+  49.02,
+  260
+ ],
+ "gold": [
+  "USA"
+ ],
+ "pale": [
+  "CAN"
+ ],
+ "top": "US TOWN",
+ "big": "ONLY VIA CANADA",
+ "big_col": "#FFD60A",
+ "flags": [
+  [
+   "US",
+   -122.8,
+   48.93
+  ],
+  [
+   "CA",
+   -123.12,
+   49.12
+  ]
+ ],
+ "arrow": [
+  -123.05,
+  48.98
+ ],
+ "emoji": "1f68c",
+ "name": "point-roberts-via-canada"
+}

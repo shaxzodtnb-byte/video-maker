@@ -1,0 +1,26 @@
+{
+ "videos": [
+  {
+   "label": "Our channel \"Everything for science\" (8 subs), 14 views, \"Motorola Spent $5 Billion. It Sold for $25 Million.\"",
+   "url": "https://www.youtube.com/watch?v=Cnm9b4gD0m4",
+   "start": 0,
+   "end": 150,
+   "fps": 0.3
+  },
+  {
+   "label": "Our channel, 0 views, \"How a 1-Cent Sticker Saved a Sanatorium\"",
+   "url": "https://www.youtube.com/watch?v=5kvSK4rE8u0",
+   "start": 0,
+   "end": 150,
+   "fps": 0.3
+  },
+  {
+   "label": "Our channel, 18 views (best), \"The Bizarre Asteroid Behind the Geminid Meteor Shower\"",
+   "url": "https://www.youtube.com/watch?v=8r8XKGiKPqs",
+   "fps": 0.3,
+   "end": 150
+  }
+ ],
+ "prompt": "These are videos from our small faceless English YouTube channel (8 subscribers, 35 videos, mixed science/history/finance topics). Our competitors are Genius History, GeoGlobeTales, Trust Me Bro, Yarnhub, Epic History, Beginning To Now. Be brutally honest. For EACH video give, with timestamps:\n1. HOOK (first 30s): the exact opening lines (quote them), what is on screen, what question/curiosity gap is opened, how fast the first visual change happens.\n2. PACING: average shot length (seconds), how often something new appears (map, character, number, joke, sound effect), music and SFX use, voice style (speed, tone, AI or human).\n3. VISUAL STYLE: art style, how it was likely produced (tools: AI images, After Effects, 2D puppet animation, 3D, stock), text on screen, captions style, colour palette.\n4. STORY STRUCTURE: how the narration is built (open loops, stakes, 'but then', cliffhangers, jokes), where the first re-hook happens.\n5. WHY IT WORKS (or why it fails): 5 concrete reasons.\n6. COPYABLE TACTICS: 5 specific things a small faceless English history/science channel could copy cheaply.\nBe concrete and specific, no generic advice. Write in English.\nThen list the 10 biggest problems of our channel in order of impact (topic choice, packaging, hook, voice, visuals, pacing, channel identity), and for each the fix.",
+ "model": "gemini-3.5-flash"
+}

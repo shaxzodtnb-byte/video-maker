@@ -1,0 +1,13 @@
+{
+ "model": "lightning",
+ "width": 768,
+ "height": 1344,
+ "seed": 11,
+ "prompts": [
+  "Cinematic painterly animated film still, highly detailed, dramatic lighting, vertical: Notre-Dame de Paris cathedral, two square bell towers on the west front, at dusk with flames and orange smoke rising from its roof behind the towers, crowds watching from a bridge over the Seine",
+  "Cinematic painterly animated film still, highly detailed, dramatic lighting, vertical: The slender Gothic spire of Notre-Dame de Paris on fire and breaking apart above the burning roof, glowing embers falling, dark smoky sky",
+  "Cinematic painterly animated film still, highly detailed, dramatic lighting, vertical: Firefighters spraying water at night, the two square stone towers of Notre-Dame de Paris standing in smoke, blue light",
+  "Cinematic painterly animated film still, highly detailed, dramatic lighting, vertical: Medieval-style carpenters shaping huge oak beams with axes in a sunny workshop, wood chips flying, a Gothic cathedral visible behind",
+  "Cinematic painterly animated film still, highly detailed, dramatic lighting, vertical: A restored bright Gothic cathedral interior in pale golden stone, sunlight through stained glass rose window, crowds entering in awe"
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "width": 768,
+ "height": 1344,
+ "seed": 21,
+ "pause": 2,
+ "prompts": [
+  "Aerial view of a small Dutch-Belgian village with red roofs and patchwork farm fields, sunny day, photorealistic documentary photograph, natural cinematic light, ultra detailed, sharp focus, vertical composition, no text, no letters, no watermark, no logos",
+  "Top-down view of white cross markings painted on cobblestone pavement across a village street, photorealistic documentary photograph, natural cinematic light, ultra detailed, sharp focus, vertical composition, no text, no letters, no watermark, no logos",
+  "A cafe terrace with tables on a European cobbled street, a white border line with small crosses painted across the pavement and through the cafe, people sitting, sunny, photorealistic documentary photograph, natural cinematic light, ultra detailed, sharp focus, vertical composition, no text, no letters, no watermark, no logos",
+  "Brass border marker plates set into cobblestones of a village street, close-up, photorealistic documentary photograph, natural cinematic light, ultra detailed, sharp focus, vertical composition, no text, no letters, no watermark, no logos",
+  "A brick Dutch house with an open front door and two house number plates in different national colours, a man carrying a wooden door, photorealistic documentary photograph, natural cinematic light, ultra detailed, sharp focus, vertical composition, no text, no letters, no watermark, no logos",
+  "Two house number plates in Belgian and Dutch colours next to a front door on a brick house, close-up, photorealistic documentary photograph, natural cinematic light, ultra detailed, sharp focus, vertical composition, no text, no letters, no watermark, no logos",
+  "A small town hall square with flags of Belgium and the Netherlands and a cheerful crowd, sunny day, photorealistic documentary photograph, natural cinematic light, ultra detailed, sharp focus, vertical composition, no text, no letters, no watermark, no logos",
+  "Belgian and Dutch flags flying side by side above a village street, blue sky, photorealistic documentary photograph, natural cinematic light, ultra detailed, sharp focus, vertical composition, no text, no letters, no watermark, no logos"
+ ],
+ "rev": 2
+}

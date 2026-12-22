@@ -1,0 +1,26 @@
+{
+ "videos": [
+  {
+   "label": "Genius History, 1.1M views, \"The ENTIRE History of Iran in 11 Minutes\" (channel best)",
+   "url": "https://www.youtube.com/watch?v=XO1-4FH1X1I",
+   "start": 0,
+   "end": 150,
+   "fps": 0.5
+  },
+  {
+   "label": "Genius History, 7.9K views in 2 weeks, \"Afghanistan: The Country That Broke the World's Greatest Empires\" (channel worst recent)",
+   "url": "https://www.youtube.com/watch?v=FRVgKmHYXb4",
+   "start": 0,
+   "end": 150,
+   "fps": 0.5
+  },
+  {
+   "label": "Beginning To Now, 9.9M views, \"The ENTIRE History of Human Civilizations\" (2.5 hours long)",
+   "url": "https://www.youtube.com/watch?v=ha1NneZGm7A",
+   "start": 0,
+   "end": 150,
+   "fps": 0.5
+  }
+ ],
+ "prompt": "These are the first 2.5 minutes of three country/world history documentaries on YouTube. For EACH video give, with timestamps:\n1. HOOK (first 30s): the exact opening lines (quote them), what is on screen, what question/curiosity gap is opened, how fast the first visual change happens.\n2. PACING: average shot length (seconds), how often something new appears (map, character, number, joke, sound effect), music and SFX use, voice style (speed, tone, AI or human).\n3. VISUAL STYLE: art style, how it was likely produced (tools: AI images, After Effects, 2D puppet animation, 3D, stock), text on screen, captions style, colour palette.\n4. STORY STRUCTURE: how the narration is built (open loops, stakes, 'but then', cliffhangers, jokes), where the first re-hook happens.\n5. WHY IT WORKS (or why it fails): 5 concrete reasons.\n6. COPYABLE TACTICS: 5 specific things a small faceless English history/science channel could copy cheaply.\nBe concrete and specific, no generic advice. Write in English.\nFinally compare Video 0 (hit) with Video 1 (flop) from the same channel: what exactly is different in the hook, title promise and opening, that could explain 1.1M vs 8K views?"
+}

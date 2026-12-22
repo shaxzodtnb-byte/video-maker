@@ -1,0 +1,12 @@
+{
+ "model": "lightning",
+ "width": 768,
+ "height": 1344,
+ "seed": 11,
+ "prompts": [
+  "Cinematic painterly animated film still, highly detailed, dramatic lighting, vertical: A sunny Spanish city street at midday suddenly without power, dead traffic lights, people stepping out of shops looking up, confused",
+  "Cinematic painterly animated film still, highly detailed, dramatic lighting, vertical: An electrical substation with tall transmission towers and sparks, power lines going dark against a bright blue sky",
+  "Cinematic painterly animated film still, highly detailed, dramatic lighting, vertical: A modern train stopped in a dim tunnel, passengers walking along the tracks with phone flashlights, calm but tense",
+  "Cinematic painterly animated film still, highly detailed, dramatic lighting, vertical: Night over a Mediterranean city as neighbourhoods light up again one after another, view from a hill, warm windows returning"
+ ]
+}

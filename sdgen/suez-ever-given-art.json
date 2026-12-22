@@ -1,0 +1,12 @@
+{
+ "model": "lightning",
+ "width": 768,
+ "height": 1344,
+ "seed": 51,
+ "prompts": [
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: A huge container ship stuck diagonally across a narrow desert canal, its bow pushed into the sandy bank, a sandstorm in the sky",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: A huge container ship stuck diagonally across a narrow desert canal, its bow pushed into the sandy bank, a sandstorm in the sky",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: A tiny yellow excavator digging sand at the bow of an enormous stuck container ship, tugboats pulling with ropes, desert canal",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: A tiny yellow excavator digging sand at the bow of an enormous stuck container ship, tugboats pulling with ropes, desert canal"
+ ]
+}

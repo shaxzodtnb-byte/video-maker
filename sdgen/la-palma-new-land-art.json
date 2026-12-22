@@ -1,0 +1,12 @@
+{
+ "model": "lightning",
+ "width": 768,
+ "height": 1344,
+ "seed": 51,
+ "prompts": [
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: A volcano erupting at night on a small green island, fountains of orange lava from a ridge, houses and palm trees below",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: A volcano erupting at night on a small green island, fountains of orange lava from a ridge, houses and palm trees below",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: Families with suitcases and pets leaving a village on a volcanic island, dark ash cloud and glowing lava behind, police car, sad mood",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: Families with suitcases and pets leaving a village on a volcanic island, dark ash cloud and glowing lava behind, police car, sad mood"
+ ]
+}

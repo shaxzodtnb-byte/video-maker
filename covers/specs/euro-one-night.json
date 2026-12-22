@@ -1,0 +1,67 @@
+{
+ "kind": "map",
+ "cam": [
+  11,
+  48,
+  3000
+ ],
+ "red": [
+  "BGR"
+ ],
+ "gold": [
+  "AUT",
+  "BEL",
+  "FIN",
+  "FRA",
+  "DEU",
+  "GRC",
+  "IRL",
+  "ITA",
+  "LUX",
+  "NLD",
+  "PRT",
+  "ESP"
+ ],
+ "pale": [
+  "SVN",
+  "CYP",
+  "MLT",
+  "SVK",
+  "EST",
+  "LVA",
+  "LTU",
+  "HRV",
+  "BGR"
+ ],
+ "top": "ONE NIGHT.",
+ "big": "NEW MONEY",
+ "big_col": "#FFD60A",
+ "flags": [
+  [
+   "DE",
+   9.5,
+   51.0
+  ],
+  [
+   "FR",
+   2.3,
+   46.8
+  ],
+  [
+   "IT",
+   12.5,
+   42.6
+  ],
+  [
+   "BG",
+   25.3,
+   42.7
+  ]
+ ],
+ "emoji": "1f4b6",
+ "arrow": [
+  25.3,
+  42.7
+ ],
+ "name": "euro-one-night"
+}

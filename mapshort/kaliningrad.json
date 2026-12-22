@@ -1,0 +1,391 @@
+{
+ "category": "world",
+ "title": "WHY IS THIS PART OF RUSSIA?",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "mood": "curious",
+ "beats": [
+  {
+   "id": "hook",
+   "say": "There is a part of Russia that doesn't touch the rest of Russia at all.",
+   "cam": [
+    19,
+    53.5,
+    1700
+   ],
+   "hi": {
+    "POL": "gray",
+    "LTU": "gray",
+    "DEU": "gray",
+    "LVA": "gray"
+   },
+   "parts": [
+    [
+     "RUS",
+     [
+      19.3,
+      54.2,
+      23,
+      55.4
+     ],
+     "red"
+    ]
+   ],
+   "ring": [
+    [
+     20.5,
+     54.7
+    ]
+   ]
+  },
+  {
+   "id": "where",
+   "say": "It is called Kaliningrad. It sits on the Baltic Sea, between Poland and Lithuania.",
+   "cam": [
+    21.5,
+    54.6,
+    900
+   ],
+   "hi": {
+    "POL": "blue",
+    "LTU": "blue"
+   },
+   "parts": [
+    [
+     "RUS",
+     [
+      19.3,
+      54.2,
+      23,
+      55.4
+     ],
+     "red"
+    ]
+   ],
+   "label": [
+    [
+     "Kaliningrad",
+     21.0,
+     54.75
+    ],
+    [
+     "Poland",
+     21.0,
+     53.6
+    ],
+    [
+     "Lithuania",
+     24.0,
+     55.4
+    ]
+   ]
+  },
+  {
+   "id": "german",
+   "say": "For almost seven hundred years, this was a German-speaking city. Its name was Koenigsberg.",
+   "cam": [
+    17.5,
+    53.5,
+    1500
+   ],
+   "card": "1255",
+   "hi": {
+    "DEU": "gold"
+   },
+   "parts": [
+    [
+     "RUS",
+     [
+      19.3,
+      54.2,
+      23,
+      55.4
+     ],
+     "gold"
+    ]
+   ],
+   "label": [
+    [
+     "Königsberg",
+     20.5,
+     54.95
+    ],
+    [
+     "Germany",
+     10.5,
+     51.2
+    ]
+   ],
+   "art": [
+    {
+     "img": "01.jpg",
+     "to": 0.5,
+     "fx": "dust",
+     "move": "in"
+    },
+    {
+     "img": "02.jpg",
+     "from": 0.5,
+     "to": 1,
+     "fx": "snow",
+     "move": "right"
+    }
+   ]
+  },
+  {
+   "id": "kant",
+   "say": "The philosopher Immanuel Kant was born here, lived here, and died here.",
+   "cam": [
+    20.5,
+    54.7,
+    520
+   ],
+   "parts": [
+    [
+     "RUS",
+     [
+      19.3,
+      54.2,
+      23,
+      55.4
+     ],
+     "gold"
+    ]
+   ],
+   "ring": [
+    [
+     20.51,
+     54.71
+    ]
+   ],
+   "label": [
+    [
+     "Königsberg",
+     20.5,
+     55.0
+    ]
+   ],
+   "art": {
+    "img": "03.jpg",
+    "fx": "dust",
+    "move": "up"
+   }
+  },
+  {
+   "id": "y1945",
+   "say": "Then came 1945. The Soviet army took the city, and after the war the Allies split East Prussia in two.",
+   "cam": [
+    21,
+    54.2,
+    900
+   ],
+   "card": "1945",
+   "hi": {
+    "POL": "blue"
+   },
+   "parts": [
+    [
+     "RUS",
+     [
+      19.3,
+      54.2,
+      23,
+      55.4
+     ],
+     "red"
+    ]
+   ],
+   "label": [
+    [
+     "To the USSR",
+     21.2,
+     55.0
+    ],
+    [
+     "To Poland",
+     21.0,
+     53.7
+    ]
+   ],
+   "line": [
+    [
+     19.6,
+     54.4
+    ],
+    [
+     22.8,
+     54.4
+    ]
+   ],
+   "art": {
+    "img": "04.jpg",
+    "to": 0.6,
+    "fx": "embers",
+    "move": "in",
+    "shake": 1
+   }
+  },
+  {
+   "id": "rename",
+   "say": "Its German population was forced out, and the city got a new Soviet name. Kaliningrad.",
+   "cam": [
+    20.5,
+    54.7,
+    560
+   ],
+   "parts": [
+    [
+     "RUS",
+     [
+      19.3,
+      54.2,
+      23,
+      55.4
+     ],
+     "red"
+    ]
+   ],
+   "label": [
+    [
+     "Kaliningrad",
+     20.5,
+     55.0
+    ]
+   ],
+   "art": {
+    "img": "05.jpg",
+    "fx": "snow",
+    "move": "out"
+   }
+  },
+  {
+   "id": "y1991",
+   "say": "In 1991, the Soviet Union broke apart. Lithuania became independent, and this region was left with no land border with the rest of Russia.",
+   "cam": [
+    27,
+    55.2,
+    1900
+   ],
+   "card": "1991",
+   "hi": {
+    "RUS": "red",
+    "LTU": "blue",
+    "BLR": "gray",
+    "LVA": "gray",
+    "POL": "gray"
+   },
+   "line": [
+    [
+     20.5,
+     54.7
+    ],
+    [
+     25.3,
+     54.7
+    ],
+    [
+     28.6,
+     55.6
+    ],
+    [
+     31.8,
+     56.1
+    ]
+   ],
+   "label": [
+    [
+     "Lithuania",
+     24.0,
+     55.6
+    ],
+    [
+     "Belarus",
+     28.0,
+     53.5
+    ]
+   ],
+   "art": {
+    "img": "06.jpg",
+    "to": 0.5,
+    "fx": "rays",
+    "move": "in"
+   }
+  },
+  {
+   "id": "why",
+   "say": "It stayed part of Russia. Its ports stay mostly free of ice in winter, and Russia's Baltic Fleet is based here.",
+   "cam": [
+    20.2,
+    54.75,
+    420
+   ],
+   "parts": [
+    [
+     "RUS",
+     [
+      19.3,
+      54.2,
+      23,
+      55.4
+     ],
+     "red"
+    ]
+   ],
+   "ring": [
+    [
+     19.9,
+     54.65
+    ]
+   ],
+   "label": [
+    [
+     "Baltic Fleet",
+     19.4,
+     54.95
+    ]
+   ],
+   "art": {
+    "img": "07.jpg",
+    "to": 0.6,
+    "fx": "snow",
+    "move": "left"
+   }
+  },
+  {
+   "id": "end",
+   "say": "A city founded by German knights, now part of Russia, wedged between two EU countries. Did you know it existed?",
+   "cam": [
+    19,
+    53.5,
+    1700
+   ],
+   "hi": {
+    "POL": "blue",
+    "LTU": "blue",
+    "DEU": "blue"
+   },
+   "parts": [
+    [
+     "RUS",
+     [
+      19.3,
+      54.2,
+      23,
+      55.4
+     ],
+     "red"
+    ]
+   ],
+   "ring": [
+    [
+     20.5,
+     54.7
+    ]
+   ]
+  }
+ ],
+ "show": {
+  "Koenigsberg": "Königsberg"
+ },
+ "art_dir": "art/kaliningrad"
+}

@@ -1,0 +1,12 @@
+{
+ "model": "lightning",
+ "width": 768,
+ "height": 1344,
+ "seed": 31,
+ "prompts": [
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: Swiss soldiers in green uniforms inside a huge secret fortress tunnel carved into a snowy alpine mountain, big steel doors, lamps",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: Swiss soldiers in green uniforms inside a huge secret fortress tunnel carved into a snowy alpine mountain, big steel doors, lamps",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: Swiss Guards in striped blue, red and yellow uniforms with tall halberds standing in front of a grand Renaissance church, morning sun",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: Swiss Guards in striped blue, red and yellow uniforms with tall halberds standing in front of a grand Renaissance church, morning sun"
+ ]
+}

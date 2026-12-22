@@ -1,0 +1,16 @@
+{
+ "model": "lightning",
+ "width": 768,
+ "height": 1344,
+ "seed": 71,
+ "prompts": [
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: A gigantic volcanic explosion bursting out of the blue Pacific ocean, huge white steam and grey ash column, a small tropical island nearby",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: A gigantic volcanic explosion bursting out of the blue Pacific ocean, huge white steam and grey ash column, a small tropical island nearby",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: An enormous umbrella-shaped ash cloud spreading over the ocean, seen from very high up, the curve of the Earth and dark blue space above",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: An enormous umbrella-shaped ash cloud spreading over the ocean, seen from very high up, the curve of the Earth and dark blue space above",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: Workers on a small cable repair ship pulling a thick broken black cable out of the sea, tropical islands covered in grey ash behind",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: Workers on a small cable repair ship pulling a thick broken black cable out of the sea, tropical islands covered in grey ash behind",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: A scientist with a thermometer on a beach at sunset looking up at thin shimmering silver clouds high in the sky over the ocean",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: A scientist with a thermometer on a beach at sunset looking up at thin shimmering silver clouds high in the sky over the ocean"
+ ]
+}

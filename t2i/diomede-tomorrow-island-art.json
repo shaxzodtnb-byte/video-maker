@@ -1,0 +1,17 @@
+{
+ "width": 768,
+ "height": 1344,
+ "seed": 21,
+ "pause": 2,
+ "prompts": [
+  "Two small rocky flat-topped islands in the Bering Strait, the left one under a deep blue night sky with stars and the right one in golden daylight, aerial view, photorealistic documentary photograph, natural cinematic light, ultra detailed, sharp focus, vertical composition, no text, no letters, no watermark, no logos",
+  "Close view of the rugged cliff coast of a remote arctic island in winter, sea fog, low golden sun, photorealistic documentary photograph, natural cinematic light, ultra detailed, sharp focus, vertical composition, no text, no letters, no watermark, no logos",
+  "A frozen sea ice bridge stretching between two distant rocky islands, one lone small person in a fur-trimmed parka walking on the ice, aerial, cold blue light, photorealistic documentary photograph, natural cinematic light, ultra detailed, sharp focus, vertical composition, no text, no letters, no watermark, no logos",
+  "Cracked white sea ice with pressure ridges in the Bering Strait under a pink sunrise, photorealistic documentary photograph, natural cinematic light, ultra detailed, sharp focus, vertical composition, no text, no letters, no watermark, no logos",
+  "An abandoned old border outpost on a snowy cliff with a tall radio mast, grey sea below, overcast, photorealistic documentary photograph, natural cinematic light, ultra detailed, sharp focus, vertical composition, no text, no letters, no watermark, no logos",
+  "Barbed wire fence and an old wooden watchtower on a snowy arctic coast under heavy clouds, photorealistic documentary photograph, natural cinematic light, ultra detailed, sharp focus, vertical composition, no text, no letters, no watermark, no logos",
+  "A small village of colourful wooden houses clinging to a steep rocky slope on a remote arctic island, sea ice below, winter, photorealistic documentary photograph, natural cinematic light, ultra detailed, sharp focus, vertical composition, no text, no letters, no watermark, no logos",
+  "A red helicopter landing beside a tiny arctic village on the frozen sea shore, photorealistic documentary photograph, natural cinematic light, ultra detailed, sharp focus, vertical composition, no text, no letters, no watermark, no logos"
+ ],
+ "rev": 2
+}

@@ -1,0 +1,16 @@
+{
+ "model": "lightning",
+ "width": 768,
+ "height": 1344,
+ "seed": 71,
+ "prompts": [
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: An old stone fortress with tall walls on a rocky coast, wooden sailing ships in the blue sea below, soldiers in old helmets on the walls",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: An old stone fortress with tall walls on a rocky coast, wooden sailing ships in the blue sea below, soldiers in old helmets on the walls",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: A long tall double metal fence running over green hills down to the sea, small cameras on poles, a white seaside city behind it",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: A long tall double metal fence running over green hills down to the sea, small cameras on poles, a white seaside city behind it",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: A busy sunny market street with whitewashed buildings, a church tower, a mosque minaret and palm trees, cheerful people shopping",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: A busy sunny market street with whitewashed buildings, a church tower, a mosque minaret and palm trees, cheerful people shopping",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: A small sunny harbour city on a peninsula, white buildings, a big rocky mountain across the blue water strait",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: A small sunny harbour city on a peninsula, white buildings, a big rocky mountain across the blue water strait"
+ ]
+}

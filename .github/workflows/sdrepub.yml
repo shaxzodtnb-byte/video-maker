@@ -1,0 +1,23 @@
+name: sdrepub
+# Publish the pictures of an earlier sdgen run whose publish step failed: push sdrepub/run.txt holding the run id
+on:
+  push:
+    paths: ["sdrepub/*.txt"]
+permissions:
+  contents: write
+  actions: read
+env:
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: r
+        run: echo "id=$(cat sdrepub/run.txt | tr -d '[:space:]')" >> $GITHUB_OUTPUT
+      - uses: actions/download-artifact@v4
+        with: { path: up/, merge-multiple: true, run-id: "${{ steps.r.outputs.id }}", github-token: "${{ github.token }}" }
+      - run: |
+          for d in up/*/; do n=sd-$(basename $d); c=$(ls $d | wc -l)
+            gh release delete "$n" --yes --cleanup-tag -R $GITHUB_REPOSITORY 2>/dev/null || true
+            gh release create "$n" $d* --title "$n: $c pictures" --notes "$c" -R $GITHUB_REPOSITORY; done

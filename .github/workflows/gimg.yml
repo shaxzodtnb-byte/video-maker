@@ -1,8 +1,10 @@
 name: gimg
 on:
   push:
-    branches: [main]
     paths: ["gimg/*.json"]
+  workflow_dispatch:
+    inputs:
+      file: {description: "e.g. gimg/kaliningrad-art.json", required: true}
 permissions:
   contents: write
 concurrency: gimg
@@ -19,7 +21,8 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          for f in $(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- gimg | grep '\.json$'); do
+          F="${{ inputs.file }}"; [ -n "$F" ] || F=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- gimg | grep '\.json$')
+          for f in $F; do
             n=gimg-$(basename "$f" .json); rm -rf out; mkdir -p out
             python -u gimg.py "$f" 2>&1 | tee out/run.log && ok=ready || ok=failed
             tail -40 out/run.log

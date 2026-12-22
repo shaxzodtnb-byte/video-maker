@@ -1,0 +1,29 @@
+{
+ "name": "EVERYTHING FOR SCIENCE",
+ "tagline": "From the past that shaped us to the future that awaits us.",
+ "colors": {
+  "navy": "#0B1733", "midnight": "#10264B", "gold": "#D8B66D", "gold_bright": "#F5C76A",
+  "blue": "#4FC9FF", "white": "#FFFFFF", "gray": "#B8C1D1", "red": "#C8553D", "violet": "#8B7CF6"
+ },
+ "categories": {
+  "history":    {"label": "HISTORY",      "accent": "gold_bright", "second": "gold"},
+  "technology": {"label": "TECHNOLOGY",   "accent": "blue",        "second": "blue"},
+  "world":      {"label": "WORLD EVENTS", "accent": "gold_bright", "second": "red"},
+  "future":     {"label": "THE FUTURE",   "accent": "blue",        "second": "violet"}
+ },
+ "fonts": {
+  "headline": "Montserrat-ExtraBold.ttf", "heading": "Montserrat-SemiBold.ttf",
+  "body": "Inter-Regular.ttf", "label": "Inter-Medium.ttf", "label_bold": "Inter-Bold.ttf"
+ },
+ "sizes": {
+  "thumbnail": [1280, 720], "short": [1080, 1920], "long": [1920, 1080],
+  "playlist": [1280, 720], "banner": [2560, 1440], "watermark": [300, 300]
+ },
+ "safe": {
+  "thumbnail": {"margin": 64, "avoid_timestamp": [1060, 630, 1280, 720]},
+  "short": {"left": 70, "right": 190, "top": 180, "bottom": 470, "subtitle_center_y": 1260},
+  "long": {"margin": 96},
+  "banner": {"all_devices": [507, 508, 2053, 931]}
+ },
+ "map": {"water": "#0B1733", "land": "#1B2F57", "border": "#B8C1D1", "border_alpha": 0.45, "label": "Inter-Medium.ttf"}
+}

@@ -1,0 +1,35 @@
+{
+ "kind": "map",
+ "cam": [
+  4.9,
+  51.45,
+  520
+ ],
+ "pale": [
+  "NLD"
+ ],
+ "gold": [
+  "BEL"
+ ],
+ "top": "BORDER THROUGH",
+ "big": "HOUSES?!",
+ "big_col": "#FFD60A",
+ "flags": [
+  [
+   "NL",
+   5.35,
+   51.75
+  ],
+  [
+   "BE",
+   4.5,
+   51.05
+  ]
+ ],
+ "arrow": [
+  4.93,
+  51.44
+ ],
+ "emoji": "1f3e0",
+ "name": "baarle-border-houses"
+}

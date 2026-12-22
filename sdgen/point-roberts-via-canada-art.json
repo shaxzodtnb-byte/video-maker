@@ -1,0 +1,16 @@
+{
+ "model": "lightning",
+ "width": 768,
+ "height": 1344,
+ "seed": 71,
+ "prompts": [
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: A yellow school bus full of kids waiting in a short line at a small border checkpoint booth, an officer checking papers, pine trees around",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: A yellow school bus full of kids waiting in a short line at a small border checkpoint booth, an officer checking papers, pine trees around",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: A quiet small town main street with empty shops and closed signs, a lonely shop owner sweeping, a barrier gate across the road",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: A quiet small town main street with empty shops and closed signs, a lonely shop owner sweeping, a barrier gate across the road",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: A big blue water pipe crossing under a border fence into a small seaside town with wooden houses and pine trees",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: A big blue water pipe crossing under a border fence into a small seaside town with wooden houses and pine trees",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: A small green peninsula of forest and beach houses surrounded by blue sea on three sides, a long fence crossing its top",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: A small green peninsula of forest and beach houses surrounded by blue sea on three sides, a long fence crossing its top"
+ ]
+}

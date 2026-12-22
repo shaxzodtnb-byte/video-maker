@@ -1,0 +1,20 @@
+{
+ "videos": [
+  {
+   "label": "GeoGlobeTales short, ~3.2M views, House vs Senate",
+   "url": "https://www.youtube.com/watch?v=ZwZo-3ZLbA4",
+   "fps": 1
+  },
+  {
+   "label": "GeoGlobeTales short, ~2.8M views, Why Time Zones Got So Weird",
+   "url": "https://www.youtube.com/watch?v=v2SCcxmWckI",
+   "fps": 1
+  },
+  {
+   "label": "GeoGlobeTales short, ~120K views, Why Canada Sends Boston a Giant Christmas Tree",
+   "url": "https://www.youtube.com/watch?v=ARqZeVk9QCg",
+   "fps": 1
+  }
+ ],
+ "prompt": "These are three YouTube Shorts from GeoGlobeTales (2.1M subs, map + cute 2D characters + one-word captions). For EACH video give, with timestamps:\n1. HOOK (first 30s): the exact opening lines (quote them), what is on screen, what question/curiosity gap is opened, how fast the first visual change happens.\n2. PACING: average shot length (seconds), how often something new appears (map, character, number, joke, sound effect), music and SFX use, voice style (speed, tone, AI or human).\n3. VISUAL STYLE: art style, how it was likely produced (tools: AI images, After Effects, 2D puppet animation, 3D, stock), text on screen, captions style, colour palette.\n4. STORY STRUCTURE: how the narration is built (open loops, stakes, 'but then', cliffhangers, jokes), where the first re-hook happens.\n5. WHY IT WORKS (or why it fails): 5 concrete reasons.\n6. COPYABLE TACTICS: 5 specific things a small faceless English history/science channel could copy cheaply.\nBe concrete and specific, no generic advice. Write in English.\nAlso: give the full script of each short as spoken, the exact second-by-second structure (0-3s, 3-10s, ...), how the loop/ending works, and compare the two hits with the weaker one."
+}

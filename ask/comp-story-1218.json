@@ -1,0 +1,26 @@
+{
+ "videos": [
+  {
+   "label": "Trust Me Bro, 5.7M views, \"Every Crazy Drug You've Never Heard Of\" (91 min)",
+   "url": "https://www.youtube.com/watch?v=opFKJ1YXPY0",
+   "start": 0,
+   "end": 150,
+   "fps": 0.5
+  },
+  {
+   "label": "Yarnhub, 34M views, \"When F-16 Falcons Ate Hawks for Breakfast\" (12 min, 3D animated)",
+   "url": "https://www.youtube.com/watch?v=WevXTsed_oc",
+   "start": 0,
+   "end": 150,
+   "fps": 0.5
+  },
+  {
+   "label": "Epic History, 29M views, \"The Greatest General in History? Alexander the Great (All Parts)\"",
+   "url": "https://www.youtube.com/watch?v=K7lb6KWBanI",
+   "start": 0,
+   "end": 150,
+   "fps": 0.5
+  }
+ ],
+ "prompt": "These are the first 2.5 minutes of three very successful history/curiosity YouTube videos. For EACH video give, with timestamps:\n1. HOOK (first 30s): the exact opening lines (quote them), what is on screen, what question/curiosity gap is opened, how fast the first visual change happens.\n2. PACING: average shot length (seconds), how often something new appears (map, character, number, joke, sound effect), music and SFX use, voice style (speed, tone, AI or human).\n3. VISUAL STYLE: art style, how it was likely produced (tools: AI images, After Effects, 2D puppet animation, 3D, stock), text on screen, captions style, colour palette.\n4. STORY STRUCTURE: how the narration is built (open loops, stakes, 'but then', cliffhangers, jokes), where the first re-hook happens.\n5. WHY IT WORKS (or why it fails): 5 concrete reasons.\n6. COPYABLE TACTICS: 5 specific things a small faceless English history/science channel could copy cheaply.\nBe concrete and specific, no generic advice. Write in English."
+}

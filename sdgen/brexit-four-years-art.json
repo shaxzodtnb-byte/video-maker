@@ -1,0 +1,12 @@
+{
+ "model": "lightning",
+ "width": 768,
+ "height": 1344,
+ "seed": 11,
+ "prompts": [
+  "Cinematic painterly animated film still, highly detailed, dramatic lighting, vertical: A long queue of British voters with umbrellas outside a small brick polling station in the rain, 2016, morning light",
+  "Cinematic painterly animated film still, highly detailed, dramatic lighting, vertical: A tense election-night counting hall, volunteers counting paper ballots on long tables, a large screen glowing, journalists watching",
+  "Cinematic painterly animated film still, highly detailed, dramatic lighting, vertical: A quiet country road crossing an invisible border in green Irish hills, stone walls, a small bridge, mist, sheep, no signs",
+  "Cinematic painterly animated film still, highly detailed, dramatic lighting, vertical: The Palace of Westminster and Big Ben at night across the river Thames, a calm crowd with phones lit, cold January air"
+ ]
+}

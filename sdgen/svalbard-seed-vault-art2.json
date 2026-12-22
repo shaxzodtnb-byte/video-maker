@@ -1,0 +1,14 @@
+{
+ "model": "lightning",
+ "width": 768,
+ "height": 1344,
+ "seed": 61,
+ "prompts": [
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: A narrow grey concrete wedge-shaped portal sticking out of a snowy mountain slope, glowing light panel above a steel door, Arctic twilight, a tiny scientist walking up",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: A narrow grey concrete wedge-shaped portal sticking out of a snowy mountain slope, glowing light panel above a steel door, Arctic twilight, a tiny scientist walking up",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: Inside a frozen rock tunnel, long metal shelves full of black boxes, frost on the walls, a scientist in a thick parka holding a clipboard",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: Inside a frozen rock tunnel, long metal shelves full of black boxes, frost on the walls, a scientist in a thick parka holding a clipboard",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: Scientists in parkas loading black boxes into a small cargo plane on a snowy Arctic airstrip, mountains behind",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: Scientists in parkas loading black boxes into a small cargo plane on a snowy Arctic airstrip, mountains behind"
+ ]
+}

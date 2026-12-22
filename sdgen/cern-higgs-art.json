@@ -1,0 +1,12 @@
+{
+ "model": "lightning",
+ "width": 768,
+ "height": 1344,
+ "seed": 11,
+ "prompts": [
+  "Cinematic painterly animated film still, highly detailed, dramatic lighting, vertical: Cross-section of a huge circular underground tunnel beneath green fields, mountains and a lake, a glowing blue ring of light in the tunnel",
+  "Cinematic painterly animated film still, highly detailed, dramatic lighting, vertical: Inside a gigantic particle detector, a cathedral-like machine of metal rings, cables and magnets, tiny engineer for scale, blue and gold light",
+  "Cinematic painterly animated film still, highly detailed, dramatic lighting, vertical: An older scientist with white hair at a chalkboard covered with equations, 1960s office, pipe smoke, warm lamp",
+  "Cinematic painterly animated film still, highly detailed, dramatic lighting, vertical: A packed lecture hall of cheering scientists giving a standing ovation, a big screen glowing with colourful particle collision tracks"
+ ]
+}

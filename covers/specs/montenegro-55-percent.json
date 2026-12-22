@@ -1,0 +1,34 @@
+{
+ "kind": "map",
+ "cam": [
+  19.5,
+  43.2,
+  700
+ ],
+ "pale": [
+  "SRB",
+  "KOS",
+  "BIH",
+  "HRV",
+  "ALB"
+ ],
+ "red": [
+  "MNE"
+ ],
+ "top": "BORN BY",
+ "big": "0.5%",
+ "big_col": "#FFD60A",
+ "flags": [
+  [
+   "ME",
+   19.3,
+   42.8
+  ]
+ ],
+ "emoji": "1f92f",
+ "arrow": [
+  19.3,
+  42.7
+ ],
+ "name": "montenegro-55-percent"
+}

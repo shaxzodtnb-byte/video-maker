@@ -1,0 +1,12 @@
+{
+ "model": "lightning",
+ "width": 768,
+ "height": 1344,
+ "seed": 51,
+ "prompts": [
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: A calm tropical beach where the sea has suddenly pulled far back, exposed wet sand and stranded fish, tourists looking curious, a dark wave line on the horizon",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: A calm tropical beach where the sea has suddenly pulled far back, exposed wet sand and stranded fish, tourists looking curious, a dark wave line on the horizon",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: A tsunami warning siren tower on a tropical coast, a yellow ocean sensor buoy floating at sea, calm sunset, hopeful mood",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: A tsunami warning siren tower on a tropical coast, a yellow ocean sensor buoy floating at sea, calm sunset, hopeful mood"
+ ]
+}

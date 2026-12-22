@@ -1,0 +1,802 @@
+{
+ "category": "world",
+ "title": "BREXIT EXPLAINED: HOW THE UK LEFT THE EU",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "mood": "tick",
+ "beats": [
+  {
+   "id": "h1",
+   "say": "For forty-seven years, the United Kingdom was part of the European project. Then, in one vote, it decided to leave.",
+   "cam": [
+    -1,
+    53,
+    2600
+   ],
+   "hi": {
+    "AUT": "blue",
+    "BEL": "blue",
+    "HRV": "blue",
+    "CYP": "blue",
+    "EST": "blue",
+    "FIN": "blue",
+    "FRA": "blue",
+    "DEU": "blue",
+    "GRC": "blue",
+    "IRL": "blue",
+    "ITA": "blue",
+    "LVA": "blue",
+    "LTU": "blue",
+    "LUX": "blue",
+    "MLT": "blue",
+    "NLD": "blue",
+    "PRT": "blue",
+    "SVK": "blue",
+    "SVN": "blue",
+    "ESP": "blue",
+    "BGR": "blue",
+    "CZE": "blue",
+    "DNK": "blue",
+    "HUN": "blue",
+    "POL": "blue",
+    "ROU": "blue",
+    "SWE": "blue",
+    "GBR": "gold"
+   },
+   "art": {
+    "img": "01.jpg",
+    "fx": "dust",
+    "move": "in",
+    "from": 0.5
+   }
+  },
+  {
+   "id": "h2",
+   "say": "It took almost four years, two general elections, three prime ministers and a fight over one small border to make it happen. This is how Brexit really happened, step by step, from both sides.",
+   "art": {
+    "img": "02.jpg",
+    "fx": "dust",
+    "move": "right"
+   }
+  },
+  {
+   "id": "c1",
+   "say": "Part one. A reluctant member.",
+   "card": "PART 1",
+   "cam": [
+    2,
+    51,
+    2600
+   ],
+   "hi": {
+    "FRA": "blue",
+    "DEU": "blue",
+    "ITA": "blue",
+    "BEL": "blue",
+    "NLD": "blue",
+    "LUX": "blue"
+   }
+  },
+  {
+   "id": "join",
+   "say": "The UK joined the European Economic Community in nineteen seventy-three, together with Ireland and Denmark.",
+   "card": "1973",
+   "cam": [
+    2,
+    53,
+    2800
+   ],
+   "hi": {
+    "FRA": "blue",
+    "DEU": "blue",
+    "ITA": "blue",
+    "BEL": "blue",
+    "NLD": "blue",
+    "LUX": "blue"
+   },
+   "keep": false,
+   "seq": [
+    "GBR",
+    "IRL",
+    "DNK"
+   ],
+   "seq_color": "gold"
+  },
+  {
+   "id": "y75",
+   "say": "Just two years later, in nineteen seventy-five, it held its first referendum on staying in. About two thirds voted to stay.",
+   "card": "1975",
+   "art": {
+    "img": "03.jpg",
+    "fx": "dust",
+    "move": "left"
+   }
+  },
+  {
+   "id": "diff",
+   "say": "But Britain always kept some distance. It kept the pound instead of the euro, and stayed out of the Schengen area of open borders.",
+   "cam": [
+    2,
+    51,
+    3000
+   ],
+   "hi": {
+    "AUT": "blue",
+    "BEL": "blue",
+    "HRV": "blue",
+    "CYP": "blue",
+    "EST": "blue",
+    "FIN": "blue",
+    "FRA": "blue",
+    "DEU": "blue",
+    "GRC": "blue",
+    "IRL": "blue",
+    "ITA": "blue",
+    "LVA": "blue",
+    "LTU": "blue",
+    "LUX": "blue",
+    "MLT": "blue",
+    "NLD": "blue",
+    "PRT": "blue",
+    "SVK": "blue",
+    "SVN": "blue",
+    "ESP": "blue",
+    "BGR": "blue",
+    "CZE": "blue",
+    "DNK": "blue",
+    "HUN": "blue",
+    "POL": "blue",
+    "ROU": "blue",
+    "SWE": "blue",
+    "GBR": "gold"
+   }
+  },
+  {
+   "id": "c2",
+   "say": "Part two. The promise and the vote.",
+   "card": "PART 2",
+   "art": {
+    "img": "02.jpg",
+    "fx": "dust",
+    "move": "in"
+   }
+  },
+  {
+   "id": "prom",
+   "say": "In twenty thirteen, Prime Minister David Cameron promised a new referendum if his party won the next election. It won in twenty fifteen, and the vote was set for June twenty-third, twenty sixteen.",
+   "art": {
+    "img": "07.jpg",
+    "fx": "dust",
+    "move": "right"
+   }
+  },
+  {
+   "id": "leave",
+   "say": "The Leave side said Britain should take back control of its own laws, its borders and the money it sent to the EU budget.",
+   "art": {
+    "img": "05.jpg",
+    "fx": "dust",
+    "move": "left"
+   }
+  },
+  {
+   "id": "remain",
+   "say": "The Remain side said leaving would hurt the economy, trade and jobs, and that Britain had more influence inside the EU than outside.",
+   "art": {
+    "img": "05.jpg",
+    "fx": "dust",
+    "move": "right"
+   }
+  },
+  {
+   "id": "res",
+   "say": "Then the result came in. Leave won with fifty-one point nine percent. About seventeen point four million votes against sixteen point one million.",
+   "card": "51.9%",
+   "cam": [
+    -3,
+    54.5,
+    1900
+   ],
+   "hi": {
+    "GBR": "gold"
+   },
+   "art": {
+    "img": "06.jpg",
+    "to": 0.4,
+    "fx": "dust",
+    "move": "in"
+   }
+  },
+  {
+   "id": "nat",
+   "say": "The four nations split. England and Wales voted to leave. Scotland and Northern Ireland voted to remain.",
+   "cam": [
+    -4,
+    55,
+    1900
+   ],
+   "hi": {
+    "GBR": "gold"
+   },
+   "parts": [
+    [
+     "GBR",
+     [
+      -8.3,
+      54.0,
+      -5.4,
+      55.4
+     ],
+     "blue"
+    ]
+   ],
+   "label": [
+    [
+     "Scotland: remain",
+     -4.2,
+     57.2
+    ],
+    [
+     "N. Ireland: remain",
+     -6.7,
+     54.95
+    ],
+    [
+     "England: leave",
+     -0.9,
+     52.9
+    ],
+    [
+     "Wales: leave",
+     -4.3,
+     52.2
+    ]
+   ]
+  },
+  {
+   "id": "cam",
+   "say": "The next morning, David Cameron, who had campaigned to remain, announced that he would step down.",
+   "art": {
+    "img": "07.jpg",
+    "fx": "dust",
+    "move": "out"
+   }
+  },
+  {
+   "id": "c3",
+   "say": "Part three. The hardest divorce.",
+   "card": "PART 3",
+   "art": {
+    "img": "08.jpg",
+    "fx": "dust",
+    "move": "in"
+   }
+  },
+  {
+   "id": "may",
+   "say": "Theresa May became prime minister. In March twenty seventeen she formally notified the EU, which started a two-year clock.",
+   "card": "2017",
+   "art": {
+    "img": "08.jpg",
+    "fx": "dust",
+    "move": "left"
+   }
+  },
+  {
+   "id": "ni",
+   "say": "The toughest problem was a single land border, between Northern Ireland and Ireland. After decades of conflict, the Good Friday Agreement of nineteen ninety-eight had made that border almost invisible.",
+   "cam": [
+    -7,
+    54.4,
+    900
+   ],
+   "hi": {
+    "GBR": "gold",
+    "IRL": "blue"
+   },
+   "line": [
+    [
+     -8.18,
+     55.2
+    ],
+    [
+     -7.6,
+     54.6
+    ],
+    [
+     -7.3,
+     54.1
+    ],
+    [
+     -6.5,
+     54.05
+    ],
+    [
+     -6.27,
+     54.1
+    ]
+   ],
+   "art": {
+    "img": "09.jpg",
+    "fx": "dust",
+    "move": "right",
+    "from": 0.55
+   }
+  },
+  {
+   "id": "nib",
+   "say": "Nobody wanted guard posts back. But if the UK left the EU's customs rules, goods crossing that line would normally need checks. Somewhere.",
+   "cam": [
+    -7,
+    54.4,
+    900
+   ],
+   "hi": {
+    "GBR": "gold",
+    "IRL": "blue"
+   },
+   "ring": [
+    [
+     -7.3,
+     54.3
+    ]
+   ]
+  },
+  {
+   "id": "vote3",
+   "say": "May agreed a deal with the EU. But Parliament rejected it three times. The first defeat, in January twenty nineteen, was the largest for a government in modern British history.",
+   "art": {
+    "img": "10.jpg",
+    "fx": "dust",
+    "move": "in",
+    "shake": 1
+   }
+  },
+  {
+   "id": "ext",
+   "say": "The leaving date was pushed back again and again. In the summer of twenty nineteen, Theresa May resigned too.",
+   "art": {
+    "img": "10.jpg",
+    "fx": "dust",
+    "move": "out"
+   }
+  },
+  {
+   "id": "c4",
+   "say": "Part four. Getting it done.",
+   "card": "PART 4",
+   "art": {
+    "img": "08.jpg",
+    "fx": "dust",
+    "move": "right"
+   }
+  },
+  {
+   "id": "bj",
+   "say": "Boris Johnson became prime minister. He agreed a new deal, where Northern Ireland would follow some EU rules for goods, and checks would happen at sea instead of on land.",
+   "cam": [
+    -5.5,
+    54.5,
+    700
+   ],
+   "hi": {
+    "GBR": "gold",
+    "IRL": "blue"
+   },
+   "line": [
+    [
+     -5.9,
+     54.6
+    ],
+    [
+     -5.4,
+     54.7
+    ],
+    [
+     -4.9,
+     54.85
+    ],
+    [
+     -5.0,
+     55.0
+    ]
+   ]
+  },
+  {
+   "id": "el",
+   "say": "He called an election for December twenty nineteen, and won a large majority. Now the deal could pass.",
+   "card": "2019",
+   "art": {
+    "img": "12.jpg",
+    "fx": "dust",
+    "move": "right"
+   }
+  },
+  {
+   "id": "out",
+   "say": "On January thirty-first, twenty twenty, at eleven at night London time, the United Kingdom left the European Union. It was the first country ever to do so.",
+   "card": "2020",
+   "cam": [
+    4,
+    51,
+    4000
+   ],
+   "hi": {
+    "AUT": "blue",
+    "BEL": "blue",
+    "HRV": "blue",
+    "CYP": "blue",
+    "EST": "blue",
+    "FIN": "blue",
+    "FRA": "blue",
+    "DEU": "blue",
+    "GRC": "blue",
+    "IRL": "blue",
+    "ITA": "blue",
+    "LVA": "blue",
+    "LTU": "blue",
+    "LUX": "blue",
+    "MLT": "blue",
+    "NLD": "blue",
+    "PRT": "blue",
+    "SVK": "blue",
+    "SVN": "blue",
+    "ESP": "blue",
+    "BGR": "blue",
+    "CZE": "blue",
+    "DNK": "blue",
+    "HUN": "blue",
+    "POL": "blue",
+    "ROU": "blue",
+    "SWE": "blue",
+    "GBR": "gold"
+   },
+   "art": {
+    "img": "12.jpg",
+    "fx": "rays",
+    "move": "in",
+    "from": 0.5
+   }
+  },
+  {
+   "id": "tca",
+   "say": "A transition year followed. On Christmas Eve twenty twenty, both sides agreed a trade deal with no tariffs on most goods. It came into force on January first, twenty twenty-one.",
+   "art": {
+    "img": "13.jpg",
+    "fx": "dust",
+    "move": "left"
+   }
+  },
+  {
+   "id": "c5",
+   "say": "Part five. What changed.",
+   "card": "PART 5",
+   "cam": [
+    0,
+    51,
+    2600
+   ],
+   "hi": {
+    "GBR": "gold",
+    "FRA": "blue",
+    "BEL": "blue",
+    "NLD": "blue",
+    "IRL": "blue"
+   }
+  },
+  {
+   "id": "chg",
+   "say": "Free movement of people ended. British travellers now get their passports stamped in the EU, and businesses fill in customs forms for goods crossing the Channel.",
+   "cam": [
+    1.5,
+    51,
+    400
+   ],
+   "hi": {
+    "GBR": "gold",
+    "FRA": "blue"
+   },
+   "line": [
+    [
+     1.31,
+     51.13
+    ],
+    [
+     1.85,
+     50.95
+    ]
+   ],
+   "label": [
+    [
+     "Dover",
+     1.31,
+     51.3
+    ],
+    [
+     "Calais",
+     1.85,
+     50.8
+    ]
+   ]
+  },
+  {
+   "id": "wf",
+   "say": "The Northern Ireland rules were changed again in twenty twenty-three, with a new arrangement called the Windsor Framework.",
+   "cam": [
+    -6.7,
+    54.6,
+    700
+   ],
+   "hi": {
+    "GBR": "gold",
+    "IRL": "blue"
+   }
+  },
+  {
+   "id": "now",
+   "say": "Supporters say Britain now makes its own laws and its own trade deals. Critics point to new costs and paperwork for trade. Economists still debate the full effect.",
+   "art": {
+    "img": "14.jpg",
+    "fx": "dust",
+    "move": "in"
+   }
+  },
+  {
+   "id": "reset",
+   "say": "In twenty twenty-five, the UK and the EU agreed to work more closely again in some areas, like security and food trade. The story is not over.",
+   "cam": [
+    4,
+    51,
+    4000
+   ],
+   "hi": {
+    "AUT": "blue",
+    "BEL": "blue",
+    "HRV": "blue",
+    "CYP": "blue",
+    "EST": "blue",
+    "FIN": "blue",
+    "FRA": "blue",
+    "DEU": "blue",
+    "GRC": "blue",
+    "IRL": "blue",
+    "ITA": "blue",
+    "LVA": "blue",
+    "LTU": "blue",
+    "LUX": "blue",
+    "MLT": "blue",
+    "NLD": "blue",
+    "PRT": "blue",
+    "SVK": "blue",
+    "SVN": "blue",
+    "ESP": "blue",
+    "BGR": "blue",
+    "CZE": "blue",
+    "DNK": "blue",
+    "HUN": "blue",
+    "POL": "blue",
+    "ROU": "blue",
+    "SWE": "blue",
+    "GBR": "gold"
+   }
+  },
+  {
+   "id": "end",
+   "say": "Do you think the UK will stay outside the EU, or will it one day return? Tell me in the comments, and subscribe for more stories that shaped today's Europe.",
+   "art": {
+    "img": "12.jpg",
+    "fx": "rays",
+    "move": "out"
+   }
+  }
+ ],
+ "wide": true,
+ "fps": 24,
+ "title_until": 4.0,
+ "rev": 4,
+ "show": {
+  "two thousand and two": "2002",
+  "two thousand and six": "2006",
+  "two thousand and seven": "2007",
+  "twenty ten": "2010",
+  "twenty eleven": "2011",
+  "twenty twelve": "2012",
+  "twenty sixteen": "2016",
+  "twenty nineteen": "2019",
+  "twenty twenty": "2020",
+  "twenty twenty-three": "2023",
+  "twenty twenty-four": "2024",
+  "twenty twenty-five": "2025",
+  "twenty twenty-six": "2026",
+  "nineteen eighty-five": "1985",
+  "nineteen sixty-four": "1964",
+  "fifteen billion": "15 billion",
+  "fifty-two billion": "52 billion",
+  "three hundred and fifty million": "350 million",
+  "twenty-one": "21",
+  "twenty-nine": "29",
+  "fifty-two": "52",
+  "forty-eight": "48",
+  "fifty-five point five percent": "55.5%",
+  "fifty-five percent": "55%",
+  "two thousand three hundred": "2,300",
+  "six hundred thousand": "600,000",
+  "twelve thirty-three": "12:33",
+  "fifty million": "50 million",
+  "one hundred thousand": "100,000",
+  "ten million": "10 million",
+  "eight hundred million": "800 million",
+  "twenty-seven kilometres": "27 km",
+  "fifty-seven kilometres": "57 km",
+  "twenty-eight million": "28 million",
+  "forty-five degrees Celsius": "45°C",
+  "twelve": "12",
+  "seventeen": "17",
+  "fifteen": "15",
+  "Eight": "8",
+  "Nine": "9",
+  "half a percent": "0.5%",
+  "January first": "January 1",
+  "June twenty-third": "June 23",
+  "January thirty-first": "January 31",
+  "May twenty-first": "May 21",
+  "June third": "June 3",
+  "April fifteenth": "April 15",
+  "April twenty-eighth": "April 28",
+  "December seventh": "December 7",
+  "July fourth": "July 4",
+  "June first": "June 1",
+  "eleven at night": "11 PM",
+  "nineteen hundred": "1900",
+  "nineteen oh one": "1901",
+  "nineteen oh two": "1902",
+  "nineteen oh three": "1903",
+  "nineteen oh four": "1904",
+  "nineteen oh five": "1905",
+  "nineteen oh six": "1906",
+  "nineteen oh seven": "1907",
+  "nineteen oh eight": "1908",
+  "nineteen oh nine": "1909",
+  "nineteen ten": "1910",
+  "nineteen eleven": "1911",
+  "nineteen twelve": "1912",
+  "nineteen thirteen": "1913",
+  "nineteen fourteen": "1914",
+  "nineteen fifteen": "1915",
+  "nineteen sixteen": "1916",
+  "nineteen seventeen": "1917",
+  "nineteen eighteen": "1918",
+  "nineteen nineteen": "1919",
+  "nineteen twenty": "1920",
+  "nineteen twenty-one": "1921",
+  "nineteen twenty-two": "1922",
+  "nineteen twenty-three": "1923",
+  "nineteen twenty-four": "1924",
+  "nineteen twenty-five": "1925",
+  "nineteen twenty-six": "1926",
+  "nineteen twenty-seven": "1927",
+  "nineteen twenty-eight": "1928",
+  "nineteen twenty-nine": "1929",
+  "nineteen thirty": "1930",
+  "nineteen thirty-one": "1931",
+  "nineteen thirty-two": "1932",
+  "nineteen thirty-three": "1933",
+  "nineteen thirty-four": "1934",
+  "nineteen thirty-five": "1935",
+  "nineteen thirty-six": "1936",
+  "nineteen thirty-seven": "1937",
+  "nineteen thirty-eight": "1938",
+  "nineteen thirty-nine": "1939",
+  "nineteen forty": "1940",
+  "nineteen forty-one": "1941",
+  "nineteen forty-two": "1942",
+  "nineteen forty-three": "1943",
+  "nineteen forty-four": "1944",
+  "nineteen forty-five": "1945",
+  "nineteen forty-six": "1946",
+  "nineteen forty-seven": "1947",
+  "nineteen forty-eight": "1948",
+  "nineteen forty-nine": "1949",
+  "nineteen fifty": "1950",
+  "nineteen fifty-one": "1951",
+  "nineteen fifty-two": "1952",
+  "nineteen fifty-three": "1953",
+  "nineteen fifty-four": "1954",
+  "nineteen fifty-five": "1955",
+  "nineteen fifty-six": "1956",
+  "nineteen fifty-seven": "1957",
+  "nineteen fifty-eight": "1958",
+  "nineteen fifty-nine": "1959",
+  "nineteen sixty": "1960",
+  "nineteen sixty-one": "1961",
+  "nineteen sixty-two": "1962",
+  "nineteen sixty-three": "1963",
+  "nineteen sixty-five": "1965",
+  "nineteen sixty-six": "1966",
+  "nineteen sixty-seven": "1967",
+  "nineteen sixty-eight": "1968",
+  "nineteen sixty-nine": "1969",
+  "nineteen seventy": "1970",
+  "nineteen seventy-one": "1971",
+  "nineteen seventy-two": "1972",
+  "nineteen seventy-three": "1973",
+  "nineteen seventy-four": "1974",
+  "nineteen seventy-five": "1975",
+  "nineteen seventy-six": "1976",
+  "nineteen seventy-seven": "1977",
+  "nineteen seventy-eight": "1978",
+  "nineteen seventy-nine": "1979",
+  "nineteen eighty": "1980",
+  "nineteen eighty-one": "1981",
+  "nineteen eighty-two": "1982",
+  "nineteen eighty-three": "1983",
+  "nineteen eighty-four": "1984",
+  "nineteen eighty-six": "1986",
+  "nineteen eighty-seven": "1987",
+  "nineteen eighty-eight": "1988",
+  "nineteen eighty-nine": "1989",
+  "nineteen ninety": "1990",
+  "nineteen ninety-one": "1991",
+  "nineteen ninety-two": "1992",
+  "nineteen ninety-three": "1993",
+  "nineteen ninety-four": "1994",
+  "nineteen ninety-five": "1995",
+  "nineteen ninety-six": "1996",
+  "nineteen ninety-seven": "1997",
+  "nineteen ninety-eight": "1998",
+  "nineteen ninety-nine": "1999",
+  "two thousand and one": "2001",
+  "twenty oh one": "2001",
+  "twenty oh two": "2002",
+  "two thousand and three": "2003",
+  "twenty oh three": "2003",
+  "two thousand and four": "2004",
+  "twenty oh four": "2004",
+  "two thousand and five": "2005",
+  "twenty oh five": "2005",
+  "twenty oh six": "2006",
+  "twenty oh seven": "2007",
+  "two thousand and eight": "2008",
+  "twenty oh eight": "2008",
+  "two thousand and nine": "2009",
+  "twenty oh nine": "2009",
+  "twenty thirteen": "2013",
+  "twenty fourteen": "2014",
+  "twenty fifteen": "2015",
+  "twenty seventeen": "2017",
+  "twenty eighteen": "2018",
+  "twenty twenty-one": "2021",
+  "twenty twenty-two": "2022",
+  "twenty twenty-seven": "2027",
+  "twenty twenty-eight": "2028",
+  "twenty twenty-nine": "2029",
+  "twenty thirty": "2030",
+  "nine hundred and twenty": "920",
+  "sixteen twelve": "1612",
+  "eighteen twenty-one": "1821",
+  "eighteen twenty-three": "1823",
+  "sixteen thousand": "16,000",
+  "twenty-eight thousand": "28,000",
+  "eight hundred": "800",
+  "five million": "5 million",
+  "one point three billion": "1.3 billion",
+  "nine hundred": "900",
+  "three percent": "3%",
+  "sixty percent": "60%",
+  "fifty-one point nine percent": "51.9%",
+  "seventeen point four million": "17.4 million",
+  "sixteen point one million": "16.1 million",
+  "five hundred euro": "€500",
+  "five cents": "5 cents",
+  "twenty-first": "21st",
+  "forty-seven": "47",
+  "one thousand degrees": "1,000 degrees",
+  "three hundred million": "300 million",
+  "two thousand": "2000",
+  "April fourteenth": "April 14",
+  "April sixteenth": "April 16",
+  "April eighteenth": "April 18",
+  "April twenty-third": "April 23"
+ },
+ "art_dir": "art/brexit-explained"
+}

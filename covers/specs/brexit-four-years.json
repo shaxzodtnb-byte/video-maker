@@ -1,0 +1,49 @@
+{
+ "kind": "map",
+ "cam": [
+  -1,
+  53.5,
+  1900
+ ],
+ "gold": [
+  "GBR"
+ ],
+ "blue": [
+  "IRL",
+  "FRA",
+  "BEL",
+  "NLD",
+  "DEU",
+  "DNK",
+  "ESP",
+  "PRT",
+  "LUX"
+ ],
+ "red": [],
+ "top": "52% vs 48%",
+ "big": "SPLIT IN HALF",
+ "big_col": "#FFD60A",
+ "flags": [
+  [
+   "GB",
+   -1.5,
+   52.5
+  ],
+  [
+   "IE",
+   -8,
+   53.2
+  ],
+  [
+   "FR",
+   2.3,
+   47.5
+  ]
+ ],
+ "emoji": "1f631",
+ "arrow": [
+  -1.5,
+  52.5
+ ],
+ "name": "brexit-four-years"
+}

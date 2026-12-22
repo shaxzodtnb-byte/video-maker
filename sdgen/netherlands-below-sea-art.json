@@ -1,0 +1,14 @@
+{
+ "model": "lightning",
+ "width": 768,
+ "height": 1344,
+ "seed": 31,
+ "prompts": [
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: Many old Dutch windmills pumping water from a flooded marsh into a canal, green flat fields, farmers with buckets, blue sky",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: Many old Dutch windmills pumping water from a flooded marsh into a canal, green flat fields, farmers with buckets, blue sky",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: A flooded Dutch village at night after a storm, people waiting on rooftops, small rescue rowing boats, dark water, moonlight",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: A flooded Dutch village at night after a storm, people waiting on rooftops, small rescue rowing boats, dark water, moonlight",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: A giant modern storm surge barrier with two huge white curved steel arms closing across a wide river, stormy sea, ships waiting",
+  "3D render of cute chibi toy figurines with big heads, miniature diorama, soft warm light, highly detailed, vertical: A giant modern storm surge barrier with two huge white curved steel arms closing across a wide river, stormy sea, ships waiting"
+ ]
+}

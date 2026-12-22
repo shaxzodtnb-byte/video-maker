@@ -14,7 +14,7 @@ concurrency: ask
 jobs:
   ask:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
