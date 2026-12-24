@@ -128,3 +128,32 @@ Dropped from Gemini on Dec 21: Ursids long video on Dec 22 (peak is the night of
 "Lake-Effect Snow Tsunamis" (invented term) and "6 feet in 12 hours" (no source); "Tug Hill 300 inches" (not checked);
 "tears in the sunshield" (none in flight); "hot side boils water" (NASA: ~185 F); "perihelion Jan 4" (it is Jan 3 03:00 UTC = Jan 2 evening in the US);
 "find Venus at dusk" (Venus is a morning star in January 2027); Video 6 duplicate of the January guide; Gemini forecast "1,000 subs by May 2027" (not supported by current numbers).
+
+## Update Dec 24 (growth review ask-growth-261224, checked by Claude)
+Reality check (API, Dec 24): 8 subs (365d +12 / -4). Long-form 1.7 watch hours in 365 days (85 views). Shorts 8,906 views in 365 days, avg view 30 s,
+~1.0 sub per 1,000 Shorts views. Daily views 4,930 (Dec 12) -> 158 (Dec 19) -> 43 (Dec 20) -> 9 (Dec 21). Shorts feed = 93% of views.
+Plan execution: NOTHING uploaded Dec 21-24. Dec 21 plan (Buffalo, Apollo 8, Webb, January guide, perihelion, polar vortex) not produced. 0 of 3 long videos this week.
+Forecast at current pace (~8 net subs / 28 days): 1,000 subs ~10 years away; worse than the Dec 13 base scenario (needs ~125 net subs/month from now).
+Gemini's "June-July 2027 for 1,000 subs + 8,000 hours" is not supported by any current number.
+
+Next six long videos (need owner approval; Gemini again suggests 6-8 min instead of 15 - owner's call):
+| Release | Working title | Event / date | Checked facts (source) |
+|---|---|---|---|
+| Sun Dec 27 | 344 Ways to Fail: Webb's Week of Terror | Webb launched Dec 25, 2021 (5 years); sunshield Dec 28 - Jan 4, 2022 | as in Dec 21 row (NASA, JATIS 2024) |
+| Tue Dec 29 | Must-See Sky Events in January 2027 (USA) | Perihelion Jan 2 evening US; Venus greatest western elongation Jan 3 (~47 deg, mag -4.6, MORNING); Quadrantids peak Jan 4 ~03:25-03:30 UTC = ~10:30 p.m. EST Jan 3; new moon Jan 7; Wolf supermoon Jan 22 12:17 UTC (only supermoon of 2027); Moon-Jupiter ~1.4-1.8 deg Jan 23-24; Moon-Mars ~6 deg Jan 24 | Star Walk 2027 calendar, Sterngucker, EarthSky |
+| Thu Dec 31 | Earth Is Closest to the Sun This Weekend. So Why Is It Freezing? | Perihelion Jan 3 ~02:33-02:38 UTC = Jan 2 ~9:35 p.m. EST, 91,406,556 mi | timeanddate, EarthSky |
+| Sun Jan 3 (morning) | Tonight's Meteor Peak Lasts Only Hours | Quadrantids peak ~10:30 p.m. EST Jan 3; thin waning crescent; IMO ZHR ~80 (60-200), ~100/h ideal per EarthSky; real counts tens/h; parent 2003 EH1 | EarthSky Dec 18, Star Walk |
+| Tue Jan 5 | Venus at Its Farthest From the Sun: The Morning "Star" | Greatest western elongation Jan 3 (47 deg), visible before dawn | Star Walk; FALLBACK slot: polar vortex explainer ONLY if NWS/CPC confirms January cold (Dec 15-17 forecasts say "possible", not confirmed) |
+| Thu Jan 7 | Four Dots That Broke the Universe | Galileo first saw Jupiter's moons Jan 7, 1610 (417 years); Jupiter bright in the evening, opposition Feb 10-11 | Galileo's Sidereus Nuncius (1610) |
+
+Shorts (5 per long video, Related video = that long video):
+- Webb: 344 WAYS TO FAIL / THIN AS A HAIR / 185 F vs -388 F / NO REPAIR CREW / A MILLION MILES AWAY
+- January guide: VENUS BEFORE SUNRISE / A DELETED CONSTELLATION / CLOSEST TO THE SUN / WOLF SUPERMOON JAN 22 / MOON MEETS JUPITER
+- Perihelion: CLOSEST, STILL FREEZING / 7% MORE SUNLIGHT / IT'S THE TILT / EARTH IS FASTEST NOW / THE SEASONS WILL FLIP
+- Quadrantids: PEAK TONIGHT 10:30 PM ET / ONLY A FEW HOURS / NAMED AFTER A DEAD CONSTELLATION / A ROCK, NOT A COMET? / NO MOON TO RUIN IT
+- Venus: BRIGHTEST THING AT DAWN / IT'S NOT A STAR / SEE IT IN DAYLIGHT? (verify) / HOTTER THAN MERCURY / WHY IT HAS PHASES
+- Galileo: 4 DOTS, 1610 / HE THOUGHT THEY WERE STARS / FIND JUPITER TONIGHT / BINOCULARS SHOW THEM / AN OCEAN ON EUROPA
+
+Dropped from Gemini on Dec 24: "perihelion Jan 4" (Jan 3 UTC = Jan 2 evening in the US); "120 meteors/fireballs per hour" (IMO ZHR ~80, real counts much lower);
+"look north after midnight" (radiant in the NE, peak is in the evening for the US); Webb Shorts "found something impossible", "NASA unexpected", "secret mirror" (vague clickbait, no fact);
+polar vortex as a fixed Jan 5 topic ("stratospheric collapse freezing the US", "jet stream snapping in half", "50-degree flash freeze" - not forecast by NWS); "CapCut batch editing" (owner's pipeline is automated).
