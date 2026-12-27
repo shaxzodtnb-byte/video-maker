@@ -190,7 +190,26 @@ def relief(cam, k, cl):
             im.paste(src.resize((ow, oh), Image.BICUBIC, box=(cx0, cy0, cx1, cy1)), (round((cx0 - x0) * sx), round((cy0 - y0) * sy)))
     a = np.asarray(im.convert('RGBA'))[..., [2, 1, 0, 3]].copy()
     return cairo.ImageSurface.create_for_data(memoryview(a), cairo.FORMAT_ARGB32, W, H, W * 4), a
-LP = [None]
+LP = [None]; EXT = [0]
+def slabs(ctx, bs, SL, km=1500):
+    """extruded country slabs (reference look): soft shadow, darker side walls, terrain on the lit top face, white rim. Returns the lift in px."""
+    EXH = J.get('ext', 42) * min(1.3, (1700 / km) ** .55) * (.55 if km < 900 else 1); SL = sorted(SL, key=lambda q: np.mean([Q[:, 1].mean() for Q in q[0]])); top = 0
+    for qs, col, al, u in SL:
+        e = EXH * u * (.35 + .65 * al); top = max(top, e)
+        for k, a in ((18, .10), (12, .12), (7, .14), (3, .16)):
+            ctx.save(); ctx.translate(k * .8, k * 1.2 - 0)
+            for Q in qs: path(ctx, Q)
+            ctx.set_source_rgba(0, 0, .05, a); ctx.fill(); ctx.restore()
+        n = max(2, int(e / 3)); 
+        for i in range(n + 1):
+            ctx.save(); ctx.translate(0, -e * i / n)
+            for Q in qs: path(ctx, Q)
+            sh = .32 + .30 * i / n; ctx.set_source_rgb(*[c * sh for c in col]); ctx.fill(); ctx.restore()
+        ctx.save(); ctx.translate(0, -e)
+        for Q in qs: path(ctx, Q)
+        ctx.clip_preserve(); ctx.save(); ctx.translate(0, e); ctx.set_source_surface(bs, 0, -e); ctx.paint(); ctx.restore()
+        ctx.set_source_rgba(*col, .62 * al); ctx.fill_preserve(); ctx.set_source_rgba(1, 1, 1, .95); ctx.set_line_width(3.4); ctx.stroke(); ctx.restore(); ctx.reset_clip()
+    return top
 def mapimg(t):
     cam = cam_at(t); P, k, cl = proj(cam); vb = view_bb(cam, k, cl)
     tb, b, hcol = beat_at(t)
@@ -212,7 +231,7 @@ def mapimg(t):
             if i + sf < len(bt['s']) and t >= bt['s'][i + sf][0] - .1: lit[iso] = b.get('seq_color', 'blue')
     since = t - (tb - .25); prev = beat_prev(t)
     land = hexrgb(B['map']['land'])
-    TG_ = {}
+    TG_ = {}; SL = []
     for iso, c in G.items():
         bb = c['bb']
         if bb[2] < vb[0] or bb[0] > vb[2] or bb[3] < vb[1] or bb[1] > vb[3]: continue
@@ -237,6 +256,9 @@ def mapimg(t):
                     tg = hexrgb((DPAL if DAY else PAL)[pc]); TG_[iso] = tg; u2 = ease(since / .5); rc = tuple(col[i] + (tg[i] - col[i]) * .92 * u2 for i in range(3))
             groups.setdefault(rc, []).append(Q)
         for rc, qs in groups.items():
+            if SAT and DAY and rc != land:
+                a_ = max(abs(rc[i] - land[i]) for i in range(3)) / max(1e-6, max(abs(TG_[iso][i] - land[i]) for i in range(3))) if iso in TG_ else 1
+                SL.append((qs, TG_.get(iso, rc), min(1, a_), 1 if prev.get(iso) == lit.get(iso) else ease(since / .6))); continue
             for Q in qs: path(ctx, Q)
             if DAY:
                 if rc != land:  # lit: translucent colour over the relief, strong white edge
@@ -250,6 +272,7 @@ def mapimg(t):
             else:
                 ctx.set_source_rgb(*rc); ctx.fill_preserve()
                 ctx.set_source_rgba(*hexrgb(B['map']['border']), B['map']['border_alpha']); ctx.set_line_width(1.6 if cam[2] < 3500 else 1.1); ctx.stroke()
+    if SL: EXT[0] = slabs(ctx, bs, SL, cam[2])
     # lakes (in sea colour; one may glow)
     for nm, rings in LAKES.items():
         glow = b.get('lake') == nm
