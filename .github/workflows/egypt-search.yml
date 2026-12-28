@@ -1,5 +1,5 @@
 name: egypt-search
-# Commons picture search for the Egypt video: push egypt/q.py -> release eg-search2
+# Commons picture search for the Egypt video: push egypt/q.py -> release eg-search3
 on:
   push:
     paths: ["egypt/q.py"]
@@ -12,7 +12,7 @@ jobs:
     env: { GH_TOKEN: "${{ github.token }}" }
     steps:
       - uses: actions/checkout@v4
-      - run: python3 -u egypt/s.py; tar cf th.tar -C out .
+      - run: timeout 1300 python3 -u egypt/s.py; tar cf th.tar -C out .
       - run: |
-          gh release delete eg-search2 --yes --cleanup-tag 2>/dev/null || true
-          gh release create eg-search2 th.tar out/cand.json --title eg-search2 --notes "-"
+          gh release delete eg-search3 --yes --cleanup-tag 2>/dev/null || true
+          gh release create eg-search3 th.tar out/cand.json --title eg-search3 --notes "-"

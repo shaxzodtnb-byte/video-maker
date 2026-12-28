@@ -12,17 +12,17 @@ def get(u):
 D={};os.makedirs('out',exist_ok=True)
 for l in Q.split('\n'):
     k,q=l.split('|');o=[]
-    for lic in('unrestricted','attribution'):
-        u='https://commons.wikimedia.org/w/api.php?'+urllib.parse.urlencode(dict(action='query',format='json',generator='search',gsrsearch=f'{q} filetype:bitmap haslicense:{lic}',gsrnamespace=6,gsrlimit=8,prop='imageinfo',iiprop='url|extmetadata|size',iiurlwidth=500))
-        for a_ in range(6):
-            r=json.loads(get(u) or '{}')
-            if 'error' not in r and ('query' in r or 'batchcomplete' in r):break
-            print('retry',k,str(r)[:120],flush=True);time.sleep(5)
-        for p in sorted((r.get('query',{}).get('pages',{}) or {}).values(),key=lambda p:p.get('index',0)):
-            ii=p['imageinfo'][0];m=ii['extmetadata'];g=lambda z:re.sub('<[^>]+>','',(m.get(z,{}) or {}).get('value','')).strip()
-            if ii['width']<1100:continue
-            o.append(dict(t=p['title'],u=ii['url'],th=ii.get('thumburl'),w=ii['width'],h=ii['height'],lic=g('LicenseShortName'),by=g('Artist')[:80]))
-        time.sleep(.5)
+    u='https://commons.wikimedia.org/w/api.php?'+urllib.parse.urlencode(dict(action='query',format='json',generator='search',gsrsearch=f'{q} filetype:bitmap haslicense:unrestricted|attribution',gsrnamespace=6,gsrlimit=14,prop='imageinfo',iiprop='url|extmetadata|size',iiurlwidth=500))
+    r={}
+    for a_ in range(3):
+        r=json.loads(get(u) or '{}')
+        if 'error' not in r and ('query' in r or 'batchcomplete' in r):break
+        print('retry',k,str(r)[:120],flush=True);time.sleep(5)
+    for p in sorted((r.get('query',{}).get('pages',{}) or {}).values(),key=lambda p:p.get('index',0)):
+        ii=p['imageinfo'][0];m=ii['extmetadata'];g=lambda z:re.sub('<[^>]+>','',(m.get(z,{}) or {}).get('value','')).strip()
+        if ii['width']<1000 or 'SA' in g('LicenseShortName'):continue
+        o.append(dict(t=p['title'],u=ii['url'],th=ii.get('thumburl'),w=ii['width'],h=ii['height'],lic=g('LicenseShortName'),by=g('Artist')[:80]))
+    time.sleep(1)
     for i,x in enumerate(o):
         b=get(x['th'])
         if b:open(f'out/th_{k}_{i}.jpg','wb').write(b)
