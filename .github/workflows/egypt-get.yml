@@ -1,0 +1,21 @@
+name: egypt-get
+# Chosen Commons pictures: push egypt/pickN.txt -> release eg-pickN (pics.tar)
+on:
+  push:
+    paths: ["egypt/pick*.txt"]
+permissions:
+  contents: write
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - run: pip install -q pillow
+      - run: |
+          f=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- egypt | grep pick | head -1); n=eg-$(basename $f .txt)
+          python3 -u egypt/get.py $f; tar cf pics.tar -C out .
+          gh release delete $n --yes --cleanup-tag 2>/dev/null || true
+          gh release create $n pics.tar --title $n --notes "-"
