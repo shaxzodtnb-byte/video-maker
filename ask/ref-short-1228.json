@@ -1,0 +1,3 @@
+{"model": "gemini-3.5-flash", "videos": [
+ {"label": "User's reference Short", "url": "https://www.youtube.com/watch?v=zbmGmC0wgFg", "start": 0, "end": 60, "fps": 2}],
+ "prompt": "Watch this YouTube Short. Describe precisely how it is made so a team can clone the look: title/topic, hook (first 2 seconds, exact words), scene-by-scene visuals (image type, motion, cut rhythm in seconds), map or graphics style, text overlays/banners, narration style and pace, captions style and colors, music/sound, total length, ending. Then list what makes it work for views. Be concrete and short."}
