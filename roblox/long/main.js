@@ -1,4 +1,4 @@
-import * as E from './eng.js';import {S} from './shots.js';
+import * as E from './eng.js';import {S,thumbShot} from './shots.js';
 const {W,H,clamp,lerp,ease,seg,h1,noise,proj}=E;
 const TM=await(await fetch('timing.json')).json();
 // timeline
@@ -55,4 +55,8 @@ window.frame=(t,noj)=>{let s=TL[0];for(const x of TL)if(x.a<=t+1e-4)s=x;E.reset(
  menu(t);dialog(t);hud(t);for(const l of TM.lines){if(t<l.a-.1||t>l.b+.5)continue;if(l.sp=='S')banner(l,t);if(l.sp=='N')bubble(l,t);if(l.sp=='Q'&&t>=l.a&&t<l.e){const u=clamp((t-l.a)/.25);c.globalAlpha=Math.min(u,clamp((l.e-t)/.2));c.font=`italic ${F(70)}`;txt(l.text,W/2,H-140,68,'#dfe6f5');c.globalAlpha=1}}
  card(t);cap(t);rewind(t);endcard(t);
  return noj?0:cv.toDataURL('image/jpeg',.93)};
+window.thumb=()=>{E.reset();E.LV.tm.value=1.3;E.SK.tm.value=1.3;thumbShot(1.3);E.flush();E.gl.render(E.sc,E.cam);c.globalAlpha=1;c.globalCompositeOperation='source-over';c.drawImage(E.gl.domElement,0,0);
+ s2.globalCompositeOperation='copy';s2.filter='brightness(.72) contrast(2.1) blur(5px)';s2.drawImage(E.gl.domElement,0,0,W/6,H/6);s2.filter='none';c.globalCompositeOperation='screen';c.globalAlpha=.3;c.drawImage(sm,0,0,W,H);c.globalAlpha=1;c.globalCompositeOperation='source-over';
+ c.save();c.translate(480,470);c.rotate(-.045);txt('DO NOT',0,0,190,'#fff');txt('JOIN!',0,225,262,'#ffd83c');c.restore();
+ c.save();c.translate(330,960);c.rotate(-.02);box(-290,-70,580,140,30,'rgba(16,18,34,.92)','#fff',7);c.fillStyle='#ff3b4e';c.beginPath();c.arc(-215,2,30,0,7);c.fill();c.fillStyle='#fff';c.font=F(80);c.textAlign='left';c.textBaseline='middle';c.fillText('0 players',-160,6);c.restore();return cv.toDataURL('image/jpeg',.93)};
 window.total=TM.total;window.ok=1;
