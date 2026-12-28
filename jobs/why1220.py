@@ -14,7 +14,7 @@ EXTRA = {'four kilometres': '4 km', 'twenty-one hours': '21 hours', 'eighty': '8
          'nineteen seventy': '1970', 'twenty fourteen': '2014', 'eighteen ninety-nine': '1899', 'nineteen oh two': '1902', 'twenty-second': '22nd',
          'ten times': '10 times', 'two thousand': '2,000', 'eighteen forty-six': '1846', 'forty-ninth': '49th', 'thirteen square kilometres': '13 km²',
          'forty kilometres': '40 km', 'twenty twenty': '2020', 'twenty-two': '22', 'seven': '7', 'eleven ninety-eight': '1198', 'eighteen forty-three': '1843',
-         'five thousand': '5,000', 'nineteen ninety-five': '1995', 'fourteen ninety-seven': '1497', 'fourteen fifteen': '1415', 'thirty-one square kilometres': '31 km²',
+         'five thousand': '5,000', 'twenty-five million': '25 million', 'forty metres': '40 m', 'one fifth': '1/5', 'two centimetres': '2 cm', 'six hundred and thirty': '630', 'nineteen ninety-five': '1995', 'fourteen ninety-seven': '1497', 'fourteen fifteen': '1415', 'thirty-one square kilometres': '31 km²',
          'one hundred and seventy thousand': '170,000', 'one and a half times': '1.5 times', 'four times': '4 times', 'two': '2'}
 
 import re, copy
@@ -220,11 +220,31 @@ S['ceuta-melilla-spain-africa'] = dict(big='SPAIN IN|AFRICA', category='world', 
   cover=dict(kind='map', cam=[-4.2, 35.8, 600], gold=['ESP'], pale=['MAR'], top='SPAIN IN', big='AFRICA?!', big_col='#FFD60A',
              flags=[['ES', -4.0, 37.0], ['MA', -5.0, 34.6]], arrow=CE, emoji='1f3f0'))
 
+
+BK = [108.0, 53.5]
+S['baikal-deepest-lake'] = dict(big='DEEPEST|LAKE ON EARTH', category='world', title='WHY THIS LAKE HOLDS 1/5 OF EARTH\'S FRESH WATER', mood='curious', beats=[
+  dict(id='hook', say='This one lake holds about one fifth of the unfrozen fresh water on Earth.',
+       cam=[108.0, 53.5, 1900], lake='Lake Baikal', card='1/5', label=[['Lake Baikal', 108.0, 53.5, 'w']]),
+  dict(id='where', say='Lake Baikal sits in Siberia, a long crescent of water about six hundred and thirty kilometres long.',
+       cam=[108.0, 53.5, 1200], lake='Lake Baikal', label=[['Lake Baikal', 108.6, 53.9, 'w'], ['Siberia', 100.5, 57.5]], ring=[[108.0, 53.5]]),
+  dict(id='deep', say='It is the deepest lake on Earth, more than a mile down.',
+       cam=[108.0, 53.5, 900], lake='Lake Baikal', card='1,642 M', label=[['Lake Baikal', 108.6, 53.9, 'w']]),
+  dict(id='old', say='It is also one of the oldest, about twenty-five million years old, far older than almost any other lake.',
+       cam=[108.0, 53.5, 1500], lake='Lake Baikal', card='25 MILLION YEARS', label=[['Lake Baikal', 108.6, 53.9, 'w']]),
+  dict(id='rift', say='Baikal fills a crack in the Earth\'s crust, a rift that is still slowly widening by about two centimetres every year.',
+       cam=[108.0, 53.5, 700], lake='Lake Baikal', label=[['Lake Baikal', 108.6, 53.9, 'w']], arrows=[arrow([106.3, 52.9], [105.7, 52.6], bend=0, col='#E07B2A'), arrow([110.0, 54.2], [110.6, 54.5], bend=0, col='#E07B2A')]),
+  dict(id='ice', say='In winter the surface freezes into ice more than a metre thick. People even drive on it.', art=A(1, fx='snow', move='in')),
+  dict(id='life', say='It is home to over a thousand species found nowhere else, including the nerpa, a freshwater seal.', art=A(2, fx='none', move='out')),
+  dict(id='clear', say='The water is so clear that in spring you can see about forty metres down.',
+       cam=[108.0, 53.5, 1300], lake='Lake Baikal', card='40 M', label=[['Lake Baikal', 108.6, 53.9, 'w']]),
+  dict(id='end', say='Would you walk across a frozen lake that deep? Tell me in the comments.',
+       cam=[108.0, 53.5, 1900], lake='Lake Baikal', label=[['Lake Baikal', 108.0, 53.5, 'w']])],
+  art=['x', 'y'], cover=None)
 for n, s in S.items():
     job = dict(big=s.get('big'), min_km=s.get('min_km'), category=s['category'], title=s['title'], voice='am_michael', speed=1.0, mood=s['mood'], beats=chunk_beats(s['beats']) if '--nocut' not in sys.argv else s['beats'], map_style=MAPSTYLE, title_until=3.0,
-               show=dict(NUMS, **EXTRA), art_dir=f'art/{n}', cover=f'covers/short/{n}.jpg', rev=s.get('rev', 1))
+               show=dict(NUMS, **EXTRA), art_dir=f'art/{n}', cover=f'covers/short/{n}.jpg' if s.get('cover') else None, rev=s.get('rev', 1))
     json.dump(job, open(f'mapshort/{n}.json', 'w'), indent=1, ensure_ascii=False)
     if '--art' in sys.argv:
         json.dump(dict(model='lightning', width=768, height=1344, seed=71, prompts=[PV + p for p in s['art'] for _ in range(2)]), open(f'sdgen/{n}-art.json', 'w'), indent=1)
-    json.dump(dict(s['cover'], name=n), open(f'covers/specs/{n}.json', 'w'), indent=1)
+    if s.get('cover'): json.dump(dict(s['cover'], name=n), open(f'covers/specs/{n}.json', 'w'), indent=1)
     print(n, sum(len(b['say'].split()) for b in s['beats']), 'words')

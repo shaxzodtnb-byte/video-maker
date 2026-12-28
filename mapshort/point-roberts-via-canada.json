@@ -1111,6 +1111,11 @@
   "eleven ninety-eight": "1198",
   "eighteen forty-three": "1843",
   "five thousand": "5,000",
+  "twenty-five million": "25 million",
+  "forty metres": "40 m",
+  "one fifth": "1/5",
+  "two centimetres": "2 cm",
+  "six hundred and thirty": "630",
   "fourteen ninety-seven": "1497",
   "fourteen fifteen": "1415",
   "thirty-one square kilometres": "31 km²",
@@ -1120,6 +1125,6 @@
   "two": "2"
  },
  "cover": "covers/short/point-roberts-via-canada.jpg",
- "rev": 1,
+ "rev": "n1",
  "art_none": true
 }

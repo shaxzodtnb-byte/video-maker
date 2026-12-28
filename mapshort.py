@@ -53,7 +53,7 @@ def load(path):
 G50 = load(f'{GEO}/ne_50m_admin_0_countries.geojson'); G10 = load(f'{GEO}/ne_10m_admin_0_countries.geojson')
 LAKES = {}
 for f in json.load(open(f'{GEO}/ne_10m_lakes.geojson'))['features']:
-    if (f['properties'].get('scalerank') or 9) <= 2:
+    if (9 if f['properties'].get('scalerank') is None else f['properties']['scalerank']) <= 2:
         g = f['geometry']; polys = g['coordinates'] if g['type'] == 'MultiPolygon' else [g['coordinates']]
         LAKES.setdefault(f['properties'].get('name') or '?', []).extend(np.array(p[0]) for p in polys)
 
@@ -283,6 +283,11 @@ def mapimg(t):
         wcol = hexrgb(B['map']['water'])
         if glow:
             u = .5 + .5 * math.sin(since * 4); bl = hexrgb(C['blue']); wcol = tuple(wcol[i] + (bl[i] - wcol[i]) * (.35 + .25 * u) for i in range(3))
+        if glow and SAT:
+            for r in rings:
+                if r[:, 0].max() < vb[0] or r[:, 0].min() > vb[2] or r[:, 1].max() < vb[1] or r[:, 1].min() > vb[3]: continue
+                path(ctx, P(r))
+            u = .5 + .5 * math.sin(since * 4); ctx.set_source_rgba(.10, .72 + .1 * u, 1.0, .96); ctx.fill_preserve(); ctx.set_source_rgba(1, 1, 1, .95); ctx.set_line_width(4); ctx.stroke(); continue
         ctx.set_source_rgb(*wcol); ctx.fill()
     # route that draws itself
     if b.get('line'):

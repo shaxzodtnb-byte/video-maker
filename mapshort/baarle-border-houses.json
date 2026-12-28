@@ -917,6 +917,11 @@
    "inner": 0.1
   },
   {
+   "cam": [
+    5.59,
+    51.730000000000004,
+    272.0
+   ],
    "hi": {
     "NLD": "blue",
     "BEL": "gold"
@@ -929,11 +934,6 @@
    ],
    "id": "final",
    "say": "The last borders here were only settled in nineteen ninety-five.",
-   "cam": [
-    5.522,
-    51.730000000000004,
-    340.0
-   ],
    "gap": 0.35,
    "inner": 0.1
   },
@@ -1225,6 +1225,11 @@
   "eleven ninety-eight": "1198",
   "eighteen forty-three": "1843",
   "five thousand": "5,000",
+  "twenty-five million": "25 million",
+  "forty metres": "40 m",
+  "one fifth": "1/5",
+  "two centimetres": "2 cm",
+  "six hundred and thirty": "630",
   "fourteen ninety-seven": "1497",
   "fourteen fifteen": "1415",
   "thirty-one square kilometres": "31 km²",
@@ -1234,6 +1239,6 @@
   "two": "2"
  },
  "cover": "covers/short/baarle-border-houses.jpg",
- "rev": 1,
+ "rev": "n1",
  "art_none": true
 }
