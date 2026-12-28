@@ -22,9 +22,9 @@ for i,im in enumerate(J.get('images',[])):
     open(f'out/img-{i}.jpg','wb').write(b)
     parts.append({'text':f'Image {i}: {im.get("label","")}'})
     parts.append({'inline_data':{'mime_type':'image/jpeg','data':base64.b64encode(b).decode()}})
-# optional "audio": [{"label": "...", "url": "...mp3"}] -> Gemini listens to it
+# optional "audio": [{"label": "...", "path": "file in this repo.mp3"}] -> Gemini listens to it
 for i,a in enumerate(J.get('audio',[])):
-    b=urllib.request.urlopen(urllib.request.Request(a['url'],headers={'User-Agent':'video-maker/1.0'}),timeout=120).read()
+    b=open(a['path'],'rb').read()
     parts.append({'text':f'Audio {i}: {a.get("label","")}'});parts.append({'inline_data':{'mime_type':'audio/mp3','data':base64.b64encode(b).decode()}})
 # optional "videos": [{"label": "...", "url": "https://www.youtube.com/watch?v=...", "start": 0, "end": 180, "fps": 0.5}] -> Gemini watches the public YouTube video (sound and picture)
 for i,v in enumerate(J.get('videos',[])):
