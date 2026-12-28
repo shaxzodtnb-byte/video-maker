@@ -1,0 +1,18 @@
+name: egypt-search
+# Commons picture search for the Egypt video: push egypt/q.py -> release eg-search
+on:
+  push:
+    paths: ["egypt/q.py"]
+permissions:
+  contents: write
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -u egypt/s.py; tar cf th.tar -C out .
+      - run: |
+          gh release delete eg-search --yes --cleanup-tag 2>/dev/null || true
+          gh release create eg-search th.tar out/cand.json --title eg-search --notes "-"
