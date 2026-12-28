@@ -1,0 +1,15 @@
+{
+ "width": 768,
+ "height": 1344,
+ "seed": 21,
+ "pause": 2,
+ "idx": [
+  0,
+  2
+ ],
+ "rev": 1,
+ "prompts": [
+  "Aerial view of frozen Lake Baikal in winter, crystal clear turquoise ice with long deep cracks, snowy mountains on the horizon, a small truck far away on the ice, photorealistic, cinematic light",
+  "A grey Baikal nerpa seal resting on clear ice beside a breathing hole, soft winter light, snowy shore behind, photorealistic wildlife photo"
+ ]
+}
