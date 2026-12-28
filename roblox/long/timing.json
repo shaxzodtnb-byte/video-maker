@@ -1,0 +1,941 @@
+{
+"total": 399.678,
+"lines": [
+{
+"id": "c1",
+"sp": "H",
+"text": "This is me. Standing on the last nine blocks in the world.",
+"a": 0.25,
+"b": 3.053,
+"e": 3.293
+},
+{
+"id": "c2",
+"sp": "H",
+"text": "Below me, lava. Above me, one door. And a timer that says sixty seconds.",
+"a": 3.293,
+"b": 7.596,
+"e": 7.936
+},
+{
+"id": "c3",
+"sp": "S",
+"text": "Server shutting down. All players will be deleted.",
+"a": 7.936,
+"b": 11.297,
+"e": 11.637
+},
+{
+"id": "c4",
+"sp": "H",
+"text": "All players. That's funny. Because I'm the only one.",
+"a": 11.637,
+"b": 14.116,
+"e": 14.456
+},
+{
+"id": "c5",
+"sp": "H",
+"text": "Okay, wait. Let me go back twenty-four hours.",
+"a": 14.456,
+"b": 16.908,
+"e": 18.348
+},
+{
+"id": "j1",
+"sp": "H",
+"text": "Three in the morning. I should be asleep. Instead, I'm looking at this.",
+"a": 18.348,
+"b": 21.57,
+"e": 21.86
+},
+{
+"id": "j2",
+"sp": "H",
+"text": "A Roblox server with no name, no picture, and zero players.",
+"a": 21.86,
+"b": 25.392,
+"e": 25.682
+},
+{
+"id": "j3",
+"sp": "H",
+"text": "Just one button. Join.",
+"a": 25.682,
+"b": 26.947,
+"e": 27.287
+},
+{
+"id": "j4",
+"sp": "H",
+"text": "So I did what any smart person would do. I clicked it.",
+"a": 27.287,
+"b": 30.096,
+"e": 34.436
+},
+{
+"id": "j5",
+"sp": "H",
+"text": "And I woke up inside.",
+"a": 34.436,
+"b": 35.553,
+"e": 36.093
+},
+{
+"id": "j6",
+"sp": "H",
+"text": "A whole city. Perfect streets. Perfect trees. And nobody in it.",
+"a": 36.093,
+"b": 39.463,
+"e": 39.903
+},
+{
+"id": "j7",
+"sp": "H",
+"text": "So I opened the menu to leave. And the leave button was gone.",
+"a": 39.903,
+"b": 43.05,
+"e": 43.49
+},
+{
+"id": "j8",
+"sp": "S",
+"text": "Welcome, player one. This server will be deleted in twenty-four hours.",
+"a": 43.49,
+"b": 48.042,
+"e": 48.432
+},
+{
+"id": "j9",
+"sp": "S",
+"text": "Every few hours, I will delete one thing. At zero, that thing is you.",
+"a": 48.432,
+"b": 52.858,
+"e": 53.298
+},
+{
+"id": "j10",
+"sp": "H",
+"text": "Cool. Cool, cool, cool. I would like to go home now.",
+"a": 53.298,
+"b": 55.853,
+"e": 56.493
+},
+{
+"id": "g1",
+"sp": "S",
+"text": "Deleting. Gravity.",
+"a": 56.493,
+"b": 58.263,
+"e": 58.903
+},
+{
+"id": "g2",
+"sp": "H",
+"text": "I took one step. One.",
+"a": 58.903,
+"b": 60.309,
+"e": 61.149
+},
+{
+"id": "g3",
+"sp": "H",
+"text": "And I was above the clouds.",
+"a": 61.149,
+"b": 62.417,
+"e": 63.057
+},
+{
+"id": "g4",
+"sp": "H",
+"text": "From up there I could see the whole map. And it just stopped. Like somebody forgot to build the rest of the world.",
+"a": 63.057,
+"b": 69.043,
+"e": 69.383
+},
+{
+"id": "g5",
+"sp": "H",
+"text": "I was floating. It was beautiful. And then I heard the worst sentence of my life.",
+"a": 69.383,
+"b": 73.834,
+"e": 74.174
+},
+{
+"id": "g6",
+"sp": "S",
+"text": "Error. Gravity restored.",
+"a": 74.174,
+"b": 76.292,
+"e": 76.932
+},
+{
+"id": "g7",
+"sp": "H",
+"text": "Health bar, one hundred. Ground, very, very close.",
+"a": 76.932,
+"b": 79.716,
+"e": 80.056
+},
+{
+"id": "g8",
+"sp": "H",
+"text": "But I've played a lot of games. And in half of them, if you're sitting down when you land, you don't get hurt.",
+"a": 80.056,
+"b": 85.192,
+"e": 85.482
+},
+{
+"id": "g9",
+"sp": "H",
+"text": "So I opened my backpack, pulled out a chair, and sat down. In the sky.",
+"a": 85.482,
+"b": 89.414,
+"e": 91.254
+},
+{
+"id": "g10",
+"sp": "H",
+"text": "One health left. I have never loved a chair so much.",
+"a": 91.254,
+"b": 93.944,
+"e": 94.484
+},
+{
+"id": "n1",
+"sp": "H",
+"text": "And that's when I heard a voice.",
+"a": 94.484,
+"b": 95.737,
+"e": 96.077
+},
+{
+"id": "n2",
+"sp": "N",
+"text": "Nice weather today!",
+"a": 96.077,
+"b": 97.087,
+"e": 97.527
+},
+{
+"id": "n3",
+"sp": "H",
+"text": "An NPC. Number seven. He had one job, one smile, and exactly one sentence.",
+"a": 97.527,
+"b": 102.574,
+"e": 102.914
+},
+{
+"id": "n4",
+"sp": "H",
+"text": "I said, how do I get out of here?",
+"a": 102.914,
+"b": 104.337,
+"e": 104.627
+},
+{
+"id": "n5",
+"sp": "N",
+"text": "Nice weather today!",
+"a": 104.627,
+"b": 105.637,
+"e": 106.077
+},
+{
+"id": "n6",
+"sp": "H",
+"text": "I said, are we going to be deleted?",
+"a": 106.077,
+"b": 107.747,
+"e": 108.037
+},
+{
+"id": "n7",
+"sp": "N",
+"text": "Nice weather today!",
+"a": 108.037,
+"b": 109.047,
+"e": 109.587
+},
+{
+"id": "n8",
+"sp": "H",
+"text": "Great. The only other person in the universe, and he's a weather app.",
+"a": 109.587,
+"b": 113.023,
+"e": 113.363
+},
+{
+"id": "n9",
+"sp": "H",
+"text": "But when I walked away, he followed me.",
+"a": 113.363,
+"b": 115.016,
+"e": 115.756
+},
+{
+"id": "w1",
+"sp": "S",
+"text": "Deleting. Colors.",
+"a": 115.756,
+"b": 117.482,
+"e": 118.022
+},
+{
+"id": "w2",
+"sp": "H",
+"text": "The sky went first. Then the trees. Then the whole city turned into empty white blocks.",
+"a": 118.022,
+"b": 122.954,
+"e": 123.294
+},
+{
+"id": "w3",
+"sp": "H",
+"text": "Kind of pretty, actually. Until the next message.",
+"a": 123.294,
+"b": 125.999,
+"e": 126.339
+},
+{
+"id": "w4",
+"sp": "S",
+"text": "Deleting. Glue.",
+"a": 126.339,
+"b": 127.819,
+"e": 128.259
+},
+{
+"id": "w5",
+"sp": "H",
+"text": "Glue? What does glue even...",
+"a": 128.259,
+"b": 129.506,
+"e": 130.146
+},
+{
+"id": "w6",
+"sp": "H",
+"text": "Oh. Glue is what holds the buildings together.",
+"a": 130.146,
+"b": 132.157,
+"e": 132.497
+},
+{
+"id": "w7",
+"sp": "H",
+"text": "The first tower fell into the second. The second fell into the third. Like dominoes. And guess who was standing at the end of the line.",
+"a": 132.497,
+"b": 139.68,
+"e": 140.22
+},
+{
+"id": "w8",
+"sp": "H",
+"text": "Run!",
+"a": 140.22,
+"b": 140.738,
+"e": 141.278
+},
+{
+"id": "w9",
+"sp": "H",
+"text": "We jumped from block to block, while the blocks were still falling.",
+"a": 141.278,
+"b": 144.319,
+"e": 144.659
+},
+{
+"id": "w10",
+"sp": "H",
+"text": "Left. Right. Don't look down. I looked down.",
+"a": 144.659,
+"b": 146.623,
+"e": 146.963
+},
+{
+"id": "w11",
+"sp": "H",
+"text": "There was no ground anymore. Just a hole, with no bottom.",
+"a": 146.963,
+"b": 149.965,
+"e": 150.305
+},
+{
+"id": "w12",
+"sp": "H",
+"text": "And I slipped.",
+"a": 150.305,
+"b": 151.113,
+"e": 152.053
+},
+{
+"id": "w13",
+"sp": "H",
+"text": "Then a little square hand grabbed mine.",
+"a": 152.053,
+"b": 153.802,
+"e": 154.242
+},
+{
+"id": "w14",
+"sp": "N",
+"text": "Nice weather today.",
+"a": 154.242,
+"b": 155.254,
+"e": 155.794
+},
+{
+"id": "w15",
+"sp": "H",
+"text": "Okay. Seven was not a weather app. Seven was my friend.",
+"a": 155.794,
+"b": 158.946,
+"e": 159.686
+},
+{
+"id": "s1",
+"sp": "S",
+"text": "Deleting. Sound.",
+"a": 159.686,
+"b": 161.395,
+"e": 162.035
+},
+{
+"id": "q1",
+"sp": "Q",
+"text": "(I am screaming right now.)",
+"a": 162.035,
+"b": 164.435,
+"e": 164.575
+},
+{
+"id": "q2",
+"sp": "Q",
+"text": "(Nobody can hear it.)",
+"a": 164.575,
+"b": 166.775,
+"e": 166.915
+},
+{
+"id": "q3",
+"sp": "Q",
+"text": "(Seven is telling me something. I can guess what.)",
+"a": 166.915,
+"b": 169.815,
+"e": 169.955
+},
+{
+"id": "q4",
+"sp": "Q",
+"text": "(Wait. What is that behind us?)",
+"a": 169.955,
+"b": 172.355,
+"e": 172.495
+},
+{
+"id": "s2",
+"sp": "S",
+"text": "Error. Sound restored.",
+"a": 172.495,
+"b": 174.507,
+"e": 174.947
+},
+{
+"id": "s3",
+"sp": "H",
+"text": "Aaah! Okay. Sound is back. And so is that.",
+"a": 174.947,
+"b": 177.181,
+"e": 177.521
+},
+{
+"id": "l1",
+"sp": "H",
+"text": "Hundreds of them. No faces. Arms out. Sliding down the street, straight at us.",
+"a": 177.521,
+"b": 181.786,
+"e": 182.126
+},
+{
+"id": "l2",
+"sp": "S",
+"text": "Cleaning crew, active.",
+"a": 182.126,
+"b": 183.92,
+"e": 184.26
+},
+{
+"id": "l3",
+"sp": "H",
+"text": "They weren't players. They were the delete button, with legs.",
+"a": 184.26,
+"b": 186.844,
+"e": 187.184
+},
+{
+"id": "l4",
+"sp": "S",
+"text": "Deleting. Internet speed.",
+"a": 187.184,
+"b": 189.271,
+"e": 189.711
+},
+{
+"id": "l5",
+"sp": "H",
+"text": "And that was the meanest one. Because now, everything I did happened three seconds late.",
+"a": 189.711,
+"b": 194.415,
+"e": 194.755
+},
+{
+"id": "l6",
+"sp": "H",
+"text": "I pressed jump. Nothing. One. Two. Three. Jump.",
+"a": 194.755,
+"b": 196.989,
+"e": 197.629
+},
+{
+"id": "l7",
+"sp": "H",
+"text": "I waved at Seven. Three seconds later, I slapped him. Sorry, Seven.",
+"a": 197.629,
+"b": 201.635,
+"e": 202.175
+},
+{
+"id": "l8",
+"sp": "H",
+"text": "You can't win a fight that's three seconds behind. Unless you fight the future.",
+"a": 202.175,
+"b": 206.163,
+"e": 206.503
+},
+{
+"id": "l9",
+"sp": "H",
+"text": "So I walked up to an empty spot, looked at nobody, and swung as hard as I could.",
+"a": 206.503,
+"b": 211.082,
+"e": 211.522
+},
+{
+"id": "l10",
+"sp": "H",
+"text": "One. Two. Three.",
+"a": 211.522,
+"b": 212.575,
+"e": 214.715
+},
+{
+"id": "l11",
+"sp": "H",
+"text": "Best slap of my life. And they never saw it coming.",
+"a": 214.715,
+"b": 217.262,
+"e": 218.002
+},
+{
+"id": "z1",
+"sp": "S",
+"text": "Deleting. Size.",
+"a": 218.002,
+"b": 219.685,
+"e": 220.225
+},
+{
+"id": "z2",
+"sp": "H",
+"text": "For a second, nothing changed. Then I looked up at a flower.",
+"a": 220.225,
+"b": 223.45,
+"e": 223.79
+},
+{
+"id": "z3",
+"sp": "H",
+"text": "Not down. Up. The flower was taller than a house, and I was as big as a peanut.",
+"a": 223.79,
+"b": 227.907,
+"e": 228.347
+},
+{
+"id": "z4",
+"sp": "H",
+"text": "And Seven? Seven went the other way.",
+"a": 228.347,
+"b": 230.022,
+"e": 230.562
+},
+{
+"id": "z5",
+"sp": "N",
+"text": "Nice weather today!",
+"a": 230.562,
+"b": 231.572,
+"e": 232.212
+},
+{
+"id": "z6",
+"sp": "H",
+"text": "He was taller than every tower in the city. And he was so happy about it.",
+"a": 232.212,
+"b": 236.065,
+"e": 236.505
+},
+{
+"id": "z7",
+"sp": "H",
+"text": "He put me in his hand, and carried me across the whole map. It took nine steps.",
+"a": 236.505,
+"b": 240.529,
+"e": 240.969
+},
+{
+"id": "z8",
+"sp": "H",
+"text": "And up there, I told him everything. My school. My room. My sister, who always steals my charger.",
+"a": 240.969,
+"b": 246.699,
+"e": 247.039
+},
+{
+"id": "z9",
+"sp": "H",
+"text": "He didn't understand a word. But he listened like it was the best story in the world.",
+"a": 247.039,
+"b": 251.265,
+"e": 251.905
+},
+{
+"id": "z10",
+"sp": "S",
+"text": "Error. Size restored.",
+"a": 251.905,
+"b": 254.075,
+"e": 254.515
+},
+{
+"id": "z11",
+"sp": "H",
+"text": "Which is bad news, when you're sitting in somebody's hand, three hundred feet up.",
+"a": 254.515,
+"b": 258.555,
+"e": 259.895
+},
+{
+"id": "z12",
+"sp": "H",
+"text": "He caught me. Of course he caught me.",
+"a": 259.895,
+"b": 261.588,
+"e": 262.228
+},
+{
+"id": "a1",
+"sp": "H",
+"text": "For one whole minute, it was quiet. Then the clouds opened.",
+"a": 262.228,
+"b": 265.075,
+"e": 265.515
+},
+{
+"id": "a2",
+"sp": "H",
+"text": "It was an arrow. A white one, as big as an airplane. The same arrow you have on your computer.",
+"a": 265.515,
+"b": 270.641,
+"e": 270.981
+},
+{
+"id": "a3",
+"sp": "H",
+"text": "Somebody was out there. And somebody was cleaning up.",
+"a": 270.981,
+"b": 273.562,
+"e": 273.902
+},
+{
+"id": "a4",
+"sp": "H",
+"text": "It clicked on the school. Delete. It clicked on the park. Delete.",
+"a": 273.902,
+"b": 276.979,
+"e": 277.419
+},
+{
+"id": "a5",
+"sp": "H",
+"text": "And then, it clicked on Seven.",
+"a": 277.419,
+"b": 278.738,
+"e": 279.178
+},
+{
+"id": "a6",
+"sp": "S",
+"text": "Delete this object?",
+"a": 279.178,
+"b": 280.895,
+"e": 281.235
+},
+{
+"id": "a7",
+"sp": "H",
+"text": "No, no, no, no, no!",
+"a": 281.235,
+"b": 282.393,
+"e": 282.733
+},
+{
+"id": "a8",
+"sp": "H",
+"text": "I grabbed him and pulled him onto the spawn pad. Because in every game, the spawn pad is locked. You can't delete the place where everybody starts.",
+"a": 282.733,
+"b": 290.715,
+"e": 291.055
+},
+{
+"id": "a9",
+"sp": "H",
+"text": "The arrow clicked. It missed. And it deleted its own toolbox.",
+"a": 291.055,
+"b": 294.234,
+"e": 294.774
+},
+{
+"id": "a10",
+"sp": "H",
+"text": "And out of that toolbox, fell this.",
+"a": 294.774,
+"b": 296.314,
+"e": 296.954
+},
+{
+"id": "a11",
+"sp": "S",
+"text": "Admin hammer. Ten uses left.",
+"a": 296.954,
+"b": 299.448,
+"e": 300.088
+},
+{
+"id": "f1",
+"sp": "S",
+"text": "Final hour. Deleting. The floor.",
+"a": 300.088,
+"b": 302.624,
+"e": 303.164
+},
+{
+"id": "f2",
+"sp": "H",
+"text": "You know that game every kid plays, where the floor is lava? Yeah. About that.",
+"a": 303.164,
+"b": 307.23,
+"e": 307.57
+},
+{
+"id": "f3",
+"sp": "H",
+"text": "Seven pointed up. High above the city, there was a door made of light. And on it, one word. Leave.",
+"a": 307.57,
+"b": 312.9,
+"e": 313.34
+},
+{
+"id": "f4",
+"sp": "H",
+"text": "Ten uses. Ten platforms. One swing, one block.",
+"a": 313.34,
+"b": 316.256,
+"e": 316.596
+},
+{
+"id": "f5",
+"sp": "H",
+"text": "Ten. Nine. Eight. We climbed. And the lava climbed faster.",
+"a": 316.596,
+"b": 319.541,
+"e": 319.881
+},
+{
+"id": "f6",
+"sp": "H",
+"text": "Six. Five. Four. The spawn pad went under.",
+"a": 319.881,
+"b": 322.235,
+"e": 322.575
+},
+{
+"id": "f7",
+"sp": "H",
+"text": "Three. Two. One. And the hammer broke.",
+"a": 322.575,
+"b": 324.244,
+"e": 324.884
+},
+{
+"id": "f8",
+"sp": "H",
+"text": "Which brings us back here. The last nine blocks in the world. Sixty seconds. And a door I can't reach.",
+"a": 324.884,
+"b": 330.511,
+"e": 330.851
+},
+{
+"id": "f9",
+"sp": "H",
+"text": "I did the math. My best jump was half of what I needed.",
+"a": 330.851,
+"b": 333.666,
+"e": 334.106
+},
+{
+"id": "f10",
+"sp": "H",
+"text": "Then Seven tapped my shoulder. He got down low, and put his hands together. Like a step.",
+"a": 334.106,
+"b": 338.867,
+"e": 339.307
+},
+{
+"id": "f11",
+"sp": "H",
+"text": "I said, no. If you throw me up there, who throws you?",
+"a": 339.307,
+"b": 341.772,
+"e": 342.312
+},
+{
+"id": "f12",
+"sp": "H",
+"text": "He looked at the lava. He looked at the red, broken sky. And he smiled.",
+"a": 342.312,
+"b": 346.111,
+"e": 346.651
+},
+{
+"id": "f13",
+"sp": "N",
+"text": "Nice weather today.",
+"a": 346.651,
+"b": 347.663,
+"e": 348.403
+},
+{
+"id": "f14",
+"sp": "S",
+"text": "Five. Four.",
+"a": 348.403,
+"b": 349.674,
+"e": 350.014
+},
+{
+"id": "f15",
+"sp": "H",
+"text": "And he threw me.",
+"a": 350.014,
+"b": 350.855,
+"e": 351.495
+},
+{
+"id": "f16",
+"sp": "S",
+"text": "Three. Two. One.",
+"a": 351.495,
+"b": 353.062,
+"e": 355.202
+},
+{
+"id": "h1",
+"sp": "H",
+"text": "I woke up at my desk. Three-oh-one in the morning. Only one minute had passed.",
+"a": 355.202,
+"b": 359.485,
+"e": 359.925
+},
+{
+"id": "h2",
+"sp": "H",
+"text": "The server was gone. No name. No picture. Like it never existed.",
+"a": 359.925,
+"b": 363.55,
+"e": 363.99
+},
+{
+"id": "h3",
+"sp": "H",
+"text": "So it was a dream. Right? I reached for my glass of water.",
+"a": 363.99,
+"b": 366.81,
+"e": 367.25
+},
+{
+"id": "h4",
+"sp": "H",
+"text": "And floating right in front of me, I saw this.",
+"a": 367.25,
+"b": 369.428,
+"e": 369.968
+},
+{
+"id": "h5",
+"sp": "H",
+"text": "Slot one, water. Slot two, one very brave chair.",
+"a": 369.968,
+"b": 372.515,
+"e": 373.255
+},
+{
+"id": "h6",
+"sp": "H",
+"text": "And then, somebody knocked on my door.",
+"a": 373.255,
+"b": 375.0,
+"e": 376.04
+},
+{
+"id": "h7",
+"sp": "H",
+"text": "At three in the morning.",
+"a": 376.04,
+"b": 377.032,
+"e": 377.472
+},
+{
+"id": "h8",
+"sp": "H",
+"text": "I opened it.",
+"a": 377.472,
+"b": 378.277,
+"e": 379.117
+},
+{
+"id": "h9",
+"sp": "N",
+"text": "Nice weather today!",
+"a": 379.117,
+"b": 380.128,
+"e": 384.668
+},
+{
+"id": "h10",
+"sp": "S",
+"text": "Players online. Two. Next deletion, in twenty-four hours.",
+"a": 384.668,
+"b": 388.692,
+"e": 389.232
+},
+{
+"id": "h11",
+"sp": "H",
+"text": "So, quick question. If it was your world, what would you never let them delete? Tell me in the comments. Because we're going to need a list.",
+"a": 389.232,
+"b": 396.038,
+"e": 399.678
+}
+]
+}
