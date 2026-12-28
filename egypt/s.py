@@ -13,7 +13,11 @@ D={};os.makedirs('out',exist_ok=True)
 for l in Q.split('\n'):
     k,q=l.split('|');o=[]
     for lic in('unrestricted','attribution'):
-        r=json.loads(get('https://commons.wikimedia.org/w/api.php?'+urllib.parse.urlencode(dict(action='query',format='json',generator='search',gsrsearch=f'{q} filetype:bitmap haslicense:{lic}',gsrnamespace=6,gsrlimit=8,prop='imageinfo',iiprop='url|extmetadata|size',iiurlwidth=500))) or '{}')
+        u='https://commons.wikimedia.org/w/api.php?'+urllib.parse.urlencode(dict(action='query',format='json',generator='search',gsrsearch=f'{q} filetype:bitmap haslicense:{lic}',gsrnamespace=6,gsrlimit=8,prop='imageinfo',iiprop='url|extmetadata|size',iiurlwidth=500))
+        for a_ in range(6):
+            r=json.loads(get(u) or '{}')
+            if 'error' not in r and ('query' in r or 'batchcomplete' in r):break
+            print('retry',k,str(r)[:120],flush=True);time.sleep(5)
         for p in sorted((r.get('query',{}).get('pages',{}) or {}).values(),key=lambda p:p.get('index',0)):
             ii=p['imageinfo'][0];m=ii['extmetadata'];g=lambda z:re.sub('<[^>]+>','',(m.get(z,{}) or {}).get('value','')).strip()
             if ii['width']<1100:continue
