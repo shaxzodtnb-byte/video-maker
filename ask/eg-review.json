@@ -1,0 +1,11 @@
+{
+ "model": "gemini-3.5-flash",
+ "clips": [
+  {
+   "label": "documentary draft (small preview copy, so ignore low resolution)",
+   "path": "egypt/preview.mp4",
+   "fps": 1
+  }
+ ],
+ "prompt": "You are a strict YouTube editor and an Egyptology fact checker. Watch the whole video. It mixes real museum photos, maps, graphics and some AI-made scenes. Report ONLY real problems, each with a timestamp:\n1) on-screen text that is cut off, covers a face, has a spelling mistake or stays wrong for the narration;\n2) pictures that contradict the narration, or AI pictures with obvious errors or modern objects;\n3) factual mistakes in the narration or labels;\n4) anything that takes sides in politics between present-day countries, or disrespects a people or religion;\n5) moments where the picture stays the same too long, or viewers would leave, and why.\nThen give 1-10 scores for: first 30 seconds hook, visuals, pacing, clarity, overall. Be blunt, do not flatter."
+}

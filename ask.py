@@ -26,6 +26,11 @@ for i,im in enumerate(J.get('images',[])):
 for i,a in enumerate(J.get('audio',[])):
     b=open(a['path'],'rb').read()
     parts.append({'text':f'Audio {i}: {a.get("label","")}'});parts.append({'inline_data':{'mime_type':'audio/mp3','data':base64.b64encode(b).decode()}})
+# optional "clips": [{"label": "...", "path": "small.mp4 in this repo", "fps": 1}] -> Gemini watches the file (whole request must stay under 20 MB)
+for i,c in enumerate(J.get('clips',[])):
+    b=open(c['path'],'rb').read();p={'inline_data':{'mime_type':'video/mp4','data':base64.b64encode(b).decode()}}
+    if c.get('fps'):p['video_metadata']={'fps':c['fps']}
+    parts.append({'text':f'Video {i}: {c.get("label","")}'});parts.append(p)
 # optional "videos": [{"label": "...", "url": "https://www.youtube.com/watch?v=...", "start": 0, "end": 180, "fps": 0.5}] -> Gemini watches the public YouTube video (sound and picture)
 for i,v in enumerate(J.get('videos',[])):
     parts.append({'text':f'Video {i}: {v.get("label","")}'})
