@@ -1,0 +1,16 @@
+# publish the finished segments of an rbx run as a release, without waiting for the rest (roblox/long/PUB: line 1 run id, line 2 release tag)
+name: rbxpub
+on:
+  push:
+    paths: ["roblox/long/PUB"]
+permissions: { contents: write, actions: read }
+jobs:
+  pub:
+    runs-on: ubuntu-latest
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          RUN=$(sed -n 1p roblox/long/PUB); TAG=$(sed -n 2p roblox/long/PUB)
+          gh run download "$RUN" -D segs; find segs -name '*.mp4' | sort; gh release delete "$TAG" --yes --cleanup-tag 2>/dev/null || true
+          gh release create "$TAG" $(find segs -name '*.mp4') --title "$TAG" --notes seg --target "$GITHUB_SHA"

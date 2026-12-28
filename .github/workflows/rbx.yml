@@ -23,6 +23,7 @@ jobs:
         with: { name: "seg-${{ matrix.k }}", path: "roblox/long/out/seg*.mp4", retention-days: 3 }
   rel:
     needs: seg
+    if: always()
     runs-on: ubuntu-latest
     env: { GH_TOKEN: "${{ github.token }}" }
     steps:
