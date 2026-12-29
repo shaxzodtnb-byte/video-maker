@@ -201,6 +201,6 @@ A('h11',[1,(t,d,u)=>{E.dusk();hero.pose(idle(t,{x:-1.6,z:16,ry:.15,face:'normal'
 export function thumbShot(t){inferno(t,-7.2,.75);world.visible=false;plat(0,8.1,-1.1,-.6,'#ffc93c',{s:1.25});
  hero.pose({x:2.2,y:-5.1,z:.9,ry:-.05,la:-3.05,ra:-2.0,ras:.75,ll:.6,rl:-.5,rz:-.06,face:'shock',hx:-.12});
  seven.pose({x:4.75,y:.25,z:-.1,ry:-PI/2+.45,lean:1.0,la:-1.6,ra:-1.75,face:'7s',hx:-.55});
- cur(-2.7,5.5,-5,.35,{rz:-.12,ry:.35});
+ cur(window.TV=='A2'?-1.75:-2.7,window.TV=='A2'?6.3:5.5,-5,window.TV=='A2'?.3:.35,{rz:-.12,ry:.35});
  E.pt.position.set(0,-6.4,3);E.pt.intensity=120;E.sun.intensity*=.8;
  K(1,[-1.1,.8,13.6],[-1.1,.8,13.6],[-1.1,-.7,0],[-1.1,-.7,0],46,0,t)}
