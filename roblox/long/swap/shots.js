@@ -55,7 +55,7 @@ const ep2=[
  [base(M('c',{side:-.9,d:1.25}),{c:[1,-7.4,.4,'jolt','shock',{bare:'r'}]},{fx:[['zap',[2,6,-10],'c'],['bolt',[2,6,-10],[-14,14,-8]]]})],
  [base(M('m',{side:.3}),{m:[1,-7,PI-.2,'up','normal',{bare:'r'}]},{ghost:1})],
  [base(Lo('m'),{m:[0,-2,0,'run','smile']},{ghost:1,sw:{m:'m'},word:'MAYA\nSPRINTER'})],
- [base(M('c',{d:1.2}),{c:[0,-4,0,'jolt','shock']},{fx:[['swap','c','m']],set:'basement'}),base(W([0,0,0],{d:22}),{c:[-4,-3,.3,'jolt','shock'],m:[5,-3,-.3,'jolt','shock']},{fx:[['swap','c','m']]})],
+ [base(M('c',{d:1.2}),{c:[0,-4,0,'jolt','shock'],m:[3.2,-6.5,-.4,'jolt','shock']},{fx:[['swap','c','m']],set:'basement'}),base(W([0,0,0],{d:22}),{c:[-4,-3,.3,'jolt','shock'],m:[5,-3,-.3,'jolt','shock']},{fx:[['swap','c','m']]})],
  [base(M('c',{side:.3,d:1.1}),{c:[0,0,0,'cry','sad']},{sw:{c:'m'}})],
  [base(M('m',{d:1.05,side:.2}),{m:[-3,-3,.3,'fight','mad']},{sw:{m:'r'},fx:[['aura','m','#e8364a']]})],
  [base(Cl('m',{side:.4}),{m:[0,0,0,'flex','happyclosed']},{sw:{m:'r'}})],
