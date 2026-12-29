@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "label": "three avatars A, B, C left to right with emoji stickers; 98/48/32 px circle previews below",
+   "url": "https://raw.githubusercontent.com/shaxzodtnb-byte/video-maker/43f6d6fa4cff508a2f48a55abea89e63cade7359/roblox/brand/preview/avatars-st.jpg"
+  },
+  {
+   "label": "banner, full 2560x1440 TV view",
+   "url": "https://raw.githubusercontent.com/shaxzodtnb-byte/video-maker/43f6d6fa4cff508a2f48a55abea89e63cade7359/roblox/brand/preview/banner-st.jpg"
+  },
+  {
+   "label": "same banner: top = desktop crop, bottom left = phone crop, bottom right = TV",
+   "url": "https://raw.githubusercontent.com/shaxzodtnb-byte/video-maker/43f6d6fa4cff508a2f48a55abea89e63cade7359/roblox/brand/preview/banner-st-views.jpg"
+  }
+ ],
+ "prompt": "You are a senior YouTube brand designer. Score this channel art for 'Kit & Seven', a new channel of original 3D blocky-character stories (no human voice, music; funny / emotional / slightly spooky; US teens and general audience). Kit is the boy in the orange hoodie, Seven the robot. The owner wants emoji stickers in the art. Be honest, do not inflate.\n1) Banner: 0-100 for readability, composition, phone crop, desktop crop, stickers, appeal, and an overall score.\n2) Avatars A, B, C: 0-100 for clarity at 48 px, appeal, stickers, and overall. Name the winner.\n3) Overall score for the set (banner + winning avatar).\n4) Up to 3 concrete fixes with exact object and change; only real problems you can see, otherwise 'no fix needed'.\nMax 250 words."
+}
