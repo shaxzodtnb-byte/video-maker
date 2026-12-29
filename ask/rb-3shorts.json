@@ -1,0 +1,20 @@
+{
+ "prompt": "Watch the 3 attached clips. Three vertical YouTube Shorts are cut from a 3D blocky Roblox-style story (\"I joined a Roblox server that deletes everything\"). H = hero voice, S = server, N = Seven the NPC. Audience: English-speaking kids and teens, general.\nSHORT 1 (43 s): [S] Every few hours, I will delete one thing. At zero, that thing is you. [S] Deleting. Gravity. [H] I took one step. One. [H] And I was above the clouds. [H] From up there I could see the whole map. And it just stopped. Like somebody forgot to build the rest of the world. [H] I was floating. It was beautiful. And then I heard the worst sentence of my life. [S] Error. Gravity restored. [H] Health bar, one hundred. Ground, very, very close. [H] But I've played a lot of games. And in half of them, if you're sitting down when you land, you don't get hurt. [H] So I opened my backpack, pulled out a chair, and sat down. In the sky. [H] One health left. I have never loved a chair so much.\nSHORT 2 (40 s): [H] Hundreds of them. No faces. Arms out. Sliding down the street, straight at us. [S] Cleaning crew, active. [H] They weren't players. They were the delete button, with legs. [S] Deleting. Internet speed. [H] And that was the meanest one. Because now, everything I did happened three seconds late. [H] I pressed jump. Nothing. One. Two. Three. Jump. [H] I waved at Seven. Three seconds later, I slapped him. Sorry, Seven. [H] You can't win a fight that's three seconds behind. Unless you fight the future. [H] So I walked up to an empty spot, looked at nobody, and swung as hard as I could. [H] One. Two. Three. [H] Best slap of my life. And they never saw it coming.\nSHORT 3 (57 s): [H] This is me. Standing on the last nine blocks in the world. [H] Below me, lava. Above me, one door. And a timer that says sixty seconds. [S] Server shutting down. All players will be deleted. [H] Hours earlier, I met Seven. He had one job, one smile, and exactly one sentence. [H] I did the math. My best jump was half of what I needed. [H] Then Seven tapped my shoulder. He got down low, and put his hands together. Like a step. [H] I said, no. If you throw me up there, who throws you? [H] He looked at the lava. He looked at the red, broken sky. And he smiled. [N] Nice weather today. [S] Five. Four. [H] And he threw me. [S] Three. Two. One. [H] I woke up at my desk. Three-oh-one in the morning. Only one minute had passed. [H] And then, somebody knocked on my door. [H] At three in the morning. [H] I opened it. [N] Nice weather today!\nFor EACH Short: 1) score hook, story clarity for someone who never saw the long video, retention, ending (0-100). 2) give 5 title options under 55 characters, scored 0-100, best first, true to the content, at most 1 emoji. 3) name the single weakest moment. Then rank the 3 Shorts in the order they should be posted, with a one-line reason. Be brief and critical. Also list real visual or sound defects with timestamps (cut-off heads, text overlap, unclear picture, voice masked by music).",
+ "clips": [
+  {
+   "label": "SHORT 1",
+   "path": "roblox/long/vert/review/s1.mp4",
+   "fps": 1
+  },
+  {
+   "label": "SHORT 2",
+   "path": "roblox/long/vert/review/s2.mp4",
+   "fps": 1
+  },
+  {
+   "label": "SHORT 3",
+   "path": "roblox/long/vert/review/s3.mp4",
+   "fps": 1
+  }
+ ]
+}
