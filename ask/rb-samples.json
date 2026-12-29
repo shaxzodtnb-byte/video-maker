@@ -1,0 +1,69 @@
+{
+ "prompt": "The first five videos are SAMPLES the channel owner sent: 'my videos must look exactly like this'. The last attached clip (Video 0 of the file clips, a small 15 fps preview) is OUR finished 6:40 video, an original blocky 3D story animation. Images are the samples' thumbnails in the same order. Be concrete, say 'not visible' if unsure, no flattery.\n1) For EACH sample: is the picture real Roblox gameplay, a Roblox Studio/Moon Animator/Blender story animation with real Roblox avatars, real-life footage, or a mix? Describe avatars, environment, camera, captions (font, colour, position, word count), stickers/emojis/arrows, voice (language, human or TTS), sound, cut length in seconds, first 3 seconds.\n2) What visual traits do all or most samples SHARE (short list)?\n3) Compare OUR video with those traits: a table trait | samples | ours | same/close/different. Score 0-100 how close ours LOOKS to the samples and name the 5 differences a viewer notices first, most important first.\n4) Which of the sample formats can be made as ORIGINAL work with our own code-driven 3D engine (blocky avatars, no real avatars, no copied gameplay), and which need real screen recording from a player's PC? Rank the 5 formats 0-100 for a brand-new channel with 0 subscribers.\n5) Exact list of engine changes (avatar proportions, face, clothes, textures, lighting, captions, stickers, cut speed) to make our next video look like the samples.",
+ "images": [
+  {
+   "label": "thumbnail ka-mDfvs1gA",
+   "url": "https://i.ytimg.com/vi/ka-mDfvs1gA/hqdefault.jpg"
+  },
+  {
+   "label": "thumbnail 0ARaUwt4MSA",
+   "url": "https://i.ytimg.com/vi/0ARaUwt4MSA/hqdefault.jpg"
+  },
+  {
+   "label": "thumbnail xmPYq3tP3V8",
+   "url": "https://i.ytimg.com/vi/xmPYq3tP3V8/hqdefault.jpg"
+  },
+  {
+   "label": "thumbnail ENTeTS2MgsA",
+   "url": "https://i.ytimg.com/vi/ENTeTS2MgsA/hqdefault.jpg"
+  },
+  {
+   "label": "thumbnail IipuOTS6AhM",
+   "url": "https://i.ytimg.com/vi/IipuOTS6AhM/hqdefault.jpg"
+  }
+ ],
+ "videos": [
+  {
+   "label": "sample 1",
+   "url": "https://www.youtube.com/watch?v=ka-mDfvs1gA",
+   "start": 0,
+   "end": 80,
+   "fps": 1
+  },
+  {
+   "label": "sample 2",
+   "url": "https://www.youtube.com/watch?v=0ARaUwt4MSA",
+   "start": 0,
+   "end": 80,
+   "fps": 1
+  },
+  {
+   "label": "sample 3",
+   "url": "https://www.youtube.com/watch?v=xmPYq3tP3V8",
+   "start": 0,
+   "end": 80,
+   "fps": 1
+  },
+  {
+   "label": "sample 4",
+   "url": "https://www.youtube.com/watch?v=ENTeTS2MgsA",
+   "start": 0,
+   "end": 46,
+   "fps": 1
+  },
+  {
+   "label": "sample 5",
+   "url": "https://www.youtube.com/watch?v=IipuOTS6AhM",
+   "start": 0,
+   "end": 42,
+   "fps": 1
+  }
+ ],
+ "clips": [
+  {
+   "label": "OUR video",
+   "path": "roblox/long/flow/review.mp4",
+   "fps": 0.5
+  }
+ ]
+}
