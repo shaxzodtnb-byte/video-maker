@@ -1,1 +1,10 @@
-{"prompt":"You are a strict editor of Roblox-style story Shorts (US viewers). Video 0 of the sample (YouTube) is a hit from another channel (6.2M views) whose format the owner likes. The attached clip is OUR new original 31-second Short in the same format (preview copy, 15 fps; master is 1080x1920 at 30 fps). Watch both with sound. 1) Score ours 0-100: hook (first 3 s), story clarity, animation, captions, voice, sound/music balance, ending/loop, retention, overall. 2) How close is the LOOK and pacing to the sample, 0-100, and the top 3 differences. 3) List up to 6 real defects you can see or hear in ours with exact timestamps (mm:ss): picture not matching the line, body parts passing through things, unreadable caption, voice masked, dead moment. Do not invent; write 'none' if there are none. 4) Five title options scored 0-100 for a Short on a brand-new channel.","videos":[{"label":"sample Short","url":"https://www.youtube.com/watch?v=IipuOTS6AhM","fps":2}],"clips":[{"label":"OUR Short","path":"roblox/short/review/short.mp4","fps":4}]}
+{
+ "prompt": "You are a strict editor of Roblox-style story Shorts (US viewers). The attached clip is OUR new original 31-second Short, in the format of a hit 3D story Short (monster under the bed, narrator, word-highlight captions, 1-2 s cuts) (preview copy, 10 fps; master is 1080x1920 at 30 fps). Watch it with sound. 1) Score ours 0-100: hook (first 3 s), story clarity, animation, captions, voice, sound/music balance, ending/loop, retention, overall. 2) The 3 changes that would raise retention most. 3) List up to 6 real defects you can see or hear in ours with exact timestamps (mm:ss): picture not matching the line, body parts passing through things, unreadable caption, voice masked, dead moment. Do not invent; write 'none' if there are none. 4) Five title options scored 0-100 for a Short on a brand-new channel.",
+ "clips": [
+  {
+   "label": "OUR Short",
+   "path": "roblox/short/review/short.mp4",
+   "fps": 2
+  }
+ ]
+}
