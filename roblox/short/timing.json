@@ -1,0 +1,110 @@
+{
+"total": 31.291,
+"lines": [
+{
+"id": "a1",
+"sp": "H",
+"text": "Every night at 3 AM, something under my bed knocked three times.",
+"a": 0.3,
+"b": 3.866
+},
+{
+"id": "a2",
+"sp": "H",
+"text": "My parents said it was just the pipes.",
+"a": 4.016,
+"b": 5.62
+},
+{
+"id": "a3",
+"sp": "H",
+"text": "But pipes don't breathe.",
+"a": 5.77,
+"b": 6.936
+},
+{
+"id": "a4",
+"sp": "H",
+"text": "So last night, I looked.",
+"a": 7.286,
+"b": 8.329
+},
+{
+"id": "a5",
+"sp": "H",
+"text": "Two giant eyes looked back!",
+"a": 8.629,
+"b": 9.881
+},
+{
+"id": "a6",
+"sp": "H",
+"text": "It grabbed my leg and pulled me under!",
+"a": 10.081,
+"b": 11.746
+},
+{
+"id": "a7",
+"sp": "H",
+"text": "I screamed, and my little sister kicked the door open.",
+"a": 11.896,
+"b": 14.373
+},
+{
+"id": "b1",
+"sp": "M",
+"text": "Let go of my brother!",
+"a": 14.523,
+"b": 15.557
+},
+{
+"id": "b2",
+"sp": "H",
+"text": "The monster froze. And then, it started crying.",
+"a": 15.807,
+"b": 17.95
+},
+{
+"id": "b3",
+"sp": "X",
+"text": "I was just cold.",
+"a": 18.3,
+"b": 19.797
+},
+{
+"id": "b4",
+"sp": "H",
+"text": "That's why it knocked. It only wanted a blanket.",
+"a": 20.147,
+"b": 22.236
+},
+{
+"id": "b5",
+"sp": "H",
+"text": "So my sister gave it her favorite one.",
+"a": 22.386,
+"b": 24.286
+},
+{
+"id": "b6",
+"sp": "H",
+"text": "Now it knocks every night, just to say good night.",
+"a": 24.536,
+"b": 26.842
+},
+{
+"id": "b7",
+"sp": "H",
+"text": "But tonight, the knocks came from the closet.",
+"a": 27.242,
+"b": 29.091
+},
+{
+"id": "b8",
+"sp": "Q",
+"text": "",
+"a": 29.291,
+"b": 31.191
+}
+]
+}

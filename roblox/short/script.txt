@@ -1,0 +1,15 @@
+a1|H|0.05|Every night at 3 AM, something under my bed knocked three times.
+a2|H|0.05|My parents said it was just the pipes.
+a3|H|0.25|But pipes don't breathe.
+a4|H|0.2|So last night, I looked.
+a5|H|0.1|Two giant eyes looked back!
+a6|H|0.05|It grabbed my leg and pulled me under!
+a7|H|0.05|I screamed, and my little sister kicked the door open.
+b1|M|0.15|Let go of my brother!
+b2|H|0.25|The monster froze. And then, it started crying.
+b3|X|0.25|I was just cold.
+b4|H|0.05|That's why it knocked. It only wanted a blanket.
+b5|H|0.15|So my sister gave it her favorite one.
+b6|H|0.3|Now it knocks every night, just to say good night.
+b7|H|0.1|But tonight, the knocks came from the closet.
+b8|Q|1.9|
