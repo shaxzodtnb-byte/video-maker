@@ -1,0 +1,165 @@
+{
+"total": 74.113,
+"lines": [
+{
+"id": 0,
+"sp": "T",
+"text": "A black-belt bully was about to kick my robot off the roof, and I had two seconds to make a choice.",
+"a": 0.15,
+"b": 5.457,
+"e": 5.617
+},
+{
+"id": 1,
+"sp": "T",
+"text": "In this town, touching bare metal swaps your soul with the last person who touched it.",
+"a": 5.617,
+"b": 9.885,
+"e": 10.045
+},
+{
+"id": 2,
+"sp": "T",
+"text": "To swap back, both people must touch that same metal again.",
+"a": 10.045,
+"b": 13.132,
+"e": 13.292
+},
+{
+"id": 3,
+"sp": "T",
+"text": "Seven is my best friend, but nobody has ever dared to touch his blue metal body.",
+"a": 13.292,
+"b": 17.933,
+"e": 18.093
+},
+{
+"id": 4,
+"sp": "T",
+"text": "Everyone believes touching Seven will swap you into something terrifying.",
+"a": 18.093,
+"b": 22.024,
+"e": 22.184
+},
+{
+"id": 5,
+"sp": "S",
+"text": "Nice weather today!",
+"a": 22.184,
+"b": 23.155,
+"e": 23.315
+},
+{
+"id": 6,
+"sp": "T",
+"text": "Seven smiled innocently as the giant boot came flying at him.",
+"a": 23.315,
+"b": 26.836,
+"e": 26.996
+},
+{
+"id": 7,
+"sp": "T",
+"text": "I threw my body forward, tackling Rex\u2019s combat boots with all my might!",
+"a": 26.996,
+"b": 30.918,
+"e": 31.078
+},
+{
+"id": 8,
+"sp": "T",
+"text": "Rex missed, spun around, and crashed onto the floorboards.",
+"a": 31.078,
+"b": 33.797,
+"e": 33.957
+},
+{
+"id": 9,
+"sp": "T",
+"text": "Rex snarls, pinning my shoulders down with his massive black-belt strength.",
+"a": 33.957,
+"b": 37.831,
+"e": 37.991
+},
+{
+"id": 10,
+"sp": "R",
+"text": "You think you\u2019re a hero, Tobi? I\u2019m done playing games!",
+"a": 37.991,
+"b": 40.798,
+"e": 40.958
+},
+{
+"id": 11,
+"sp": "T",
+"text": "Rex grabbed Seven by the antenna, lifting him into the air.",
+"a": 40.958,
+"b": 43.982,
+"e": 44.142
+},
+{
+"id": 12,
+"sp": "R",
+"text": "I don't care who touched this tin can last! I'm touching him bare-handed right now!",
+"a": 44.142,
+"b": 48.82,
+"e": 48.98
+},
+{
+"id": 13,
+"sp": "T",
+"text": "Rex began pulling off his leather glove with his teeth.",
+"a": 48.98,
+"b": 51.543,
+"e": 51.703
+},
+{
+"id": 14,
+"sp": "T",
+"text": "If Rex swapped into Seven, he would control Seven\u2019s metal shell forever.",
+"a": 51.703,
+"b": 55.496,
+"e": 55.657
+},
+{
+"id": 15,
+"sp": "T",
+"text": "One finger exposed. Two fingers exposed. His bare skin was inches away!",
+"a": 55.657,
+"b": 60.109,
+"e": 60.269
+},
+{
+"id": 16,
+"sp": "T",
+"text": "My heart pounded in my throat. I couldn\u2019t let Rex take my best friend.",
+"a": 60.269,
+"b": 63.955,
+"e": 64.115
+},
+{
+"id": 17,
+"sp": "T",
+"text": "I ripped my own yellow mitten off with my teeth.",
+"a": 64.115,
+"b": 66.357,
+"e": 66.517
+},
+{
+"id": 18,
+"sp": "T",
+"text": "I lunged forward with my bare hand, screaming Seven\u2019s name!",
+"a": 66.517,
+"b": 69.527,
+"e": 69.687
+},
+{
+"id": 19,
+"sp": "T",
+"text": "My bare skin slammed directly against Seven\u2019s blue metal chest plate!",
+"a": 69.687,
+"b": 73.353,
+"e": 73.513
+}
+]
+}

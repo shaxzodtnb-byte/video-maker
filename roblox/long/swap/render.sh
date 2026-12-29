@@ -1,0 +1,2 @@
+cd "$(dirname "$0")/.."; for e in ${EPS:-1 2 3}; do for k in 0 1 2 3; do node swap/render.js $e seg $k 4 > swap/out/r$e$k.log 2>&1 & done; wait
+ffmpeg -v error -y -framerate 30 -i swap/out/f$e/%05d.jpg -i swap/out/mix$e.wav -vf scale=out_color_matrix=bt709:out_range=tv -c:v libx264 -preset faster -crf 19 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a aac -b:a 192k -shortest -movflags +faststart swap/out/part$e.mp4; echo $e >> swap/out/DONE; done

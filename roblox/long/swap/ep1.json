@@ -1,0 +1,213 @@
+{
+"total": 84.305,
+"lines": [
+{
+"id": 0,
+"sp": "T",
+"text": "In our town, if bare skin touches metal, you swap bodies with the last person who touched it.",
+"a": 0.15,
+"b": 5.043,
+"e": 5.203
+},
+{
+"id": 1,
+"sp": "T",
+"text": "That\u2019s why everyone wears thick wool gloves every second of their lives.",
+"a": 5.203,
+"b": 8.874,
+"e": 9.034
+},
+{
+"id": 2,
+"sp": "T",
+"text": "To swap back, both people must touch that exact same metal again.",
+"a": 9.034,
+"b": 12.528,
+"e": 12.688
+},
+{
+"id": 3,
+"sp": "T",
+"text": "Doorknobs are glass. Spoons are carved from wood.",
+"a": 12.688,
+"b": 15.068,
+"e": 15.228
+},
+{
+"id": 4,
+"sp": "T",
+"text": "My best friend is Seven, a little blue metal robot with rolling treads.",
+"a": 15.228,
+"b": 19.145,
+"e": 19.305
+},
+{
+"id": 5,
+"sp": "S",
+"text": "Nice weather today!",
+"a": 19.305,
+"b": 20.276,
+"e": 20.436
+},
+{
+"id": 6,
+"sp": "T",
+"text": "Nobody in history has ever touched Seven bare-handed.",
+"a": 20.436,
+"b": 23.2,
+"e": 23.36
+},
+{
+"id": 7,
+"sp": "T",
+"text": "We don\u2019t know who touched him last, or whose soul you\u2019d swap into.",
+"a": 23.36,
+"b": 26.55,
+"e": 26.71
+},
+{
+"id": 8,
+"sp": "T",
+"text": "Then came Rex, the meanest bully at school.",
+"a": 26.71,
+"b": 28.598,
+"e": 28.758
+},
+{
+"id": 9,
+"sp": "R",
+"text": "Hand over that shiny blue toy, Tobi, or you'll be sorry!",
+"a": 28.758,
+"b": 31.903,
+"e": 32.063
+},
+{
+"id": 10,
+"sp": "T",
+"text": "Rex lunged across the playground gravel.",
+"a": 32.063,
+"b": 34.047,
+"e": 34.207
+},
+{
+"id": 11,
+"sp": "T",
+"text": "I ducked, pulling Seven behind my back.",
+"a": 34.207,
+"b": 36.104,
+"e": 36.264
+},
+{
+"id": 12,
+"sp": "T",
+"text": "Rex stumbled. His left glove caught a sharp brick and ripped clean off.",
+"a": 36.264,
+"b": 39.744,
+"e": 39.904
+},
+{
+"id": 13,
+"sp": "T",
+"text": "His bare palm slapped against the rusted iron bike rack.",
+"a": 39.904,
+"b": 42.695,
+"e": 42.855
+},
+{
+"id": 14,
+"sp": "T",
+"text": "Electric purple lightning shot straight into Rex\u2019s chest!",
+"a": 42.855,
+"b": 45.922,
+"e": 46.082
+},
+{
+"id": 15,
+"sp": "T",
+"text": "The last person who touched that bike rack five minutes ago was Coach Vance, the seven-foot school weightlifter.",
+"a": 46.082,
+"b": 51.915,
+"e": 52.075
+},
+{
+"id": 16,
+"sp": "T",
+"text": "In a split second, Rex\u2019s soul was ripped away!",
+"a": 52.075,
+"b": 54.432,
+"e": 54.592
+},
+{
+"id": 17,
+"sp": "T",
+"text": "Rex woke up inside Coach Vance\u2019s giant, muscular body.",
+"a": 54.592,
+"b": 57.973,
+"e": 58.133
+},
+{
+"id": 18,
+"sp": "T",
+"text": "The real Coach Vance was now trapped inside Rex\u2019s skinny teenage frame, sobbing on the dirt.",
+"a": 58.133,
+"b": 63.512,
+"e": 63.672
+},
+{
+"id": 19,
+"sp": "R",
+"text": "Look at these giant fists! I run this whole school now!",
+"a": 63.672,
+"b": 66.756,
+"e": 66.916
+},
+{
+"id": 20,
+"sp": "T",
+"text": "Rex scooped Seven up under his massive arm like a football.",
+"a": 66.916,
+"b": 69.809,
+"e": 69.969
+},
+{
+"id": 21,
+"sp": "T",
+"text": "Seven wobbled helplessly in the giant bully's grip.",
+"a": 69.969,
+"b": 72.743,
+"e": 72.903
+},
+{
+"id": 22,
+"sp": "S",
+"text": "Nice weather today!",
+"a": 72.903,
+"b": 73.875,
+"e": 74.035
+},
+{
+"id": 23,
+"sp": "T",
+"text": "Rex kicked open the heavy oak doors to the underground boiler room.",
+"a": 74.035,
+"b": 77.441,
+"e": 77.601
+},
+{
+"id": 24,
+"sp": "R",
+"text": "Say goodbye to your pet robot, Tobi!",
+"a": 77.601,
+"b": 79.661,
+"e": 79.821
+},
+{
+"id": 25,
+"sp": "T",
+"text": "Rex held Seven over a fifty-foot trash chute, counting down from three!",
+"a": 79.821,
+"b": 83.545,
+"e": 83.705
+}
+]
+}

@@ -26,6 +26,18 @@ def music(n,T):
         sec(A('f14'),sh_('f16',2,.5,T),120,[Am,F_,C_,G_],dict(mar16=.8,pad=1.1,bass=.6,stac=.35,half=.4))
         sec(A('h1',.6),T(359.8),84,[F_,C_],dict(bells=.8,pad=.7))
         sec(A('h9'),T(383.99),116,prog,dict(mar=.8,pizz=.7,pad=.7,bass=.5,beat=.4),M)
+    if n==4:
+        sec(0,A('z4'),96,[F_,G_,Em,Am],dict(bells=.9,pad=.8,pizz=.5),TH)
+        sec(A('z4'),A('z10'),92,[C_,Am,F_,G_],dict(piano=1,pad=.9,bells=.5,bass=.4),M)
+        sec(A('z10'),T(262.14),120,[Am,Am,F_,E7],dict(mar16=.7,pizz=.8,pad=.8,bass=.5,hat=.4))
+    if n==5:
+        sec(0,A('w7'),100,[Am,F_,Dm,E7],dict(pizz=.9,pad=.7,bass=.5,mar16=.4))
+        sec(A('w7'),A('w13'),120,[Am,Am,F_,E7],dict(mar16=.8,pad=.9,bass=.6,hat=.4,beat=.4))
+        sec(A('w13'),T(159.65),80,[F_,G_,C_,Am],dict(piano=1,pad=.9),TH)
+    if n==6:
+        sec(0,A('a5'),104,[Am,F_,Dm,E7],dict(pizz=.9,pad=.8,bass=.5,mar16=.35))
+        sec(A('a5'),A('a10'),120,[Am,Am,F_,E7],dict(mar16=.8,pad=1,bass=.6,hat=.4,beat=.4))
+        sec(A('a10'),T(300.04),100,[F_,G_,C_,Am],dict(bells=.9,pad=.8,mar=.5),M)
 sh_=lambda i,j,f,T:T(sh(i,j,f))
 def make(n):
     C=json.load(open(f'vert/edl{n}.json'))['cuts'];O=[];t=0
