@@ -15,7 +15,7 @@ const kn=[];                                                                  //
 // ---- 1: three knocks
 const kt=L.a1.b-1.2;kn.push([kt,300,560,-.14],[kt+.33,780,700,.1],[kt+.66,470,850,-.06]);
 const jolt=t=>{let j=0;for(const[k]of kn.slice(0,3)){const q=t-k;if(q>0&&q<.25)j=Math.max(j,(1-q/.25))}return j};
-A('a1',[1.3,(t,d,u,g)=>{lit();bl();hero.pose(lie({face:'closed',bob:.03*sin(t*2)}));K(u,[-4.6,9.5,8.6],[-1.6,8.4,5.6],[2,3.6,-4],[2.8,3.8,-4],56,0,t)}],
+A('a1',[.75,(t,d,u,g)=>{lit();bl();hero.pose(lie({face:'closed',bob:.03*sin(t*2)}));K(u,[-2.6,9.2,5.6],[.6,8.4,1.6],[2.6,3.9,-5],[3.2,4.3,-6],54,0,t)}],
  [.9,(t,d,u,g)=>{lit();bl();E.pt2.intensity=40;eyes(t,{face:'blink',glow:.6});K(u,[3.5,1.6,11],[3.5,1.3,7.4],[3.5,2,0],[3.5,1.6,0],52,0,t)}],
  [1.25,(t,d,u,g)=>{lit();const j=jolt(g);bl({y:4.75+j*.25});hero.pose(lie({y:4.55+j*.35,face:g>kt?'shock':'closed',hx:g>kt?.35:0,la:-.1-j,ra:.1+j}));K(u,[3.6,9.6,-.6],[3.6,8.9,-2.2],[3.5,4.6,-7.2],[3.5,4.7,-7.6],50,.05*j,t,.03)}]);
 // ---- 2: pipes. talk to camera in bed
@@ -36,7 +36,7 @@ A('a7',[.85,(t,d,u)=>{lit();E.pt2.intensity=90;E.pt2.position.set(3,1.4,4.6);bl(
 A('b1',[1,(t,d,u)=>{lit('door');mia.pose({x:8.6,y:hop(t,7,.12),z:8.4,ry:-PI/2+.55,face:t%.24<.13?'mad':'shock',ra:-1.55,ras:.05,la:.4,las:.75,hx:.05});K(u,[2.6,3.7,11.2],[4.2,3.6,10.6],[8.5,3.5,8.5],[8.6,3.6,8.5],38,.02,t,.04)}]);
 // ---- the monster
 const MX=-3,MZ=2.6;
-A('b2',[1,(t,d,u)=>{lit('door');bl();monster({x:MX,z:MZ,s:1,ry:.3,face:'calm',la:[-3.1,1.4,1.2],ra:[3.0,2.6,1.6],hz:.08*sin(t*18)*(1-u)});hero.pose({x:-6.6,y:0,z:5.6,ry:.9,face:'scared',la:-1.2,ra:-1.2});mia.pose({x:2.2,y:0,z:6.2,ry:-2.2,face:'mad',la:.4,ra:.4,las:.6,ras:.6});K(u,[-2.2,5.4,20],[-2.4,5,17],[-2.4,4.2,2.6],[-2.6,4.4,2.6],50,.03,t)}],
+A('b2',[1,(t,d,u)=>{lit('door');bl();monster({x:MX,z:MZ,s:1,ry:.3,face:'calm',la:[-3.1,1.4,1.2],ra:[3.0,2.6,1.6],hz:.08*sin(t*18)*(1-u)});mia.pose({x:2.2,y:0,z:6.2,ry:-2.2,face:'mad',la:.4,ra:.4,las:.6,ras:.6});K(u,[-2.2,5.4,20],[-2.4,5,17],[-2.4,4.2,2.6],[-2.6,4.4,2.6],50,.03,t)}],
  [1.35,(t,d,u)=>{lit('door');const c=t>.35;monster({x:MX,z:MZ,ry:.15,face:c?'cry':'calm',hx:c?.12:0,hz:.05*sin(t*14),bob:c?.12*Math.abs(sin(t*9)):0,la:[-1.6,3.0,2.3],ra:[1.6,3.0,2.3],lb:[-1.1,-1.2,.3],rb:[1.1,-1.2,.3]});if(c)for(let i=0;i<16;i++){const s=i%2?1:-1,q=((t*1.3+h1(i))%1);bit(MX+s*(1+q*1.2),6.3+q*1.6-q*q*5,MZ+2+q*1.2,.24,'#7fd4ff',t*3,i)}K(u,[-2.4,6.4,13.4],[-2.7,6.3,11],[-3,5.6,2.6],[-3,5.9,2.6],46,.01,t)}]);
 A('b3',[1,(t,d,u)=>{lit('door');monster({x:MX,z:MZ,ry:.1+.03*sin(t*40),face:t%.26<.13?'cry':'cry',hx:.15,hz:.06*sin(t*4),bob:.03*sin(t*44),la:[1.2,2.4,2.1],ra:[-1.2,2.9,2.1],lb:[-1.4,-.6,1],rb:[1.4,-.6,1]});for(let i=0;i<26;i++){const q=(t*.35+h1(i))%1;bit(MX-5+h1(i+3)*10,12-q*11,MZ-1+h1(i+7)*6,.16,'#e8f4ff',t*2+i,i)}K(u,[-3.6,6.6,11.6],[-3.4,6.5,9.8],[-3,5.7,2.6],[-3,5.9,2.6],44,0,t,.03)}]);
 A('b4',[.8,(t,d,u)=>{lit();bl();E.pt2.intensity=50;const k=Math.abs(sin(t*9));eyes(t,{face:'cry',glow:.7,z:-1.4});arm(0,[2.4,1,1.4],[2,1.7+.6*k,3.4],[-.6,-.4,.3],.55,[2,4,3.8]);K(u,[4.6,2,10.6],[4.2,1.8,9],[3.3,1.9,1],[3.3,1.9,1],46,.01,t,-.03)}],
@@ -46,14 +46,14 @@ A('b5',[1,(t,d,u)=>{lit('warm');const k=ease(seg(t,.1,.8));mia.pose({x:.9-.5*k,y
 // ---- 13: good night
 const kg=L.b6.a+.75;kn.push([kg,330,640,-.1,'knock',1],[kg+.24,760,740,.08,'knock',1],[kg+.48,480,860,-.05,'knock',1]);
 A('b6',[1.15,(t,d,u)=>{lit('warm');bl();monster({x:3.5,y:.1,z:.5,s:.72,head:true,face:'happy',glow:.4,hz:.06*sin(t*6)});pink.visible=true;pink.position.set(3.5,2.2,.9);pink.scale.set(1.05,.7,.9);const k=Math.abs(sin((t-.75)*13))*(t>.7&&t<1.5?1:0);arm(0,[2.1,1,1.6],[1.7,2.2+.7*k,3.2],[-.5,-.5,.3],.5,[1.7,5,3.0]);K(u,[2.6,2.4,13],[2.9,2.2,11],[2.9,2,1],[3,2,1],46,0,t)}],
- [1,(t,d,u)=>{lit('warm');bl();hero.pose(lie({face:'smile',hx:.2,la:-2.6-.25*sin(t*9),las:.3,x:2.9}));mia.pose(lie({x:4.9,z:-4.3,y:4.55,face:'happyclosed'}));K(u,[3.7,10.2,.2],[3.7,9.4,-1.4],[3.7,4.6,-6.4],[3.7,4.7,-6.9],50,0,t,-.03)}]);
+ [1,(t,d,u)=>{lit('warm');bl();hero.pose(lie({face:'smile',hx:.2,la:-2.6-.25*sin(t*9),las:.3,x:2.9}));mia.pose(lie({x:4.9,z:-4.3,y:4.55,face:'happyclosed'}));K(u,[3.8,12.4,-3.6],[3.8,11.4,-4.4],[3.8,4.6,-6.3],[3.8,4.6,-6.5],50,0,t,-.03)}]);
 A('b7',[1.05,(t,d,u)=>{lit();bl();hero.pose(sit({face:'look',hy:-.2+.1*sin(t*3)}));monster({x:-2.4,z:3.4,s:.8,ry:-.2,face:'calm',la:[-2.2,1.6,1],ra:[2.2,1.6,1],hy:-.3});cape.visible=true;cape.scale.setScalar(.8);cape.position.set(-2.4,.1,3.4);cape.rotation.y=-.2;K(u,[4,7,19],[3,6.6,16],[.6,4.2,0],[.4,4.4,0],50,0,t)}],
- [1,(t,d,u)=>{lit();monster({x:1.4,z:6.2,s:.8,ry:-1.45,face:'cry',la:[-1.2,3,2.2],ra:[1.2,3,2.2],hz:.04*sin(t*30)});cape.visible=true;cape.scale.setScalar(.8);cape.position.set(1.4,.1,6.2);cape.rotation.y=-1.45;hero.pose({x:.4,y:0,z:3.3,ry:-1.5,face:'scared',la:-1.4,ra:-1.4,hz:.03*sin(t*34)});K(u,[-10.6,5,4.4],[-9,4.8,4.6],[1,3.6,4.8],[1,3.8,4.8],50,.01,t,.03)}]);
+ [1,(t,d,u)=>{lit();monster({x:1.4,z:6.2,s:.8,ry:-1.45,face:'cry',la:[-1.2,3,2.2],ra:[1.2,3,2.2],hz:.04*sin(t*30)});cape.visible=true;cape.scale.setScalar(.8);cape.position.set(1.4,.1,6.2);cape.rotation.y=-1.45;hero.pose({x:.4,y:0,z:3.3,ry:-1.5,face:'scared',la:-.12+.04*sin(t*34),ra:-.12-.04*sin(t*34),las:.1,ras:.1,hz:.03*sin(t*34)});K(u,[-10.6,5,4.4],[-9,4.8,4.6],[1,3.6,4.8],[1,3.8,4.8],50,.01,t,.03)}]);
 const kz=L.b8.a+.12;kn.push([kz,300,600,-.12,'KNOCK',2],[kz+.3,770,730,.1,'KNOCK',2],[kz+.6,480,880,-.05,'KNOCK',2]);
 A('b8',[1,(t,d,u,g)=>{lit();E.pt.intensity=30;const o=ease(seg(t,.85,1.45)),j=Math.max(...[0,.3,.6].map(k=>{const q=t-.12-k;return q>0&&q<.2?1-q/.2:0}));cd[0].rotation.y=.06*j+1.25*o;cd[1].rotation.y=-.06*j-1.25*o;E.pt2.position.set(-6,5,-1);E.pt2.color.set(0xff3030);E.pt2.intensity=160*o;
  if(o>.05){eye2(o,t)}K(u,[1.2,6.6,-.6],[-1.4,5.6,-.9],[-10,5.2,-1],[-10,5.4,-1],66,.05*j+.05*o,t,.02)}]);
 const eg=[...Array(6)].map((_,i)=>{const m=new E.T.Mesh(E.rb(.35+.1*(i%3),.9,.3,.1),new E.T.MeshBasicMaterial({color:i%2?0xff3b2e:0xffd23c,toneMapped:false}));E.sc.add(m);return m});
-function eye2(o,t){eg.forEach((m,i)=>{const p=i>>1,s=i%2?1:-1;m.visible=true;const bl_=(t*1.3+p*.31)%1>.93?.1:1;m.material.color.set(p==0?0xff3b2e:p==1?0xffd23c:0x7dff6a);m.position.set(-10.9,[7.4,4.6,2.2][p]+.1*sin(t*3+p),-1+[-.6,.8,-.9][p]+s*.42);m.rotation.y=PI/2;m.scale.set(1,bl_*clamp(o*1.5),1)})}
+function eye2(o,t){eg.forEach((m,i)=>{const p=i>>1,s=i%2?1:-1;m.visible=true;const bl_=(t*1.3+p*.31)%1>.93?.1:1;m.material.color.set(p==0?0xff3b2e:p==1?0xffd23c:0x7dff6a);m.position.set(-10.9+1.1*ease(clamp((o-.6)/.4)),[7.4,4.6,2.2][p]+.22*sin(t*5+p*2),-1+[-.6,.8,-.9][p]+s*.42);m.rotation.y=PI/2;m.scale.set(1,bl_*clamp(o*1.5),1)})}
 // ---- timeline
 const TL=[];TM.lines.forEach((l,i)=>{const a=i?l.a:0,e=i+1<TM.lines.length?TM.lines[i+1].a:TM.total,f=S[l.id],w=f.reduce((x,y)=>x+y[0],0);let t=a;f.forEach(([k,fn],j)=>{const d=(e-a)*k/w;TL.push({a:t,d,fn,id:l.id,j});t+=d})});window.TL=TL.map(x=>[x.id,x.j,+x.a.toFixed(3),+x.d.toFixed(3)]);window.TLA=TL.map(x=>[x.id,x.j,x.a,x.d]);window.KN=kn.map(k=>[k[0],k[5]||0]);
 // ---- 2D layer
