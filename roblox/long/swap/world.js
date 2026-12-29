@@ -50,3 +50,4 @@ E.sc.add(roof);
 {const L=[[0,-.5,0,34,1,28,0xd9a066],[0,9,-11,34,18,.6,0x8fb8e8]];for(let x=-14;x<=14;x+=4)L.push([x,5,-10.5,.3,10,.3,0xb57d4f]);for(let y=1;y<10;y+=1.2)L.push([0,y,-10.4,30,.2,.2,0xc98f5c]);gym=set(L)}
 export const rooms={basement,stairs,roof,gym};
 export function hideAll(){for(const k in C)C[k].g.visible=false;for(const k in P)P[k].visible=false;for(const k in rooms)rooms[k].visible=false}
+prop('mop',[[0,0,0,.25,5,.25,0xb57d4f],[0,-2.6,0,1.5,.55,.8,0x7ec8ff],[0,-2.95,0,1.7,.2,.9,0xf4f4f6]]);

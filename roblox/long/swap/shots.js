@@ -92,4 +92,93 @@ const ep3=[
  [R(Lo('j'),{j:[0,-2,0,'cheer','happyclosed'],s:[0,-6.5]},{sw:{j:'r'}}),R(Cl('j',{side:-.4}),{j:[0,-2,0,'point','mad'],s:[0,-6.5]},{sw:{j:'r'},p:{toolbox:[2.6,0,0,0,1.5]}})],
  [R(X([12,77,6],[0,73,-5],[9,75,-1],[0,72.5,-6]),{j:[0,-4.2,PI,'kick','mad'],s:[0,-7,0,'cower','7o']},{sw:{j:'r'},word:'KICK!'}),R(Cl('s',{d:1.5,side:.3}),{j:[2.4,-5,PI+.5,'kick','mad'],s:[0,-7,0,'cower','7o']},{word:'TO BE\nCONTINUED...'})],
 ];
-export default {1:ep1,2:ep2,3:ep3};
+// ================= EPISODE 4: roof showdown (Rex is in Jenny's body)
+const rj={sw:{j:'r'}};
+const rx=(cam,a,o={})=>R(cam,a,{...rj,...o});
+const kickA={j:[0,-1.6,PI,'kick','mad'],s:[0,-4.6,0,'idle','7o']};
+const pin={t:[0,0,0,'lie','scared'],j:[0,1.8,PI,'kneel','mad']};
+const held={j:[0,0,0,'up','mad',{bare:'r'}],s:[2.3,.6,-.3,'fall','7o',{y:2.6}]};
+const ep4=[
+ [rx(W([0,0,-3],{d:19,h:5}),kickA,{fx:[['dust','j',2]]}),rx(Cl('s',{d:1.5,side:.5}),kickA,{word:'2 SECONDS!'})],
+ [rx(M('s',{d:1.2,side:-.4}),kickA,{card:'rule1'})],
+ [y(W([0,0,0],{d:17,h:2,ty:5}),{t:[-2.4,2,PI/3,'point'],c:[2.6,2,-PI/3,'point']},{p:{...yard,horseshoe:[0,3.4,2,0,0,0,1.3]},card:'rule2',fx:[['swap','t','c']]})],
+ [R(Cl('s',{d:1.2}),{s:[0,0,0,'idle','7a']},{fx:[['aura','s','#35b8ff']]}),R(M('t',{side:.6,d:1.2}),{t:[-2,2,.7,'idle','look'],s:[1.6,1,-.3,'wave','7a']})],
+ [R(Lo('s'),{s:[0,0,0,'idle','7o']},{dusk:1,word:'MONSTER?',fx:[['aura','s','#8a5cff']]})],
+ [R(Cl('s',{side:.1}),{s:[0,-2,0,'wave','7o']},{word:'NICE WEATHER\nTODAY!',wc:'#8fd0ff'})],
+ [rx(Hi('s',{d:1.1}),kickA),rx(Lo('j',{d:1.1}),kickA)],
+ [rx(X([13,7,8],[-1,2.5,-1],[10,5,7],[0,2,-2]),{t:[-8,-1,PI/2,'run','mad',{to:[-1.6,-2]}],j:[1,-2,0,'kick','mad'],s:[1,-6,0,'idle','7o']}),rx(M('t',{side:.8}),{t:[-2.6,-2,PI/2,'slide','mad',{y:1,to:[0,-2]}],j:[1.2,-2,0,'jolt','shock']},{word:'TACKLE!'})],
+ [rx(W([0,0,0],{d:17,h:6}),{j:[1,-1,0,'fall','shock',{y:2,to:[3,0],toy:0}],t:[-3,0,PI/2,'kneel','shock']},{fx:[['burst',[3,.5,0],.9]],word:'THUD!'})],
+ [rx(Hi('t',{d:1.05}),pin),rx(Cl('j',{side:.6,d:1.2}),pin)],
+ [rx(Lo('j',{d:.9}),pin)],
+ [rx(W([0,0,0],{d:18,h:4}),held),rx(Cl('s',{d:1.5,side:-.3}),held,{word:'GRAB!'})],
+ [rx(M('j',{side:.2,d:1.15}),held),rx(Cl('j',{side:-.3}),held)],
+ [rx(Cl('j',{side:-.7,d:1.2}),{...held,j:[0,0,.3,'reach','smile',{bare:'r'}]})],
+ [R(Cl('s',{d:1.3}),{s:[0,0,0,'idle','7a']},{dusk:1,word:'FOREVER?!',fx:[['aura','s','#ff2d3c']]})],
+ [rx(M('s',{side:.7,d:1.1}),held,{word:'1...'}),rx(Cl('j',{side:-1,d:1.1}),held,{word:'2...'})],
+ [rx(Cl('t',{d:1.2}),{t:[-2,2,.5,'idle','shock'],j:[1.6,-1,-.2,'up','mad',{bare:'r'}],s:[3.6,-.8,0,'fall','7o',{y:2.6}]})],
+ [rx(M('t',{side:.3,d:.9}),{t:[-1.6,1,.2,'up','mad',{bare:'r'}]},{word:'RIP!'})],
+ [rx(W([1,0,0],{d:19,h:4}),{t:[-6,1,PI/2,'run','mad',{to:[-.6,.2]}],j:[2,0,0,'up','mad',{bare:'r'}],s:[3.4,.2,0,'fall','7o',{y:2.6}]},{word:'SEVEN!!'}),rx(M('s',{side:-.6}),{t:[0,.4,PI/2,'reach','mad',{bare:'r'}],j:[1.6,-1.6,0,'up','shock',{bare:'r'}],s:[3,.2,-.2,'fall','7o',{y:2}]})],
+ [rx(M('s',{side:.5,d:.9}),{t:[.3,.3,PI/2,'reach','mad',{bare:'r'}],s:[2.6,.2,-.4,'fall','7o',{y:1.6}]},{word:'SLAP!',fx:[['zap','t','s'],['aura','s','#35e0ff']]})],
+];
+// ================= EPISODE 5: Tobi inside Seven, Seven inside Tobi
+const swp={t:[-2.4,0,.5,'idle','smile'],s:[2,0,-.5,'idle','7o']};
+const sw5=(cam,a,o={})=>R(cam,a,{sw:{t:'s',s:'t',j:'r'},...o});
+const ep5=[
+ [R(M('t',{side:.5,d:1.1}),{t:[-1.4,0,PI/2,'reach','shock',{bare:'r'}],s:[1.6,0,0,'idle','7o']},{fx:[['aura','s','#35e0ff'],['bolt','s','t']]}),R(W([0,0,0],{d:18,h:4}),{t:[-2,0,.3,'jolt','shock',{bare:'r'}],s:[2,0,-.3,'jolt','7o']},{fx:[['swap','t','s'],['flash']]})],
+ [R(M('t',{d:1.2}),{t:[0,0,0,'jolt','shock',{bare:'r'}]},{card:'rule1'})],
+ [R(Lo('s'),{s:[0,0,0,'idle','7a']},{word:'? ? ?'})],
+ [R(Cl('s',{d:1.6}),{s:[0,0,0,'jolt','7o']},{fx:[['flash'],['aura','s','#35e0ff']]})],
+ [R(X([0,1.2,4],[0,6,-9],[0,1.4,3],[0,8,-9],70),{},{hud:1})],
+ [R(X([0,2.6,5],[-6,3,-6],[0,2.6,5],[6,3,-6],62),{j:[5,-4,-.6,'idle','shock']},{sw:{j:'r'},hud:1})],
+ [R(Cl('s',{d:1.1,side:.2}),{s:[0,0,0,'reach','7o']},{word:'PINCERS?!'}),R(M('s',{side:-.5,d:.9}),{s:[0,0,0,'up','7o']})],
+ [R(Cl('s',{d:1.4}),{s:[0,0,0,'jolt','7o']},{word:'I AM SEVEN?!',sw:{s:'t'}})],
+ [y(M('s',{side:.3,d:1.2}),{s:[-5,2,PI/2,'walk','7a',{to:[2,2]}]},{ghost:1,sw:{s:'s'}}),R(M('s',{d:1.1}),{s:[0,0,0,'idle','7o']},{sw:{s:'t'},word:'SEVEN DID!'})],
+ [sw5(Cl('s',{side:-.2,d:1.3}),{s:[0,0,0,'jolt','7o']},{word:'BZZT!'})],
+ [sw5(Cl('s',{side:.1}),{s:[0,0,0,'wave','7o']},{word:'NICE WEATHER\nTODAY!',wc:'#8fd0ff'})],
+ [sw5(M('t',{d:1.1}),{t:[-1,0,.2,'idle','smile',{y:-1.5,toy:0}],s:[3,2,-.6,'idle','7o']})],
+ [sw5(M('t',{side:.4}),{t:[0,0,0,'idle','smile',{q:{tilt:.14}}],s:[3.4,1,-.7,'idle','7o']},{fx:[['aura','t','#35b8ff']]})],
+ [sw5(Cl('t',{d:1.4}),{t:[0,0,0,'up','smile',{bare:'lr',q:{ra:-1.7,la:-1.7}}]}),sw5(Hi('t',{d:1}),{t:[0,0,0,'up','smile',{bare:'lr',q:{ra:-1.9,la:-1.9}}]},{word:'WOW!'})],
+ [sw5(Cl('t',{side:.6,d:1.1}),{t:[0,0,0,'idle','happyclosed',{q:{ra:-2.2,ras:-.25}}]})],
+ [sw5(M('j',{side:.3}),{j:[5,-4,-.3,'idle','shock',{to:[7,-5.5]}],t:[-4,1,1,'idle','smile']})],
+ [sw5(Cl('j',{d:1.2}),{j:[5,-3,-.3,'fight','shock']})],
+ [sw5(Cl('t',{side:-.2,d:1.2}),{t:[0,0,.4,'idle','smile']}),sw5(M('t',{side:.7,d:1.2}),{t:[-2,1,1.2,'idle','happyclosed'],j:[4,-2,-1.1,'idle','shock']})],
+ [sw5(M('t',{d:1.1}),{t:[0,0,0,'wave','smile'],j:[4,-3,-.7,'idle','shock']})],
+ [sw5(X([-2,6,9],[5,2,-5],[1,5,5],[7,2.6,-6]),{j:[1,-1,2.2,'walk','mad',{to:[5,-3.5]}],t:[-5,2,1.8,'idle','smile']})],
+ [sw5(Lo('j'),{j:[4,-3,.4,'point','mad']}),sw5(M('j',{side:-.8}),{j:[3,-4.5,2,'run','mad',{to:[6,-5.8]}]},{word:'DARK!'})],
+ [sw5(M('j',{side:-.9,d:.9}),{j:[5.9,-6,PI/2,'reach','mad',{bare:'r'}]},{word:'GRAB!',fx:[['zap',[7.5,73.3,-6],'j']]})],
+];
+// ================= EPISODE 6: finale
+const gm=room('gym',{});
+const sun=(cam,a,o={})=>R(cam,a,{sw:{t:'s',s:'t'},p:{turn:[-7,2.8,-6]},...o});
+const edge={t:[0,-5.5,PI,'idle','smile'],s:[0,0,PI,'walk','7o',{to:[0,-2.5]}]};
+const face={t:[-1.6,0,PI/2,'kneel','smile'],s:[1.6,0,-PI/2,'idle','7o']};
+const mop=(cam,o={})=>gm(cam,{r:[0,0,0,'reach','sad',{q:{ra:-1.1,la:-1.1,lean:.2}}]},{p:{mop:[.9,3,1.8,0,.35,.25]},...o});
+const ep6=[
+ [R(X([14,8,6],[6,3,-5],[11,6,2],[7,4,-6]),{j:[5.9,-6,PI/2,'jolt','shock',{bare:'r'}]},{sw:{j:'r'},fx:[['zap',[7.5,73.3,-6],'j'],['bolt',[7.5,73.3,-6],[12,95,-16]]]}),R(Cl('j',{d:1.3}),{j:[5.9,-6,.4,'jolt','shock',{bare:'r'}]},{sw:{j:'r'},fx:[['aura','j','#c46bff'],['flash']]})],
+ [R(M('j',{d:1.2}),{j:[2,-3,0,'jolt','shock']},{sw:{j:'r'},card:'rule1'})],
+ [R(M('g',{side:-.9,d:1.1}),{g:[5.9,-6,PI/2,'reach','smile',{bare:'r'}]},{ghost:1,sw:{g:'g'},word:'GRANDPA JOE'})],
+ [R(W([0,0,0],{d:21,h:5}),{g:[-4,0,.4,'jolt','shock'],j:[4,-3,-.4,'jolt','shock']},{sw:{g:'g',j:'r'},fx:[['swap','j','g']]}),R(Cl('g',{d:1.3}),{g:[-4,0,.3,'jolt','shock']},{sw:{g:'r'},fx:[['aura','g','#e8364a']]})],
+ [R(M('g',{side:.4}),{g:[0,0,0,'cry','sad']},{sw:{g:'r'}})],
+ [R(Cl('g',{d:1.2,side:-.3}),{g:[0,0,0,'sit','closed']},{sw:{g:'r'},word:'ZZZ...'})],
+ [R(M('g',{side:.5,d:1.3}),{g:[-2.6,0,.5,'sit','closed'],j:[2,0,-.2,'idle','smile']},{sw:{g:'r',j:'g'}}),R(Lo('j'),{j:[0,0,0,'kick','happyclosed']},{sw:{j:'g'},word:'HI-YA!'})],
+ [R(W([0,0,0],{d:24,h:8}),{t:[-4,2,.4,'point','normal'],j:[0,-1,0,'idle','smile'],g:[4,1,-.4,'idle','closed'],s:[0,4,0,'idle','7a']},{sw:{g:'r',j:'g'},word:'SWAP BACK!'})],
+ [R(M('j',{side:-.9,d:1.1}),{j:[5.9,-6,PI/2,'reach','normal',{bare:'r'}],g:[5.9,-3.6,PI/2+.5,'reach','closed',{bare:'r'}]},{word:'LEVER',fx:[['zap','j','g']]}),R(M('c',{side:.4,d:1.1}),{c:[-5,-4,-.6,'reach','normal',{bare:'r'}]},{word:'TURNSTILE',fx:[['aura','c','#35e0ff']]}),base(M('m',{side:.3}),{m:[1,-7,PI-.2,'up','normal',{bare:'r'}]},{word:'FIRE BELL',fx:[['aura','m','#35e0ff']]}),y(M('r',{side:.6}),{r:[2.4,-1.4,.3,'reach','shock',{bare:'r'}]},{word:'BIKE RACK',fx:[['aura','r','#35e0ff']]})],
+ [mop(M('r',{d:1.2,side:.3}),{sw:{r:'r'}}),mop(Cl('r',{side:-.4}),{word:'ONE MONTH!'})],
+ [sun(X([0,75,5],[0,71,-1],[0,74.6,3.6],[0,71,-1],58),{s:[0,0,0,'reach','7o'],t:[3,-5,PI,'idle','smile']})],
+ [sun(M('s',{d:1.1}),{s:[0,0,0,'up','7o']},{card:'rule2'})],
+ [sun(Lo('s'),{s:[0,4,PI,'walk','7o',{to:[0,-2]}]})],
+ [sun(W([0,0,-4],{d:20,h:3}),edge,{dusk:1}),sun(M('t',{side:PI-.3,d:1.1}),edge,{dusk:1})],
+ [sun(Cl('t',{side:.15,d:1}),{t:[0,0,0,'idle','smile']},{dusk:1,fx:[['tear','t']]})],
+ [sun(Cl('t',{side:-.5,d:1.3}),{t:[0,0,0,'reach','happyclosed',{bare:'r'}]},{dusk:1,fx:[['leaf','t']]})],
+ [sun(M('s',{side:.5}),{s:[1.2,0,-.9,'reach','7a'],t:[-2.4,0,PI/2,'idle','smile']},{dusk:1})],
+ [sun(M('t',{side:.3,d:1.2}),face,{dusk:1})],
+ [sun(M('s',{side:-.2,d:1}),{t:[-1.2,0,PI/2,'kneel','smile',{q:{ra:-1.5},bare:'r'}],s:[1.2,0,-PI/2,'idle','7o']},{dusk:1})],
+ [sun(M('s',{d:1.1}),{t:[-1.2,0,PI/2,'kneel','happyclosed',{q:{ra:-1.5},bare:'r'}],s:[1.2,0,-PI/2,'jolt','7o']},{fx:[['aura','s','#35e0ff'],['swap','s','t'],['flash']]})],
+ [R(Cl('t',{d:1.3}),{t:[0,0,0,'up','shock',{bare:'lr',q:{ra:-1.8,la:-1.8}}],s:[3,0,-.5,'idle','7a']},{fx:[['flash']]}),R(M('t',{side:.4}),{t:[0,0,0,'cheer','happyclosed'],s:[3,0,-.5,'idle','7a']},{word:'I AM BACK!'})],
+ [R(Cl('s',{d:1.4}),{s:[0,0,0,'idle','7a']},{word:'BEEP!',wc:'#8fd0ff'})],
+ [R(Cl('s',{side:.2}),{s:[0,0,0,'wave','7a']},{word:'NICE WEATHER\nTODAY!',wc:'#8fd0ff'})],
+ [R(M('t',{side:.3,d:1}),{t:[-1.2,0,.4,'grab','happyclosed'],s:[.8,.8,-.3,'cheer','7a']})],
+ [R(Cl('t',{side:0,d:1.3}),{t:[0,0,0,'idle','smile'],s:[2.2,-1,-.3,'wave','7a']})],
+ [R(Cl('t',{side:0,d:1}),{t:[0,0,0,'wave','happyclosed'],s:[1.9,-.6,-.3,'wave','7a']},{word:'THE END 😄'})],
+];
+export default {1:ep1,2:ep2,3:ep3,4:ep4,5:ep5,6:ep6};
