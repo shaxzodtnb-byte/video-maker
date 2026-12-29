@@ -245,7 +245,7 @@ def lk(i, say, cam, lake, card=None, **k):
     d = dict(id=i, say=say, cam=cam, lake=lake, label=[[lake.replace('Lago','Lake'), cam[0] + OFF.get(lake, (.5, .4))[0], cam[1] + OFF.get(lake, (.5, .4))[1], 'w']], **k)
     if card: d['card'] = card
     return d
-OFF = {'Lago Titicaca': (0, 1.1), 'Lake Tanganyika': (1.6, 0.3)}
+OFF = {'Lago Titicaca': (0, 1.1), 'Lake Tanganyika': (0.2, 3.3)}
 T = [-69.35, -15.85]; Z = [29.8, -6.3]
 S['titicaca-highest-lake'] = dict(big='HIGHEST|BIG LAKE', category='world', title='THE BIG LAKE ABOVE THE CLOUDS', mood='curious', beats=[
   lk('hook', 'This huge lake sits higher than any city in the Alps.', T + [1500], 'Lago Titicaca', card='3,812 M'),
