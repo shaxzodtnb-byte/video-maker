@@ -5,6 +5,7 @@ const srv=http.createServer((q,r)=>{const f=path.join(D,q.url.split('?')[0]);con
 const[,,ep,mode,...a]=process.argv;await p.goto(`http://localhost:${srv.address().port}/swap/page.html?v=1&ep=${ep}`);await p.waitForFunction('window.ok',null,{timeout:120000});
 const shot=async t=>Buffer.from((await p.evaluate(t=>frame(t),t)).split(',')[1],'base64');
 const total=await p.evaluate('total');
-if(mode=='still'){fs.mkdirSync(D+`/swap/out/st${ep}`,{recursive:true});const L=a.length?a.map(Number):JSON.parse(fs.readFileSync(D+`/swap/ep${ep}.json`)).lines.map(l=>l.a+(l.e-l.a)*.5);let i=0;for(const t of L)fs.writeFileSync(D+`/swap/out/st${ep}/${String(i++).padStart(3,'0')}.jpg`,await shot(t))}
+if(mode=='still'){fs.mkdirSync(D+`/swap/out/st${ep}`,{recursive:true});const L=a.length?a.map(Number):(await p.evaluate(()=>mids())).map(x=>x[2]);let i=0;for(const t of L)fs.writeFileSync(D+`/swap/out/st${ep}/${String(i++).padStart(3,'0')}.jpg`,await shot(t))}
+if(mode=='report'){for(const x of await p.evaluate(()=>report()))console.log(JSON.stringify(x))}
 if(mode=='seg'){const[k,n]=a.map(Number),N=Math.floor(total*30),dir=D+`/swap/out/f${ep}`;fs.mkdirSync(dir,{recursive:true});for(let i=k;i<N;i+=n){const f=`${dir}/${String(i).padStart(5,'0')}.jpg`;if(!fs.existsSync(f)){fs.writeFileSync(f+'~',await shot(i/30));fs.renameSync(f+'~',f)}}}
 await b.close();srv.close()})()

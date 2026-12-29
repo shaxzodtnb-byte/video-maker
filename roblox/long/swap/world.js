@@ -2,7 +2,7 @@
 import * as E from '../eng.js';
 const {T,boxes,mat,mesh,rb,sc,person,cv}=E;
 const M=mat(0xffffff,{vc:1,r:.7});
-const set=list=>{const g=new T.Group();mesh(boxes(list),M,[0,0,0],g);g.visible=false;sc.add(g);return g};
+const set=list=>{const g=new T.Group();mesh(boxes(list),M,[0,0,0],g);g.userData.list=list;g.visible=false;sc.add(g);return g};
 const G=(skin,shirt,pants,hair,glove,o={})=>person({skin,shirt,pants,shoe:o.shoe??0x2b2b33,hair,glove,kind:o.kind,scale:o.scale,trim:o.trim});
 const add=(R,list,par='hd')=>{const h=par=='hd'?R.P.hd:R.b;for(const[x,y,z,sx,sy,sz,c]of list)mesh(rb(sx,sy,sz,.1),mat(c,{r:.55}),[x,y,z],h)};
 const hairCap=(c)=>[[0,1.56,-.04,1.74,.34,1.64,c],[0,1.1,-.72,1.72,.95,.24,c]];

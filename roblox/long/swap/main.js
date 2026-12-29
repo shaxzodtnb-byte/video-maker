@@ -1,6 +1,8 @@
 import * as E from '../eng.js';
 import {C,P,NAME,rooms,hideAll} from './world.js';
 import SHOTS from './shots.js';
+import {resolve,worst} from './fix.js';
+const FIX={};
 const {T,W,H,clamp,lerp,ease,out,seg,h1,noise,proj,bit,burst}=E;
 const q=new URLSearchParams(location.search),EP=+(q.get('ep')||1);
 const TM=await(await fetch(`ep${EP}.json`)).json(),SH=SHOTS[EP];
@@ -75,10 +77,13 @@ window.frame=t=>{let i=0;while(i+1<starts.length&&starts[i+1]<=t)i++;const e=i+1
  if(s.dusk)E.dusk();
  const Y=set=='roof'?70:0;
  for(const k in s.p||{}){const v=s.p[k],g=P[k];g.visible=true;g.position.set(v[0],v[1]+Y,v[2]);g.rotation.set(v[4]||0,v[3]||0,v[5]||0);g.scale.setScalar(v[6]||1)}
- LAST={};
- for(const k in s.a||{}){const[x,z,ry=0,pose='idle',face,o={}]=s.a[k];const R=C[k];const base=POSE[pose](t+(k.charCodeAt(0)%7),u);const to=o.to,m=to?ease(seg(u,o.t0??0,o.t1??1)):0,X=to?lerp(x,to[0],m):x,Z=to?lerp(z,to[1],m):z,y=Y+(o.y||0)+(o.toy!=null?(o.toy-(o.y||0))*m:0)+(base.y||0);
+ const keys=Object.keys(s.a||{}),t0=starts[i]+j*d,prio=s.cam[0]!='x'&&s.cam[0]!='w'&&keys.includes(s.cam[1])?[s.cam[1],...keys.filter(k=>k!=s.cam[1])]:keys;
+ const poses=(u,t,off)=>{LAST={};for(const k in s.a||{}){const[x,z,ry=0,pose='idle',face,o={}]=s.a[k];const R=C[k];const base=POSE[pose](t+(k.charCodeAt(0)%7),u);const to=o.to,m=to?ease(seg(u,o.t0??0,o.t1??1)):0,X=(to?lerp(x,to[0],m):x)+off[k][0],Z=(to?lerp(z,to[1],m):z)+off[k][1],y=Y+(o.y||0)+(o.toy!=null?(o.toy-(o.y||0))*m:0)+(base.y||0);
   const q={...base,x:X,y,z:Z,ry,face:k=='s'?(face||'7a'):(face||'normal'),bare:o.bare,s:o.s,...(o.q||{})};if(k=='s'){q.bob=(q.bob||0)*.6}
-  R.pose(q);if(!face&&k!='s'&&o.soul=='r')R.pose({...q,face:'mad'});LAST[k]={x:X,y,z:Z,s:(o.s||1)*R.g.scale.x/(o.s||1)}}
+  R.pose(q);if(!face&&k!='s'&&o.soul=='r')R.pose({...q,face:'mad'});LAST[k]={x:X,y,z:Z,s:(o.s||1)*R.g.scale.x/(o.s||1)}}};
+ const key=i+':'+j;if(!FIX[key])FIX[key]=resolve(prio,(v,off)=>poses(v,t0+v*d,off),Array.from({length:31},(_,n)=>n/30),set);
+ if(window.verify&&FIX[key].fine===undefined)FIX[key].fine=worst(prio,(v,off)=>poses(v,t0+v*d,off),FIX[key].off,Array.from({length:31},(_,n)=>n/30),set);
+ poses(u,t,FIX[key].off);
  camera(s.cam,t,d,u,Y);effects(s.fx,t,d,u,tl);
  E.flush();E.gl.render(E.sc,E.cam);
  c.globalCompositeOperation='source-over';c.globalAlpha=1;c.drawImage(E.gl.domElement,0,0);
@@ -90,4 +95,6 @@ window.frame=t=>{let i=0;while(i+1<starts.length&&starts[i+1]<=t)i++;const e=i+1
  if(flashA>0){c.fillStyle=`rgba(235,220,255,${flashA})`;c.fillRect(0,0,W,H)}
  box(46,150,230,78,22,'rgba(16,12,36,.82)','#c46bff',5);txt('PART '+EP,161,192,48,'#ffd83c');
  cap(t);return cv.toDataURL('image/jpeg',.93)};
+window.report=()=>{window.verify=1;const R=[];for(let i=0;i<SH.length;i++){const e=i+1<SH.length?starts[i+1]:TM.total,n=SH[i].length,d=(e-starts[i])/n;for(let j=0;j<n;j++){frame(starts[i]+(j+.5)*d);const f=FIX[i+':'+j];const moved=Object.entries(f.off).filter(([k,v])=>v[0]||v[1]).map(([k,v])=>k+':'+Math.hypot(...v).toFixed(1));if(f.fine)R.push([i,j,moved.join(' '),f.fine?f.fine.mover+'/'+f.fine.other+' '+f.fine.d.toFixed(2):''])}}return R};
+window.mids=()=>{const R=[];for(let i=0;i<SH.length;i++){const e=i+1<SH.length?starts[i+1]:TM.total,n=SH[i].length,d=(e-starts[i])/n;for(let j=0;j<n;j++)R.push([i,j,starts[i]+(j+.5)*d])}return R};
 window.total=TM.total;window.ok=1;
