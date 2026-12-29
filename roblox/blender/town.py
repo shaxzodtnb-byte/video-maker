@@ -1,7 +1,7 @@
 """Blender test: a town built on the sleeping giant Seven. python town.py still t out.png [W H spp] | python town.py seg k n dir [W H spp]"""
 import bpy,sys,math,random,os,time
 from mathutils import Vector
-import addon_utils;D=os.path.dirname(os.path.abspath(__file__));R=random.Random(7);DUR=5.0;FPS=24
+import addon_utils;D=os.path.dirname(os.path.abspath(__file__));R=random.Random(7);DUR=5.5;FPS=24
 bpy.ops.wm.read_factory_settings(use_empty=True);addon_utils.enable('cycles');addon_utils.enable('io_scene_gltf2')
 S=bpy.context.scene;C=S.collection
 def mat(n,c,rough=.55,em=0):
