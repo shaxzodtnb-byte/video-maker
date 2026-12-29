@@ -1,1 +1,6 @@
-{"model":"flash-image","image_out":"1:1","prompt":"YouTube channel avatar, 1:1. Glossy 3D render of an original blocky toy-like boy, cube head, chunky brown block hair, big round surprised eyes, small open mouth, orange hoodie; on his head sits a tiny white cube-faced robot with a blue cap and yellow ball antenna, smiling. Head and shoulders close-up filling the frame, centred for a circular crop. Vivid purple to blue gradient background, strong rim light. No text, no logo."}
+{
+ "model": "flash-image",
+ "image_out": "1:1",
+ "prompt": "YouTube channel avatar, 1:1. Glossy 3D render of an original blocky toy-like boy, cube head, chunky brown block hair, big round surprised eyes, small open mouth, orange hoodie; on his head sits a tiny white cube-faced robot with a blue cap and yellow ball antenna, smiling. Head and shoulders close-up filling the frame, centred for a circular crop. Vivid purple to blue gradient background, strong rim light. No text, no logo.",
+ "tries": 1
+}

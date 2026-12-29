@@ -3,7 +3,7 @@ J=json.load(open(sys.argv[1]));K=os.environ.get('GEMINI_API_KEY','')
 os.makedirs('out',exist_ok=True)
 if not K:print('NO KEY');sys.exit(1)
 import time
-def call(url,body=None,tries=4):
+def call(url,body=None,tries=J.get('tries',4)):
     for k in range(tries):
         try:return _call(url,body)
         except urllib.error.HTTPError as e:
