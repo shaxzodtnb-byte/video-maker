@@ -99,7 +99,7 @@ const kickA={j:[0,-1.6,PI,'kick','mad'],s:[0,-4.6,0,'idle','7o']};
 const pin={t:[0,0,0,'lie','scared'],j:[0,1.8,PI,'kneel','mad']};
 const held={j:[0,0,0,'up','mad',{bare:'r'}],s:[2.3,.6,-.3,'fall','7o',{y:2.6}]};
 const ep4=[
- [rx(W([0,0,-3],{d:19,h:5}),kickA,{fx:[['dust','j',2]]}),rx(Cl('s',{d:1.5,side:.5}),kickA,{word:'2 SECONDS!'})],
+ [rx(W([0,0,-3],{d:19,h:5}),kickA,{fx:[['dust','j',2]]}),rx(Cl('s',{d:1.25,side:-.95}),kickA,{word:'2 SECONDS!'})],
  [rx(M('s',{d:1.2,side:-.4}),kickA,{card:'rule1'})],
  [y(W([0,0,0],{d:17,h:2,ty:5}),{t:[-2.4,2,PI/3,'point'],c:[2.6,2,-PI/3,'point']},{p:{...yard,horseshoe:[0,3.4,2,0,0,0,1.3]},card:'rule2',fx:[['swap','t','c']]})],
  [R(Cl('s',{d:1.2}),{s:[0,0,0,'idle','7a']},{fx:[['aura','s','#35b8ff']]}),R(M('t',{side:.6,d:1.2}),{t:[-2,2,.7,'idle','look'],s:[1.6,1,-.3,'wave','7a']})],
@@ -144,7 +144,7 @@ const ep5=[
  [sw5(Cl('t',{side:-.2,d:1.2}),{t:[0,0,.4,'idle','smile']}),sw5(M('t',{side:.7,d:1.2}),{t:[-2,1,1.2,'idle','happyclosed'],j:[4,-2,-1.1,'idle','shock']})],
  [sw5(M('t',{d:1.1}),{t:[0,0,0,'wave','smile'],j:[4,-3,-.7,'idle','shock']})],
  [sw5(X([-2,6,9],[5,2,-5],[1,5,5],[7,2.6,-6]),{j:[1,-1,2.2,'walk','mad',{to:[5,-3.5]}],t:[-5,2,1.8,'idle','smile']})],
- [sw5(Lo('j'),{j:[4,-3,.4,'point','mad']}),sw5(M('j',{side:-.8}),{j:[3,-4.5,2,'run','mad',{to:[6,-5.8]}]},{word:'DARK!'})],
+ [sw5(Lo('j'),{j:[4,-3,.4,'point','mad']},{p:{turn:[-7,2.8,-6],lever:[7.5,0,-6]}}),sw5(M('j',{side:-.8}),{j:[3,-4.5,2,'run','mad',{to:[6,-5.8]}]},{word:'DARK!'})],
  [sw5(M('j',{side:-.9,d:.9}),{j:[5.9,-6,PI/2,'reach','mad',{bare:'r'}]},{word:'GRAB!',fx:[['zap',[7.5,73.3,-6],'j']]})],
 ];
 // ================= EPISODE 6: finale
