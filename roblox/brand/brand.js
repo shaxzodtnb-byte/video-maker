@@ -17,7 +17,7 @@ const hp=o=>{hero.pose({x:0,y:0,z:0,...o})},sp=o=>{seven.pose({...o})};
 const AV={
  // hero close-up, Seven climbing over his head
  A(g,N,ed){rays(g,N,N,N/2,N*.45,'#a566ff','#6a2df0','#2d0f8f','rgba(255,255,255,.08)');
-  const c=ren(2*N,2*N,{cam:[1.0,6.0,13],at:[0.1,5.72,0],fov:21},()=>{hp({face:'smile',ry:.1,la:-.2,ra:-.2,hz:.04});sp({x:.2,y:2.3,z:-1.5,s:1.15,ry:.06,hz:-.13,hx:.12,face:'7o',la:-2.2,ra:-2.2,ras:.12,las:.12})});
+  const c=ren(2*N,2*N,{cam:[1.0,6.0,13],at:[0.1,5.72,0],fov:21},()=>{hp({face:'smile',ry:.1,la:-.2,ra:-.2,hz:.04});sp({x:.2,y:2.16,z:-1.5,s:1.15,ry:.06,hz:-.13,hx:.12,face:'7o',la:-2.2,ra:-2.2,ras:.12,las:.12})});
   put(g,ed?edge(c,2*N*.011):c,0,0,N,N)},
  // Seven, huge and simple
  B(g,N,ed){rays(g,N,N,N/2,N*.5,'#ffe45e','#ffb21a','#ff7a00','rgba(255,255,255,.16)');
@@ -42,13 +42,13 @@ window.banner=(name,tag,guide=0)=>{const W=2560,H=1440,c=cvs(W,H),g=c.getContext
  const ch=edge(ren(W,H,{cam:[0,5.2,60],at:[0,4.7,0],fov:2*Math.atan(7.2/60)*180/PI,sp:[-14,22,40]},()=>{
   let n=0;const isl=(x,y,w,z=0)=>{tmp(n++,x,y-.45,z,1,0x5fd35a,0,0,[w,.9,4]);tmp(n++,x,y-1.35,z,1,0x9a5f36,0,0,[w-.35,1.1,3.7]);tmp(n++,x-.15*w,y-2.2,z,1,0x7d4a28,0,0,[w*.55,.9,3])};
   isl(-6.5,0,4.6);isl(-10.7,1.5,3.2);isl(6.4,.6,4.8);
-  hp({x:-6.5,face:'smile',ry:.22,la:-.25,las:.2,ra:-2.75,ras:-.1,hz:.05,ll:-.2,rl:.2});
+  hp({x:-6.6,face:'smile',ry:.22,la:-.25,las:.2,ra:-.35,ras:.22,hz:.05,ll:-.2,rl:.2});
   sp({x:-10.6,y:1.5,s:1,ry:.3,face:'7o',la:-2.75,las:.45,ra:-.3,ras:.3,hz:-.08});
   S.monster({x:6.35,y:.6,z:0,s:.66,ry:-.2,face:'happy',la:[-3.1,1.9,1.4],ra:[3.0,2.2,1.4],lb:[-.5,0,.2],rb:[.5,0,0]});
-  E.cursor.visible=true;E.cursor.position.set(10.2,7.1,0);E.cursor.scale.setScalar(.2);E.cursor.rotation.set(0,-.35,0)}),8);
+  E.cursor.visible=true;E.cursor.position.set(9.9,6.5,0);E.cursor.scale.setScalar(.165);E.cursor.rotation.set(0,-.35,0)}),8);
  put(g,ch,0,0,W,H,.45,36,14);
- let px=window.PX||230;g.font=F(px);px=Math.min(px,px*(window.TW||930)/g.measureText(name).width);
- title(g,name,W/2,H/2+(tag?px*.36-40:px*.36),px);
+ let px=window.PX||230;g.font=F(px);px=Math.min(px,px*(window.TW||850)/g.measureText(name).width);
+ title(g,name,W/2-8,H/2+(tag?px*.36-40:px*.36),px);
  if(tag){g.font=F(54,800);const w=g.measureText(tag).width+76;g.save();g.shadowColor='rgba(10,2,40,.5)';g.shadowBlur=22;g.shadowOffsetY=8;g.fillStyle='#fff';g.beginPath();g.roundRect(W/2-w/2,H/2+102,w,84,42);g.fill();g.restore();g.fillStyle='#3a14a8';g.textAlign='center';g.textBaseline='middle';g.fillText(tag,W/2,H/2+147)}
  if(guide){g.lineWidth=4;g.strokeStyle='#0f0';g.strokeRect((W-1546)/2,(H-423)/2,1546,423);g.strokeStyle='#f00';g.strokeRect(0,(H-423)/2,W,423)}
  return c.toDataURL(guide?'image/jpeg':'image/png',.93)};
