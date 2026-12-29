@@ -10,7 +10,7 @@ def A(i, **k): return dict(img=f'{i:02d}.jpg', **k)
 def act(who, at, **k): return dict(who=who, at=at, **k)
 def em(code, at, **k): return dict(emoji=code, at=at, **k)
 def arrow(f, t, **k): return dict(**{'from': f, 'to': t}, **k)
-EXTRA = {'four kilometres': '4 km', 'twenty-one hours': '21 hours', 'eighty': '80', 'ninety-five percent': '95%', 'five percent': '5%', 'twenty million': '20 million',
+EXTRA = {'three thousand eight hundred and twelve': '3,812', 'thirty': '30', 'nine hundred and thirty': '930', 'two hundred and eighty': '280', 'four kilometres': '4 km', 'twenty-one hours': '21 hours', 'eighty': '80', 'ninety-five percent': '95%', 'five percent': '5%', 'twenty million': '20 million',
          'nineteen seventy': '1970', 'twenty fourteen': '2014', 'eighteen ninety-nine': '1899', 'nineteen oh two': '1902', 'twenty-second': '22nd',
          'ten times': '10 times', 'two thousand': '2,000', 'eighteen forty-six': '1846', 'forty-ninth': '49th', 'thirteen square kilometres': '13 km²',
          'forty kilometres': '40 km', 'twenty twenty': '2020', 'twenty-two': '22', 'seven': '7', 'eleven ninety-eight': '1198', 'eighteen forty-three': '1843',
@@ -240,6 +240,42 @@ S['baikal-deepest-lake'] = dict(big='DEEPEST|LAKE ON EARTH', category='world', t
   dict(id='end', say='Would you walk across a frozen lake that deep? Tell me in the comments.',
        cam=[108.0, 53.5, 1900], lake='Lake Baikal', label=[['Lake Baikal', 108.0, 53.5, 'w']])],
   art=['x', 'y'], cover=None)
+
+def lk(i, say, cam, lake, card=None, **k):
+    d = dict(id=i, say=say, cam=cam, lake=lake, label=[[lake.replace('Lago','Lake'), cam[0] + OFF.get(lake, (.5, .4))[0], cam[1] + OFF.get(lake, (.5, .4))[1], 'w']], **k)
+    if card: d['card'] = card
+    return d
+OFF = {'Lago Titicaca': (0, 1.1), 'Lake Tanganyika': (1.6, 0.3)}
+T = [-69.35, -15.85]; Z = [29.8, -6.3]
+S['titicaca-highest-lake'] = dict(big='HIGHEST|BIG LAKE', category='world', title='THE BIG LAKE ABOVE THE CLOUDS', mood='curious', beats=[
+  lk('hook', 'This huge lake sits higher than any city in the Alps.', T + [1500], 'Lago Titicaca', card='3,812 M'),
+  lk('where', 'Lake Titicaca lies high in the Andes, shared by Peru and Bolivia.', T + [1000], 'Lago Titicaca', ring=[T]),
+  lk('size', 'It covers more than eight thousand square kilometres, so big that waves roll in like at the sea.', T + [700], 'Lago Titicaca', card='8,000 KM2'),
+  lk('air', 'At that height the air holds about one third less oxygen than at sea level.', T + [1300], 'Lago Titicaca', card='-33% AIR'),
+  lk('uros', 'On its waters live the Uros people, on islands they build by hand from floating reeds.', T + [500], 'Lago Titicaca', ring=[T]),
+  lk('deep', 'Under the surface it drops almost three hundred metres deep.', T + [800], 'Lago Titicaca', card='280 M'),
+  lk('end', 'Would you sleep on an island made of reeds? Tell me in the comments.', T + [1700], 'Lago Titicaca')],
+  art=[], cover=None)
+S['tanganyika-longest-lake'] = dict(big='LONGEST|LAKE ON EARTH', category='world', title='THE LONGEST LAKE ON EARTH IS IN AFRICA', mood='curious', beats=[
+  lk('hook', 'The longest freshwater lake on Earth is not in America or Asia. It is in Africa.', Z + [2300], 'Lake Tanganyika', card='673 KM'),
+  lk('where', 'Lake Tanganyika is a thin ribbon of water in the heart of the continent.', Z + [1500], 'Lake Tanganyika', ring=[Z]),
+  lk('deep', 'It is also the second deepest lake on Earth, nearly one and a half kilometres down.', Z + [1100], 'Lake Tanganyika', card='1,470 M'),
+  lk('rift', 'Like Baikal, it fills a crack in the crust, the great African rift, which is slowly tearing the continent apart.', Z + [1800], 'Lake Tanganyika',
+     ring=[[29.5, -6.0]]),
+  lk('life', 'Its warm water hosts hundreds of species of colourful cichlid fish found nowhere else.', Z + [1000], 'Lake Tanganyika', ring=[Z]),
+  lk('water', 'Its deep water holds almost no oxygen, so nothing can live below about two hundred metres.', Z + [1300], 'Lake Tanganyika', card='200 M'),
+  lk('end', 'Did you know a lake could be this long? Tell me in the comments.', Z + [2300], 'Lake Tanganyika')],
+  art=[], cover=None)
+S['iceland-split-country'] = dict(big='A COUNTRY|SPLIT IN TWO', category='world', title='ICELAND IS SPLITTING IN TWO', mood='curious', beats=[
+  dict(id='hook', say='There is a country that is slowly being torn in two.', cam=[-19.0, 64.9, 1500], hi={'ISL': 'blue'}, label=[['Iceland', -19.0, 64.9, 'w']]),
+  dict(id='where', say='Iceland sits in the North Atlantic, right on top of a giant crack in the ocean floor.', cam=[-19.0, 64.9, 1100], hi={'ISL': 'blue'}, label=[['Iceland', -19.0, 64.9, 'w'], ['North Atlantic', -26.0, 61.5]]),
+  dict(id='plates', say='There the North American and Eurasian plates are pulling apart, about two centimetres every year.', cam=[-19.0, 64.9, 800], hi={'ISL': 'blue'}, card='2 CM / YEAR',
+       arrows=[arrow([-20.0, 65.0], [-22.6, 65.0], bend=0, col='#E07B2A'), arrow([-18.0, 65.0], [-15.4, 65.0], bend=0, col='#E07B2A')]),
+  dict(id='volc', say='That is why Iceland has around thirty active volcanic systems.', cam=[-19.0, 64.9, 900], hi={'ISL': 'blue'}, card='30 VOLCANOES', ring=[[-17.3, 64.4]]),
+  dict(id='parl', say='At Thingvellir, in the year nine hundred and thirty, Icelanders founded one of the oldest parliaments in the world.', cam=[-21.1, 64.26, 300], hi={'ISL': 'blue'}, card='930 AD', ring=[[-21.1, 64.26]], label=[['Thingvellir', -21.1, 64.4, 'w']]),
+  dict(id='heat', say='Today almost every home there is heated by the hot ground beneath it.', cam=[-19.0, 64.9, 1000], hi={'ISL': 'blue'}, card='GEOTHERMAL HEAT'),
+  dict(id='end', say='Would you live on top of a crack in the Earth? Tell me in the comments.', cam=[-19.0, 64.9, 1700], hi={'ISL': 'blue'}, label=[['Iceland', -19.0, 64.9, 'w']])],
+  art=[], cover=None)
 for n, s in S.items():
     job = dict(big=s.get('big'), min_km=s.get('min_km'), category=s['category'], title=s['title'], voice='am_michael', speed=1.0, mood=s['mood'], beats=chunk_beats(s['beats']) if '--nocut' not in sys.argv else s['beats'], map_style=MAPSTYLE, title_until=3.0,
                show=dict(NUMS, **EXTRA), art_dir=f'art/{n}', cover=f'covers/short/{n}.jpg' if s.get('cover') else None, rev=s.get('rev', 1))
