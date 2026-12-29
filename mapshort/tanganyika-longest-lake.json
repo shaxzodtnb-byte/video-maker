@@ -49,28 +49,13 @@
    "inner": 0.1
   },
   {
-   "id": "where",
-   "say": "Lake Tanganyika is a thin ribbon of water in the heart of the continent.",
-   "cam": [
-    29.8,
-    -6.3,
-    1500
-   ],
-   "lake": "Lake Tanganyika",
-   "label": [
-    [
-     "Lake Tanganyika",
-     31.400000000000002,
-     -6.0,
-     "w"
-    ]
-   ],
-   "ring": [
-    [
-     29.8,
-     -6.3
-    ]
-   ],
+   "id": "shore",
+   "say": "Lake Tanganyika is a thin ribbon of warm water in the heart of the continent.",
+   "art": {
+    "img": "01.jpg",
+    "fx": "none",
+    "move": "in"
+   },
    "gap": 0.35,
    "inner": 0.1
   },
@@ -112,6 +97,28 @@
      "w"
     ]
    ],
+   "gap": 0.35,
+   "inner": 0.1
+  },
+  {
+   "id": "boats",
+   "say": "Fishermen paddle out at dawn in wooden canoes.",
+   "art": {
+    "img": "03.jpg",
+    "fx": "none",
+    "move": "out"
+   },
+   "gap": 0.12,
+   "inner": 0.1
+  },
+  {
+   "id": "boats_1",
+   "say": "As people have for centuries.",
+   "art": {
+    "img": "03b.jpg",
+    "fx": "none",
+    "move": "in"
+   },
    "gap": 0.35,
    "inner": 0.1
   },
@@ -195,27 +202,12 @@
   },
   {
    "id": "life",
-   "say": "Its warm water hosts hundreds of species of colourful cichlid fish found nowhere else.",
-   "cam": [
-    29.8,
-    -6.3,
-    1000
-   ],
-   "lake": "Lake Tanganyika",
-   "label": [
-    [
-     "Lake Tanganyika",
-     31.400000000000002,
-     -6.0,
-     "w"
-    ]
-   ],
-   "ring": [
-    [
-     29.8,
-     -6.3
-    ]
-   ],
+   "say": "Its water hosts hundreds of species of colourful cichlid fish found nowhere else.",
+   "art": {
+    "img": "02.jpg",
+    "fx": "none",
+    "move": "in"
+   },
    "gap": 0.35,
    "inner": 0.1
   },
@@ -263,40 +255,22 @@
   {
    "id": "end",
    "say": "Did you know a lake could be this long?",
-   "cam": [
-    29.8,
-    -6.3,
-    2300
-   ],
-   "lake": "Lake Tanganyika",
-   "label": [
-    [
-     "Lake Tanganyika",
-     31.400000000000002,
-     -6.0,
-     "w"
-    ]
-   ],
+   "art": {
+    "img": "01.jpg",
+    "fx": "none",
+    "move": "out"
+   },
    "gap": 0.12,
    "inner": 0.1
   },
   {
    "id": "end_1",
    "say": "Tell me in the comments.",
-   "cam": [
-    29.8,
-    -6.3,
-    3450.0
-   ],
-   "lake": "Lake Tanganyika",
-   "label": [
-    [
-     "Lake Tanganyika",
-     31.400000000000002,
-     -6.0,
-     "w"
-    ]
-   ],
+   "art": {
+    "img": "01b.jpg",
+    "fx": "none",
+    "move": "in"
+   },
    "gap": 0.35,
    "inner": 0.1
   }

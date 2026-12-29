@@ -30,62 +30,19 @@
    "inner": 0.1
   },
   {
-   "id": "where",
-   "say": "Iceland sits in the North Atlantic.",
-   "cam": [
-    -19.0,
-    64.9,
-    1100
-   ],
-   "hi": {
-    "ISL": "blue"
+   "id": "gap",
+   "say": "At Thingvellir you can stand in the gap between two tectonic plates.",
+   "art": {
+    "img": "01.jpg",
+    "fx": "none",
+    "move": "in"
    },
-   "label": [
-    [
-     "Iceland",
-     -19.0,
-     64.9,
-     "w"
-    ],
-    [
-     "North Atlantic",
-     -26.0,
-     61.5
-    ]
-   ],
-   "gap": 0.12,
-   "inner": 0.1
-  },
-  {
-   "id": "where_1",
-   "say": "Right on top of a giant crack in the ocean floor.",
-   "cam": [
-    -19.0,
-    64.9,
-    1650.0
-   ],
-   "hi": {
-    "ISL": "blue"
-   },
-   "label": [
-    [
-     "Iceland",
-     -19.0,
-     64.9,
-     "w"
-    ],
-    [
-     "North Atlantic",
-     -26.0,
-     61.5
-    ]
-   ],
    "gap": 0.35,
    "inner": 0.1
   },
   {
    "id": "plates",
-   "say": "There the North American and Eurasian plates are pulling apart.",
+   "say": "The North American and Eurasian plates pull apart about two centimetres every year.",
    "cam": [
     -19.0,
     64.9,
@@ -121,52 +78,23 @@
      "col": "#E07B2A"
     }
    ],
-   "gap": 0.12,
-   "inner": 0.1
-  },
-  {
-   "id": "plates_1",
-   "say": "About two centimetres every year.",
-   "cam": [
-    -19.0,
-    64.9,
-    1200.0
-   ],
-   "hi": {
-    "ISL": "blue"
-   },
-   "arrows": [
-    {
-     "from": [
-      -20.0,
-      65.0
-     ],
-     "to": [
-      -22.6,
-      65.0
-     ],
-     "bend": 0,
-     "col": "#E07B2A"
-    },
-    {
-     "from": [
-      -18.0,
-      65.0
-     ],
-     "to": [
-      -15.4,
-      65.0
-     ],
-     "bend": 0,
-     "col": "#E07B2A"
-    }
-   ],
    "gap": 0.35,
    "inner": 0.1
   },
   {
    "id": "volc",
    "say": "That is why Iceland has around thirty active volcanic systems.",
+   "art": {
+    "img": "03.jpg",
+    "fx": "none",
+    "move": "out"
+   },
+   "gap": 0.35,
+   "inner": 0.1
+  },
+  {
+   "id": "map2",
+   "say": "They are lined up along that crack.",
    "cam": [
     -19.0,
     64.9,
@@ -176,6 +104,26 @@
     "ISL": "blue"
    },
    "card": "30 VOLCANOES",
+   "ring": [
+    [
+     -17.3,
+     64.4
+    ]
+   ],
+   "gap": 0.12,
+   "inner": 0.1
+  },
+  {
+   "id": "map2_1",
+   "say": "Right through the middle of the island.",
+   "cam": [
+    -19.0,
+    64.9,
+    1350.0
+   ],
+   "hi": {
+    "ISL": "blue"
+   },
    "ring": [
     [
      -17.3,
@@ -245,59 +193,33 @@
   {
    "id": "heat",
    "say": "Today almost every home there is heated by the hot ground beneath it.",
-   "cam": [
-    -19.0,
-    64.9,
-    1000
-   ],
-   "hi": {
-    "ISL": "blue"
+   "art": {
+    "img": "02.jpg",
+    "fx": "none",
+    "move": "in"
    },
-   "card": "GEOTHERMAL HEAT",
    "gap": 0.35,
    "inner": 0.1
   },
   {
    "id": "end",
    "say": "Would you live on top of a crack in the Earth?",
-   "cam": [
-    -19.0,
-    64.9,
-    1700
-   ],
-   "hi": {
-    "ISL": "blue"
+   "art": {
+    "img": "03.jpg",
+    "fx": "none",
+    "move": "out"
    },
-   "label": [
-    [
-     "Iceland",
-     -19.0,
-     64.9,
-     "w"
-    ]
-   ],
    "gap": 0.12,
    "inner": 0.1
   },
   {
    "id": "end_1",
    "say": "Tell me in the comments.",
-   "cam": [
-    -19.0,
-    64.9,
-    2550.0
-   ],
-   "hi": {
-    "ISL": "blue"
+   "art": {
+    "img": "03b.jpg",
+    "fx": "none",
+    "move": "in"
    },
-   "label": [
-    [
-     "Iceland",
-     -19.0,
-     64.9,
-     "w"
-    ]
-   ],
    "gap": 0.35,
    "inner": 0.1
   }

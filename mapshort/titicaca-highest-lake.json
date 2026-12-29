@@ -29,6 +29,17 @@
    "inner": 0.1
   },
   {
+   "id": "air",
+   "say": "At that height the air holds about one third less oxygen than at sea level.",
+   "art": {
+    "img": "02.jpg",
+    "fx": "none",
+    "move": "in"
+   },
+   "gap": 0.35,
+   "inner": 0.1
+  },
+  {
    "id": "where",
    "say": "Lake Titicaca lies high in the Andes.",
    "cam": [
@@ -81,6 +92,28 @@
    "inner": 0.1
   },
   {
+   "id": "uros",
+   "say": "On its waters live the Uros people.",
+   "art": {
+    "img": "01.jpg",
+    "fx": "none",
+    "move": "out"
+   },
+   "gap": 0.12,
+   "inner": 0.1
+  },
+  {
+   "id": "uros_1",
+   "say": "On islands they build by hand from floating reeds.",
+   "art": {
+    "img": "01b.jpg",
+    "fx": "none",
+    "move": "in"
+   },
+   "gap": 0.35,
+   "inner": 0.1
+  },
+  {
    "id": "size",
    "say": "It covers more than eight thousand square kilometres.",
    "cam": [
@@ -122,75 +155,24 @@
    "inner": 0.1
   },
   {
-   "id": "air",
-   "say": "At that height the air holds about one third less oxygen than at sea level.",
-   "cam": [
-    -69.35,
-    -15.85,
-    1300
-   ],
-   "lake": "Lago Titicaca",
-   "label": [
-    [
-     "Lake Titicaca",
-     -69.35,
-     -14.75,
-     "w"
-    ]
-   ],
-   "card": "-33% AIR",
-   "gap": 0.35,
-   "inner": 0.1
-  },
-  {
-   "id": "uros",
-   "say": "On its waters live the Uros people.",
-   "cam": [
-    -69.35,
-    -15.85,
-    500
-   ],
-   "lake": "Lago Titicaca",
-   "label": [
-    [
-     "Lake Titicaca",
-     -69.35,
-     -14.75,
-     "w"
-    ]
-   ],
-   "ring": [
-    [
-     -69.35,
-     -15.85
-    ]
-   ],
+   "id": "boat",
+   "say": "They sail between the islands in reed boats.",
+   "art": {
+    "img": "01.jpg",
+    "fx": "none",
+    "move": "in"
+   },
    "gap": 0.12,
    "inner": 0.1
   },
   {
-   "id": "uros_1",
-   "say": "On islands they build by hand from floating reeds.",
-   "cam": [
-    -69.35,
-    -15.85,
-    750.0
-   ],
-   "lake": "Lago Titicaca",
-   "label": [
-    [
-     "Lake Titicaca",
-     -69.35,
-     -14.75,
-     "w"
-    ]
-   ],
-   "ring": [
-    [
-     -69.35,
-     -15.85
-    ]
-   ],
+   "id": "boat_1",
+   "say": "Just as their ancestors did.",
+   "art": {
+    "img": "01b.jpg",
+    "fx": "none",
+    "move": "out"
+   },
    "gap": 0.35,
    "inner": 0.1
   },
@@ -218,40 +200,22 @@
   {
    "id": "end",
    "say": "Would you sleep on an island made of reeds?",
-   "cam": [
-    -69.35,
-    -15.85,
-    1700
-   ],
-   "lake": "Lago Titicaca",
-   "label": [
-    [
-     "Lake Titicaca",
-     -69.35,
-     -14.75,
-     "w"
-    ]
-   ],
+   "art": {
+    "img": "02.jpg",
+    "fx": "none",
+    "move": "out"
+   },
    "gap": 0.12,
    "inner": 0.1
   },
   {
    "id": "end_1",
    "say": "Tell me in the comments.",
-   "cam": [
-    -69.35,
-    -15.85,
-    2550.0
-   ],
-   "lake": "Lago Titicaca",
-   "label": [
-    [
-     "Lake Titicaca",
-     -69.35,
-     -14.75,
-     "w"
-    ]
-   ],
+   "art": {
+    "img": "02b.jpg",
+    "fx": "none",
+    "move": "in"
+   },
    "gap": 0.35,
    "inner": 0.1
   }
