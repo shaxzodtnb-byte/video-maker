@@ -242,10 +242,10 @@ S['baikal-deepest-lake'] = dict(big='DEEPEST|LAKE ON EARTH', category='world', t
   art=['x', 'y'], cover=None)
 
 def lk(i, say, cam, lake, card=None, **k):
-    d = dict(id=i, say=say, cam=cam, lake=lake, label=[[lake.replace('Lago','Lake'), cam[0] + OFF.get(lake, (.5, .4))[0], cam[1] + OFF.get(lake, (.5, .4))[1], 'w']], **k)
+    d = dict(id=i, say=say, cam=cam, lake=lake, label=[[lake.replace('Lago','Lake').replace('Lake Tanganyika', 'Tanganyika'), cam[0] + OFF.get(lake, (.5, .4))[0], cam[1] + OFF.get(lake, (.5, .4))[1], 'w']], **k)
     if card: d['card'] = card
     return d
-OFF = {'Lago Titicaca': (0, 1.1), 'Lake Tanganyika': (0.2, 3.3)}
+OFF = {'Lago Titicaca': (0, 1.3), 'Lake Tanganyika': (1.6, 1.6)}
 T = [-69.35, -15.85]; Z = [29.8, -6.3]
 S['titicaca-highest-lake'] = dict(big='HIGHEST|BIG LAKE', category='world', title='THE BIG LAKE ABOVE THE CLOUDS', mood='curious', beats=[
   lk('hook', 'This huge lake sits higher than any city in the Alps.', T + [1500], 'Lago Titicaca', card='3,812 M'),
@@ -274,7 +274,7 @@ S['iceland-split-country'] = dict(big='A COUNTRY|SPLIT IN TWO', category='world'
        arrows=[arrow([-20.0, 65.0], [-22.6, 65.0], bend=0, col='#E07B2A'), arrow([-18.0, 65.0], [-15.4, 65.0], bend=0, col='#E07B2A')]),
   dict(id='volc', say='That is why Iceland has around thirty active volcanic systems.', art=A(3, fx='none', move='out')),
   dict(id='map2', say='They are lined up along that crack, right through the middle of the island.', cam=[-19.0, 64.9, 900], hi={'ISL': 'blue'}, card='30 VOLCANOES', ring=[[-17.3, 64.4]]),
-  dict(id='parl', say='At Thingvellir, in the year nine hundred and thirty, Icelanders founded one of the oldest parliaments in the world.', cam=[-21.1, 64.26, 300], hi={'ISL': 'blue'}, card='930 AD', ring=[[-21.1, 64.26]], label=[['Thingvellir', -21.1, 64.4, 'w']]),
+  dict(id='parl', say='At Thingvellir, in the year nine hundred and thirty, Icelanders founded one of the oldest parliaments in the world.', cam=[-20.0, 64.7, 700], hi={'ISL': 'blue'}, card='930 AD', ring=[[-21.1, 64.26]], label=[['Thingvellir', -21.1, 64.62, 'w']]),
   dict(id='heat', say='Today almost every home there is heated by the hot ground beneath it.', art=A(2, fx='none', move='in')),
   dict(id='end', say='Would you live on top of a crack in the Earth? Tell me in the comments.', art=A(3, fx='none', move='out'))],
   art=[], cover=None)

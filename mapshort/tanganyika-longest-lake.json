@@ -18,9 +18,9 @@
    "lake": "Lake Tanganyika",
    "label": [
     [
-     "Lake Tanganyika",
-     30.0,
-     -3.0,
+     "Tanganyika",
+     31.400000000000002,
+     -4.699999999999999,
      "w"
     ]
    ],
@@ -39,9 +39,9 @@
    "lake": "Lake Tanganyika",
    "label": [
     [
-     "Lake Tanganyika",
-     30.0,
-     -3.0,
+     "Tanganyika",
+     31.400000000000002,
+     -4.699999999999999,
      "w"
     ]
    ],
@@ -70,9 +70,9 @@
    "lake": "Lake Tanganyika",
    "label": [
     [
-     "Lake Tanganyika",
-     30.0,
-     -3.0,
+     "Tanganyika",
+     31.400000000000002,
+     -4.699999999999999,
      "w"
     ]
    ],
@@ -91,9 +91,9 @@
    "lake": "Lake Tanganyika",
    "label": [
     [
-     "Lake Tanganyika",
-     30.0,
-     -3.0,
+     "Tanganyika",
+     31.400000000000002,
+     -4.699999999999999,
      "w"
     ]
    ],
@@ -133,9 +133,9 @@
    "lake": "Lake Tanganyika",
    "label": [
     [
-     "Lake Tanganyika",
-     30.0,
-     -3.0,
+     "Tanganyika",
+     31.400000000000002,
+     -4.699999999999999,
      "w"
     ]
    ],
@@ -159,9 +159,9 @@
    "lake": "Lake Tanganyika",
    "label": [
     [
-     "Lake Tanganyika",
-     30.0,
-     -3.0,
+     "Tanganyika",
+     31.400000000000002,
+     -4.699999999999999,
      "w"
     ]
    ],
@@ -185,9 +185,9 @@
    "lake": "Lake Tanganyika",
    "label": [
     [
-     "Lake Tanganyika",
-     30.0,
-     -3.0,
+     "Tanganyika",
+     31.400000000000002,
+     -4.699999999999999,
      "w"
     ]
    ],
@@ -222,9 +222,9 @@
    "lake": "Lake Tanganyika",
    "label": [
     [
-     "Lake Tanganyika",
-     30.0,
-     -3.0,
+     "Tanganyika",
+     31.400000000000002,
+     -4.699999999999999,
      "w"
     ]
    ],
@@ -243,9 +243,9 @@
    "lake": "Lake Tanganyika",
    "label": [
     [
-     "Lake Tanganyika",
-     30.0,
-     -3.0,
+     "Tanganyika",
+     31.400000000000002,
+     -4.699999999999999,
      "w"
     ]
    ],
@@ -517,5 +517,5 @@
  },
  "art_dir": "art/tanganyika-longest-lake",
  "cover": null,
- "rev": "lbl2"
+ "rev": "fix1"
 }

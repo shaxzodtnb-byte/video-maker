@@ -137,9 +137,9 @@
    "id": "parl",
    "say": "At Thingvellir, in the year nine hundred and thirty.",
    "cam": [
-    -21.1,
-    64.26,
-    300
+    -20.0,
+    64.7,
+    700
    ],
    "hi": {
     "ISL": "blue"
@@ -155,7 +155,7 @@
     [
      "Thingvellir",
      -21.1,
-     64.4,
+     64.62,
      "w"
     ]
    ],
@@ -166,9 +166,9 @@
    "id": "parl_1",
    "say": "Icelanders founded one of the oldest parliaments in the world.",
    "cam": [
-    -21.1,
-    64.26,
-    450.0
+    -20.0,
+    64.7,
+    1050.0
    ],
    "hi": {
     "ISL": "blue"
@@ -183,7 +183,7 @@
     [
      "Thingvellir",
      -21.1,
-     64.4,
+     64.62,
      "w"
     ]
    ],
@@ -466,5 +466,5 @@
  },
  "art_dir": "art/iceland-split-country",
  "cover": null,
- "rev": 1
+ "rev": "fix1"
 }

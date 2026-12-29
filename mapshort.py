@@ -574,6 +574,7 @@ def frame(t):
             act = max([i for i, (_, on) in enumerate(parts) if on] or [0])
             xs = [timg(w, FONT_C, C['gold_bright'] if i == act else 'white', 7) for i, (w, _) in enumerate(parts)]
             sp = 22; tw = sum(x.width for x in xs) + sp * (len(xs) - 1); x = W / 2 - tw / 2; cy = B['safe']['short']['subtitle_center_y'] if not WIDE else H - 150
+            if not WIDE and beat_at(t)[1].get('art'): cy = 1500  # over a photo: low, clear of the subject
             if tw > W - 140:  # two lines
                 rows = [xs[:2], xs[2:]] if len(xs) == 3 else [xs[:1], xs[1:]]
             else: rows = [xs]
