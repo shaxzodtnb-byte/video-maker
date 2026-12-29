@@ -1,4 +1,4 @@
-import * as E from './eng.js';import {S,thumbShot} from './shots.js';
+import * as E from './eng.js';import {unclip} from './clip.js';const seven7_=E.seven;import {S,thumbShot} from './shots.js';
 const {W,H,clamp,lerp,ease,seg,h1,noise,proj}=E;
 const TM=await(await fetch('timing.json')).json();
 // timeline
@@ -46,7 +46,7 @@ function rewind(t){const l=L.c5,a=l.b-.1,b=l.e;if(t<a||t>b)return;const k=clamp(
 function endcard(t){const a=TM.total-3.2;if(t<a)return;const u=clamp((t-a)/.4);txt('23:59:5'+Math.max(0,9-Math.floor(t-a)),W/2,210,150*1,'#ff5a5a',{sc:lerp(.6,1,1-Math.pow(1-u,3))})}
 const GL=['g1','g6','w1','w4','s1','s2','l4','z1','z10','f1','c3','a6'];
 const VX=E.VERT?await(await fetch('vert/frames.json')).json():{};
-window.frame=(t,noj)=>{let s=TL[0];for(const x of TL)if(x.a<=t+1e-4)s=x;E.reset();E.LV.tm.value=t;E.SK.tm.value=t;const tt=Math.max(0,t-s.a);if(E.VERT)Object.assign(E.VF,{k:1.5,px:0,py:0},VX[s.id+'_'+s.j]);s.fn(tt,s.d,clamp(tt/s.d));
+window.frame=(t,noj)=>{let s=TL[0];for(const x of TL)if(x.a<=t+1e-4)s=x;E.reset();E.LV.tm.value=t;E.SK.tm.value=t;const tt=Math.max(0,t-s.a);if(E.VERT)Object.assign(E.VF,{k:1.5,px:0,py:0},VX[s.id+'_'+s.j]);if(E.VERT){const f=unclip(TL.indexOf(s),u=>u===null?s.fn(tt,s.d,clamp(tt/s.d)):s.fn(u*s.d,s.d,u));(window.CLIP??={})[s.id+'_'+s.j]=[+f.left.toFixed(2),f.who===seven7_?'s':'h',+Math.hypot(...f.v).toFixed(2)]}else s.fn(tt,s.d,clamp(tt/s.d));
  E.flush();E.gl.render(E.sc,E.cam);
  const lagS=(t>=L.l4.a&&t<L.l8.a);
  c.globalCompositeOperation='source-over';c.globalAlpha=1;c.drawImage(E.gl.domElement,0,0);
