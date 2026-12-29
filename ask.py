@@ -53,8 +53,12 @@ for m in pick[:4]:
         body={'contents':[{'parts':parts}]}
         if J.get('search'):body['tools']=[{'google_search':{}}]
         body['generationConfig']={'maxOutputTokens':J.get('max_tokens',32000)}
+        if J.get('image_out'):body['generationConfig']={'responseModalities':['TEXT','IMAGE'],'imageConfig':{'aspectRatio':J['image_out']}}
         r=call(B+m+':generateContent',body)
         json.dump(r,open('out/raw.json','w'),indent=1)
+        for n,p in enumerate(r['candidates'][0]['content']['parts']):
+            d=p.get('inlineData')
+            if d:open(f'out/gen-{n}.png','wb').write(base64.b64decode(d['data']))
         t=''.join(p.get('text','') for p in r['candidates'][0]['content']['parts'])
         g=r['candidates'][0].get('groundingMetadata',{})
         if g:t+='\n\nSOURCES:\n'+'\n'.join(c.get('web',{}).get('title','')+' '+c.get('web',{}).get('uri','') for c in g.get('groundingChunks',[]))+'\nQUERIES: '+'; '.join(g.get('webSearchQueries',[]))
