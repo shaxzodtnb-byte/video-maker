@@ -1,0 +1,12 @@
+{
+ "width": 768,
+ "height": 1344,
+ "seed": 31,
+ "pause": 2,
+ "rev": 1,
+ "prompts": [
+  "photorealistic travel photograph, natural light, sharp detail, Lake Tanganyika shoreline in Africa, calm turquoise water, palm trees and fishing boats at sunrise",
+  "photorealistic travel photograph, natural light, sharp detail, Colourful cichlid fish swimming over rocks in a clear freshwater lake, underwater photo",
+  "photorealistic travel photograph, natural light, sharp detail, Fishermen in wooden canoes on Lake Tanganyika at golden hour, misty green mountains"
+ ]
+}

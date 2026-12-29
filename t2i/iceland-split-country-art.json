@@ -1,0 +1,12 @@
+{
+ "width": 768,
+ "height": 1344,
+ "seed": 31,
+ "pause": 2,
+ "rev": 1,
+ "prompts": [
+  "photorealistic travel photograph, natural light, sharp detail, Aerial view of the Thingvellir rift valley in Iceland, a deep canyon between two tectonic plates, green moss, golden light",
+  "photorealistic travel photograph, natural light, sharp detail, Steaming geothermal hot springs and a lava field in Iceland, white steam rising, dramatic sky",
+  "photorealistic travel photograph, natural light, sharp detail, An erupting volcano in Iceland at dusk, glowing orange lava fountains against dark mountains"
+ ]
+}
