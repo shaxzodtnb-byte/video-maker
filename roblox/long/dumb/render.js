@@ -8,6 +8,7 @@ const total=await p.evaluate('total');
 if(mode=='still'){fs.mkdirSync(D+`/dumb/out/${W}st${ep}`,{recursive:true});const L=a.length?a.map(Number):(await p.evaluate(()=>mids())).map(x=>x[2]);let i=0;for(const t of L)fs.writeFileSync(D+`/dumb/out/${W}st${ep}/${String(i++).padStart(3,'0')}.jpg`,await shot(t))}
 if(mode=='drop'){const dir=D+`/dumb/out/${W}f${ep}`;let n=0;for(const[a0,b0]of await p.evaluate(()=>tagged()))for(let i=Math.max(0,Math.floor(a0*30)-1);i<=Math.ceil(b0*30);i++){const f=`${dir}/${String(i).padStart(5,'0')}.jpg`;if(fs.existsSync(f)){fs.unlinkSync(f);n++}}console.log('dropped',n)}
 if(mode=='mids'){const[k,n,re]=a,L=(await p.evaluate(()=>mids())).filter(x=>new RegExp(re).test(x[0])).filter((_,i)=>i%n==k);for(const[id,j,t]of L){const f=D+`/dumb/out/st/${id}_${j}.jpg`;fs.writeFileSync(f,await shot(t))}}
+if(mode=='rng'){const[c,m,k,n]=a.map(Number),N=Math.floor(total*30),A=Math.floor(N*c/m),B=Math.floor(N*(c+1)/m),dir=D+'/dumb/out/rng';fs.mkdirSync(dir,{recursive:true});for(let i=A+k;i<B;i+=n)fs.writeFileSync(`${dir}/${String(i-A).padStart(5,'0')}.jpg`,await shot(i/30))}
 if(mode=='report'){for(const x of await p.evaluate(([k,n])=>report(k,n),[+(a[0]||0),+(a[1]||1)]))console.log(JSON.stringify(x))}
 if(mode=='seg'){const[k,n]=a.map(Number),N=Math.floor(total*30),dir=D+`/dumb/out/${W}f${ep}`;fs.mkdirSync(dir,{recursive:true});for(let i=k;i<N;i+=n){const f=`${dir}/${String(i).padStart(5,'0')}.jpg`;if(!fs.existsSync(f)){fs.writeFileSync(f+'~',await shot(i/30));fs.renameSync(f+'~',f)}}}
 await b.close();srv.close()})()

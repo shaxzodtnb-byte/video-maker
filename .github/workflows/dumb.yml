@@ -1,0 +1,37 @@
+name: dumb
+on:
+  push:
+    paths: ["roblox/long/dumb/RENDER"]
+permissions: { contents: write }
+jobs:
+  seg:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix: { k: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: |
+          (sudo apt-get update && sudo apt-get install -y ffmpeg fonts-noto-color-emoji) >/dev/null 2>&1; fc-cache -f
+          cd roblox/long && rm -rf node_modules && npm init -y >/dev/null && npm i three@0.170 playwright >/dev/null && npx playwright install --with-deps chromium-headless-shell > /tmp/pw.log 2>&1 || tail /tmp/pw.log
+          printf -v n '%02d' ${{ matrix.k }}
+          for j in 0 1 2 3; do node dumb/render.js 1 rng ${{ matrix.k }} 18 $j 4 & done; wait
+          ffmpeg -v error -y -framerate 30 -i dumb/out/rng/%05d.jpg -vf scale=out_color_matrix=bt709:out_range=tv -c:v libx264 -preset medium -crf 19 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 seg$n.mp4
+          ls dumb/out/rng | wc -l; ls -la seg$n.mp4
+      - uses: actions/upload-artifact@v4
+        with: { name: "seg-${{ matrix.k }}", path: "roblox/long/seg*.mp4", retention-days: 3 }
+  rel:
+    needs: seg
+    if: always()
+    runs-on: ubuntu-latest
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: segs, merge-multiple: true }
+      - run: |
+          TAG=$(head -1 roblox/long/dumb/RENDER); ls -la segs; gh release delete $TAG --yes --cleanup-tag 2>/dev/null || true
+          gh release create $TAG segs/*.mp4 --title $TAG --notes seg --target "$GITHUB_SHA"
