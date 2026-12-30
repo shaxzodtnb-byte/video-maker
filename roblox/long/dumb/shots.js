@@ -44,7 +44,7 @@ sec('town',[
  [yard(M('m',{side:.3,d:1.1}),{m:[-1,0,.2,'up','happyclosed']},{p:{toaster:u=>[4.4+1.0*Math.sin(u*5),6.2+.5*Math.sin(u*7),1,-.4+.5*Math.sin(u*4),0,.15*Math.sin(u*6)]},word:'BY MYSELF!',wc:'#ffc928'})],
  [yard(M('s',{side:-.3}),{t:[-1.7,1,.2,'hug','happyclosed'],s:[1.3,1.3,-.2,'cheer','7o']},{tag:['s']}),yard(Cl('s',{side:.25}),{s:[0,1,0,'idle','7a']},{word:"CAN'T LIE"})],
  [yard(M('s',{side:.2,d:1.15}),{s:[1.6,1.6,-.1,'up','7o'],t:[-1.6,.6,.3,'idle','shock'],l:[-5,-2,.6,'idle','smile2',LP],y:[5,-2,-.6,'idle','smile2',{acc:['cone']}]})],
- yard(Cl('t',{side:-.15}),{t:[0,1,0,'think','flat'],s:[3,-.6,-.3,'idle','7s']}),
+ yard(Cl('t',{side:-.15}),{t:[0,1,0,'think','flat'],s:[-3.2,-.6,.3,'idle','7s']}),
  [yard(M('n',{side:.3}),{n:[1.2,1,-.15,'idle','smile'],t:[-1.6,1.3,.2,'idle','smile',{s:.86}]},{mood:'dusk',tag:['n']})],
  [stage(X([4,6,8],[0,9.2,-10],[1,6,7],[0,9.6,-10]),{n:[0,-6,0,'chairup','smile',{y:.9,acc:['helm']}]},{scr:['100','NOVA','#5dff8a'],mood:'dusk'}),yard(X([4,5,17],[0,3,0],[8,5,18],[6,3,0]),{t:[-7,3,1,'up','sad',{s:.86}]},{p:{van:u=>[lerp(-1,16,es(u)),0,-1]},mood:'dusk',k:1.3})],
  [yard(Cl('t'),{t:[0,1,0,'read','smile']},{post:1,k:1.2}),yard(Cl('t'),{t:[0,1,0,'read','smile']},{post:2})],
