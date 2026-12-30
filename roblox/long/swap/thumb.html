@@ -1,0 +1,21 @@
+<!doctype html><meta charset=utf8><style>@font-face{font-family:Mont;src:url(../font.ttf);font-weight:100 900}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/examples/jsm/":"/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+await document.fonts.load('800 40px Mont');
+const E=await import('../eng.js'),{C,rooms,hideAll}=await import('./world.js');
+const {W,H,bit}=E;const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+window.thumb=()=>{E.reset();hideAll();rooms.roof.visible=true;rooms.roof.position.y=70;rooms.roof.updateMatrixWorld();E.dusk();
+ const Y=70;
+ for(const [k,x,ry,face,sc] of [['t',-3.9,.3,'shock',1.12],['s',3.9,-.3,'7o',1.4]]){C[k].g.visible=true;C[k].g.position.set(x,Y,0);C[k].g.rotation.set(0,ry,0);C[k].g.scale.setScalar(sc);C[k].pose({x,y:Y,z:0,ry,face,la:-.5,ra:-.5,las:1.7,ras:1.7,s:sc})}
+ for(let s=0;s<1;s++)for(let i=0;i<46;i++){const k=i/45,x=-2.6+5.2*k;bit(x,Y+(s?5.0:5.7)+Math.sin(k*Math.PI)*(s?-1.1:1.0),-.6,.2+.07*Math.sin(i*1.7),s?'#35e0ff':'#c46bff',i,i*2)}
+ E.cam3([0,Y+4.4,14],[0,Y+4.3,0],38,0,0,0,30);E.flush();E.gl.render(E.sc,E.cam);c.drawImage(E.gl.domElement,0,0);
+ const txt=(s,x,y,px,col,r=0)=>{c.save();c.translate(x,y);c.rotate(r);c.font=`900 ${px}px Mont`;c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';c.lineWidth=px*.24;c.strokeStyle='#120c1e';c.strokeText(s,0,px*.04);c.strokeText(s,0,0);c.fillStyle=col;c.fillText(s,0,0);c.restore()};
+ const stick=(e,x,y,px,r)=>{const S=Math.ceil(px*1.6),a=new OffscreenCanvas(S,S),g=a.getContext('2d');g.translate(S/2,S/2);g.font=`${px}px "Noto Color Emoji"`;g.textAlign='center';g.textBaseline='middle';g.fillText(e,0,0);
+  const m=new OffscreenCanvas(S,S),h=m.getContext('2d');h.drawImage(a,0,0);h.globalCompositeOperation='source-in';h.fillStyle='#fff';h.fillRect(0,0,S,S);
+  c.save();c.translate(x,y);c.rotate(r);c.shadowColor='rgba(0,0,0,.55)';c.shadowBlur=26;c.shadowOffsetY=12;for(let i=0;i<24;i++){const t=i/24*6.283;c.drawImage(m,-S/2+Math.cos(t)*px*.06,-S/2+Math.sin(t)*px*.06);c.shadowColor='transparent'}c.drawImage(a,-S/2,-S/2);c.restore()};
+ txt('BODY SWAP!',W/2,135,205,'#ffd83c',-.02);
+ stick('🔀',W/2,690,190,0);stick('😱',175,900,210,-.18);stick('🤖',1745,900,210,.18);
+ c.fillStyle='#e8364a';c.strokeStyle='#fff';c.lineWidth=10;c.beginPath();c.roundRect(W/2-330,915,660,130,34);c.fill();c.stroke();txt('FULL STORY',W/2,983,88,'#fff');
+ return cv.toDataURL('image/jpeg',.92)};
+window.ok=1;
+</script>
