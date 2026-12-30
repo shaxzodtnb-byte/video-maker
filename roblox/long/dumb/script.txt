@@ -1,0 +1,153 @@
+# T Tobi  S Seven  L Lily  B Mr. Crumb (baker)  D Officer Dan  W Old Walt  P Miss Plum  M Mayor Goldwin  N Nova  X machine ; {x} = extra pause
+== open
+T| In this town, everybody is dumb except me.
+T| You see... our baker wears the bread, and eats the hat.
+T| Our policeman arrested himself. Twice.
+T| And at school, two plus two is fish.
+T| Then I took one little test, and I got a hundred. {0.3}
+T| And the whole town stopped smiling. {0.5}
+== town
+T| My name is Tobi, and this is Derpville.
+T| Every morning, Old Walt waters a plastic tree.
+W| Grow, my baby! Grow! {0.4}
+T| Nobody here uses doors. Everybody climbs in through the window.
+T| Officer Dan stops all the traffic for ducks.
+D| Driving licence, please. {0.3}
+D| Quack? That is not a licence! {0.4}
+T| And Mr. Crumb the baker does this to me every single day.
+B| Wear the bread, Tobi. Please. Wear the bread.
+T| No thank you, Mr. Crumb. I have a brain. {0.3}
+T| People even push little notes under my door. Dont scor hi, Tobi.
+T| I fix the spelling, and I give them back. {0.3}
+T| Even our boss is like that. This is Mayor Goldwin.
+T| That door says pull. {0.5}
+M| This door is broken! Bring me a new door! {0.3}
+T| But every week, he shows us something amazing.
+M| I invented a flying toaster! All by myself!
+T| The only one who understands me is Seven, my robot. But Seven has one problem. He cannot lie.
+S| Tobi still sleeps with a night light! {0.3}
+T| Thank you, Seven. {0.3}
+T| There was one more smart person here. My big sister, Nova.
+T| Two years ago she got a hundred on the Friday Test, and a golden van took her to the Genius Academy.
+T| Every month she sends me the same postcard. School is great. And one little fish in the corner.
+T| I never understood the fish. {0.4}
+== test
+T| You take your first Friday Test when you turn twelve. And today, I turned twelve.
+T| On the way there, everybody was even weirder than usual.
+B| Bread hat! Last chance! It is free!
+P| Remember, Tobi. Two plus two is fish.
+L| The answer is fish, Tobi. The answer is always fish.
+T| That was Lily. She sits next to me, with a pot on her head.
+T| Poor Lily, I thought. {0.3}
+T| The test is one chair, one golden helmet, and one giant number.
+T| Mr. Crumb got a three. Everybody cheered.
+T| Lily got a two. They carried her around like a champion.
+T| Then it was my turn. {0.3}
+X| Question one. What is two plus two?
+T| I looked at Lily. She was shaking her head. No. No. No. {0.4}
+T| Four.
+X| Correct.
+T| Nine times nine? Eighty one. The capital of France? Paris. I did not miss a single one.
+X| Your score is, one hundred. {0.4}
+T| I waited for the cheering. {0.8}
+T| Nobody clapped. Mr. Crumb took off his bread. And Miss Plum was crying.
+T| Only one person was smiling.
+M| Finally! Another genius! The golden van comes for you tomorrow, at noon.
+T| I was so happy. I was going to see Nova! {0.4}
+== night
+T| That night, somebody knocked on my window.
+T| It was Lily. But the pot was gone. And so was the silly voice.
+L| Listen carefully. The guards walk past every eleven minutes, and we have nine left. {0.3}
+T| Lily? You can talk like that?
+L| Everybody can. Tobi, nobody in this town is dumb. {0.6}
+T| She took me to the plastic tree. Old Walt was already waiting.
+W| It was never water, boy. It is oil. For the hinge.
+T| He pulled one branch, and the whole tree opened like a door. {0.3}
+T| Under our town, there was another town.
+T| Miss Plum was reading three books at once. Officer Dan was playing chess against himself. And winning.
+T| And Mr. Crumb, the man who eats hats, was fixing a rocket engine.
+B| Hello, Tobi. Now will you wear the bread? {0.4}
+T| But why? Why does everybody pretend?
+P| Because of the van. Forty three people got a high score. Forty three people went to the Academy.
+P| And nobody ever came back. {0.6}
+T| But Nova writes to me!
+L| Tobi. Who do you think invented the code?
+L| Bread hat means, a guard is watching. We use windows, because every door has an alarm.
+L| And a fish means, this is a lie. {0.5}
+T| I took out her postcard. School is great. Fish. {0.4}
+T| All twenty four postcards. She was asking me for help. {0.5}
+T| Why did nobody tell me?
+L| We told you every day for two years. You corrected our spelling. {0.6}
+T| So the smartest boy in Derpville was the only one who did not get it. {0.4}
+== plan
+D| Run away tonight, kid. We can hide you.
+T| No. Nobody knows where that van goes. So tomorrow, I get in.
+B| Then you will need a hat. {0.3}
+T| At noon, the golden van came.
+T| I finally wore the bread. And there was a tiny hole in it.
+T| Every few seconds, one crumb fell on the road. The town would wait, and then follow the crumbs.
+T| It was the perfect plan. Except for one thing. {0.3}
+D| Oh no. The ducks. {0.5}
+T| They ate everything. The whole trail was gone.
+L| Dan, think! Where do your ducks always go?
+D| To the bread! {0.3}
+T| So forty very smart people followed nine very fat ducks. {0.3}
+== factory
+T| The Genius Academy was beautiful. White walls. Big windows. Flowers.
+T| Then the wind blew, and the whole school wobbled. {0.4}
+T| It was cardboard.
+T| And behind it was a factory, with one steel door.
+T| The guards took my bag. They did not take Seven. They thought he was a toaster.
+S| I am not a toaster. {0.4}
+T| Inside, forty three people sat in golden helmets. And in the last chair...
+T| Nova! {0.3}
+N| Tobi? Oh no. You said four, didn't you?
+T| I said four. {0.5}
+N| The mayor never invented anything. These helmets take our ideas, and he puts his name on them.
+N| The flying toaster was mine. {0.3}
+M| And now I have forty four! That is enough for my masterpiece!
+T| It was a tower, with a giant golden eye.
+N| It reads minds. The whole town at once. When it turns on, nobody can ever pretend again.
+T| And everybody I knew would end up in a chair. {0.3}
+X| Tower ready. To start, please answer the security question.
+X| What is, two plus two? {0.5}
+T| The mayor stopped. He looked at the screen. He looked at us. {0.4}
+M| I know this one. Obviously. I am just, um, testing you. You! Answer it! {0.4}
+T| Nobody said a word. {0.4}
+T| And then I finally understood. The bread was fake. The pot was fake. But that door really did say pull.
+T| In the whole town, only one person was never pretending. {0.4}
+T| Our mayor does not know what two plus two is. {0.4}
+== seven
+M| Fine! I will ask the robot. Robots cannot lie!
+T| My heart stopped. He was right. Seven had never told a lie in his life.
+M| Robot! What is two plus two?
+S| Two plus two is... {0.7}
+T| Seven looked at me. Then he looked at Nova. His little hands were shaking. {0.4}
+S| Fish. {0.7}
+T| It was the first lie he ever told. And he told it for us. {0.3}
+M| Fish! I knew it! F. I. S. H! {0.3}
+X| Wrong. Your score is, zero. Goodbye. {0.3}
+T| The eye turned red. The tower shook. And every single helmet opened.
+M| Guards! Get them!
+T| But then, all the back windows opened. {0.3}
+B| Bread delivery!
+T| Of course they came in through the windows.
+T| First came nine ducks. Then came the bread. {0.3}
+T| The mayor ran to the exit. He pushed the door. He pushed it again. {0.4}
+T| Mr. Mayor? It says pull. {0.4}
+D| You are under arrest! And this time, it is not me! {0.3}
+== end
+M| I only wanted one good idea of my own. {0.3}
+P| Then learn, Goldwin. Class starts on Monday. {0.4}
+T| Nova came home that night. Through the window. She said it felt right.
+T| Now nobody has to pretend. Mr. Crumb's bakery can fly. And Old Walt planted a real tree.
+W| Grow, my baby. Grow. {0.3}
+T| And I finally found out how smart everybody really is.
+T| Lily beats me at chess in four moves. Even the ducks finished the maze before me. {0.3}
+T| So let me start again. {0.3}
+T| In this town, everybody is smart, except me. {0.5}
+P| Good morning, class. Goldwin, what is two plus two? {0.5}
+M| Is it... fish? {0.6}
+S| Tobi still sleeps with a night light!
+T| Seven! {0.3}
+T| If you got the code, do not write four in the comments. You know what to write.
