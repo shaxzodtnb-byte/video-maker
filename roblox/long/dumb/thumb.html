@@ -7,8 +7,8 @@ const {W,H}=E;const cv=document.createElement('canvas');cv.width=W;cv.height=H;c
 window.thumb=()=>{E.reset();hideAll();E.world.position.set(0,0,0);E.world.rotation.y=0;E.park.visible=false;E.pad.visible=false;
  const put=(k,x,z,ry,face,acc,q)=>{const R=C[k];R.g.visible=true;R.pose({x,y:0,z,ry,face,...q});for(const n in R.acc||{})R.acc[n].visible=acc.includes(n)};
  put('t',0,4,0,'flat',[],{la:-.7,ra:-.7,las:.75,ras:.75,hz:.1});
- put('b',-6.3,1.2,.3,'happyclosed',['bread'],{la:-2.75,ra:-2.75});put('l',6.1,1.2,-.3,'happyclosed',['pot'],{la:-2.75,ra:-2.75});
- E.cam3([0,3.9,15],[0,4.95,0],38,0,0,0,30);E.flush();E.gl.render(E.sc,E.cam);c.drawImage(E.gl.domElement,0,0);
+ put('b',-6.1,1.2,.3,'happyclosed',['bread'],{la:-2.75,ra:-2.75});put('l',5.9,1.2,-.3,'happyclosed',['pot'],{la:-2.75,ra:-2.75});
+ E.cam3([0,3.9,16.2],[0,4.95,0],38,0,0,0,30);E.flush();E.gl.render(E.sc,E.cam);c.drawImage(E.gl.domElement,0,0);
  const txt=(s,x,y,px,col,r=0)=>{c.save();c.translate(x,y);c.rotate(r);c.font=`900 ${px}px Mont`;c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';c.lineWidth=px*.24;c.strokeStyle='#120c1e';c.strokeText(s,0,px*.04);c.strokeText(s,0,0);c.fillStyle=col;c.fillText(s,0,0);c.restore()};
  const stick=(e,x,y,px,r)=>{const S=Math.ceil(px*1.6),a=new OffscreenCanvas(S,S),g=a.getContext('2d');g.translate(S/2,S/2);g.font=`${px}px "Noto Color Emoji"`;g.textAlign='center';g.textBaseline='middle';g.fillText(e,0,0);
   const m=new OffscreenCanvas(S,S),h=m.getContext('2d');h.drawImage(a,0,0);h.globalCompositeOperation='source-in';h.fillStyle='#fff';h.fillRect(0,0,S,S);
