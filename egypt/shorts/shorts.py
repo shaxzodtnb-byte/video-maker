@@ -67,7 +67,7 @@ if n=='merer':
     sh(0,0,P('khufu',(.58,.48),(.45,.45),(1.0,1.15)))
     sh(0,.62,P('merer3',(.44,.5),(.4,.5),(1.1,1.25),par=.4),B('A DIARY',None,.02))
     sh(1,0,P('scribeP',(.5,.5),(.5,.5),(1.0,1.1)))
-    sh(2,0,M((31.7,29.6,1150,50,-14),(32.3,28.95,780,46,8),None,[pin('giza','GIZA',.3,WHITE),pin('jarf','WADI AL-JARF',1.7)]),L('2013',None,.1))
+    sh(2,0,M((31.7,29.6,1150,50,-14),(32.3,28.95,780,46,8),None,[pin('giza','GIZA',.3,WHITE),pin('jarf','WADI AL-JARF',1.7,GOLD,-110)]),L('2013',None,.1))
     sh(2,.52,P('redsea',(.1,.18),(.3,.32),(1.25,1.4)),L('THE RED SEA',None,.05))
     sh(3,0,card('merer5',(1000,800),(.5,.5),(.42,.45),(1.12,1.3),par=.3),L('THE OLDEST PAPYRI','a later papyrus is shown here',.1))
     sh(3,.55,P('merer3',(.5,.62),(.3,.55),(1.35,1.45),par=.4))
