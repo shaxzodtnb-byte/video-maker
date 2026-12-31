@@ -1,0 +1,417 @@
+{
+"cleo": {
+"total": 40.88241666666667,
+"s": [
+{
+"text": "Cleopatra lived closer in time to you than to the building of the Great Pyramid.",
+"a": 0.12,
+"b": 5.152
+},
+{
+"text": "Here is the math.",
+"a": 5.352,
+"b": 6.449
+},
+{
+"text": "The pyramid went up around 2560 BC.",
+"a": 6.649,
+"b": 10.508
+},
+{
+"text": "Cleopatra was born in 69 BC.",
+"a": 10.708,
+"b": 13.349
+},
+{
+"text": "That is a gap of about two thousand five hundred years.",
+"a": 13.549,
+"b": 16.602
+},
+{
+"text": "From her birth to today?",
+"a": 16.802,
+"b": 18.165
+},
+{
+"text": "Only about two thousand one hundred.",
+"a": 18.325,
+"b": 20.421
+},
+{
+"text": "When she was a girl, the pyramid was already ancient history.",
+"a": 20.621,
+"b": 24.242
+},
+{
+"text": "Greek travelers had been writing about it for four hundred years.",
+"a": 24.442,
+"b": 28.091
+},
+{
+"text": "That is how long ancient Egypt lasted.",
+"a": 28.291,
+"b": 30.684
+},
+{
+"text": "Three thousand years of kings, one river, and the same symbols cut into stone.",
+"a": 30.884,
+"b": 35.878
+},
+{
+"text": "Cleopatra was not the beginning of that story.",
+"a": 36.078,
+"b": 38.935
+},
+{
+"text": "She was the end of it.",
+"a": 39.135,
+"b": 40.332
+}
+]
+},
+"merer": {
+"total": 39.273374999999994,
+"s": [
+{
+"text": "A man who helped build the Great Pyramid kept a diary.",
+"a": 0.12,
+"b": 3.255
+},
+{
+"text": "And we found it.",
+"a": 3.455,
+"b": 4.389
+},
+{
+"text": "In 2013, archaeologists were working near the Red Sea, at a place called Wadi al-Jarf.",
+"a": 4.589,
+"b": 11.313
+},
+{
+"text": "There they found the oldest papyri with writing ever discovered.",
+"a": 11.513,
+"b": 15.14
+},
+{
+"text": "One of them was a work diary.",
+"a": 15.34,
+"b": 17.18
+},
+{
+"text": "It belonged to a man named Merer.",
+"a": 17.38,
+"b": 19.369
+},
+{
+"text": "He led a team of about forty boatmen.",
+"a": 19.569,
+"b": 21.599
+},
+{
+"text": "Day after day, he wrote down their trips.",
+"a": 21.799,
+"b": 24.232
+},
+{
+"text": "Load white limestone at Tura.",
+"a": 24.432,
+"b": 26.268
+},
+{
+"text": "Sail it across to Giza.",
+"a": 26.468,
+"b": 28.022
+},
+{
+"text": "Go back, and do it again.",
+"a": 28.222,
+"b": 29.654
+},
+{
+"text": "That stone was for the pyramid of King Khufu.",
+"a": 29.854,
+"b": 32.278
+},
+{
+"text": "No magic.",
+"a": 32.478,
+"b": 33.389
+},
+{
+"text": "No mystery machine.",
+"a": 33.589,
+"b": 34.845
+},
+{
+"text": "Just a boat, a crew, and a boss who kept very good notes.",
+"a": 35.045,
+"b": 38.723
+}
+]
+},
+"hats": {
+"total": 40.13358333333334,
+"s": [
+{
+"text": "Someone tried to erase this woman from history.",
+"a": 0.12,
+"b": 2.767
+},
+{
+"text": "It almost worked.",
+"a": 2.967,
+"b": 4.056
+},
+{
+"text": "Her name was Hatshepsut.",
+"a": 4.256,
+"b": 5.637
+},
+{
+"text": "Around 1479 BC, a child inherited the throne of Egypt, and she ruled on his behalf.",
+"a": 5.837,
+"b": 14.291
+},
+{
+"text": "Then she took the full titles of a king.",
+"a": 14.491,
+"b": 16.597
+},
+{
+"text": "Her statues often show the royal false beard.",
+"a": 16.797,
+"b": 19.528
+},
+{
+"text": "For about two decades, she built temples and raised giant obelisks.",
+"a": 19.728,
+"b": 24.02
+},
+{
+"text": "Her ships came home from a distant land with thirty-one living trees.",
+"a": 24.22,
+"b": 28.304
+},
+{
+"text": "But years after her death, workers were sent to chisel her name off the walls.",
+"a": 28.504,
+"b": 33.224
+},
+{
+"text": "In Egypt, to erase a name was to erase a person.",
+"a": 33.424,
+"b": 36.625
+},
+{
+"text": "They missed some.",
+"a": 36.825,
+"b": 37.741
+},
+{
+"text": "And that is why you know her name.",
+"a": 37.941,
+"b": 39.584
+}
+]
+},
+"tut": {
+"total": 34.423458333333336,
+"s": [
+{
+"text": "The most famous pharaoh is the one Egypt forgot.",
+"a": 0.12,
+"b": 3.072
+},
+{
+"text": "He became king at about eight or nine years old.",
+"a": 3.272,
+"b": 6.162
+},
+{
+"text": "He died at around eighteen.",
+"a": 6.362,
+"b": 7.866
+},
+{
+"text": "Later kings left him off their official lists.",
+"a": 8.066,
+"b": 10.674
+},
+{
+"text": "And over time, his small tomb disappeared under rubble.",
+"a": 10.874,
+"b": 14.14
+},
+{
+"text": "That is what saved it.",
+"a": 14.34,
+"b": 15.485
+},
+{
+"text": "In November 1922, Howard Carter's team found a step cut into the rock.",
+"a": 15.685,
+"b": 21.178
+},
+{
+"text": "Then a staircase.",
+"a": 21.378,
+"b": 22.477
+},
+{
+"text": "Then a sealed door.",
+"a": 22.677,
+"b": 23.771
+},
+{
+"text": "Behind it were more than five thousand objects, and one golden mask.",
+"a": 23.971,
+"b": 28.311
+},
+{
+"text": "His name was Tutankhamun.",
+"a": 28.511,
+"b": 30.25
+},
+{
+"text": "The king Egypt forgot became the one everybody knows.",
+"a": 30.45,
+"b": 33.873
+}
+]
+},
+"strike": {
+"total": 36.19112500000001,
+"s": [
+{
+"text": "Over three thousand years ago, the men who built the pharaohs' tombs went on strike.",
+"a": 0.12,
+"b": 5.023
+},
+{
+"text": "They lived in a small village near the Valley of the Kings.",
+"a": 5.223,
+"b": 8.326
+},
+{
+"text": "They carved and painted the royal tombs.",
+"a": 8.526,
+"b": 10.914
+},
+{
+"text": "And they were paid in grain.",
+"a": 11.114,
+"b": 12.541
+},
+{
+"text": "Then one year, the grain stopped coming.",
+"a": 12.741,
+"b": 14.749
+},
+{
+"text": "So they put down their tools, walked out, and sat down beside the temples.",
+"a": 14.949,
+"b": 19.366
+},
+{
+"text": "A scribe wrote down their complaint.",
+"a": 19.566,
+"b": 21.537
+},
+{
+"text": "They were hungry.",
+"a": 21.737,
+"b": 22.662
+},
+{
+"text": "And it worked.",
+"a": 22.862,
+"b": 23.776
+},
+{
+"text": "The grain was paid.",
+"a": 23.976,
+"b": 25.176
+},
+{
+"text": "Then it was late again, so they walked out again.",
+"a": 25.376,
+"b": 28.029
+},
+{
+"text": "It is one of the earliest strikes in recorded history.",
+"a": 28.229,
+"b": 30.989
+},
+{
+"text": "And the papyrus that tells the story still exists, in a museum in Turin.",
+"a": 31.189,
+"b": 35.641
+}
+]
+},
+"last": {
+"total": 42.660750000000014,
+"s": [
+{
+"text": "We know the exact date on the last hieroglyphs ever found.",
+"a": 0.12,
+"b": 3.679
+},
+{
+"text": "The twenty-fourth of August, in the year 394.",
+"a": 3.879,
+"b": 7.432
+},
+{
+"text": "For more than three thousand years, Egypt had written in these little pictures.",
+"a": 7.632,
+"b": 12.198
+},
+{
+"text": "But one by one, the old schools closed.",
+"a": 12.398,
+"b": 14.779
+},
+{
+"text": "On the island of Philae, a priest carved a short text beside a picture of a god.",
+"a": 14.979,
+"b": 20.025
+},
+{
+"text": "He wrote that it should last for all time and eternity.",
+"a": 20.225,
+"b": 23.044
+},
+{
+"text": "After that, silence.",
+"a": 23.244,
+"b": 24.516
+},
+{
+"text": "For nearly fourteen hundred years, nobody on Earth could read a single line.",
+"a": 24.716,
+"b": 29.303
+},
+{
+"text": "Then, in 1799, a broken slab turned up near Rosetta.",
+"a": 29.503,
+"b": 34.925
+},
+{
+"text": "One message, in three scripts.",
+"a": 35.125,
+"b": 36.968
+},
+{
+"text": "It took more than twenty years to solve.",
+"a": 37.168,
+"b": 39.31
+},
+{
+"text": "And suddenly, the walls started talking again.",
+"a": 39.51,
+"b": 42.111
+}
+]
+}
+}
