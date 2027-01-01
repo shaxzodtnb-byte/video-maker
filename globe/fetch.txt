@@ -1,5 +1,2 @@
-lroc.tif https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/lroc_color_16bit_srgb_8k.tif
-lroc4.tif https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/lroc_color_16bit_srgb_4k.tif
-lrocb.tif https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a004700/a004720/lroc_color_poles_8k.tif
-ldem.tif https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/ldem_16.tif
-moon8k.jpg https://upload.wikimedia.org/wikipedia/commons/d/d1/Solarsystemscope_texture_8k_moon.jpg
+ldem16u.tif https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/ldem_16_uint.tif
+ldem4.tif https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/ldem_4.tif
