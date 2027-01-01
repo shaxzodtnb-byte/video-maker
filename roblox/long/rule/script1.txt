@@ -1,0 +1,30 @@
+== d
+T| In this town, the ducks make the rules.
+T| You see... one quack means yes. Two quacks means, you are fired. {0.1}
+M| Again?! {0.2}
+T| Officer Dan is their driver. Mr. Crumb bakes them nine hundred loaves a day.
+T| And we keep all that bread on the roof of the town hall. {0.1}
+T| Everybody says the ducks are geniuses. But my robot speaks duck.
+T| Seven, what are they really saying?
+S| Bread. Bread. Bread. Bread. {0.2}
+T| I told the whole town. They laughed at me for two years.
+T| Then on Friday, the big duck stood in front of the town hall, and he would not stop quacking.
+M| He wants a parade!
+B| He wants a bigger hat!
+T| Seven? What is he saying? {0.2}
+S| Run. {0.5}
+T| Run? He never said that before.
+T| Then I heard the roof. {0.5}
+T| Everybody, run! {0.3}
+T| Nobody moved. In this town, nobody listens to a kid.
+T| But everybody follows a duck.
+T| So I grabbed one loaf, and I ran.
+T| Nine ducks chased the bread. And the whole town chased the ducks.
+T| And behind us, nine thousand loaves came through the roof. {0.9}
+T| Nobody got hurt. The big duck saved us!
+T| Seven, ask him how he knew.
+S| He says, he did not say run. {0.3}
+S| He said, bun. {0.5}
+T| Bun? {0.4}
+T| So yes, the ducks make the rules. And honestly? They are better than the mayor.
+M| I heard that! {1.1}

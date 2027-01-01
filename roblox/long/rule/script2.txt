@@ -1,0 +1,31 @@
+== s
+T| In this town, you pay with secrets.
+T| You see... a loaf of bread costs one small secret.
+W| I wear a wig!
+B| Sold! {0.1}
+T| A bike costs a big one.
+P| I never read the book! {0.3}
+T| But once everybody knows your secret, it is worth nothing.
+T| So the richest man in town is Mayor Goldwin. Nobody knows anything about him.
+T| And I am the poorest. Because my robot cannot keep a secret.
+S| Tobi still sleeps with a night light!
+X| Value, zero.
+T| Thank you, Seven. {0.3}
+T| Then one day, the mayor took Seven, and put him in the shop window.
+M| One secret that nobody knows. Or at sunset, he is scrap! {0.2}
+T| I ate the last cookie!
+X| Value, zero.
+T| I am scared of ducks!
+X| Value, zero. {0.3}
+T| One minute left. And there was only one secret that Seven never told. {0.4}
+T| When I turned ten, I invited the whole town to my party. {0.2}
+T| Nobody came. {0.6}
+T| So I built a friend. {0.8}
+X| Value, priceless. {0.5}
+T| Seven, you knew that one. Why did you never tell?
+S| That one was ours. {0.6}
+D| I get lonely too.
+L| Me too. {0.2}
+T| Then everybody told their secrets, all at once. So now a secret is worth nothing. And the bread is free!
+T| Even the mayor told one.
+M| I sleep with two night lights! {1.1}
