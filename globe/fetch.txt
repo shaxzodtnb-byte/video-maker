@@ -1,0 +1,11 @@
+lroc.tif https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/lroc_color_poles_8k.tif
+lroc4.tif https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/lroc_color_poles_4k.tif
+ldem.tif https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/ldem_16_uint.tif
+aldrin.jpg https://upload.wikimedia.org/wikipedia/commons/9/98/Aldrin_Apollo_11_original.jpg
+aldrin2.jpg https://upload.wikimedia.org/wikipedia/commons/9/9c/Aldrin_Apollo_11.jpg
+trieste.jpg https://upload.wikimedia.org/wikipedia/commons/3/36/Bathyscaphe_Trieste.jpg
+everest.jpg https://upload.wikimedia.org/wikipedia/commons/e/e7/Everest_North_Face_toward_Base_Camp_Tibet_Luca_Galuzzi_2006.jpg
+smoker.jpg https://upload.wikimedia.org/wikipedia/commons/a/aa/Champagne_vent_white_smokers.jpg
+bluemarble.jpg https://upload.wikimedia.org/wikipedia/commons/9/97/The_Earth_seen_from_Apollo_17.jpg
+scott.jpg https://upload.wikimedia.org/wikipedia/commons/f/fe/Apollo_15_flag%2C_rover%2C_LM%2C_Irwin.jpg
+fullmoon.jpg https://upload.wikimedia.org/wikipedia/commons/e/e1/FullMoon2010.jpg
