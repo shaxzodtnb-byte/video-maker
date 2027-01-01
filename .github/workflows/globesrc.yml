@@ -12,7 +12,7 @@ jobs:
       - run: |
           mkdir o
           while read -r n u; do [ -n "$u" ] && { curl -sSL --retry 5 --retry-delay 20 -A "video-maker/1.0 (generic media tool)" -o "o/$n" -w "$n %{http_code} %{size_download}\n" "$u" || true; sleep 3; }; done < globe/fetch.txt
-          ls -la o; file o/*
+          ls -la o; file o/* | cut -c1-200
       - run: gh release create globe-src o/* --title globe-src --notes "source pictures" || gh release upload globe-src o/* --clobber
         env:
           GH_TOKEN: ${{ github.token }}
