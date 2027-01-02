@@ -1,0 +1,36 @@
+name: fall3d
+# "Falling through the Earth" 3D shots: change globe/fall3d/RENDER (line 1 = release tag, then "shot frames") and push -> jpg frames in tars in that release
+on:
+  push:
+    paths: ["globe/fall3d/RENDER"]
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { m: "${{ steps.p.outputs.m }}" }
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          echo "m=$(python3 globe/fall3d/plan.py)" >> $GITHUB_OUTPUT
+          t=$(head -1 globe/fall3d/RENDER); gh release view $t >/dev/null 2>&1 || gh release create $t --title $t --notes "-" --target $GITHUB_SHA
+  r:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix: { k: "${{ fromJson(needs.plan.outputs.m) }}" }
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: |
+          nproc; sudo apt-get install -y -q libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 libxkbcommon0 >/dev/null 2>&1 || true
+          uv venv -q --python 3.13 /tmp/bl; . /tmp/bl/bin/activate; uv pip install -q bpy==5.3.1 scipy
+          mkdir -p out; python globe/fall3d/plan.py ${{ matrix.k }} | while read s a b n; do python globe/fall3d/run.py $s out/${s}_%04d.jpg $a $b .74 $n 10 </dev/null | tail -1; done
+          ls out | wc -l; tar cf part${{ matrix.k }}.tar -C out .
+          for i in 1 2 3 4 5; do gh release upload $(head -1 globe/fall3d/RENDER) part${{ matrix.k }}.tar --clobber && break; sleep 10; done
