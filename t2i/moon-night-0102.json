@@ -1,0 +1,18 @@
+{
+ "width": 768,
+ "height": 1344,
+ "seed": 7,
+ "hf": true,
+ "pause": 3,
+ "start": 0,
+ "prompts": [
+  "photorealistic night photograph, vertical, crowd of people seen from behind standing on a seaside promenade holding up glowing phones, pier with lit ferris wheel in the distance, wet sand reflections, huge empty clear dark navy sky filling the upper two thirds of the picture, no moon, no clouds, warm city lights, sharp, high detail, 35mm",
+  "photorealistic night photograph, vertical, Manhattan style skyline with lit skyscraper windows across a river, suspension bridge, glittering reflections on dark water, low horizon, huge empty clear dark navy sky filling the upper two thirds of the picture, no moon, no clouds, warm city lights, sharp, high detail, 35mm",
+  "photorealistic night photograph, vertical, a stopped car with headlights on a hilltop road, a couple standing beside it seen from behind looking up, sprawling city lights in the valley below, huge empty clear dark navy sky filling the upper two thirds of the picture, no moon, no clouds, warm city lights, sharp, high detail, 35mm",
+  "photorealistic night photograph, vertical, suburban street at night with houses, street lamps, neighbours standing in the road seen from behind looking up at the sky, huge empty clear dark navy sky filling the upper two thirds of the picture, no moon, no clouds, warm city lights, sharp, high detail, 35mm",
+  "photorealistic night photograph, vertical, people on a rooftop terrace with string lights seen from behind looking up, dense city skyline of skyscrapers beyond, huge empty clear dark navy sky filling the upper two thirds of the picture, no moon, no clouds, warm city lights, sharp, high detail, 35mm",
+  "photorealistic night photograph, vertical, sprawling valley city at night seen from a hill, highway with traffic light trails, mountains on the horizon, huge empty clear dark navy sky filling the upper two thirds of the picture, no moon, no clouds, warm city lights, sharp, high detail, 35mm",
+  "photorealistic night photograph, vertical, father with small child on his shoulders seen from behind on a lake shore, village lights on the far shore, calm water reflections, mountains, huge empty clear dark navy sky filling the upper two thirds of the picture, no moon, no clouds, warm city lights, sharp, high detail, 35mm",
+  "photorealistic night photograph, vertical, busy downtown avenue at night between tall buildings, crowd of pedestrians seen from behind stopped in the street looking up, car tail lights, huge empty clear dark navy sky filling the upper two thirds of the picture, no moon, no clouds, warm city lights, sharp, high detail, 35mm"
+ ]
+}
