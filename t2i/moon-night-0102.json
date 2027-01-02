@@ -4,7 +4,7 @@
  "seed": 7,
  "hf": true,
  "pause": 3,
- "start": 0,
+ "start":  0,
  "prompts": [
   "photorealistic night photograph, vertical, crowd of people seen from behind standing on a seaside promenade holding up glowing phones, pier with lit ferris wheel in the distance, wet sand reflections, huge empty clear dark navy sky filling the upper two thirds of the picture, no moon, no clouds, warm city lights, sharp, high detail, 35mm",
   "photorealistic night photograph, vertical, Manhattan style skyline with lit skyscraper windows across a river, suspension bridge, glittering reflections on dark water, low horizon, huge empty clear dark navy sky filling the upper two thirds of the picture, no moon, no clouds, warm city lights, sharp, high detail, 35mm",

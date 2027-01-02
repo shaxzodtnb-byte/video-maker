@@ -1,7 +1,6 @@
 name: t2i
 on:
   push:
-    branches: [main]
     paths: ["t2i/*.json"]
 permissions:
   contents: write
