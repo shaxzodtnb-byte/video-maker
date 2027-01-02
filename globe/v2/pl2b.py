@@ -140,7 +140,7 @@ def frame(t):
     if n in('mars','venus'):
         mx,my,k=dict(mars=(215,800-10*u,1.05),venus=(935,905-9*u,1.05))[n];put(im,txt('OUR MOON',36,(225,232,245),5),min(mx,930),my+128,1,ss(u,.3,.5))
     if n in('neptune','saturn'):
-        mx,my=dict(neptune=(130,600-12*u),saturn=(130,520-9*u))[n];put(im,txt('OUR MOON',36,(225,232,245),5),mx+8,my+(56 if n=='neptune' else 44),1,ss(u,.3,.5))
+        mx,my=dict(neptune=(130,600-12*u),saturn=(130,520-9*u))[n];put(im,txt('OUR MOON',36,(225,232,245),5),mx+8,my-(56 if n=='neptune' else 42),1,ss(u,.3,.5))
     fl=max(0,1-u/.13) if x>0 else 0
     im=im+fl**2*.35
     im=finish(im,t)

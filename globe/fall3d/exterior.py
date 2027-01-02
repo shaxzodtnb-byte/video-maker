@@ -65,7 +65,7 @@ SLIP=1.45
 def grab():
     land(True);shaft((1,.38,.07,1.2),22);sky(.8,-1.4);light('AREA',(.3,-3.0,1.9),20,(1,.95,.9),.8,(0,-1.6,-.5))
     def pos(t):
-        q=max(0,t-SLIP);return Vector((.05*min(1,q*2),-1.78+1.1*min(1,q*1.2),-.57+.02*math.sin(t*9)-3.1*q*q))
+        q=max(0,t-SLIP);return Vector((.05*min(1,q*2),-1.78+1.1*min(1,q*1.2),-.57+.02*math.sin(t*9)-3.0*q*q))
     def up(t,u):
         k=ss(t,SLIP,SLIP+.3);w=math.sin(t*9)*3;q=flail(t+1,.8)
         a=dict(q);a.update({'clavicle.L':rot(Z,10),'clavicle.R':rot(Z,-10),'upperarm01.L':rot(Y,-58)@rot(Z,39+w),'upperarm01.R':rot(Y,58)@rot(Z,-39+w),'lowerarm01.L':rot(Y,14),'lowerarm01.R':rot(Y,-14),'wrist.L':rot(X,12),'wrist.R':rot(X,12),'neck02':rot(X,-20),'head':rot(X,-22),'upperleg01.L':rot(X,-12+14*math.sin(t*7)),'upperleg01.R':rot(X,-12-14*math.sin(t*7)),'lowerleg01.L':rot(X,25+14*math.sin(t*7+1)),'lowerleg01.R':rot(X,25-14*math.sin(t*7+1))})
@@ -75,6 +75,6 @@ def grab():
             r={b:(lambda M:M)(np.linalg.svd(a.get(b,np.eye(3))*(1-k)+q.get(b,np.eye(3))*k)) for b in set(a)|set(q)};r={b:m[0]@m[2] for b,m in r.items()}
         else:r=a
         person(r,SCREAM,t,.2+k);keyp((pos(t),pos(t+1/FPS)));ROOT.rotation_euler=(math.radians(-4-26*ss(t,SLIP,SLIP+1.2)),math.radians(w*.3),math.radians(4*w*.2+30*ss(t,SLIP,SLIP+2)))
-        p=pos(t);camset(Vector((.34,-3.25+.55*k,.95+.45*k))+shake(t,.5),(0,-1.85+1.1*k,-.02-1.7*k+.05*p.z*k),43-13*k)
+        p=pos(t);j=ss(t,SLIP,SLIP+1.0);camset(Vector((.34-.3*j,-3.25+1.15*j,.95+2.5*j))+shake(t,.5),(0,-1.85+1.7*j,-.02-3.0*j),43-15*j)
     return up
 def lerp(a,b,k):return a+(b-a)*k
