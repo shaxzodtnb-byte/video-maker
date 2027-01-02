@@ -1,0 +1,122 @@
+{
+"planets": {
+"total": 30.590833333333336,
+"s": [
+{
+"text": "What if the Moon was replaced by other planets?",
+"a": 0.1,
+"b": 2.648
+},
+{
+"text": "This is our real Moon. Hold up your thumb, and it's gone.",
+"a": 2.848,
+"b": 6.165
+},
+{
+"text": "Mars would look twice as wide.",
+"a": 6.365,
+"b": 8.154
+},
+{
+"text": "Venus, three and a half times as wide, and seventy times brighter.",
+"a": 8.354,
+"b": 12.341
+},
+{
+"text": "Neptune would be fourteen Moons wide.",
+"a": 12.541,
+"b": 14.622
+},
+{
+"text": "Saturn's rings would stretch across seventy-five Moons.",
+"a": 14.822,
+"b": 17.86
+},
+{
+"text": "And Jupiter? Forty Moons wide.",
+"a": 18.06,
+"b": 20.038
+},
+{
+"text": "Your night would be as bright as a cloudy day.",
+"a": 20.238,
+"b": 22.544
+},
+{
+"text": "But Jupiter wouldn't go around us. We'd go around it, every day and a half.",
+"a": 22.744,
+"b": 26.942
+},
+{
+"text": "And the Sun? It's so big, you'd already be inside it.",
+"a": 27.142,
+"b": 30.141
+}
+]
+},
+"fall": {
+"total": 38.43008333333334,
+"s": [
+{
+"text": "What if you fell through the Earth?",
+"a": 0.1,
+"b": 1.566
+},
+{
+"text": "Say we dig a hole in Spain, straight through to New Zealand.",
+"a": 1.766,
+"b": 5.005
+},
+{
+"text": "Forget the heat, the air, and the spin. Now jump.",
+"a": 5.205,
+"b": 8.064
+},
+{
+"text": "In a minute and a half, you're through the crust.",
+"a": 8.264,
+"b": 10.487
+},
+{
+"text": "Then the mantle. Almost three thousand kilometers of hot rock.",
+"a": 10.687,
+"b": 14.523
+},
+{
+"text": "Thirteen minutes in, you hit the outer core. Liquid iron.",
+"a": 14.723,
+"b": 18.037
+},
+{
+"text": "Nineteen minutes, and you're at the center. It's as hot as the surface of the Sun.",
+"a": 18.237,
+"b": 22.699
+},
+{
+"text": "And here, you weigh nothing.",
+"a": 22.899,
+"b": 24.225
+},
+{
+"text": "But you're moving at ten kilometers a second. You can't stop.",
+"a": 24.425,
+"b": 27.959
+},
+{
+"text": "Now gravity slows you down, all the way up.",
+"a": 28.159,
+"b": 30.84
+},
+{
+"text": "After thirty-eight minutes, you pop out in New Zealand, and just hang there.",
+"a": 31.04,
+"b": 35.049
+},
+{
+"text": "Grab the edge! Or you'll fall all the way back.",
+"a": 35.249,
+"b": 37.98
+}
+]
+}
+}

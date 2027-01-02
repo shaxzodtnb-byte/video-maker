@@ -1,0 +1,137 @@
+{
+"drain": {
+"total": 36.028416666666665,
+"s": [
+{
+"text": "What if we pulled the plug on the oceans?",
+"a": 0.1,
+"b": 2.138
+},
+{
+"text": "Fifty meters down, Britain is not an island anymore.",
+"a": 2.338,
+"b": 5.788
+},
+{
+"text": "And you can walk from Asia to America.",
+"a": 5.988,
+"b": 8.071
+},
+{
+"text": "That really happened, in the last ice age.",
+"a": 8.271,
+"b": 10.626
+},
+{
+"text": "Two and a half kilometers down, the longest mountain range on Earth comes up for air.",
+"a": 10.826,
+"b": 15.847
+},
+{
+"text": "At thirty-eight hundred meters, the Titanic is sitting on dry land.",
+"a": 16.047,
+"b": 20.131
+},
+{
+"text": "Eighty-five percent of the water is already gone.",
+"a": 20.331,
+"b": 23.076
+},
+{
+"text": "At six thousand, only the trenches are still wet.",
+"a": 23.276,
+"b": 26.132
+},
+{
+"text": "And this is the last puddle on Earth: the Challenger Deep.",
+"a": 26.332,
+"b": 29.771
+},
+{
+"text": "Drop Mount Everest in, and the top is still two kilometers short.",
+"a": 29.971,
+"b": 33.748
+},
+{
+"text": "So, who's putting the plug back?",
+"a": 33.948,
+"b": 35.578
+}
+]
+},
+"moon": {
+"total": 37.35008333333333,
+"s": [
+{
+"text": "Can every country on Earth fit on the Moon?",
+"a": 0.1,
+"b": 2.28
+},
+{
+"text": "The whole Moon, both sides, is smaller than Asia.",
+"a": 2.48,
+"b": 5.426
+},
+{
+"text": "So let's melt the countries down, and pour them on.",
+"a": 5.626,
+"b": 8.246
+},
+{
+"text": "Russia covers forty-five percent.",
+"a": 8.446,
+"b": 10.344
+},
+{
+"text": "Canada takes it to seventy-one.",
+"a": 10.544,
+"b": 12.407
+},
+{
+"text": "Add the United States, and the Moon is full.",
+"a": 12.607,
+"b": 14.958
+},
+{
+"text": "Three countries. That's it.",
+"a": 15.158,
+"b": 16.567
+},
+{
+"text": "So wipe it clean, and start with the smallest.",
+"a": 16.767,
+"b": 19.168
+},
+{
+"text": "Monaco. Nauru. Tuvalu. You can't even see them.",
+"a": 19.368,
+"b": 22.214
+},
+{
+"text": "A hundred countries in, and it still looks empty.",
+"a": 22.414,
+"b": 25.147
+},
+{
+"text": "Then the bigger ones land.",
+"a": 25.347,
+"b": 26.795
+},
+{
+"text": "Number one hundred and sixty-nine, Colombia, takes the last big spot.",
+"a": 26.995,
+"b": 31.251
+},
+{
+"text": "Twenty-four countries have nowhere to go.",
+"a": 31.451,
+"b": 33.859
+},
+{
+"text": "To fit everyone, you'd need three and a half Moons.",
+"a": 34.059,
+"b": 36.9
+}
+]
+}
+}

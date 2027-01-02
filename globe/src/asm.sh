@@ -1,0 +1,3 @@
+n=$1; while ! { grep -q done out/${n:0:1}0.log && grep -q done out/${n:0:1}1.log; }; do sleep 3; done
+printf "file '${n}_0.mp4'\nfile '${n}_1.mp4'\n" > out/$n.txt; ffmpeg -v error -y -f concat -safe 0 -i out/$n.txt -i tmp/${n}_mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -movflags +faststart -shortest out/$n.mp4
+for k in 0 1; do ffmpeg -v error -y -ss $((k*19)) -t 19 -i out/$n.mp4 -vf "fps=2,scale=200:-1,tile=10x4" -frames:v 1 ${n}_s$k.jpg; done; ffprobe -v error -show_entries format=duration,size -of csv=p=0 out/$n.mp4; ffmpeg -i out/$n.mp4 -af ebur128 -f null - 2>&1 | grep "I:" | tail -1
