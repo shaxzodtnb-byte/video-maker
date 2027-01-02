@@ -1,0 +1,37 @@
+== u
+T| Our sun is a balloon. And if somebody lets go of the string, it is night forever.
+T| So every day, one person has to hold it. Today... it is me.
+T| Mayor Goldwin held it for one minute. He got a statue.
+M| It was a very long minute!
+T| Old Walt held it for forty years. He got a sandwich.
+W| I have no hands to eat it!
+T| Three rules. No clapping. No sneezing. And no high fives.
+T| At nine, my nose started to itch.
+T| At ten, Officer Dan saw me.
+D| High five! {0.5}
+T| No. {0.2}
+D| He hates me.
+T| At eleven, the ice cream truck came.
+B| Free ice cream! You only need two hands!
+T| But I did not let go. I was the best sun holder in history.
+T| Then my robot climbed up to bring me lunch.
+S| Tobi! I made you a sandwich! {0.2}
+T| And he slipped. {0.3}
+T| So now I had the sun in one hand, and my best friend in the other.
+S| Let me go, Tobi. Everybody needs the sun. {0.2}
+T| But there is only one Seven. {0.2}
+T| So I let go. {1.0}
+T| It got dark. It got cold. And the whole town looked at me.
+M| He dropped the sun before lunch!
+T| Then Seven turned on his little light. {0.3}
+T| And one by one, everybody came to sit next to it. {0.2}
+T| And then, something big and warm bumped my head. {0.6}
+T| The sun came back. All by itself!
+T| Seven, what is it saying?
+S| It says... hello, little brother. {0.6}
+T| It saw his light in the dark. It never wanted to run away. It was looking for its family.
+T| So now, nobody holds the string. The sun just follows my robot.
+T| Everywhere. Even to bed. I have not slept in four days. {0.2}
+W| So... can I eat my sandwich now?
+T| Walt. It is forty years old. {0.3}
+W| Mmm. Crunchy! {1.0}

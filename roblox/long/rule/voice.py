@@ -6,7 +6,7 @@ SR=24000;EP=sys.argv[1];V='/home/user/rb/voice/';K=Kokoro(V+'kokoro-v1.0.onnx',V
 #       voice, speed, pitch (>1 = higher), gain
 CAST={'T':('am_puck',.98,1,.9),'S':('af_heart',.9,1.24,.8),'L':('af_bella',1.0,1.06,.85),'B':('bm_lewis',1.0,.97,.88),'D':('am_michael',1.05,.94,.86),
  'W':('bm_george',.92,.95,.86),'P':('bf_emma',1.0,1,.86),'M':('am_onyx',1.02,.97,.9),'N':('af_nicole',1.12,1,.95),'X':('af_kore',.95,.86,.8)}
-CAST['N']=('af_sarah',1.02,1,.86)
+CAST['G']=('am_onyx',1.0,.66,.95);CAST['N']=('af_sarah',1.02,1,.86)
 def trim(a):e=np.abs(a);q=np.where(e>.01)[0];return a[max(0,q[0]-300):q[-1]+1400]
 def say(sp,t):
     v,s,p,g=CAST[sp];f='rule/out/c/'+hashlib.md5(f'{v}{s}{p}{t}'.encode()).hexdigest()+'.npy'

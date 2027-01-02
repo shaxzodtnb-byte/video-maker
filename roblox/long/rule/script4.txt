@@ -1,0 +1,37 @@
+== j
+T| In this town, telling a joke is illegal.
+T| Because we live on a sleeping giant. If he laughs, every house falls down.
+T| So nobody here is funny. Officer Dan checks everybody for bananas.
+D| Is that a banana?
+B| No! It is a yellow carrot!
+T| He got five years.
+T| At school, Miss Plum teaches us how to be boring.
+P| Repeat after me. Taxes.
+L| Taxes.
+T| But my robot learned one joke. Just one. And he could not tell anybody.
+S| It is so good, Tobi. I am going to explode!
+T| Then one night, the ground started to shake. {0.3}
+T| Windows broke. The mayor's statue lost its head.
+M| Who told a joke?!
+T| Nobody did. {0.2}
+T| So Seven put his ear on the road.
+S| Tobi... he is not laughing. He is crying. {0.5}
+T| For a hundred years, we were so scared of him, that nobody ever said hello.
+T| So Seven knocked on the road.
+S| Knock, knock! {0.3}
+T| The whole town stopped breathing. {0.5}
+G| Who is there? {0.3}
+M| Do not say it!
+S| Boo! {0.4}
+G| Boo who? {0.5}
+S| Do not cry! It is only a joke! {0.7}
+T| Nobody moved. {0.8}
+G| Ha. Ha ha. Ha ha ha ha ha! {0.5}
+T| We bounced for ten minutes. And not one house fell down. He was laughing very carefully.
+T| So now, jokes are legal. And the giant has a thousand friends.
+T| There is only one problem. {0.3}
+G| Knock, knock.
+T| It is three in the morning! {0.2}
+G| Knock, knock!
+T| Who is there? {0.2}
+G| Boo! {1.1}
